@@ -161,10 +161,10 @@ QToolButton *compactButton(QWidget *parent, QMenuBar *menus) {
 TitleBar::TitleBar(Window &window, Shell &shell)
     : QWidget(&shell), menus(menuBar(window, this)), compact(nullptr),
       quick(new QPushButton(this)), panels(new QWidget(this)) {
-    setFixedHeight(35);
+    setFixedHeight(Height);
     auto *brand = new QLabel(" V ", this);
     brand->setAlignment(Qt::AlignCenter);
-    brand->setGeometry(0, 0, 36, 35);
+    brand->setGeometry(0, 0, 36, Height);
     brand->setStyleSheet("color:#27a9ed;font-weight:bold;font-size:18px");
 
 #ifdef Q_OS_LINUX

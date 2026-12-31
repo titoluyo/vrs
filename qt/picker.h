@@ -12,6 +12,7 @@ class QListWidget;
 class QTimer;
 class Keybindings;
 class KeybindingTools;
+class KeybindingHeader;
 class QHBoxLayout;
 class Editor;
 class Window;
@@ -44,7 +45,7 @@ private:
     QAbstractItemDelegate *commands;
     QTimer *poll;
     QFrame *shade;
-    QWidget *header;
+    KeybindingHeader *header;
     QHBoxLayout *field;
     QWidget *table;
     Keybindings *bindings;

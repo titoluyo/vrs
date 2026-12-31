@@ -1,5 +1,7 @@
 #include "keybinding_tools.h"
 #include "shortcut_recorder.h"
+#include "controls.h"
+#include <QMouseEvent>
 #include <QHBoxLayout>
 #include <QKeyEvent>
 #include <QLabel>
@@ -8,6 +10,30 @@
 #include <utility>
 
 namespace {
+QIcon headerIcon(bool close, bool expanded = false) {
+    QPixmap pixmap(32, 32);
+    pixmap.setDevicePixelRatio(2);
+    pixmap.fill(Qt::transparent);
+    QPainter p(&pixmap);
+    p.setRenderHint(QPainter::Antialiasing);
+    p.setPen(QColor("#ccc"));
+    p.translate(8, 8);
+    if (close) {
+        p.drawLine(-5, -5, 5, 5);
+        p.drawLine(-5, 5, 5, -5);
+    } else {
+        for (int i = 0; i < 4; ++i) {
+            const qreal edge = expanded ? 2.5 : 5.5;
+            const qreal tip = expanded ? 5.5 : 2.5;
+            p.drawLine(QPointF(edge, edge), QPointF(edge, tip));
+            p.drawLine(QPointF(edge, edge), QPointF(tip, edge));
+            p.rotate(90);
+        }
+    }
+    p.end();
+    return QIcon(pixmap);
+}
+
 QIcon symbol(bool sorting) {
     QPixmap pixmap(32, 32);
     pixmap.setDevicePixelRatio(2);
@@ -32,6 +58,61 @@ QIcon symbol(bool sorting) {
     p.end();
     return QIcon(pixmap);
 }
+}
+
+KeybindingHeader::KeybindingHeader(QWidget *parent, const QPixmap &keyboard,
+                                   std::function<void()> resizeTable, std::function<void()> closeTable)
+    : QWidget(parent), expand(tool(this, {}, tr("Maximize Modal Editor"), 22)) {
+    setObjectName("keybindingHeader");
+    setFixedHeight(33);
+    setStyleSheet("#keybindingHeader {background:#181818;border-bottom:1px solid #2b2b2b;}"
+                  "#keybindingHeader QToolButton {padding:0;border-radius:4px;}"
+                  "#keybindingHeader QToolButton:hover {background:#303030;}"
+                  "#keybindingHeader QToolButton:checked {background:#37373d;}");
+    auto *bar = arrange<QHBoxLayout>(this);
+    bar->setContentsMargins(12, 0, 8, 0);
+    auto *symbol = new QLabel(this);
+    symbol->setPixmap(keyboard);
+    bar->addWidget(symbol);
+    bar->addSpacing(6);
+    auto *title = headingLabel(this, "Keyboard Shortcuts");
+#ifdef Q_OS_LINUX
+    auto face = title->font();
+    face.setFamilies({QStringLiteral("Noto Sans"), face.family()});
+    title->setFont(face);
+#endif
+    bar->addWidget(title, 1);
+    expand->setObjectName("maximizeKeybindings");
+    expand->setCheckable(true);
+    expand->setIcon(headerIcon(false));
+    expand->setFixedHeight(22);
+    bar->addWidget(expand);
+    bar->addSpacing(4);
+    auto *close = tool(this, {}, tr("Cerrar"), 22);
+    close->setObjectName("closeKeybindings");
+    close->setFixedHeight(22);
+    close->setIcon(headerIcon(true));
+    bar->addWidget(close);
+    connect(close, &QToolButton::clicked, this, std::move(closeTable));
+    connect(expand, &QToolButton::toggled, this, [this, resizeTable = std::move(resizeTable)](bool full) {
+        expand->setIcon(headerIcon(false, full));
+        expand->setAccessibleName(full ? tr("Restore Modal Editor") : tr("Maximize Modal Editor"));
+        expand->setToolTip(expand->accessibleName());
+        resizeTable();
+    });
+}
+
+bool KeybindingHeader::expanded() const {
+    return expand->isChecked();
+}
+
+void KeybindingHeader::mouseDoubleClickEvent(QMouseEvent *event) {
+    if (event->button() == Qt::LeftButton) {
+        expand->click();
+        event->accept();
+        return;
+    }
+    QWidget::mouseDoubleClickEvent(event);
 }
 
 KeybindingTools::KeybindingTools(QLineEdit *field, const QPixmap &icon, std::function<void()> refresh,

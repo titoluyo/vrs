@@ -52,6 +52,38 @@ private:
     QAccessibleTextInterface *selection;
 };
 
+static int shortcutSize(Window &window, QTreeWidget *bindings, QLineEdit *query) {
+    auto *expand = window.findChild<QToolButton *>("maximizeKeybindings");
+    auto *header = window.findChild<QWidget *>("keybindingHeader");
+    auto *dialog = window.findChild<QFrame *>("keyboard");
+    CHECK(expand && expand->isVisible() && !expand->isChecked() && header && dialog);
+    auto *button = QAccessible::queryAccessibleInterface(expand);
+    CHECK(button && button->state().checkable && !button->state().checked);
+    CHECK(button->text(QAccessible::Name) == "Maximize Modal Editor");
+    const auto normal = dialog->geometry();
+    const auto filter = query->text();
+    auto *selected = bindings->currentItem();
+    CHECK(selected && !filter.isEmpty());
+    expand->click();
+    QApplication::processEvents();
+    CHECK(button->state().checked && button->text(QAccessible::Name) == "Restore Modal Editor");
+    CHECK(dialog->geometry() == window.rect().adjusted(8, 35, -8, -35));
+    CHECK(query->text() == filter && window.focusWidget() == query && bindings->currentItem() == selected);
+    bindings->setFocus();
+    const QPointF pos(50, 15);
+    QMouseEvent right(QEvent::MouseButtonDblClick, pos, pos, Qt::RightButton, Qt::RightButton, {});
+    QApplication::sendEvent(header, &right);
+    CHECK(expand->isChecked());
+    QMouseEvent left(QEvent::MouseButtonDblClick, pos, pos, Qt::LeftButton, Qt::LeftButton, {});
+    QApplication::sendEvent(header, &left);
+    QApplication::processEvents();
+    CHECK(!button->state().checked && dialog->geometry() == normal);
+    CHECK(bindings->currentItem() == selected && window.focusWidget() == bindings);
+    key(bindings, Qt::Key_F, Qt::ControlModifier);
+    CHECK(window.focusWidget() == query && query->selectedText() == filter);
+    return 0;
+}
+
 static int bracketKeys() {
     const auto commandShift = Qt::ControlModifier | Qt::ShiftModifier;
     QKeyEvent opening(QEvent::KeyPress, Qt::Key_BraceLeft, commandShift, "{");
@@ -233,6 +265,9 @@ int main(int argc, char **argv) {
     }
     auto *bindings = window.findChild<QTreeWidget *>("keybindings");
     CHECK(bindings && bindings->isVisible() && bindings->topLevelItemCount() > 1);
+    app.processEvents();
+    const int keysLeft = bindings->columnViewportPosition(1);
+    const int sourceLeft = bindings->columnViewportPosition(3);
     auto *record = window.findChild<QToolButton *>("recordKeys");
     CHECK(record && record->isVisible() && !record->isChecked());
     auto *order = window.findChild<QToolButton *>("sortByPrecedence");
@@ -342,6 +377,10 @@ int main(int argc, char **argv) {
     CHECK(cell && cell->text(QAccessible::Name) == save->text(1) && !save->text(1).isEmpty());
     key(query, Qt::Key_Down);
     CHECK(bindings->currentItem() == save);
+    app.processEvents();
+    CHECK(bindings->columnViewportPosition(1) == keysLeft);
+    CHECK(bindings->columnViewportPosition(3) == sourceLeft);
+    CHECK(shortcutSize(window, bindings, query) == 0);
     window.resize(820, 600);
     app.processEvents();
     CHECK(bindings->currentItem() == save && window.focusWidget() == query);

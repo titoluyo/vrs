@@ -22,7 +22,7 @@ public:
     using QStyledItemDelegate::QStyledItemDelegate;
     void paint(QPainter *p, const QStyleOptionViewItem &option, const QModelIndex &index) const override {
         auto cell = option;
-        cell.rect.adjust(46, 0, 0, 0);
+        cell.rect.adjust(47, 0, 0, 0);
         QStyledItemDelegate::paint(p, cell, index);
     }
 };
@@ -238,15 +238,22 @@ Keybindings::Keybindings(QWidget *parent) : QTreeWidget(parent) {
     setHeaderLabels({"Command", "Keybinding", "When", "Source"});
     header()->setSectionResizeMode(QHeaderView::Fixed);
     header()->setDefaultAlignment(Qt::AlignLeft | Qt::AlignVCenter);
-    header()->setFixedHeight(30);
+    header()->setFixedHeight(31);
+#ifdef Q_OS_LINUX
+    auto ui = font();
+    ui.setFamilies({QStringLiteral("Noto Sans"), ui.family()});
+    setFont(ui);
+    header()->setFont(ui);
+#endif
     setItemDelegateForColumn(1, new Keys(this));
     setStyleSheet(R"(
         #keybindings {background:#1f1f1f;alternate-background-color:#252525;border:none;font-size:13px;}
         #keybindings::item {height:24px;padding-left:2px;}
         #keybindings::item:selected {color:white;background:#04395e;}
-        QHeaderView::section {background:#252525;color:#ccc;font-weight:bold;font-size:13px;border:0;padding-left:3px;}
-        QHeaderView::section:first {padding-left:48px;}
-        QScrollBar:vertical {width:9px;background:#1f1f1f;}
+        QHeaderView::section {background:#252525;color:#ccc;font-weight:bold;font-size:13px;border:none;border-bottom:1px solid #1f1f1f;padding-left:4px;}
+        QHeaderView::section:first {padding-left:50px;}
+        QHeaderView::section:last {padding-left:3px;}
+        QScrollBar:vertical {width:9px;margin-top:31px;background:#1f1f1f;}
         QScrollBar::handle:vertical {background:#393939;border-radius:3px;}
     )");
     setItemDelegateForColumn(0, new Title(this));
@@ -254,10 +261,16 @@ Keybindings::Keybindings(QWidget *parent) : QTreeWidget(parent) {
 
 void Keybindings::resizeEvent(QResizeEvent *event) {
     QTreeWidget::resizeEvent(event);
-    const auto width = viewport()->width();
-    setColumnWidth(0, std::max(140, width * 35 / 100));
-    setColumnWidth(1, std::max(166, width * 20 / 100));
-    setColumnWidth(2, std::max(130, width * 34 / 100));
+    // Reservar el margen de acciones y el origen. El filtro puede ocultar
+    // la barra vertical sin que cambie la posición de las columnas.
+    const int available = contentsRect().width();
+    constexpr int actionMargin = 46;
+    constexpr int source = 113;
+    const int command = actionMargin + qRound(available * 0.30);
+    const int keys = qRound(available * 0.20);
+    setColumnWidth(0, std::max(140, command));
+    setColumnWidth(1, std::max(120, keys));
+    setColumnWidth(2, std::max(130, available - command - keys - source));
     setColumnWidth(3, 74);
 }
 

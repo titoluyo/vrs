@@ -583,6 +583,11 @@ como interfaz predeterminada y de recuperación.
 
 ## Fase 7.6G en curso
 
+En [P06](parity/phase76g/shortcut-size/README.md) la tabla de atajos
+admite maximizar y restaurar con el botón y con doble clic en la cabecera.
+Se contrastaron siete estados en Xvfb y Sway anidado. Siguen abiertos
+el catálogo, las diferencias de dibujo y la validación en equipos físicos.
+
 La [lectura accesible por línea](parity/phase76g/reader-lines/README.md)
 transfiere por CXX solo la línea solicitada, incluidos los caracteres
 del salto. En Linux con Qt 6.8.2 y archivos de 10 MiB, la mediana de

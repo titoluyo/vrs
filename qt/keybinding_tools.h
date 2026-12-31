@@ -7,6 +7,17 @@ class QLabel;
 class QToolButton;
 class ShortcutRecorder;
 
+class KeybindingHeader final : public QWidget {
+public:
+    KeybindingHeader(QWidget *parent, const QPixmap &keyboard,
+                     std::function<void()> resizeTable, std::function<void()> closeTable);
+    bool expanded() const;
+
+private:
+    void mouseDoubleClickEvent(QMouseEvent *event) override;
+    QToolButton *expand;
+};
+
 // Controles propios de la búsqueda en la tabla de atajos.
 class KeybindingTools final : public QWidget {
 public:

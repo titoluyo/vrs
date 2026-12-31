@@ -1,0 +1,26 @@
+{
+  "x11": {
+    "candidate": "2360ddc16666fc1357d4db6ccbe9f751faf6caee024d3e4bf72d3dc79c34756f",
+    "before": "10b33aadfe1b63b690c1f7dc275dc3844a84bd47173a39fe5e2f57027cbdad64",
+    "steps": [
+      46,
+      46,
+      46
+    ],
+    "changed": [
+      "P06/chord.png"
+    ]
+  },
+  "wayland": {
+    "candidate": "2360ddc16666fc1357d4db6ccbe9f751faf6caee024d3e4bf72d3dc79c34756f",
+    "before": "10b33aadfe1b63b690c1f7dc275dc3844a84bd47173a39fe5e2f57027cbdad64",
+    "steps": [
+      46,
+      46,
+      46
+    ],
+    "changed": [
+      "P06/chord.png"
+    ]
+  }
+}

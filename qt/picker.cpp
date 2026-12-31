@@ -3,6 +3,7 @@
 #include "controls.h"
 #include "window.h"
 #include "shell.h"
+#include "title_bar.h"
 #include "editor.h"
 #include "keybindings.h"
 #include "keybinding_tools.h"
@@ -24,17 +25,12 @@ Picker::Picker(Window &window, vrs::Session &session, const Shell &theme)
       list(new QListWidget(this)),
       files(new FileRows(list, [this] { accept(true); }, [this](int row) { forgetRecent(row); })),
       commands(commandRenderer(list, [this] { inspectShortcut(); })), poll(new QTimer(this)),
-      shade(new QFrame(&window)), header(new QWidget(this)), field(new QHBoxLayout), table(new QWidget(this)),
+      shade(new QFrame(&window)), field(new QHBoxLayout), table(new QWidget(this)),
       bindings(new Keybindings(table)) {
     setFont(theme.font());
     shade->hide();
     shade->setStyleSheet("background:rgba(0,0,0,128);");
     shade->installEventFilter(this);
-    auto *bar = arrange<QHBoxLayout>(header);
-    header->setFixedHeight(33);
-    header->setStyleSheet("background:#181818;");
-    bar->setContentsMargins(13, 0, 4, 0);
-    auto *symbol = new QLabel(header);
     QPixmap keyboard(28, 20);
     keyboard.setDevicePixelRatio(2);
     keyboard.fill(Qt::transparent);
@@ -45,17 +41,11 @@ Picker::Picker(Window &window, vrs::Session &session, const Shell &theme)
         painter.drawPoint(x, 3);
     painter.drawLine(4, 6, 9, 6);
     painter.end();
-    symbol->setPixmap(keyboard);
+    header = new KeybindingHeader(this, keyboard, [this] { place(); }, [this] { cancel(); });
     tools = new KeybindingTools(query, keyboard, [this] { updateResults(true); }, [this](bool priority) {
         model.set_keybinding_precedence(priority);
         updateResults(true);
     });
-    bar->addWidget(symbol);
-    bar->addSpacing(6);
-    bar->addWidget(headingLabel(header, "Keyboard Shortcuts"), 1);
-    auto *close = tool(header, "×", tr("Cerrar"), 32);
-    bar->addWidget(close);
-    connect(close, &QToolButton::clicked, this, &Picker::cancel);
     hide();
     setObjectName("picker");
     query->setObjectName("query");
@@ -63,11 +53,16 @@ Picker::Picker(Window &window, vrs::Session &session, const Shell &theme)
     list->setAccessibleName(tr("Resultados"));
     list->setFocusPolicy(Qt::NoFocus);
     list->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
-    setStyleSheet(theme.styleSheet() + R"(
+    setStyleSheet(theme.styleSheet() +
+#ifdef Q_OS_LINUX
+        "#keyboard #query {font-family:'Noto Sans';}"
+#endif
+        R"(
         #picker {background:#222; border:1px solid #393939; border-radius:8px;}
         #query {background:#313131; border:1px solid #0078d4; border-radius:4px; padding:4px;}
         #keyboard {background:#1f1f1f; border:1px solid #2b2b2b; border-radius:7px;}
         #keyboard #query {font-size:14px; padding:4px 8px;}
+        #keyboard #query:!focus {border-color:#3c3c3c;}
         #options {background:#222; border:none;outline:0;}
         #options::item {padding-left:10px;height:23px;}
         #options::item:hover:!selected {background:#2a2d2e;border-radius:4px;}
@@ -289,6 +284,10 @@ void Picker::updateLine(bool confirm) {
 void Picker::place() {
     if (mode == Task::Keyboard) {
         shade->setGeometry(parentWidget()->rect());
+        if (header->expanded()) {
+            setGeometry(parentWidget()->rect().adjusted(8, TitleBar::Height, -8, -TitleBar::Height));
+            return;
+        }
         const auto bounds = parentWidget()->size();
         const int available = bounds.height() - owner.statusBar()->height();
         const QSize size(bounds.width() * 4 / 5, std::max(1, available * 4 / 5 - 2));

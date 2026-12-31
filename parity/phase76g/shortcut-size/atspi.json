@@ -1,0 +1,54 @@
+{
+  "alpha": {
+    "filter": "toggle panel",
+    "cells": [
+      "View: Toggle Maximized Panel",
+      "",
+      "",
+      "System",
+      "View: Toggle Panel Visibility",
+      "Ctrl+J",
+      "editorTextFocus || panelFocus || filesExplorerFocus",
+      "System",
+      "View: Toggle Secondary Side Bar Visibility",
+      "Ctrl+Alt+B",
+      "editorTextFocus || searchInputFocus || extensionsFocus || panelFocus || filesExplorerFocus",
+      "System"
+    ]
+  },
+  "expand": {
+    "action": "Toggle",
+    "checked": true
+  },
+  "restore": {
+    "action": "Toggle",
+    "checked": false
+  },
+  "start": {
+    "action": "Toggle",
+    "checked": true
+  },
+  "priority": {
+    "filter": "toggle panel",
+    "cells": [
+      "View: Toggle Panel Visibility",
+      "Ctrl+J",
+      "editorTextFocus || panelFocus || filesExplorerFocus",
+      "System",
+      "View: Toggle Secondary Side Bar Visibility",
+      "Ctrl+Alt+B",
+      "editorTextFocus || searchInputFocus || extensionsFocus || panelFocus || filesExplorerFocus",
+      "System",
+      "View: Toggle Maximized Panel",
+      "",
+      "",
+      "System"
+    ]
+  },
+  "stop": {
+    "action": "Toggle",
+    "checked": false
+  },
+  "clear": "Press",
+  "total": 46
+}

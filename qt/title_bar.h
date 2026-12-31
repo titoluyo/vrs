@@ -9,6 +9,7 @@ class Window;
 
 class TitleBar final : public QWidget {
 public:
+    static constexpr int Height = 35;
     TitleBar(Window &window, Shell &shell);
     void observePanels(QWidget *primary, QWidget *panel, QWidget *secondary);
     void swapSides(bool primaryRight);

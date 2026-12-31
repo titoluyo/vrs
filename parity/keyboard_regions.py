@@ -37,8 +37,9 @@ def counts(a, b):
     }
 
 
-def measure(before, after):
-    refs = [capture(BASE / "linux" / f"ref{n}") for n in range(1, 4)]
+def measure(before, after, *, wayland=False):
+    root = BASE / "phase76g/sway" if wayland else BASE / "linux"
+    refs = [capture(root / f"ref{n}") for n in range(1, 4)]
     controls = [counts(a, b) for a, b in combinations(refs, 2)]
     for name, folder in (("before", before), ("after", after)):
         frame = capture(folder)
@@ -50,7 +51,7 @@ def measure(before, after):
                 ), round(100 * noise / total, 5)
 
 
-def report(before, after, stream):
+def report(before, after, stream, *, wayland=False):
     writer = csv.writer(stream, lineterminator="\n")
     writer.writerow(
         [
@@ -63,7 +64,7 @@ def report(before, after, stream):
             "noise_max_pct",
         ]
     )
-    writer.writerows(measure(before, after))
+    writer.writerows(measure(before, after, wayland=wayland))
 
 
 if __name__ == "__main__":
@@ -72,5 +73,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("before", type=Path)
     parser.add_argument("after", type=Path)
+    parser.add_argument("--wayland", action="store_true", help="Comparar con las referencias de Sway")
     args = parser.parse_args()
-    report(args.before, args.after, sys.stdout)
+    report(args.before, args.after, sys.stdout, wayland=args.wayland)

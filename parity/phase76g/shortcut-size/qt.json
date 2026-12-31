@@ -1,0 +1,76 @@
+[
+  {
+    "step": "open",
+    "rect": [
+      156,
+      139,
+      1141,
+      169
+    ],
+    "focus": true,
+    "title": "alpha.txt — VRS"
+  },
+  {
+    "step": "expand",
+    "rect": [
+      36,
+      80,
+      1261,
+      110
+    ],
+    "focus": true,
+    "title": "alpha.txt — VRS"
+  },
+  {
+    "step": "restore",
+    "rect": [
+      156,
+      139,
+      1141,
+      169
+    ],
+    "focus": true,
+    "title": "alpha.txt — VRS"
+  },
+  {
+    "step": "double",
+    "rect": [
+      36,
+      80,
+      1261,
+      110
+    ],
+    "focus": true,
+    "title": "alpha.txt — VRS",
+    "copy": "@command:workbench.action.files.save"
+  },
+  {
+    "step": "reopen",
+    "rect": [
+      36,
+      80,
+      1261,
+      110
+    ],
+    "focus": true,
+    "title": "alpha.txt — VRS"
+  },
+  {
+    "step": "narrow",
+    "rect": [
+      36,
+      80,
+      801,
+      110
+    ],
+    "focus": true,
+    "title": "alpha.txt — VRS"
+  },
+  {
+    "step": "back",
+    "rect": null,
+    "focus": true,
+    "title": "alpha.txt — VRS",
+    "copy": "inicio"
+  }
+]

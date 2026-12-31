@@ -1,0 +1,66 @@
+[
+  {
+    "step": "open",
+    "rect": [
+      156,
+      139,
+      1141,
+      169
+    ],
+    "focus": true,
+    "title": "alpha.txt — VRS"
+  },
+  {
+    "step": "expand",
+    "rect": [
+      156,
+      139,
+      1141,
+      169
+    ],
+    "focus": true,
+    "title": "alpha.txt — VRS"
+  },
+  {
+    "step": "restore",
+    "rect": null,
+    "focus": true,
+    "title": "alpha.txt — VRS"
+  },
+  {
+    "step": "double",
+    "rect": null,
+    "focus": true,
+    "title": "alpha.txt — VRS",
+    "copy": "inicio"
+  },
+  {
+    "step": "reopen",
+    "rect": [
+      156,
+      139,
+      1141,
+      169
+    ],
+    "focus": true,
+    "title": "alpha.txt — VRS"
+  },
+  {
+    "step": "narrow",
+    "rect": [
+      110,
+      119,
+      727,
+      149
+    ],
+    "focus": true,
+    "title": "alpha.txt — VRS"
+  },
+  {
+    "step": "back",
+    "rect": null,
+    "focus": true,
+    "title": "alpha.txt — VRS",
+    "copy": "inicio"
+  }
+]

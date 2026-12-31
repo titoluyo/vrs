@@ -260,6 +260,14 @@ selección activa e inactiva. Si la extensión proporciona
 muestra el candidato subrayado con el color de texto del editor. Las claves del editor admiten RGB opaco. La ventana
 y los paneles mantienen el estilo oscuro.
 
+## Tamaño de la tabla de atajos
+
+Abre Keyboard Shortcuts con Ctrl+K Ctrl+S (⌘K ⌘S en macOS).
+El botón junto al de cierre y el doble clic en la cabecera alternan
+entre tamaño normal y maximizado. Cada ventana recuerda su elección al
+volver a abrir la tabla. El filtro y la fila seleccionada se conservan
+al redimensionar. Consulta la [comparación de P06](../parity/phase76g/shortcut-size/README.md).
+
 ## Construcción nativa
 
 Desde la raíz del repositorio, con Rust estable, CMake 3.21 o posterior,

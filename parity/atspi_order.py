@@ -25,15 +25,22 @@ if __name__ == "__main__":
 
     root = Atspi.get_desktop(0)
     label = "Sort by Precedence (Highest first)"
-    titles = ["View: Toggle Maximized Panel", "View: Toggle Panel Visibility"]
+    titles = ["View: Toggle Maximized Panel", "View: Toggle Panel Visibility",
+              "View: Toggle Secondary Side Bar Visibility"]
     subprocess.run(["xdotool", "type", "--delay", "50", "toggle panel"], check=True)
     sleep(0.4)
     alpha = panel_rows(root, Atspi, titles)
+    expand = toggle(root, Atspi, "Maximize Modal Editor", True)
+    if panel_rows(root, Atspi, titles) != alpha:
+        raise ValueError("El filtro o sus filas cambiaron al maximizar")
+    restore = toggle(root, Atspi, "Restore Modal Editor", False)
+    if panel_rows(root, Atspi, titles) != alpha:
+        raise ValueError("El filtro o sus filas cambiaron al restaurar")
     start = toggle(root, Atspi, label, True)
-    priority = panel_rows(root, Atspi, titles[::-1])
+    priority = panel_rows(root, Atspi, titles[1:] + titles[:1])
     stop = toggle(root, Atspi, label, False)
     if panel_rows(root, Atspi, titles) != alpha:
-        raise ValueError("No se recuperaron las dos filas originales")
+        raise ValueError("No se recuperaron las filas originales")
     clear, = (item for item in descendants(root) if item.get_name() == "Clear Keybindings Search"
               and item.get_state_set().contains(Atspi.StateType.SHOWING))
     action = press(clear, Atspi)
@@ -41,5 +48,6 @@ if __name__ == "__main__":
     reset = keyboard(root, Atspi)
     if reset.get("filter") != "" or len(reset.get("cells", [])) <= len(alpha["cells"]):
         raise ValueError("No se recuperó el catálogo completo al limpiar el filtro")
-    print(json.dumps(dict(alpha=alpha, start=start, priority=priority, stop=stop,
+    print(json.dumps(dict(alpha=alpha, expand=expand, restore=restore,
+                          start=start, priority=priority, stop=stop,
                           clear=action, total=len(reset["cells"]) // 4), indent=2))

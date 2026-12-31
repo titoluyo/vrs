@@ -1,0 +1,76 @@
+[
+  {
+    "step": "open",
+    "rect": [
+      156,
+      139,
+      1141,
+      169
+    ],
+    "focus": true,
+    "title": "alpha.txt - project - Visual Studio Code"
+  },
+  {
+    "step": "expand",
+    "rect": [
+      36,
+      80,
+      1261,
+      110
+    ],
+    "focus": true,
+    "title": "alpha.txt - project - Visual Studio Code"
+  },
+  {
+    "step": "restore",
+    "rect": [
+      156,
+      139,
+      1141,
+      169
+    ],
+    "focus": true,
+    "title": "alpha.txt - project - Visual Studio Code"
+  },
+  {
+    "step": "double",
+    "rect": [
+      36,
+      80,
+      1261,
+      110
+    ],
+    "focus": true,
+    "title": "alpha.txt - project - Visual Studio Code",
+    "copy": "@command:workbench.action.files.save"
+  },
+  {
+    "step": "reopen",
+    "rect": [
+      36,
+      80,
+      1261,
+      110
+    ],
+    "focus": true,
+    "title": "alpha.txt - project - Visual Studio Code"
+  },
+  {
+    "step": "narrow",
+    "rect": [
+      36,
+      80,
+      801,
+      110
+    ],
+    "focus": true,
+    "title": "alpha.txt - project - Visual Studio Code"
+  },
+  {
+    "step": "back",
+    "rect": null,
+    "focus": true,
+    "title": "alpha.txt - project - Visual Studio Code",
+    "copy": "inicio"
+  }
+]

@@ -1,0 +1,13 @@
+profile,step,region,left,top,right,bottom,before_pct,after_pct,noise_pct
+x11,open,dialog,128,94,1152,706,1.92217,1.76196,0.0
+x11,open,table,156,180,1151,235,7.3513,5.76884,0.0
+x11,expand,dialog,8,35,1272,765,44.05952,1.39219,0.0
+x11,expand,table,36,121,1271,176,88.97019,5.1866,0.0
+x11,restore,dialog,128,94,1152,706,46.67346,1.76771,0.00303
+x11,restore,table,156,180,1151,235,73.22248,5.76884,0.0
+wayland,open,dialog,128,94,1152,706,3.035,2.8748,1.1832
+wayland,open,table,156,180,1151,235,7.3513,5.76884,0.0
+wayland,expand,dialog,8,35,1272,765,44.05952,1.39219,0.0
+wayland,expand,table,36,121,1271,176,88.97019,5.1866,0.0
+wayland,restore,dialog,128,94,1152,706,46.67346,1.76467,0.00303
+wayland,restore,table,156,180,1151,235,73.22248,5.76884,0.0
