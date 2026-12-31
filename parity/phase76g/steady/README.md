@@ -6,6 +6,10 @@ el puente y el modelo de edición del producto. Se compila por separado y
 queda fuera de la instalación. El [lanzador](../../steady.py) crea los
 archivos en directorios temporales y recoge las mediciones en otro proceso.
 
+La [comparación de páginas ya visitadas](pages/README.md) mide el efecto
+de reutilizar la composición de líneas breves y separa la primera visita
+de los desplazamientos posteriores.
+
 ## Repetición en un equipo de prueba
 
 Usar Python 3.12 con `psutil`, Git y las

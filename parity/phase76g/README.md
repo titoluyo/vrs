@@ -19,6 +19,11 @@ cada destino. Se puede enviar el JSON sin el proyecto ni capturas personales.
 El lanzador verifica 36 procesos por perfil gráfico y distingue la
 primera edición de las mediciones posteriores a la indexación.
 
+En el [ensayo de paginación](steady/pages/README.md) se cotejan
+latencia y máximo residente al volver a una página de texto Unicode.
+La [medición del proceso](steady/isolated/README.md) distingue este
+control de las pruebas del árbol completo.
+
 La [prueba de anchos](columns/README.md) registra la corrección de
 Windows, los cambios por captura en Linux y el retorno a egui en Debian
 sin SDK. Para comprobar la geometría con escalas del escritorio, usar

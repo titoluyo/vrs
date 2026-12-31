@@ -1357,6 +1357,11 @@ El [control de memoria del proceso](parity/phase76g/steady/isolated/README.md)
 permite repetir la serie sin enumerar procesos al editar. La comparación
 con egui y VS Code sigue requiriendo el mismo equipo y método de medida.
 
+La [paginación de documentos Unicode](parity/phase76g/steady/pages/README.md)
+reutiliza la composición de líneas cortas sin estilos en la caché
+de cada vista. El ensayo de ida y vuelta distingue una página nueva
+de las ya visitadas y comprueba el coste en memoria.
+
 Las [consultas de accesibilidad desde el cursor](parity/phase76g/reader-lines/paragraphs.md)
 usan el extremo activo de la selección. Se comprueban las seis unidades
 de Qt y el coste de leer párrafos sin copiar el documento completo.

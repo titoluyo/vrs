@@ -102,3 +102,12 @@ laboratorio Rust, 518 de Python y los 19 casos de CTest con Qt 6.8.2 y
 de nuevo con 6.10.3. También se comprobaron formato, Clippy con todas
 las características, arquitectura y actionlint. Se repitió el recorrido
 de 100 KiB con Aurora y muestreo externo del árbol.
+
+En la [matriz de `a3521a9`](https://github.com/titoluyo/vrs/actions/runs/52989653701)
+pasaron los diez trabajos. La prueba de contadores se ejecutó con Qt
+6.8.2 en Linux x64, macOS Intel, macOS Apple Silicon y Windows MSVC.
+Se comprobó cada paso de la matriz. Son ejecuciones nativas sin pantalla.
+El [cálculo de uso](../../../../scripts/ci_usage.py) dio 29 minutos
+redondeados y 0 USD de cómputo en runners estándar públicos. Se excluye
+el almacenamiento. Esta matriz es anterior a la [optimización de
+páginas](../pages/README.md).

@@ -9,6 +9,7 @@
 
 namespace {
 constexpr int minimumFirst = 256;
+constexpr int shortRowLimit = 512;
 
 // Solo cortar texto de izquierda a derecha sin controles de dirección.
 bool independentWords(const QString &text) {
@@ -78,7 +79,10 @@ LineLayout::LineLayout(QString text, const QFont &font, QPaintDevice *device, in
                        const Formats &formats, SegmentCache &cache)
     : source(std::move(text)), ends(boundaries(source, formats.isEmpty())),
       font(font), device(device), cache(cache), tabWidth(tabWidth) {
-    if (ends.size() == 1)
+    // Al volver a una página, reutilizar también las filas breves sin estilos.
+    // El formato de la selección se aplica al pintar cada vista.
+    const bool shortRow = formats.isEmpty() && !source.isEmpty() && source.size() <= shortRowLimit;
+    if (ends.size() == 1 && !shortRow)
         first = shape(source, font, device, tabWidth, formats);
     else
         first = cached(0, ends.back());
@@ -99,8 +103,10 @@ LineLayout::Layout LineLayout::cached(int start, int end) const {
     if (auto *saved = cache.object(key))
         return *saved;
     auto layout = shape(part, font, device, distance, {});
-    // Acotar también las composiciones de palabras cortas a 512 por vista.
-    cache.insert(key, new Layout(layout), std::max(128, int(part.size())));
+    // Compartir el presupuesto con los segmentos largos. Reservar el coste
+    // de 512 unidades por fila completa para limitar su número a 128 por vista.
+    const int cost = start == 0 && end == source.size() ? shortRowLimit : std::max(128, int(part.size()));
+    cache.insert(key, new Layout(layout), cost);
     return layout;
 }
 

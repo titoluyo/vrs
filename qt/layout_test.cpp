@@ -66,9 +66,48 @@ static int checkSelectionMarks() {
     return 0;
 }
 
+static int checkShortRows() {
+    QImage canvas(720, 48, QImage::Format_ARGB32_Premultiplied);
+    const auto font = editorFont();
+    const auto text = QStringLiteral("café e\u0301 東京 🌍 אבג");
+    SegmentCache cache(1024);
+    LineLayout first(text, font, &canvas, 32, {}, cache);
+    const auto *entry = cache.object({text, 0});
+    CHECK(entry && cache.size() == 1);
+    std::weak_ptr<const QTextLayout> saved = *entry;
+    {
+        const auto owners = saved.use_count();
+        LineLayout second(text, font, &canvas, 64, {}, cache);
+        CHECK(saved.use_count() == owners + 1 && second.width() == first.width());
+        QTextCharFormat format;
+        format.setForeground(Qt::red);
+        LineLayout styled(text, font, &canvas, 64, {{0, 3, format}}, cache);
+        CHECK(saved.use_count() == owners + 1 && cache.size() == 1);
+        const auto draw = [&](LineLayout &row) {
+            canvas.fill(Qt::white);
+            QPainter painter(&canvas);
+            painter.setFont(font);
+            row.draw(&painter, QPointF(), {});
+            painter.end();
+            return canvas.copy();
+        };
+        CHECK(draw(second) == draw(first) && draw(styled) != draw(first));
+    }
+    const auto tab = QStringLiteral("\t東京");
+    LineLayout narrow(tab, font, &canvas, 32, {}, cache);
+    LineLayout wide(tab, font, &canvas, 64, {}, cache);
+    CHECK(narrow.width() < wide.width());
+    CHECK(cache.size() == 2 && !cache.contains({text, 0}));
+    CHECK(cache.contains({tab, 32}) && cache.contains({tab, 64}));
+    cache.clear();
+    CHECK(first.cursorToX(1) > 0 && !saved.expired());
+    return 0;
+}
+
 int main(int argc, char **argv) {
     QApplication app(argc, argv);
     CHECK(checkSelectionMarks() == 0);
+    CHECK(checkShortRows() == 0);
     const VerticalGrid grid(200, 19);
     CHECK(grid.maximum() == 199 * 19 && grid.singleStep() == 19);
     const int jump = grid.reveal(0, 149, 149, 677, true);
