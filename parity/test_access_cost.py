@@ -43,11 +43,12 @@ class TestAccessCost(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "incompleta"):
                     list(summarize(data, key))
 
-    def test_character_and_word_queries_match_the_line_trials(self):
+    def test_text_queries_match_the_line_trials(self):
         inputs = [row[:2] for row in summarize(read("reader-lines/results.json"))]
         for name, fields in (
             ("characters", ("characterNs", "beforeCharNs", "afterCharNs")),
             ("words", ("wordNs", "beforeWordNs", "afterWordNs")),
+            ("paragraphs", ("paragraphNs", "beforeParagraphNs", "afterParagraphNs")),
         ):
             data = read(f"reader-lines/{name}.json")
             self.assertNotEqual(data["binaries"]["before"], data["binaries"]["after"])

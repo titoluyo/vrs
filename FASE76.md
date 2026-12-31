@@ -1348,6 +1348,10 @@ Los [informes de las sesiones guiadas](parity/phase76g/paired-keys/README.md#ent
 distinguen el complemento Qt de los indicios disponibles sobre la sesión
 gráfica del equipo. Hace falta identificar por separado el hardware físico.
 
+Las [consultas de accesibilidad desde el cursor](parity/phase76g/reader-lines/paragraphs.md)
+usan el extremo activo de la selección. Se comprueban las seis unidades
+de Qt y el coste de leer párrafos sin copiar el documento completo.
+
 La [lectura anterior al primer grafema, palabra u oración](parity/phase76g/reader-lines/words.md#antes-de-la-primera-unidad-de-texto)
 devuelve el intervalo ausente completo con Qt 6.8.2 y 6.10.3. Las
 pruebas incluyen todas las posiciones UTF-16 del primer emoji compuesto.

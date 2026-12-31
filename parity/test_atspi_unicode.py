@@ -6,7 +6,9 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from atspi_unicode import ANNOUNCEMENTS, check, check_characters, check_phrases, reader_events, valid_removal
+from atspi_unicode import (
+    ANNOUNCEMENTS, check, check_characters, check_cursor, check_phrases, reader_events, valid_removal,
+)
 from reader_files import SAMPLES, verify_samples, write_samples
 
 ROOT = Path(__file__).parent / "phase76g" / "orca" / "unicode"
@@ -85,6 +87,27 @@ class UnicodeSelectionTest(unittest.TestCase):
             self.assertEqual(len(runs[profile]), 3)
             for run in runs[profile]:
                 self.assertEqual(run["phrases"], digest)
+                self.assertEqual([r["message"] for r in run["voice"]], ANNOUNCEMENTS)
+                self.assertTrue(all(r["samples"] > 0 and r["peak"] > 0 for r in run["voice"]))
+
+    def test_atspi_cursor_follows_the_active_selection_across_tabs(self):
+        root = ROOT.parent.parent / "reader-lines"
+        path = root / "atspi-cursor.json"
+        states = json.loads(path.read_bytes())
+        for index, rows in zip((0, 1, 0), states, strict=True):
+            check_cursor(index, rows)
+        self.assertEqual(states[0], states[-1])
+        for position in range(4):
+            wrong = states[0].copy()
+            wrong[position] = states[1][position]
+            with self.assertRaisesRegex(ValueError, "cursor"):
+                check_cursor(0, wrong)
+        runs = json.loads((root / "cursor-runs.json").read_bytes())
+        digest = sha256(path.read_text("utf8").encode()).hexdigest()
+        for profile in ("x11", "wayland"):
+            self.assertEqual(len(runs[profile]), 3)
+            for run in runs[profile]:
+                self.assertEqual(run["cursor"], digest)
                 self.assertEqual([r["message"] for r in run["voice"]], ANNOUNCEMENTS)
                 self.assertTrue(all(r["samples"] > 0 and r["peak"] > 0 for r in run["voice"]))
 

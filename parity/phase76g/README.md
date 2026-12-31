@@ -241,7 +241,9 @@ La [consulta de línea](reader-lines/README.md) compara 1536 lecturas
 directas de la interfaz de accesibilidad con el mismo conjunto de
 archivos en ambas versiones. La [comparación de líneas vecinas](reader-lines/adjacent.md)
 añade las consultas anterior y siguiente y verifica los dos extremos
-de la última línea vacía.
+de la última línea vacía. La [lectura por párrafos](reader-lines/paragraphs.md)
+mide esas tres operaciones y comprueba las consultas relativas al cursor
+con Qt 6.8.2 y 6.10.3.
 
 El [ensayo de composición al final de una línea](ime-scroll/README.md)
 verifica el cursor provisional a cuatro escalas y la restauración del

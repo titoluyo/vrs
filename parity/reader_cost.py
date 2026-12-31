@@ -46,6 +46,7 @@ def main():
     parser.add_argument("--adjacent", action="store_true", help="Incluir las dos líneas vecinas")
     parser.add_argument("--characters", action="store_true", help="Incluir los tres límites de carácter")
     parser.add_argument("--words", action="store_true", help="Incluir las tres consultas de palabra")
+    parser.add_argument("--paragraphs", action="store_true", help="Incluir las tres consultas de párrafo")
     args = parser.parse_args()
     options = ("--adjacent",) if args.adjacent else ()
     metrics = ("lineNs", "previousNs", "nextNs") if args.adjacent else ("lineNs",)
@@ -55,6 +56,9 @@ def main():
     if args.words:
         options += ("--words",)
         metrics += ("wordNs", "beforeWordNs", "afterWordNs")
+    if args.paragraphs:
+        options += ("--paragraphs",)
+        metrics += ("paragraphNs", "beforeParagraphNs", "afterParagraphNs")
     fields = ("bytes", "wide", "units", *metrics)
     binaries = {"before": args.before.resolve(strict=True), "after": args.after.resolve(strict=True)}
     hashes = {name: sha256(path.read_bytes()).hexdigest() for name, path in binaries.items()}

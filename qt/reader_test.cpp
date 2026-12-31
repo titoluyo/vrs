@@ -34,30 +34,33 @@ int client(Window &window, bool second) {
 
 int checkBoundaries(QAccessibleTextInterface *text, const QString &value, const QString &initial) {
     int start = -1, end = -1;
-    for (auto boundary : {QAccessible::LineBoundary, QAccessible::CharBoundary,
+    for (auto boundary : {QAccessible::LineBoundary, QAccessible::ParagraphBoundary,
+                          QAccessible::NoBoundary, QAccessible::CharBoundary,
                           QAccessible::WordBoundary, QAccessible::SentenceBoundary}) {
         // Contrastar con el algoritmo general del SDK, incluso entre sustitutos y en CRLF.
-        for (int at = -2; at <= value.size() + 1; ++at) {
+        for (int at = -3; at <= value.size() + 1; ++at) {
+            // El algoritmo base de Qt requiere convertir -2 en la posición del cursor.
+            const int pos = at == -2 ? text->cursorPosition() : at;
             int left = -1, right = -1;
             // En Qt 6.8.2 el algoritmo de referencia puede no terminar
             // en un separador inicial o al final de una palabra u oración.
             QString expected;
-            if (boundary == QAccessible::WordBoundary && at == 0) {
+            if (boundary == QAccessible::WordBoundary && pos == 0) {
                 expected = initial;
                 left = 0;
                 right = int(initial.size());
-            } else if ((at == -1 || at == value.size()) && boundary == QAccessible::WordBoundary) {
+            } else if ((pos == -1 || pos == value.size()) && boundary == QAccessible::WordBoundary) {
                 QTextBoundaryFinder finder(QTextBoundaryFinder::Word, value);
                 finder.toEnd();
                 if (!(finder.boundaryReasons() & QTextBoundaryFinder::EndOfItem))
-                    expected = text->QAccessibleTextInterface::textAtOffset(at, boundary, &left, &right);
-            } else if (boundary != QAccessible::SentenceBoundary || (at != -1 && at != value.size())) {
-                expected = text->QAccessibleTextInterface::textAtOffset(at, boundary, &left, &right);
+                    expected = text->QAccessibleTextInterface::textAtOffset(pos, boundary, &left, &right);
+            } else if (boundary != QAccessible::SentenceBoundary || (pos != -1 && pos != value.size())) {
+                expected = text->QAccessibleTextInterface::textAtOffset(pos, boundary, &left, &right);
             }
             CHECK_READER(text->textAtOffset(at, boundary, &start, &end) == expected);
             CHECK_READER(start == left && end == right);
             const auto previous = text->QAccessibleTextInterface::textBeforeOffset(
-                at, boundary, &left, &right);
+                pos, boundary, &left, &right);
             // Qt 6.8.2 devuelve (-1, 0) dentro de la primera unidad.
             // Exigir el intervalo ausente completo, como en Qt 6.10.3.
             if (previous.isEmpty() && left == -1 && right == 0)
@@ -65,7 +68,7 @@ int checkBoundaries(QAccessibleTextInterface *text, const QString &value, const 
             CHECK_READER(text->textBeforeOffset(at, boundary, &start, &end) == previous);
             CHECK_READER(start == left && end == right);
             const auto following = text->QAccessibleTextInterface::textAfterOffset(
-                at, boundary, &left, &right);
+                pos, boundary, &left, &right);
             CHECK_READER(text->textAfterOffset(at, boundary, &start, &end) == following);
             CHECK_READER(start == left && end == right);
         }
@@ -121,7 +124,21 @@ int complexBoundaries(const QTemporaryDir &dir) {
             CHECK_READER(start == -1 && end == -1);
         }
     }
+    CHECK_READER(text->cursorPosition() == 0);
     CHECK_READER(checkBoundaries(text, value, initial) == 0);
+    const int head = int(value.indexOf("foo_bar"));
+    const int anchor = head + 7;
+    CHECK_READER(head > 0);
+    text->setSelection(0, anchor, head);
+    CHECK_READER(text->cursorPosition() == head);
+    CHECK_READER(checkBoundaries(text, value, initial) == 0);
+    int start, end;
+    text->selection(0, &start, &end);
+    CHECK_READER(start == head && end == anchor && text->cursorPosition() == head);
+    text->setCursorPosition(int(value.size()));
+    CHECK_READER(text->cursorPosition() == value.size());
+    CHECK_READER(checkBoundaries(text, value, initial) == 0);
+    CHECK_READER(text->selectionCount() == 0 && text->cursorPosition() == value.size());
     CHECK_READER(window.close());
     CHECK_READER(file.open(QIODevice::ReadOnly) && file.readAll() == bytes);
     return 0;

@@ -118,8 +118,10 @@ int measure(int bytes, bool wide) {
             CHECK(after == word && begin == start && end == finish);
         }
     }
+    QJsonArray paragraphs, beforeParagraphs, afterParagraphs;
     QJsonArray previous, next;
-    if (QCoreApplication::arguments().contains("--adjacent")) {
+    const auto neighbors = [&](QAccessible::TextBoundaryType type, QJsonArray &beforeTimes,
+                               QJsonArray &afterTimes) {
         const int width = int(row.size());
         for (int i = 0; i < 32; ++i) {
             const int start = at - i * (wide ? int(sample.size()) : width);
@@ -127,15 +129,26 @@ int measure(int bytes, bool wide) {
             CHECK(current >= width);
             int begin = -1, end = -1;
             timer.start();
-            const auto before = text->textBeforeOffset(start, QAccessible::LineBoundary, &begin, &end);
-            previous.append(timer.nsecsElapsed());
+            if (type == QAccessible::ParagraphBoundary) {
+                const auto paragraph = text->textAtOffset(start, type, &begin, &end);
+                paragraphs.append(timer.nsecsElapsed());
+                CHECK(paragraph == row && begin == current && end == current + width);
+                timer.start();
+            }
+            const auto before = text->textBeforeOffset(start, type, &begin, &end);
+            beforeTimes.append(timer.nsecsElapsed());
             CHECK(before == row && begin == current - width && end == current);
             timer.start();
-            const auto after = text->textAfterOffset(start - width, QAccessible::LineBoundary, &begin, &end);
-            next.append(timer.nsecsElapsed());
+            const auto after = text->textAfterOffset(start - width, type, &begin, &end);
+            afterTimes.append(timer.nsecsElapsed());
             CHECK(after == row && begin == current && end == current + width);
         }
-    }
+        return 0;
+    };
+    if (QCoreApplication::arguments().contains("--adjacent"))
+        CHECK(neighbors(QAccessible::LineBoundary, previous, next) == 0);
+    if (QCoreApplication::arguments().contains("--paragraphs"))
+        CHECK(neighbors(QAccessible::ParagraphBoundary, beforeParagraphs, afterParagraphs) == 0);
     CHECK(window.progress().revision == initial.revision && window.close());
     QJsonObject result{{"bytes", qint64(initial.bytes)}, {"wide", wide}, {"units", length},
         {"indexed", qint64(initial.indexed)}, {"firstCountNs", cold}, {"countNs", sizes},
@@ -149,6 +162,11 @@ int measure(int bytes, bool wide) {
         result.insert("wordNs", words);
         result.insert("beforeWordNs", beforeWords);
         result.insert("afterWordNs", afterWords);
+    }
+    if (!paragraphs.isEmpty()) {
+        result.insert("paragraphNs", paragraphs);
+        result.insert("beforeParagraphNs", beforeParagraphs);
+        result.insert("afterParagraphNs", afterParagraphs);
     }
     if (!previous.isEmpty()) {
         result.insert("previousNs", previous);

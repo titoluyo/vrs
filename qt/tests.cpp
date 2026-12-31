@@ -48,6 +48,9 @@ static int switchTabs(const QTemporaryDir &dir) {
     CHECK(iface->state().invisible && !iface->state().editable);
     CHECK(!iface->textInterface() && !iface->editableTextInterface());
     CHECK(text->characterCount() == 0 && text->text(0, 3).isEmpty());
+    int start = 0, end = 0;
+    CHECK(text->textAtOffset(-2, QAccessible::ParagraphBoundary, &start, &end).isEmpty());
+    CHECK(start == -1 && end == -1);
     CHECK(text->characterRect(0).isEmpty() && text->offsetAtPoint(QPoint()) == -1);
     CHECK(!previous->inputMethodQuery(Qt::ImSurroundingText).isValid());
     editable->replaceText(0, 3, "error");
@@ -480,6 +483,8 @@ static int initialView(const QTemporaryDir &dir) {
     fallback.command("undo");
     CHECK(tabs->count() == 3 && restored->textInterface()->characterCount() == 0);
     int left = 0, right = 0;
+    CHECK(restored->textInterface()->textAtOffset(-2, QAccessible::NoBoundary, &left, &right).isEmpty());
+    CHECK(left == -1 && right == -1);
     CHECK(restored->textInterface()->textAtOffset(0, QAccessible::LineBoundary, &left, &right).isEmpty());
     CHECK(left == -1 && right == -1);
     CHECK(restored->textInterface()->textBeforeOffset(0, QAccessible::LineBoundary, &left, &right).isEmpty());
@@ -610,6 +615,10 @@ int main(int argc, char **argv) {
         auto *reader = node->textInterface();
         int left = -1, right = -1;
         const int length = reader->characterCount();
+        CHECK(reader->textAtOffset(-2, QAccessible::ParagraphBoundary, &left, &right) == line);
+        CHECK(left == 0 && right == line.size());
+        CHECK(reader->textBeforeOffset(-1, QAccessible::ParagraphBoundary, &left, &right) == line);
+        CHECK(left == length - line.size() && right == length);
         CHECK(reader->textAtOffset(length - 1, QAccessible::LineBoundary, &left, &right) == line);
         CHECK(left == length - line.size() && right == length);
         CHECK(reader->textBeforeOffset(length, QAccessible::LineBoundary, &left, &right) == line);

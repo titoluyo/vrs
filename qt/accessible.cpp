@@ -125,34 +125,15 @@ public:
     }
     QString textAtOffset(int at, QAccessible::TextBoundaryType boundary,
                          int *start, int *end) const override {
-        // Qt consulta el documento completo para calcular estos límites.
-        if (boundary == QAccessible::WordBoundary)
-            return readWord(at, vrs::LineQuery::Current, start, end);
-        if (boundary == QAccessible::CharBoundary || boundary == QAccessible::SentenceBoundary)
-            return readUnit(at, boundary, vrs::LineQuery::Current, start, end);
-        if (boundary == QAccessible::LineBoundary && at >= -1)
-            return readLine(at, vrs::LineQuery::Current, start, end, characterCount());
-        return QAccessibleTextInterface::textAtOffset(at, boundary, start, end);
+        return readBoundary(at, boundary, vrs::LineQuery::Current, start, end);
     }
     QString textBeforeOffset(int at, QAccessible::TextBoundaryType boundary,
                              int *start, int *end) const override {
-        if (boundary == QAccessible::WordBoundary)
-            return readWord(at, vrs::LineQuery::Previous, start, end);
-        if (boundary == QAccessible::CharBoundary || boundary == QAccessible::SentenceBoundary)
-            return readUnit(at, boundary, vrs::LineQuery::Previous, start, end);
-        if (boundary == QAccessible::LineBoundary && at >= -1)
-            return readLine(at, vrs::LineQuery::Previous, start, end, characterCount());
-        return QAccessibleTextInterface::textBeforeOffset(at, boundary, start, end);
+        return readBoundary(at, boundary, vrs::LineQuery::Previous, start, end);
     }
     QString textAfterOffset(int at, QAccessible::TextBoundaryType boundary,
                             int *start, int *end) const override {
-        if (boundary == QAccessible::WordBoundary)
-            return readWord(at, vrs::LineQuery::Following, start, end);
-        if (boundary == QAccessible::CharBoundary || boundary == QAccessible::SentenceBoundary)
-            return readUnit(at, boundary, vrs::LineQuery::Following, start, end);
-        if (boundary == QAccessible::LineBoundary && at >= -1)
-            return readLine(at, vrs::LineQuery::Following, start, end, characterCount());
-        return QAccessibleTextInterface::textAfterOffset(at, boundary, start, end);
+        return readBoundary(at, boundary, vrs::LineQuery::Following, start, end);
     }
     QRect characterRect(int at) const override {
         if (view()->retired || at < 0)
@@ -194,6 +175,32 @@ public:
     }
 private:
     Editor *view() const { return static_cast<Editor *>(widget()); }
+    QString readBoundary(int at, QAccessible::TextBoundaryType boundary, vrs::LineQuery query,
+                         int *start, int *end) const {
+        *start = *end = -1;
+        if (view()->retired || at < -2)
+            return {};
+        // Qt reserva -2 para el cursor y -1 para el final del documento.
+        if (at == -2)
+            at = cursorPosition();
+        switch (boundary) {
+        case QAccessible::WordBoundary:
+            return readWord(at, query, start, end);
+        case QAccessible::CharBoundary:
+        case QAccessible::SentenceBoundary:
+            return readUnit(at, boundary, query, start, end);
+        case QAccessible::LineBoundary:
+        case QAccessible::ParagraphBoundary:
+            // En texto plano Qt delimita líneas y párrafos por LF.
+            return readLine(at, query, start, end, characterCount());
+        case QAccessible::NoBoundary:
+            // Solo la consulta actual abarca el documento entero.
+            if (query == vrs::LineQuery::Current)
+                return QAccessibleTextInterface::textAtOffset(at, boundary, start, end);
+            return {};
+        }
+        return {};
+    }
     QString readLine(int at, vrs::LineQuery query, int *start, int *end, int count) const {
         *start = *end = -1;
         if (!count || at > count)

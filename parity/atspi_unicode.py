@@ -121,12 +121,33 @@ def phrases(atspi, text, index):
     return rows
 
 
+def check_cursor(index, rows):
+    # Las dos selecciones acaban justo antes del CRLF.
+    expected = (
+        [[7, 9, "🌍"], [9, 11, "\r\n"], [11, 12, "d"], [0, 11, "uno e\u0301 🌍\r\n"]],
+        [[6, 7, "京"], [7, 9, "\r\n"], [-1, -1, ""], [5, 9, "東京\r\n"]],
+    )
+    if rows != expected[index]:
+        raise ValueError("El lector no recuperó el texto del cursor activo")
+
+
+def cursor(atspi, text, index):
+    results = (atspi.Text.get_text_before_offset(text, -2, atspi.TextBoundaryType.CHAR),
+               atspi.Text.get_string_at_offset(text, -2, atspi.TextGranularity.CHAR),
+               atspi.Text.get_text_after_offset(text, -2, atspi.TextBoundaryType.CHAR),
+               atspi.Text.get_string_at_offset(text, -2, atspi.TextGranularity.PARAGRAPH))
+    rows = [[r.start_offset, r.end_offset, r.content] for r in results]
+    check_cursor(index, rows)
+    return rows
+
+
 def snapshot(atspi, index):
     editor, = (node for node in descendants(atspi.get_desktop(0))
                if node.get_role() == atspi.Role.TEXT
                and node.get_state_set().contains(atspi.StateType.FOCUSED)
                and node.get_name().startswith("Editor de texto "))
     text = editor.get_text_iface()
+    active = cursor(atspi, text, index)
     selection = atspi.Text.get_selection(text, 0) if atspi.Text.get_n_selections(text) else None
     start, end = (selection.start_offset, selection.end_offset) if selection else (0, 0)
     state = dict(name=editor.get_name(), text=atspi.Text.get_text(text, 0, -1),
@@ -134,7 +155,7 @@ def snapshot(atspi, index):
                  count=atspi.Text.get_character_count(text), selection=[start, end],
                  caret=atspi.Text.get_caret_offset(text),
                  selected=atspi.Text.get_text(text, start, end))
-    return characters(atspi, text, index), phrases(atspi, text, index), state
+    return characters(atspi, text, index), phrases(atspi, text, index), active, state
 
 
 def valid_removal(record):
@@ -191,7 +212,7 @@ def sample():
     def send(keys):
         subprocess.run(["xdotool", "key", "--delay", "90", *keys], check=True, timeout=5)
 
-    result, readings, phrases_read = [], [], []
+    result, readings, phrases_read, cursors = [], [], [], []
     speech = os.environ.get("VRS_VOICE") == "1"
     for index, keys in [
         (0, ["ctrl+Home"] + ["Right"] * 4 + ["shift+Right"] * 3),
@@ -220,10 +241,13 @@ def sample():
         else:
             send(keys)
             sleep(delay)
-        ranges, items, state = snapshot(Atspi, index)
+        ranges, items, active, state = snapshot(Atspi, index)
+        cursors.append(active)
         readings.append(ranges)
         phrases_read.append(items)
         result.append(state)
+    with (Path.home() / "cursor.json").open("x", encoding="utf8") as stream:
+        print(json.dumps(cursors, ensure_ascii=False), file=stream)
     with (Path.home() / "phrases.json").open("x", encoding="utf8") as stream:
         print(json.dumps(phrases_read, indent=2, ensure_ascii=False), file=stream)
     with (Path.home() / "characters.json").open("x", encoding="utf8") as stream:
