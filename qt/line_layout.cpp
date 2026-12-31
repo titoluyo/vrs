@@ -7,16 +7,19 @@
 #include <algorithm>
 
 namespace {
-// Solo cortar texto de izquierda a derecha. Las tabulaciones, el texto
-// bidireccional y los controles necesitan el contexto de la línea entera.
+// La primera parte siempre empieza en x=0. Solo ahí se pueden resolver
+// tabulaciones sin depender de la anchura de los segmentos anteriores.
+constexpr int minimumFirst = 256;
+
+// Solo cortar texto de izquierda a derecha sin controles de dirección.
 bool independentWords(const QString &text) {
     for (qsizetype i = 0; i < text.size(); ++i) {
         const auto unit = text.at(i);
         char32_t ch = unit.unicode();
         if (unit.isHighSurrogate() && i + 1 < text.size() && text.at(i + 1).isLowSurrogate())
             ch = QChar::surrogateToUcs4(unit, text.at(++i));
-        if (ch == '\t')
-            return false;
+        if (ch == '\t' && i < minimumFirst)
+            continue;
         switch (QChar::direction(ch)) {
         case QChar::DirL: case QChar::DirEN: case QChar::DirES:
         case QChar::DirET: case QChar::DirCS: case QChar::DirWS:
@@ -39,7 +42,7 @@ std::vector<int> boundaries(const QString &text, bool plain) {
     const int length = int(text.size());
     std::vector<int> result{length};
     if (plain && length > 2048 && independentWords(text)) {
-        for (int i = length - 512; i >= 256; --i) {
+        for (int i = length - 512; i >= minimumFirst; --i) {
             if (wordStart(text, i)) {
                 result.push_back(i);
                 i -= 511;
@@ -72,8 +75,13 @@ LineLayout::LineLayout(QString text, const QFont &font, QPaintDevice *device, in
                        const Formats &formats, SegmentCache &cache)
     : source(std::move(text)), ends(boundaries(source, formats.isEmpty())),
       font(font), device(device), cache(cache) {
-    first = ends.size() == 1 ? shape(source, font, device, tabWidth, formats)
-                             : cached(0, ends.back());
+    // La clave del caché solo incluye el texto, nunca el ancho de tabulación.
+    if (ends.size() == 1)
+        first = shape(source, font, device, tabWidth, formats);
+    else if (QStringView(source).first(minimumFirst).contains('\t'))
+        first = shape(source.left(ends.back()), font, device, tabWidth, {});
+    else
+        first = cached(0, ends.back());
     append(first->lineCount() ? first->lineAt(0).horizontalAdvance() : 0);
 }
 

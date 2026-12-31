@@ -45,7 +45,7 @@ private:
     QFont font;
     QPaintDevice *device;
     SegmentCache &cache;
-    // El primero también cubre las filas sin cortes, con formatos o tabulaciones.
+    // El primero conserva el origen de las tabulaciones y las filas sin cortes.
     Layout first;
     std::vector<Segment> segments;
     int measured = 0;

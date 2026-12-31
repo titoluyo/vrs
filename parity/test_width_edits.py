@@ -6,7 +6,7 @@ from pathlib import Path
 import unittest
 
 from varied import varied
-from width_edits import summarize
+from width_edits import document, summarize
 
 
 ROOT = Path(__file__).parent / "phase76g/row-widths"
@@ -30,6 +30,32 @@ class WidthEditsTest(unittest.TestCase):
                 result = summarize(data["rounds"])
                 self.assertEqual(result["before"]["stable"], 0)
                 self.assertEqual(result["after"]["stable"], 48)
+
+    def test_indented_line_keeps_tab_stop(self):
+        data = document(True)
+        self.assertEqual(data, b"\t" + varied()[1:])
+        binaries = None
+        for name in ("tab-x11", "tab-wayland", "isolated-x11", "isolated-wayland"):
+            profile = name.split("-")[1]
+            with self.subTest(name=name):
+                record = load(name)
+                self.assertEqual(record["platform"], profile)
+                self.assertEqual(record["document"], hashlib.sha256(data).hexdigest())
+                if binaries is None:
+                    binaries = record["binaries"]
+                self.assertEqual(record["binaries"], binaries)
+                self.assertNotEqual(binaries["before"], binaries["after"])
+                result = summarize(record["rounds"], indented=True)
+                for build in ("before", "after"):
+                    self.assertEqual(result[build]["stable"], 48)
+                with self.assertRaises(ValueError):
+                    summarize(record["rounds"])
+                for group in record["rounds"]:
+                    for sample in group["samples"]:
+                        sample[3] += 1
+                        sample[4] += 1
+                with self.assertRaises(ValueError):
+                    summarize(record["rounds"], indented=True)
 
     def test_reject_temporary_or_final_range_change(self):
         for position in (3, 4, 5, 6):

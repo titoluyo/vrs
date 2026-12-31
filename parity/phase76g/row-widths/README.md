@@ -16,8 +16,9 @@ segmento ya medido si su texto coincide exactamente. La posición se
 recalcula. En la primera discrepancia o al agotar las medidas disponibles
 se retoma el cálculo progresivo. Se mantiene el límite de la caché.
 
-Los casos con formatos, tabuladores o texto bidireccional mantienen la
-composición completa. La [prueba de geometría](../../../qt/layout_test.cpp)
+Esta primera versión mantenía la composición completa con formatos,
+tabuladores o texto bidireccional. El [ensayo posterior](TABULADORES.md)
+amplía la reutilización a las filas con tabulaciones al principio. La [prueba de geometría](../../../qt/layout_test.cpp)
 vacía la caché y contrasta el resultado con una medición desde cero,
 incluidos los píxeles de selección y las coordenadas del cursor. También
 cubre una fila parcialmente medida y una sustitución de igual longitud

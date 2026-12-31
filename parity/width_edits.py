@@ -12,7 +12,12 @@ from fixture import digest
 from varied import order, session, varied
 
 
-def summarize(rounds):
+def document(indented):
+    data = varied()
+    return b"\t" + data[1:] if indented else data
+
+
+def summarize(rounds, *, indented=False):
     if [(r["round"], r["build"]) for r in rounds] != list(order()):
         raise ValueError("Se necesitan cuatro pares alternados")
     samples = {"before": [], "after": []}
@@ -23,8 +28,12 @@ def summarize(rounds):
             raise ValueError("Faltan ediciones")
         for row in group["samples"]:
             edit, end, undo_end, immediate, final, restored, full = row
-            if any(type(x) is not int or x <= 0 for x in row) or final <= full:
+            # La x antes del primer tabulador cabe en la misma parada.
+            if any(type(x) is not int or x <= 0 for x in row):
                 raise ValueError("Duración o rango incorrecto")
+            expected = final == full if indented else final > full
+            if not expected:
+                raise ValueError("La inserción no respetó el ancho esperado")
             widths.add((final, full))
             stable = immediate == final and restored == full
             if build == "after" and not stable:
@@ -42,9 +51,9 @@ def summarize(rounds):
     return result
 
 
-def measure(control, candidate, output, wayland):
+def measure(control, candidate, output, wayland, *, indented=False):
     binaries = {"before": control, "after": candidate}
-    data = varied()
+    data = document(indented)
     rounds = []
     for n, build in order():
         exe = binaries[build].resolve()
@@ -60,7 +69,7 @@ def measure(control, candidate, output, wayland):
         document=hashlib.sha256(data).hexdigest(),
         rounds=rounds,
     )
-    print(json.dumps(summarize(rounds), indent=2))
+    print(json.dumps(summarize(rounds, indented=indented), indent=2))
     with output.open("x", encoding="utf8") as stream:
         json.dump(result, stream)
         stream.write("\n")
@@ -72,5 +81,6 @@ if __name__ == "__main__":
     parser.add_argument("candidate", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--wayland", action="store_true")
+    parser.add_argument("--indented", action="store_true", help="Comenzar la primera fila con un tabulador")
     args = parser.parse_args()
-    measure(args.control, args.candidate, args.output, args.wayland)
+    measure(args.control, args.candidate, args.output, args.wayland, indented=args.indented)

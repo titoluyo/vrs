@@ -161,6 +161,38 @@ int main(int argc, char **argv) {
     CHECK(paintSelection(variedRow, left, center - 12, 38, center) ==
           paintSelection(whole, left, center - 12, 38, center));
 
+    // Compartir el caché al cambiar la sangría nunca debe fijar el ancho anterior.
+    SegmentCache tabCache(65536);
+    const auto indented = QStringLiteral("\tID\t") + varied;
+    for (int distance : {16, 32, 64}) {
+        LineLayout indentedRow(indented, production, &canvas, distance, {}, tabCache);
+        CHECK(!indentedRow.complete());
+        QTextLayout referenceTabs(indented, production, &canvas);
+        auto stops = option;
+        stops.setTabStopDistance(distance);
+        referenceTabs.setTextOption(stops);
+        referenceTabs.setCacheEnabled(true);
+        referenceTabs.beginLayout();
+        auto tabLine = referenceTabs.createLine();
+        CHECK(tabLine.isValid());
+        tabLine.setLineWidth(1e7);
+        referenceTabs.endLayout();
+        for (int i = 0; i < indented.size(); i = referenceTabs.nextCursorPosition(i)) {
+            const auto x = tabLine.cursorToX(i);
+            CHECK(indentedRow.cursorToX(i) == x);
+            CHECK(indentedRow.xToCursor(x) == tabLine.xToCursor(x));
+        }
+        CHECK(indentedRow.width() == tabLine.horizontalAdvance());
+        CHECK(paintSelection(indentedRow, 0, 0, 15, 4) ==
+              paintSelection(referenceTabs, 0, 0, 15, 4));
+        for (const auto &key : tabCache.keys())
+            CHECK(!key.contains('\t'));
+    }
+    for (const int column : {255, 256}) {
+        LineLayout edge(QString(column, 'a') + "\t" + varied, production, &canvas, 32, {}, tabCache);
+        CHECK(edge.complete() == (column == 256));
+    }
+
     // Reutilizar medidas sin depender de que queden glifos en la caché.
     const auto inserted = "x" + varied;
     LineLayout reused(inserted, production, &canvas, 32, {}, bounded);

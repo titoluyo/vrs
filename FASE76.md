@@ -756,8 +756,10 @@ trabajo fuera de pantalla y validar el rendimiento en máquinas reales.
 La [caché de glifos](parity/phase76g/glyphs/README.md) permite liberar
 segmentos de columnas ocultas aunque la fila siga en pantalla. Se
 conservan las coordenadas para el desplazamiento y se vuelve a componer
-el texto al necesitarlo. Las líneas con tabuladores, dirección mixta o
-formatos todavía requieren composición completa.
+el texto al necesitarlo. Las líneas con dirección mixta o formatos
+todavía requieren composición completa. Las [tabulaciones iniciales](parity/phase76g/row-widths/TABULADORES.md)
+ya admiten medición progresiva cuando todas quedan en las primeras
+256 unidades UTF-16 y hay cortes válidos para el resto de la fila.
 
 El [acceso al texto de las filas visibles](parity/phase76g/rows/README.md)
 evita contar los grafemas de toda la ventana para pintar y resaltar en Qt.
