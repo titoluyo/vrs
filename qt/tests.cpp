@@ -326,23 +326,37 @@ static int retiredGroup(const QTemporaryDir &dir) {
     window.command("workbench.action.splitEditor");
     QApplication::processEvents();
     CHECK(window.groupCount() == 2);
-    auto *second = window.editorAt(1);
+    QPointer<Editor> second = window.editorAt(1);
+    const auto token = second->token();
+    auto *iface = QAccessible::queryAccessibleInterface(second);
+    CHECK(iface && iface->textInterface() && iface->editableTextInterface());
+    auto *edit = iface->editableTextInterface();
+    auto *tabs = second->parentWidget()->findChild<QTabBar *>();
+    CHECK(tabs && tabs->count() == 1);
     QPointer<QToolButton> split;
     for (auto *button : second->parentWidget()->findChildren<QToolButton *>()) {
         if (button->accessibleName() == "Dividir el editor")
             split = button;
     }
     CHECK(split && split->isVisible());
-    window.tab(second->token(), vrs::TabAction::Close);
+    window.tab(token, vrs::TabAction::Close);
     CHECK(window.groupCount() == 1);
     auto *first = window.editorAt(0);
-    // La acción ya estaba en la cola al cerrar el grupo.
-    if (split)
-        split->click();
+    CHECK(second && !second->isVisible() && !second->isEnabled());
+    CHECK(!iface->textInterface() && !iface->editableTextInterface() && tabs->count() == 0);
+    // Una señal emitida antes de cerrar puede llegar con el botón ya deshabilitado.
+    split->clicked(false);
+    tabs->tabCloseRequested(0);
+    edit->insertText(0, "tarde");
     CHECK(window.groupCount() == 1 && window.editorAt(0) == first);
-    CHECK(window.focusWidget() == first);
+    CHECK(window.focusWidget() == first && !window.windowTitle().contains("●"));
     QApplication::sendPostedEvents(nullptr, QEvent::DeferredDelete);
-    CHECK(!split && window.close());
+    CHECK(bool(second) == QAccessible::isActive());
+    window.command("workbench.action.splitEditor");
+    CHECK(window.groupCount() == 2 && window.editorAt(1)->token() != token);
+    window.tab(window.editorAt(1)->token(), vrs::TabAction::Close);
+    QApplication::sendPostedEvents(nullptr, QEvent::DeferredDelete);
+    CHECK(!split && !second && window.groupCount() == 1 && window.close());
     return 0;
 }
 

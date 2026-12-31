@@ -8,6 +8,7 @@
 #include <QLabel>
 #include <QDir>
 #include <algorithm>
+#include <utility>
 
 Group::Group(Window &owner, vrs::Session &session, size_t group)
     : window(owner), model(session), identity(group), strip(new QWidget(this)),
@@ -34,18 +35,21 @@ Group::Group(Window &owner, vrs::Session &session, size_t group)
     crumb->setMinimumWidth(0);
     crumb->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Fixed);
     connect(split, &QToolButton::clicked, this, [this] {
+        if (!isEnabled())
+            return;
         window.tab(current->token(), vrs::TabAction::Focus);
         window.command("workbench.action.splitEditor");
     });
     connect(tabs, &QTabBar::tabBarClicked, this, [this](int i) {
-        if (i >= 0)
+        if (i >= 0 && i < tabs->count())
             window.tab(tabs->tabData(i).toULongLong(), vrs::TabAction::Focus);
     });
     connect(tabs, &QTabBar::tabCloseRequested, this, [this](int i) {
-        window.tab(tabs->tabData(i).toULongLong(), vrs::TabAction::Close);
+        if (i >= 0 && i < tabs->count())
+            window.tab(tabs->tabData(i).toULongLong(), vrs::TabAction::Close);
     });
     connect(tabs, &QTabBar::tabBarDoubleClicked, this, [this](int i) {
-        if (i >= 0)
+        if (i >= 0 && i < tabs->count())
             window.tab(tabs->tabData(i).toULongLong(), vrs::TabAction::Pin);
     });
 }
@@ -93,7 +97,13 @@ void Group::retire(QWidget *container) {
     setEnabled(false);
     hide();
     setParent(container);
-    deleteLater();
+    tabs->retain({});
+    offsets.clear();
+    currentPath.clear();
+    crumb->clear();
+    for (auto *editor : std::as_const(inactive))
+        editor->deleteLater();
+    inactive.clear();
 }
 
 void Group::switchEditor(size_t token) {

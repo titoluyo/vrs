@@ -1,0 +1,472 @@
+{
+  "before": {
+    "binary": "f569ce77f1be5c121671ee4ffa28952792d49ca3cbe952ba2731f01b90194561",
+    "x11": {
+      "initial": [
+        "Editor de texto nota.txt b, grupo 0",
+        "xdos"
+      ],
+      "cases": [
+        {
+          "other": [
+            "Editor de texto nota.txt, grupo 4",
+            "yxdos"
+          ],
+          "after": [
+            "Editor de texto nota.txt b, grupo 0",
+            "yxdos"
+          ],
+          "lost": 165
+        },
+        {
+          "other": [
+            "Editor de texto nota.txt, grupo 5",
+            "zyxdos"
+          ],
+          "after": [
+            "Editor de texto nota.txt b, grupo 0",
+            "zyxdos"
+          ],
+          "lost": 165
+        },
+        {
+          "other": [
+            "Editor de texto nota.txt, grupo 6",
+            "wzyxdos"
+          ],
+          "after": [
+            "Editor de texto nota.txt b, grupo 0",
+            "wzyxdos"
+          ],
+          "lost": 165
+        }
+      ],
+      "saved": [
+        "uno",
+        "dos"
+      ],
+      "missing": {
+        "Client": 168,
+        "EditableText": 243,
+        "Viewport": 84
+      },
+      "focus": [
+        0,
+        0,
+        4,
+        0,
+        5,
+        0,
+        6,
+        0
+      ]
+    },
+    "wayland": {
+      "initial": [
+        "Editor de texto nota.txt b, grupo 0",
+        "xdos"
+      ],
+      "cases": [
+        {
+          "other": [
+            "Editor de texto nota.txt, grupo 4",
+            "yxdos"
+          ],
+          "after": [
+            "Editor de texto nota.txt b, grupo 0",
+            "yxdos"
+          ],
+          "lost": 165
+        },
+        {
+          "other": [
+            "Editor de texto nota.txt, grupo 5",
+            "zyxdos"
+          ],
+          "after": [
+            "Editor de texto nota.txt b, grupo 0",
+            "zyxdos"
+          ],
+          "lost": 165
+        },
+        {
+          "other": [
+            "Editor de texto nota.txt, grupo 6",
+            "wzyxdos"
+          ],
+          "after": [
+            "Editor de texto nota.txt b, grupo 0",
+            "wzyxdos"
+          ],
+          "lost": 165
+        }
+      ],
+      "saved": [
+        "uno",
+        "dos"
+      ],
+      "missing": {
+        "Client": 168,
+        "EditableText": 243,
+        "Viewport": 84
+      },
+      "focus": [
+        0,
+        0,
+        4,
+        0,
+        5,
+        0,
+        6,
+        0
+      ]
+    }
+  },
+  "after": {
+    "binary": "55615bac42b86a719cb420b6438b2bdcf55e8ae29da934ab415bc0cdb95bf7e8",
+    "6.8.2": {
+      "x11": {
+        "initial": [
+          "Editor de texto nota.txt b, grupo 0",
+          "xdos"
+        ],
+        "cases": [
+          {
+            "other": [
+              "Editor de texto nota.txt, grupo 4",
+              "yxdos"
+            ],
+            "after": [
+              "Editor de texto nota.txt b, grupo 0",
+              "yxdos"
+            ],
+            "lost": 0
+          },
+          {
+            "other": [
+              "Editor de texto nota.txt, grupo 5",
+              "zyxdos"
+            ],
+            "after": [
+              "Editor de texto nota.txt b, grupo 0",
+              "zyxdos"
+            ],
+            "lost": 0
+          },
+          {
+            "other": [
+              "Editor de texto nota.txt, grupo 6",
+              "wzyxdos"
+            ],
+            "after": [
+              "Editor de texto nota.txt b, grupo 0",
+              "wzyxdos"
+            ],
+            "lost": 0
+          }
+        ],
+        "saved": [
+          "uno",
+          "dos"
+        ],
+        "missing": {},
+        "focus": [
+          0,
+          0,
+          4,
+          0,
+          5,
+          0,
+          6,
+          0
+        ]
+      },
+      "wayland": {
+        "initial": [
+          "Editor de texto nota.txt b, grupo 0",
+          "xdos"
+        ],
+        "cases": [
+          {
+            "other": [
+              "Editor de texto nota.txt, grupo 4",
+              "yxdos"
+            ],
+            "after": [
+              "Editor de texto nota.txt b, grupo 0",
+              "yxdos"
+            ],
+            "lost": 0
+          },
+          {
+            "other": [
+              "Editor de texto nota.txt, grupo 5",
+              "zyxdos"
+            ],
+            "after": [
+              "Editor de texto nota.txt b, grupo 0",
+              "zyxdos"
+            ],
+            "lost": 0
+          },
+          {
+            "other": [
+              "Editor de texto nota.txt, grupo 6",
+              "wzyxdos"
+            ],
+            "after": [
+              "Editor de texto nota.txt b, grupo 0",
+              "wzyxdos"
+            ],
+            "lost": 0
+          }
+        ],
+        "saved": [
+          "uno",
+          "dos"
+        ],
+        "missing": {},
+        "focus": [
+          0,
+          0,
+          4,
+          0,
+          5,
+          0,
+          6,
+          0
+        ]
+      }
+    },
+    "6.10.3": {
+      "x11": {
+        "initial": [
+          "Editor de texto nota.txt b, grupo 0",
+          "xdos"
+        ],
+        "cases": [
+          {
+            "other": [
+              "Editor de texto nota.txt, grupo 4",
+              "yxdos"
+            ],
+            "after": [
+              "Editor de texto nota.txt b, grupo 0",
+              "yxdos"
+            ],
+            "lost": 0
+          },
+          {
+            "other": [
+              "Editor de texto nota.txt, grupo 5",
+              "zyxdos"
+            ],
+            "after": [
+              "Editor de texto nota.txt b, grupo 0",
+              "zyxdos"
+            ],
+            "lost": 0
+          },
+          {
+            "other": [
+              "Editor de texto nota.txt, grupo 6",
+              "wzyxdos"
+            ],
+            "after": [
+              "Editor de texto nota.txt b, grupo 0",
+              "wzyxdos"
+            ],
+            "lost": 0
+          }
+        ],
+        "saved": [
+          "uno",
+          "dos"
+        ],
+        "missing": {},
+        "focus": [
+          0,
+          0,
+          4,
+          0,
+          5,
+          0,
+          6,
+          0
+        ]
+      },
+      "wayland": {
+        "initial": [
+          "Editor de texto nota.txt b, grupo 0",
+          "xdos"
+        ],
+        "cases": [
+          {
+            "other": [
+              "Editor de texto nota.txt, grupo 4",
+              "yxdos"
+            ],
+            "after": [
+              "Editor de texto nota.txt b, grupo 0",
+              "yxdos"
+            ],
+            "lost": 0
+          },
+          {
+            "other": [
+              "Editor de texto nota.txt, grupo 5",
+              "zyxdos"
+            ],
+            "after": [
+              "Editor de texto nota.txt b, grupo 0",
+              "zyxdos"
+            ],
+            "lost": 0
+          },
+          {
+            "other": [
+              "Editor de texto nota.txt, grupo 6",
+              "wzyxdos"
+            ],
+            "after": [
+              "Editor de texto nota.txt b, grupo 0",
+              "wzyxdos"
+            ],
+            "lost": 0
+          }
+        ],
+        "saved": [
+          "uno",
+          "dos"
+        ],
+        "missing": {},
+        "focus": [
+          0,
+          0,
+          4,
+          0,
+          5,
+          0,
+          6,
+          0
+        ]
+      }
+    },
+    "repeat_wayland": {
+      "initial": [
+        "Editor de texto nota.txt b, grupo 0",
+        "xdos"
+      ],
+      "cases": [
+        {
+          "other": [
+            "Editor de texto nota.txt, grupo 4",
+            "yxdos"
+          ],
+          "after": [
+            "Editor de texto nota.txt b, grupo 0",
+            "yxdos"
+          ],
+          "lost": 0
+        },
+        {
+          "other": [
+            "Editor de texto nota.txt, grupo 5",
+            "zyxdos"
+          ],
+          "after": [
+            "Editor de texto nota.txt b, grupo 0",
+            "zyxdos"
+          ],
+          "lost": 0
+        },
+        {
+          "other": [
+            "Editor de texto nota.txt, grupo 6",
+            "wzyxdos"
+          ],
+          "after": [
+            "Editor de texto nota.txt b, grupo 0",
+            "wzyxdos"
+          ],
+          "lost": 0
+        }
+      ],
+      "saved": [
+        "uno",
+        "dos"
+      ],
+      "missing": {},
+      "focus": [
+        0,
+        0,
+        4,
+        0,
+        5,
+        0,
+        6,
+        0
+      ]
+    }
+  },
+  "intermediate": {
+    "binary": "d08b8e3814bb797f3f7a1202a7e6f47d6f275be30e1408696a7082096b9a77d7",
+    "wayland": {
+      "initial": [
+        "Editor de texto nota.txt b, grupo 0",
+        "xdos"
+      ],
+      "cases": [
+        {
+          "other": [
+            "Editor de texto nota.txt, grupo 4",
+            "yxdos"
+          ],
+          "after": [
+            "Editor de texto nota.txt b, grupo 0",
+            "yxdos"
+          ],
+          "lost": 43
+        },
+        {
+          "other": [
+            "Editor de texto nota.txt, grupo 5",
+            "zyxdos"
+          ],
+          "after": [
+            "Editor de texto nota.txt b, grupo 0",
+            "zyxdos"
+          ],
+          "lost": 0
+        },
+        {
+          "other": [
+            "Editor de texto nota.txt, grupo 6",
+            "wzyxdos"
+          ],
+          "after": [
+            "Editor de texto nota.txt b, grupo 0",
+            "wzyxdos"
+          ],
+          "lost": 0
+        }
+      ],
+      "saved": [
+        "uno",
+        "dos"
+      ],
+      "missing": {
+        "Button": 43
+      },
+      "focus": [
+        0,
+        4,
+        0,
+        5,
+        0,
+        6,
+        0
+      ]
+    }
+  }
+}

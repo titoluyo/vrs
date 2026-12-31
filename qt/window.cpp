@@ -8,6 +8,7 @@
 #include "language.h"
 #include "group.h"
 #include "controls.h"
+#include <QAccessible>
 #include <QKeyEvent>
 #include <QLabel>
 #include <QSplitter>
@@ -93,6 +94,13 @@ void Window::refresh(bool reveal, bool tick) {
         if (std::none_of(panes.begin(), panes.end(),
                          [group](const auto &pane) { return pane.group == group->id(); })) {
             group->retire(retired);
+            // AT-SPI consulta el grupo y su editor después de ObjectHide.
+            // Mantener solo la última división y nunca volver a activarla.
+            if (lastClosed)
+                lastClosed->deleteLater();
+            lastClosed = QAccessible::isActive() ? group : nullptr;
+            if (!lastClosed)
+                group->deleteLater();
         }
     }
     int index = 0;

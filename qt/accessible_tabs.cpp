@@ -9,6 +9,7 @@ public:
     explicit TabItem(Tabs *bar) : QObject(bar) {}
     Tabs *tabs() const { return static_cast<Tabs *>(parent()); }
     int index = -1;
+    QPointer<QWidget> retiredClose;
 };
 
 void Tabs::bind(int index, qulonglong token) {
@@ -39,14 +40,26 @@ void Tabs::retain(const QSet<qulonglong> &open) {
         // pestaña a este índice. La × tampoco puede aceptar más acciones.
         auto *entry = items.take(token);
         entry->index = -1;
-        tabButton(i, RightSide)->setEnabled(false);
+        auto *button = tabButton(i, RightSide);
+        button->setEnabled(false);
 
         // Orca puede consultar la pestaña retirada tras cambiar la selección.
         // Conservar solo la última identidad, sin texto ni acceso al documento.
-        if (retired)
+        if (retired) {
+            if (retired->retiredClose)
+                retired->retiredClose->deleteLater();
             retired->deleteLater();
+        }
         retired = QAccessible::isActive() ? entry : nullptr;
         if (retired) {
+            // removeTab destruiría la × que Orca sigue consultando.
+            // Separarla de la fila sin que pueda cerrar otra vista.
+            setTabButton(i, RightSide, nullptr);
+            button->setAccessibleName({});
+            button->setAccessibleDescription({});
+            button->setToolTip({});
+            button->setProperty("detail", {});
+            entry->retiredClose = button;
             QAccessibleEvent removed(entry, QAccessible::ObjectDestroyed);
             QAccessible::updateAccessibility(&removed);
         } else {
@@ -148,7 +161,9 @@ public:
         result.pressed = button()->isDown();
         return result;
     }
-    QStringList actionNames() const override { return {pressAction()}; }
+    QStringList actionNames() const override {
+        return widget()->isEnabled() ? QStringList{pressAction()} : QStringList{};
+    }
     void doAction(const QString &action) override {
         if (action == pressAction() && widget()->isEnabled() && !rect().isEmpty())
             button()->click();

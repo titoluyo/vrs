@@ -61,6 +61,7 @@ private:
     SearchPanel *search;
     LanguageTools *language;
     QWidget *retired;
+    Group *lastClosed = nullptr;
     QTimer *timer;
     EditorStatus *status;
 };

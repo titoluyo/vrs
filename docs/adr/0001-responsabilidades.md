@@ -311,13 +311,29 @@ permite alternar ocho pestañas con identidad estable y limita el número
 de widgets una vez procesados los borrados. La [prueba de ciclo de
 vida](../../qt/tests.cpp) comprueba el descarte al pasar a nueve.
 Un lector puede consultar una referencia caducada tras superar esta
-capacidad o cerrar un grupo.
+capacidad.
+
+Al [cerrar una división](../../parity/phase76g/tab-reader/GRUPOS.md),
+Orca seguía consultando tanto el contenedor como el editor y sus hijos
+después de la destrucción diferida. Retener solo el editor dejaría sin
+resolver las consultas al grupo. Con accesibilidad activa, la ventana
+conserva la última división retirada, oculta y deshabilitada. El grupo
+vacía sus pestañas y desplazamientos, retira el editor y programa el
+borrado de las vistas inactivas. Ninguna señal tardía de división debe
+actuar sobre el grupo que recibe el foco. El cierre siguiente programa
+la destrucción del grupo anterior. El contenedor pertenece a la ventana
+y se destruye antes que la sesión Rust. Un lector muy retrasado podría
+todavía consultar divisiones anteriores.
 
 La [identidad de los botones de cierre](../../parity/phase76g/close-identity/README.md)
 sigue a la vista. Reutilizar el botón por posición permitía cerrar otra
 pestaña al ejecutar una acción tardía. Se conservan la pestaña y su botón
 al desplazar la vista. Al cerrarla se desactiva el botón antes de quitar
-la pestaña. Al retirar un grupo se desactivan sus controles hasta la
+la pestaña. Si hay accesibilidad, Qt separa el botón de la fila antes
+de eliminarla y lo libera junto con la última identidad retirada de la
+barra. Se borran el nombre, el detalle y las acciones que exponía. Dejar
+la × a cargo de `removeTab` producía consultas caducadas aun conservando
+el editor. Al retirar un grupo se desactivan sus controles hasta la
 destrucción diferida. La sesión Rust mantiene la autoridad sobre la vista.
 
 ### Aplicación en 7.6D

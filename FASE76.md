@@ -1257,8 +1257,10 @@ se mantiene la identidad del editor. Con dos pestañas, Orca recibió los
 288 cambios de las seis repeticiones sin consultas a rutas inexistentes.
 Al [alternar más pestañas](parity/phase76g/tab-reader/MULTIPLES.md) cada
 grupo conserva hasta siete vistas ocultas con accesibilidad activa tras
-procesar los borrados pendientes. Falta comprobar lectores lentos cuando
-se supera el límite o se cierran grupos.
+procesar los borrados pendientes. Al [cerrar una división](parity/phase76g/tab-reader/GRUPOS.md)
+la ventana conserva como máximo el último grupo retirado e inactivo.
+Se comprobaron tres cierres sucesivos con edición compartida en Xvfb y
+Weston anidado. Falta comprobar lectores lentos que superen estos límites.
 
 La [prueba de identidad al cerrar pestañas](parity/phase76g/close-identity/README.md)
 comprueba que una acción tardía de accesibilidad no cierre la pestaña

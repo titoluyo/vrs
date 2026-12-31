@@ -16,7 +16,7 @@ export QT_QPA_PLATFORM=xcb QT_LINUX_ACCESSIBILITY_ALWAYS_ON=1
 export VRS_SAMPLE="$HOME/reader.txt" VRS_QUICK=0
 case "${VRS_FILES:-}" in
     1|button|history) VRS_QUICK=1 ;;
-    burst|cycle|close|recent|start-file|start-folder|unicode)
+    group|burst|cycle|close|recent|start-file|start-folder|unicode)
         VRS_QUICK=1
         export QT_LOGGING_RULES="qt.accessibility.cache.debug=true"
         ;;
@@ -47,7 +47,7 @@ xvfb-run -a -s '-screen 0 1440x960x24 -dpi 96' dbus-run-session -- sh -eu -c '
             kill "$reader" 2>/dev/null || true
             # Al volver de los atajos pueden quedar consultas de AT-SPI
             # pendientes. Cerrar también el editor antes de esperar al lector.
-            if [ "$VRS_QUICK" = 0 ] && [ -n "$app" ]; then
+            if [ -n "$app" ] && { [ "$VRS_QUICK" = 0 ] || [ "${VRS_FILES:-}" = group ]; }; then
                 kill "$app" 2>/dev/null || true
                 app=
             fi
@@ -136,6 +136,7 @@ xvfb-run -a -s '-screen 0 1440x960x24 -dpi 96' dbus-run-session -- sh -eu -c '
         case "$VRS_FILES" in
             history) probe=atspi_history ;;
             close) probe=atspi_close ;;
+            group) probe=atspi_group ;;
             burst) probe=atspi_burst ;;
             cycle) probe=atspi_cycle ;;
             unicode) probe=atspi_unicode ;;

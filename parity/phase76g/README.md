@@ -163,6 +163,8 @@ La [activación con AT-SPI](history-reader/README.md) identifica la ruta
 que se quitó y comprueba las frases preparadas por Orca.
 La [comprobación de referencias caducadas](tab-reader/README.md) cubre
 también la apertura de ambas pestañas y el acceso tardío al editor oculto.
+El [cierre de divisiones con Orca](tab-reader/GRUPOS.md) verifica
+el foco y los cambios compartidos entre las vistas al volver al primer grupo.
 La [prueba de Ctrl+Tab con Orca](cycle-reader/README.md) mide por separado
 la vida de las filas al recorrer los editores del grupo sin soltar Control.
 La [prueba de los botones de Ctrl+Tab](recent-close/README.md) comprueba

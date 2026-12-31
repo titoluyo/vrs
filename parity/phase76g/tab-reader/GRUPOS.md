@@ -1,0 +1,95 @@
+# 7.6G · Volver al grupo original tras cerrar una división
+
+## Prueba con lector
+
+En Debian x64 con Orca 48.1 se abrieron dos archivos `nota.txt` en
+carpetas distintas mediante Ctrl+P. La [sonda](../../atspi_group.py)
+escribe `x` al principio de B. Divide el editor con Ctrl+\\, añade otra
+letra al principio desde la nueva vista y cierra esa vista con Ctrl+W.
+Repite el recorrido tres veces sin guardar. Se usó Xvfb para X11 y
+Weston anidado para el cliente Wayland.
+
+La sonda consulta a AT-SPI desde un proceso nuevo en cada muestra y
+verifica por separado los eventos de foco procesados por Orca. En ambos
+editores se leyó sucesivamente `yxdos`, `zyxdos` y `wzyxdos`. El lector
+volvió a B en el grupo 0 tras cada división. Los archivos en disco
+conservaron `uno` y `dos`. Estas verificaciones cubren el contenido,
+la identidad y el foco. No comprueban la voz de un sintetizador físico.
+
+| Ejecutable y Qt | Sesión | Consultas a rutas AT-SPI inexistentes en tres cierres |
+|---|---|---:|
+| `089104d` · 6.8.2 | X11 | 495 |
+| `089104d` · 6.8.2 | Wayland | 495 |
+| Grupo retenido, botón destruido · 6.10.3 | Wayland | 43 |
+| Grupo y botón retirados · 6.8.2 | X11 | 0 |
+| Grupo y botón retirados · 6.8.2 | Wayland | 0 |
+| Grupo y botón retirados · 6.10.3 | X11 | 0 |
+| Grupo y botón retirados · 6.10.3 | Wayland | 0 en cada una de dos ejecuciones |
+
+Los [resultados y SHA-256](groups.json) distinguen el control, la
+variante intermedia y la corrección. Las 495 consultas de cada control
+se reparten entre editor (243), área de visualización (84) y contenedores
+(168). Al retirar el grupo sin conservar la ×, Qt 6.10.3 eliminó el
+botón que Orca aún consultaba durante el primer cierre. Los conteos
+dependen de la planificación de ambos procesos.
+
+## Duración y acciones pendientes
+
+La [ventana](../../../qt/window.cpp) conserva hasta una división cerrada
+tras procesar las eliminaciones diferidas y solo con accesibilidad activa.
+El [grupo](../../../qt/group.cpp) desactiva el editor y sus controles,
+vacía la barra y descarta desplazamientos y vistas ocultas. Cada
+[barra](../../../qt/accessible_tabs.cpp) separa el último botón retirado
+de su fila antes de eliminarla y lo libera junto con la identidad anterior
+al siguiente cierre. El botón oculto carece de nombre y acciones. Un
+lector retrasado más de un cierre podría perder la referencia anterior.
+
+La [prueba de ventana](../../../qt/tests.cpp) invoca señales tardías de
+división y cierre e intenta escribir con la interfaz anterior. Sin la
+comprobación del botón de división se reprodujo la creación involuntaria
+de otro grupo en la plataforma offscreen. La [prueba de arrastre](../../../qt/drop_test.cpp)
+comprueba también que la × retirada no cierre otra pestaña y que su
+referencia expire al retirar la siguiente. Ambas pruebas se ejecutaron
+con AT-SPI activo en Xvfb con Qt 6.8.2 y 6.10.3.
+
+## Repetición
+
+En la [sesión aislada para Orca](../orca/README.md#reproducción),
+desde la raíz del repositorio, usar un binario de confianza y un
+directorio nuevo en cada ejecución. Ejecutar los perfiles en serie.
+
+```bash
+set -e
+out=$(mktemp -d)
+ctest --test-dir target/qt -C Release -R '^(drop|lifecycle)$' --output-on-failure
+VRS_FILES=group sh parity/orca.sh target/qt/vrs-qt "$out/x11"
+VRS_FILES=group VRS_WESTON=$(command -v weston) \
+    sh parity/orca.sh target/qt/vrs-qt "$out/wayland"
+```
+
+El lector espera al editor si quedan consultas en curso al terminar.
+El lanzador cierra ahora ambos procesos de prueba antes de esperar la
+salida de Orca en este recorrido. El control anterior devuelve un error
+después de escribir `files.json` por las consultas fallidas.
+
+## Verificación local
+
+Pasaron formato, Clippy, actionlint, arquitectura, 261 pruebas Rust
+del workspace con rust-analyzer, una de laboratorio y 449 de Python.
+Se ejecutaron 19 pruebas de CTest por versión de Qt. Se comprobaron los
+46 pasos de estado ante tres referencias por perfil en Xvfb y Sway
+con ambas versiones de Qt. Las 184 capturas RGB y los informes por
+región coinciden con VRS en `089104d`. Persisten las diferencias visuales
+frente a VS Code.
+
+Se repitió también la [activación de la × desde AT-SPI](../close-identity/README.md)
+en X11 con Qt 6.8.2 y Weston con Qt 6.10.3. En ambos casos se conservó
+la identidad de la otra pestaña, el foco y el contenido modificado de B,
+con cero consultas a rutas inexistentes durante el cierre.
+
+También se comprobó la instalación cruzada MinGW x64 y pasaron ventana,
+arrastre, entrada, navegación y edición en Wine. Se observaron avisos de
+arranque de Bluetooth y del generador de menús. Esta entrega intermedia
+reserva Actions para la próxima validación nativa agrupada. Quedan
+pendientes Windows 11 con MSVC, macOS Intel y Apple Silicon y las pruebas
+físicas con lector en los cinco destinos.

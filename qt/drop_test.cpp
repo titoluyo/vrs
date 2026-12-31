@@ -158,6 +158,15 @@ int main(int argc, char **argv) {
     const bool reader = QAccessible::isActive();
     QApplication::sendPostedEvents(nullptr, QEvent::DeferredDelete);
     CHECK(bool(QAccessible::accessibleInterface(removed)) == reader);
+    auto *oldClose = QAccessible::accessibleInterface(removedButton);
+    CHECK(bool(oldClose) == reader);
+    if (oldClose) {
+        CHECK(oldClose->state().disabled && oldClose->state().invisible);
+        CHECK(oldClose->text(QAccessible::Name).isEmpty());
+        CHECK(oldClose->actionInterface() && oldClose->actionInterface()->actionNames().isEmpty());
+        oldClose->actionInterface()->doAction(QAccessibleActionInterface::pressAction());
+        CHECK(tabs->count() == 1);
+    }
     // La misma ruta puede volver a abrirse con otra identidad. Ni una acción
     // tardía ni la selección anterior deben pasar a la pestaña nueva.
     CHECK(drop(window, 0, {source}) == Qt::CopyAction);
@@ -171,6 +180,7 @@ int main(int argc, char **argv) {
     QApplication::sendEvent(window.editorAt(0), &closeTab);
     QApplication::sendPostedEvents(nullptr, QEvent::DeferredDelete);
     CHECK(!QAccessible::accessibleInterface(removed));
+    CHECK(!QAccessible::accessibleInterface(removedButton));
     CHECK(tabs->count() == 1 && selection->selectedItem(0) == second);
     CHECK(window.close());
     QFile saved(source.toLocalFile());
