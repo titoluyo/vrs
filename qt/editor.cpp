@@ -535,7 +535,13 @@ void Editor::paintEvent(QPaintEvent *) {
                 painter.fillRect(QRectF(left + x, y, fontMetrics().averageCharWidth(), step()), format.background());
             }
         }
-        layout->draw(&painter, QPointF(left, y), selection);
+        QColor marks;
+        if (!selection.isEmpty()) {
+            marks = QColor::fromRgb(colors.override_selection_foreground
+                                    ? colors.selection_foreground : colors.foreground);
+            marks.setAlpha(colors.override_selection_foreground ? 160 : 45);
+        }
+        layout->draw(&painter, QPointF(left, y), selection, marks, step());
         if (caret && hasFocus()) {
             painter.setPen(QColor::fromRgb(colors.cursor));
             layout->drawCursor(&painter, QPointF(left, y), bounded(head.column), cursorWidth);

@@ -271,6 +271,26 @@ escala de Hyprland y la versión de Qt si el resaltado invade otra fila
 o difiere de la [selección de referencia](../../parity/phase76g/mouse-words/numbers/README.md).
 Haz el ensayo en un documento desechable.
 
+### Comprobar espacios y tabuladores
+
+Después de [crear el paquete](#crear-el-paquete), usa la variable `pkg` en
+esa misma terminal de Omarchy. La prueba abre un archivo temporal.
+
+```bash
+prueba=$(mktemp -d) &&
+  bsdtar -xf "$pkg" -C "$prueba" usr &&
+  printf 'a b  c   d\r\n\tuno\tfin  \r\nabc\tx\tZ\r\ncafé é   🌍\r\n' >"$prueba/espacios.txt" &&
+  QT_QPA_PLATFORM=wayland "$prueba/usr/bin/vrs-qt" "$prueba/espacios.txt"
+```
+
+Desde el inicio pulsa Derecha una vez y Mayús+Derecha cuatro veces.
+Deben aparecer tres puntos. Pulsa Ctrl+A y comprueba que también se ven
+flechas en las tabulaciones y que el fondo une las filas. Pulsa Ctrl+C
+y pega en otro editor para comprobar los espacios y tabuladores originales.
+Al volver a VRS, pulsa Ctrl+Inicio para quitar las marcas. Compara con
+las [capturas de Linux](../../parity/phase76g/selected-spaces/README.md).
+Indica la escala de pantalla, el tema y si Hyprland interceptó algún atajo.
+
 ### Comprobar los botones de distribución
 
 Con el [ejemplo abierto](#probar-sin-instalar), pulsa Ctrl+B y Ctrl+J.

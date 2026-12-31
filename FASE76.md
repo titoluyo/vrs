@@ -1240,6 +1240,13 @@ Se comparó el texto copiado en Xvfb y Sway anidado.
 El [ensayo guiado de ratón](parity/phase76g/mouse-words/README.md#guardado-guiado)
 comprueba cinco guardados y reaperturas consecutivas con perfiles aislados.
 
+Las [marcas de selección](parity/phase76g/selected-spaces/README.md)
+muestran puntos y flechas al seleccionar espacios y tabuladores. La prueba
+comprueba las celdas y el fondo entre filas además del texto copiado.
+En Xvfb y Sway anidado, el porcentaje de píxeles distintos de la referencia
+en esas cuatro filas bajó de 23,87 % a 17,77 %. Sigue pendiente la paridad
+visual. Las filas de espacios se miden progresivamente por tramos.
+
 El [guardado entre pestañas](parity/phase76g/conflicts/README.md#ruta-reservada-tras-el-borrado-externo)
 reserva la ruta del documento abierto tras un borrado externo. Se probó
 el reintento en otra ruta con Qt en Xvfb y Sway anidado y la conservación

@@ -25,7 +25,8 @@ public:
     QPair<int, int> characterEdges(int column);
     int nextCursorPosition(int column);
     std::unique_ptr<LineLayout> replacing(int start, int end, const QString &text, int tabWidth) const;
-    void draw(QPainter *painter, QPointF origin, const Formats &selection);
+    void draw(QPainter *painter, QPointF origin, const Formats &selection,
+              QColor marks = {}, int rowHeight = 0);
     void drawCursor(QPainter *painter, QPointF origin, int column, int width);
 
 private:

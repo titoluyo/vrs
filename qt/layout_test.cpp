@@ -10,8 +10,65 @@
 
 #define CHECK(test) do { if (!(test)) { std::fprintf(stderr, "Fallo en %d: %s\n", __LINE__, #test); return 1; } } while (false)
 
+static int checkSelectionMarks() {
+    QImage canvas(280, 32, QImage::Format_ARGB32_Premultiplied);
+    const auto font = editorFont();
+    SegmentCache cache(65536);
+    const auto render = [&](LineLayout &layout, int start, int count, QColor ink, qreal scroll = 0) {
+        canvas.fill(Qt::white);
+        QTextCharFormat format;
+        format.setBackground(Qt::blue);
+        QPainter painter(&canvas);
+        painter.setFont(font);
+        painter.setClipRect(canvas.rect());
+        layout.draw(&painter, QPointF(-scroll, 0), {{start, count, format}}, ink, 28);
+        painter.end();
+        return canvas.copy();
+    };
+    const auto text = QStringLiteral("a b  c\t日 e\u0301");
+    LineLayout row(text, font, &canvas, 128, {}, cache);
+    const auto width = row.width();
+    CHECK(render(row, 0, 0, Qt::red) == render(row, 0, 0, {}));
+    CHECK(render(row, 0, 1, Qt::red) == render(row, 0, 1, {}));
+    for (int i : {1, 3, 4, 6, 8}) {
+        const auto base = render(row, i, 1, {});
+        const auto marked = render(row, i, 1, Qt::red);
+        const auto [left, right] = row.characterEdges(i);
+        const QRect cell(left, 0, right - left, canvas.height());
+        CHECK(marked.copy(cell) != base.copy(cell));
+        CHECK(marked.pixelColor((left + right) / 2, 27) == Qt::blue);
+        CHECK(marked.pixelColor((left + right) / 2, 28) == Qt::white);
+        CHECK(marked.copy(0, 0, left, canvas.height()) == base.copy(0, 0, left, canvas.height()));
+        CHECK(marked.copy(right, 0, canvas.width() - right, canvas.height()) ==
+              base.copy(right, 0, canvas.width() - right, canvas.height()));
+    }
+    CHECK(row.width() == width && row.text() == text);
+    LineLayout mixed(QStringLiteral("a אבג   ה ד"), font, &canvas, 32, {}, cache);
+    const auto [left, right] = mixed.characterEdges(6);
+    const QRect cell(left, 0, right - left, canvas.height());
+    CHECK(render(mixed, 6, 1, Qt::red).copy(cell) != render(mixed, 6, 1, {}).copy(cell));
+    LineLayout combined(QStringLiteral("a \u0301b"), font, &canvas, 32, {}, cache);
+    CHECK(render(combined, 1, 2, Qt::red) == render(combined, 1, 2, {}));
+
+    // Desplazamiento a caballo de dos segmentos. La selección llega al
+    // final pero el índice de columnas solo debe cubrir la zona visible.
+    const QString blanks(65536, ' ');
+    LineLayout longRow(blanks, font, &canvas, 32, {}, cache);
+    LineLayout shortRow(blanks.left(768), font, &canvas, 32, {}, cache);
+    const auto scroll = shortRow.cursorToX(504);
+    CHECK(render(longRow, 0, int(blanks.size()), Qt::red, scroll) ==
+          render(shortRow, 0, 768, Qt::red, scroll));
+    CHECK(!longRow.complete());
+    for (int i : {511, 512, 513}) {
+        CHECK(longRow.cursorToX(i) == shortRow.cursorToX(i));
+        CHECK(longRow.xToCursor(shortRow.cursorToX(i)) == i);
+    }
+    return 0;
+}
+
 int main(int argc, char **argv) {
     QApplication app(argc, argv);
+    CHECK(checkSelectionMarks() == 0);
     const VerticalGrid grid(200, 19);
     CHECK(grid.maximum() == 199 * 19 && grid.singleStep() == 19);
     const int jump = grid.reveal(0, 149, 149, 677, true);

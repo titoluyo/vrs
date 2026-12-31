@@ -1,0 +1,243 @@
+{
+  "binaries": {
+    "code": "1211cf04b2b83bd76856e971817272d6a2da79458b8eb6702261762e656b2bae",
+    "before": "f059b49790c553af6399e090bd34a96826192ca8e2363af425ac11ed97ba71f3",
+    "after": "8728ffddfbde0728944a47de27e1bc4c8d26815a220629bce135db8f99e6df8e"
+  },
+  "profiles": {
+    "x11": {
+      "ref1": {
+        "states": "fcbd002fecfc4c9f40db4481bb076af8de58f30a214c40b96fb9d52ebbee4d54",
+        "file": "e6f950774244978a8f865029c2d43640babfecb28074d11599a4ba8bb1588318",
+        "counts": {
+          "start": [
+            0,
+            0
+          ],
+          "partial": [
+            3,
+            0
+          ],
+          "all": [
+            11,
+            3
+          ],
+          "clear": [
+            0,
+            0
+          ]
+        },
+        "difference": 0.0
+      },
+      "ref2": {
+        "states": "fcbd002fecfc4c9f40db4481bb076af8de58f30a214c40b96fb9d52ebbee4d54",
+        "file": "e6f950774244978a8f865029c2d43640babfecb28074d11599a4ba8bb1588318",
+        "counts": {
+          "start": [
+            0,
+            0
+          ],
+          "partial": [
+            3,
+            0
+          ],
+          "all": [
+            11,
+            3
+          ],
+          "clear": [
+            0,
+            0
+          ]
+        },
+        "difference": 0.0
+      },
+      "ref3": {
+        "states": "fcbd002fecfc4c9f40db4481bb076af8de58f30a214c40b96fb9d52ebbee4d54",
+        "file": "e6f950774244978a8f865029c2d43640babfecb28074d11599a4ba8bb1588318",
+        "counts": {
+          "start": [
+            0,
+            0
+          ],
+          "partial": [
+            3,
+            0
+          ],
+          "all": [
+            11,
+            3
+          ],
+          "clear": [
+            0,
+            0
+          ]
+        },
+        "difference": 0.0
+      },
+      "before": {
+        "states": "fcbd002fecfc4c9f40db4481bb076af8de58f30a214c40b96fb9d52ebbee4d54",
+        "file": "e6f950774244978a8f865029c2d43640babfecb28074d11599a4ba8bb1588318",
+        "counts": {
+          "start": [
+            0,
+            0
+          ],
+          "partial": [
+            0,
+            0
+          ],
+          "all": [
+            0,
+            0
+          ],
+          "clear": [
+            0,
+            0
+          ]
+        },
+        "difference": 23.87377
+      },
+      "after": {
+        "states": "fcbd002fecfc4c9f40db4481bb076af8de58f30a214c40b96fb9d52ebbee4d54",
+        "file": "e6f950774244978a8f865029c2d43640babfecb28074d11599a4ba8bb1588318",
+        "counts": {
+          "start": [
+            0,
+            0
+          ],
+          "partial": [
+            3,
+            0
+          ],
+          "all": [
+            11,
+            3
+          ],
+          "clear": [
+            0,
+            0
+          ]
+        },
+        "difference": 17.77431
+      }
+    },
+    "wayland": {
+      "ref1": {
+        "states": "fcbd002fecfc4c9f40db4481bb076af8de58f30a214c40b96fb9d52ebbee4d54",
+        "file": "e6f950774244978a8f865029c2d43640babfecb28074d11599a4ba8bb1588318",
+        "counts": {
+          "start": [
+            0,
+            0
+          ],
+          "partial": [
+            3,
+            0
+          ],
+          "all": [
+            11,
+            3
+          ],
+          "clear": [
+            0,
+            0
+          ]
+        },
+        "difference": 0.0
+      },
+      "ref2": {
+        "states": "fcbd002fecfc4c9f40db4481bb076af8de58f30a214c40b96fb9d52ebbee4d54",
+        "file": "e6f950774244978a8f865029c2d43640babfecb28074d11599a4ba8bb1588318",
+        "counts": {
+          "start": [
+            0,
+            0
+          ],
+          "partial": [
+            3,
+            0
+          ],
+          "all": [
+            11,
+            3
+          ],
+          "clear": [
+            0,
+            0
+          ]
+        },
+        "difference": 0.0
+      },
+      "ref3": {
+        "states": "fcbd002fecfc4c9f40db4481bb076af8de58f30a214c40b96fb9d52ebbee4d54",
+        "file": "e6f950774244978a8f865029c2d43640babfecb28074d11599a4ba8bb1588318",
+        "counts": {
+          "start": [
+            0,
+            0
+          ],
+          "partial": [
+            3,
+            0
+          ],
+          "all": [
+            11,
+            3
+          ],
+          "clear": [
+            0,
+            0
+          ]
+        },
+        "difference": 0.0
+      },
+      "before": {
+        "states": "fcbd002fecfc4c9f40db4481bb076af8de58f30a214c40b96fb9d52ebbee4d54",
+        "file": "e6f950774244978a8f865029c2d43640babfecb28074d11599a4ba8bb1588318",
+        "counts": {
+          "start": [
+            0,
+            0
+          ],
+          "partial": [
+            0,
+            0
+          ],
+          "all": [
+            0,
+            0
+          ],
+          "clear": [
+            0,
+            0
+          ]
+        },
+        "difference": 23.87377
+      },
+      "after": {
+        "states": "fcbd002fecfc4c9f40db4481bb076af8de58f30a214c40b96fb9d52ebbee4d54",
+        "file": "e6f950774244978a8f865029c2d43640babfecb28074d11599a4ba8bb1588318",
+        "counts": {
+          "start": [
+            0,
+            0
+          ],
+          "partial": [
+            3,
+            0
+          ],
+          "all": [
+            11,
+            3
+          ],
+          "clear": [
+            0,
+            0
+          ]
+        },
+        "difference": 17.77431
+      }
+    }
+  }
+}

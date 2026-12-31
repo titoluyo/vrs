@@ -1,4 +1,5 @@
 #include "line_layout.h"
+#include "selection_marks.h"
 #include <QFontInfo>
 #include <QPainter>
 #include <QGlyphRun>
@@ -30,9 +31,9 @@ bool independentWords(const QString &text) {
     return true;
 }
 
-// El espacio seguido de un carácter ASCII visible separa grafemas.
-bool wordStart(const QString &text, int i) {
-    return text.at(i - 1) == ' ' && text.at(i) >= '!' && text.at(i) <= '~';
+// Dos espacios también permiten un corte sin separar un grafema.
+bool breakAfterSpace(const QString &text, int i) {
+    return text.at(i - 1) == ' ' && text.at(i) >= ' ' && text.at(i) <= '~';
 }
 
 // Buscar desde el final permite reutilizar el sufijo al escribir al principio.
@@ -45,7 +46,7 @@ std::vector<int> boundaries(const QString &text, bool plain) {
         // es independiente de la cuadrícula un corte entre palabras.
         const auto lastTab = text.lastIndexOf('\t');
         for (int i = length - 512; i >= minimumFirst; --i) {
-            if (text.at(i - 1) == '\t' || (i > lastTab && wordStart(text, i))) {
+            if (text.at(i - 1) == '\t' || (i > lastTab && breakAfterSpace(text, i))) {
                 result.push_back(i);
                 i -= 511;
             }
@@ -125,7 +126,7 @@ qreal LineLayout::segmentWidth(int start, int end) const {
     bool supplementary = false;
     for (int i = start; i < end; ++i) {
         supplementary |= source.at(i).isHighSurrogate();
-        if (i + 1 < end && !wordStart(source, i + 1))
+        if (i + 1 < end && (!breakAfterSpace(source, i + 1) || source.at(i + 1) == ' '))
             continue;
         if (word - group >= 6 && end - word >= 6 && supplementary != previous) {
             width += cached(group, word)->lineAt(0).horizontalAdvance();
@@ -243,9 +244,37 @@ std::unique_ptr<LineLayout> LineLayout::replacing(int start, int end, const QStr
     return std::make_unique<LineLayout>(std::move(line), font, device, tabWidth, mapped, cache);
 }
 
-void LineLayout::draw(QPainter *painter, QPointF origin, const Formats &selection) {
+void LineLayout::draw(QPainter *painter, QPointF origin, const Formats &selection,
+                      QColor marks, int rowHeight) {
+    const auto paint = [&](const Layout &layout, QPointF at, const Formats &ranges) {
+        // Un tramo indivisible con formatos o bidi puede medir varios MiB.
+        // Evitar búsquedas de cursor cuadráticas solo para decorar esos casos.
+        constexpr int maxDecoratedSegment = 8192;
+        if ((!marks.isValid() && !rowHeight) || ranges.isEmpty() || layout->text().size() > maxDecoratedSegment ||
+            !layout->lineCount()) {
+            layout->draw(painter, at, ranges);
+            return;
+        }
+        const bool ordered = independentWords(layout->text());
+        // El fondo de Qt puede ser más bajo que la fila. En bidi los dos
+        // extremos lógicos no siempre encierran la selección en pantalla.
+        const auto line = layout->lineAt(0);
+        if (ordered && rowHeight > line.height()) {
+            for (const auto &range : ranges) {
+                const auto x = line.cursorToX(range.start);
+                const auto end = line.cursorToX(range.start + range.length);
+                painter->fillRect(QRectF(at.x() + x, at.y(), end - x, rowHeight),
+                                  range.format.background());
+            }
+        }
+        layout->draw(painter, at, ranges);
+        if (!marks.isValid())
+            return;
+        for (const auto &range : ranges)
+            drawSelectionMarks(*painter, *layout, at, range, marks, ordered);
+    };
     if (complete() && segments.size() == 1) {
-        first->draw(painter, origin, selection);
+        paint(first, origin, selection);
         return;
     }
     const auto clip = painter->clipBoundingRect().translated(-origin);
@@ -273,7 +302,7 @@ void LineLayout::draw(QPainter *painter, QPointF origin, const Formats &selectio
             if (from < to)
                 local.append({from - s.start, to - from, range.format});
         }
-        layout->draw(painter, origin + QPointF(s.x, 0), local);
+        paint(layout, origin + QPointF(s.x, 0), local);
     }
 }
 

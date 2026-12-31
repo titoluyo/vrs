@@ -1,0 +1,22 @@
+[
+  {
+    "name": "start",
+    "focus": true,
+    "clipboard": "a b  c   d\r\n"
+  },
+  {
+    "name": "partial",
+    "focus": true,
+    "clipboard": " b  "
+  },
+  {
+    "name": "all",
+    "focus": true,
+    "clipboard": "a b  c   d\r\n\tuno\tfin  \r\nabc\tx\tZ\r\ncafé é   🌍\r\n"
+  },
+  {
+    "name": "clear",
+    "focus": true,
+    "clipboard": "a b  c   d\r\n"
+  }
+]

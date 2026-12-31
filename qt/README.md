@@ -12,6 +12,9 @@ Av Pág o Re Pág para navegar, Mayús para extender la selección y arrastrar
 con el ratón para seleccionar texto. Pulsar un [número de línea](../parity/phase76g/mouse-words/numbers/README.md)
 selecciona la fila con su salto. Arrastrar desde el número selecciona filas
 completas. Mayús+clic amplía o reduce la selección desde el punto original.
+Al seleccionar texto, los [espacios y tabuladores](../parity/phase76g/selected-spaces/README.md)
+se indican con puntos y flechas. Estas marcas desaparecen al quitar la
+selección y quedan fuera del texto copiado y del documento accesible.
 Con el botón izquierdo pulsado,
 [mantener el puntero fuera del editor](../parity/phase76g/mouse-words/ARRASTRE.md)
 amplía la selección. Volver al interior detiene el desplazamiento y
