@@ -92,3 +92,37 @@ contra cada control de Xvfb y Sway. Pasaron las 19 pruebas de CTest en
 Linux, incluyendo las cuatro escalas. Se repitió la de edición en Xvfb
 con accesibilidad habilitada y en Weston anidado. Estas comprobaciones
 de estado dejan los seis casos visuales abiertos.
+
+Frente a `c621da7` se conservaron las seis trazas y las 46 capturas de
+Xvfb. En Sway coincidieron las seis trazas y 44 capturas en la primera
+ejecución. Las dos diferencias estuvieron en la barra lateral. Al repetir
+P02 coincidió la captura de la carpeta y al repetir P06 la del acorde
+coincidió con la [repetición anterior](../../ime-scroll/VERTICAL.md).
+El cambio en P06 abarcó una columna de 19 píxeles en el campo de atajos.
+
+En Xvfb y Weston, el [recorrido de composición](../../guided/IME.md)
+con IBus Cangjie 5 y el binario de `3f7d6bd` reprodujo las mismas huellas
+en los seis guardados de cada sesión. Tras cancelar, confirmar 日 y
+recuperar en egui se midieron 2.206, 2.209 y 2.206 bytes. El segundo
+archivo pasó por Qt, egui y Qt con 6.786, 6.787 y 6.786 bytes. Las
+respuestas del controlador externo siguen identificadas como
+`terminal: false`.
+
+## Matriz nativa de 3f7d6bd
+
+Los diez trabajos de [Actions](https://github.com/titoluyo/vrs/actions/runs/52963783203)
+pasaron en el primer intento con el cambio de interfaz CXX. Se compilaron
+y ejecutaron las pruebas de Rust y Qt en Linux x64, macOS Intel y Apple
+Silicon y Windows x64 con MSVC. La instalación en los runners sigue
+dejando pendiente el uso en un escritorio independiente de cada destino,
+en particular en Windows 11 cliente.
+
+En el workspace pasaron formato, Clippy con y sin todas las características,
+arquitectura, 267 pruebas de Rust con las integraciones de rust-analyzer,
+una de Rust del laboratorio, 483 de Python y 19 de CTest. Se observó un
+aviso de `notify` sobre una ruta ausente en la prueba de lenguaje.
+
+El [cálculo de consumo](../../../../scripts/ci_usage.py) incluyó los diez
+trabajos ya terminados. Sumaron 27 minutos redondeados, con un coste de
+cómputo de 0 USD en los runners estándar del repositorio público. La
+entrega posterior de esta evidencia solo cambia Markdown y omite Actions.

@@ -257,6 +257,20 @@ cerrar y volver a abrir el ejemplo. La detección se repite al abrirlo.
 Si hay algún error, conserva el mensaje de la terminal y el resultado
 de `pacman -Q qt6-base qt6-wayland hyprland`. Evita compartir datos personales.
 
+### Seleccionar desde los números de línea
+
+En el [ejemplo sin instalar](#probar-sin-instalar), pulsa el número 2.
+Debe resaltarse la segunda fila. Pulsa Supr y comprueba que quedan la
+primera y la tercera, sin una línea vacía entre ambas. Deshaz con Ctrl+Z.
+Vuelve a pulsar el número 2 y usa Mayús+clic primero en el 3 y después
+en el 1. Deben quedar seleccionadas las dos primeras. Arrastra desde el
+número 3 hasta el texto de la primera fila. Deben resaltarse las tres.
+
+Si usas Orca, comprueba qué anuncia al cambiar el sentido. Registra la
+escala de Hyprland y la versión de Qt si el resaltado invade otra fila
+o difiere de la [selección de referencia](../../parity/phase76g/mouse-words/numbers/README.md).
+Haz el ensayo en un documento desechable.
+
 ### Comprobar los botones de distribución
 
 Con el [ejemplo abierto](#probar-sin-instalar), pulsa Ctrl+B y Ctrl+J.
