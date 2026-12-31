@@ -73,10 +73,32 @@ int measure(int bytes, bool wide) {
         positions.append(timer.nsecsElapsed());
         CHECK(cursor.isValid() && cursor.toInt() == length);
     }
+    QJsonArray previous, next;
+    if (QCoreApplication::arguments().contains("--adjacent")) {
+        const int width = int(row.size());
+        for (int i = 0; i < 32; ++i) {
+            const int start = at - i * (wide ? int(sample.size()) : width);
+            const int current = start - start % width;
+            CHECK(current >= width);
+            int begin = -1, end = -1;
+            timer.start();
+            const auto before = text->textBeforeOffset(start, QAccessible::LineBoundary, &begin, &end);
+            previous.append(timer.nsecsElapsed());
+            CHECK(before == row && begin == current - width && end == current);
+            timer.start();
+            const auto after = text->textAfterOffset(start - width, QAccessible::LineBoundary, &begin, &end);
+            next.append(timer.nsecsElapsed());
+            CHECK(after == row && begin == current && end == current + width);
+        }
+    }
     CHECK(window.progress().revision == initial.revision && window.close());
     QJsonObject result{{"bytes", qint64(initial.bytes)}, {"wide", wide}, {"units", length},
         {"indexed", qint64(initial.indexed)}, {"firstCountNs", cold}, {"countNs", sizes},
         {"lineNs", lines}, {"rangeNs", fragments}, {"selectionNs", selections}, {"imeNs", positions}};
+    if (!previous.isEmpty()) {
+        result.insert("previousNs", previous);
+        result.insert("nextNs", next);
+    }
     std::puts(QJsonDocument(result).toJson(QJsonDocument::Compact).constData());
     std::fflush(stdout);
     return 0;

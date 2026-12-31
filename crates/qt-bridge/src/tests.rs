@@ -331,15 +331,49 @@ fn reader_lines_include_lf_and_accept_both_units_of_an_emoji() -> Result {
     ] {
         let start = range.start;
         for at in range {
-            let line = s.text_line(token, at)?;
+            let line = s.text_line(token, at, ffi::LineQuery::Current)?;
+            assert!(line.found);
             assert_eq!(line.start, start);
             assert_eq!(line.text, expected);
         }
     }
     for invalid in [13, usize::MAX] {
-        assert!(s.text_line(token, invalid).is_err());
+        assert!(
+            s.text_line(token, invalid, ffi::LineQuery::Current)
+                .is_err()
+        );
     }
-    assert!(s.text_line(usize::MAX, 0).is_err());
+    assert!(s.text_line(usize::MAX, 0, ffi::LineQuery::Current).is_err());
+    assert_eq!(s.progress(false).revision, before.revision);
+    assert_eq!(s.progress(false).indexed, before.indexed);
+    Ok(())
+}
+
+#[test]
+fn reader_distinguishes_missing_neighbors_from_an_empty_last_line() -> Result {
+    use ffi::LineQuery;
+    let mut s = session();
+    let token = s.tabs.active().token();
+    s.insert(token, "a\r\n🌍\n\ne\u{301}\n")?;
+    let before = s.progress(false);
+    for (at, query, expected) in [
+        (0, LineQuery::Previous, None),
+        (2, LineQuery::Following, Some((3, "🌍\n"))),
+        (4, LineQuery::Previous, Some((0, "a\r\n"))),
+        (4, LineQuery::Following, Some((6, "\n"))),
+        (6, LineQuery::Previous, Some((3, "🌍\n"))),
+        (6, LineQuery::Following, Some((7, "e\u{301}\n"))),
+        (8, LineQuery::Previous, Some((6, "\n"))),
+        (9, LineQuery::Following, Some((10, ""))),
+        (10, LineQuery::Following, None),
+        (10, LineQuery::Previous, Some((7, "e\u{301}\n"))),
+    ] {
+        let line = s.text_line(token, at, query)?;
+        assert_eq!(
+            line.found.then_some((line.start, line.text.as_str())),
+            expected
+        );
+    }
     assert_eq!(s.progress(false).revision, before.revision);
     assert_eq!(s.progress(false).indexed, before.indexed);
     Ok(())

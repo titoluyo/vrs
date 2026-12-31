@@ -306,7 +306,14 @@ mod generated {
             removed: String,
             inserted: String,
         }
+        enum LineQuery {
+            Previous,
+            Current,
+            Following,
+        }
+        #[derive(Default)]
         struct TextLine {
+            found: bool,
             start: usize,
             text: String,
         }
@@ -442,7 +449,12 @@ mod generated {
             fn offsets(self: &Session, token: usize) -> Result<Offsets>;
             fn length(self: &Session, token: usize) -> Result<usize>;
             fn range(self: &Session, token: usize, start: usize, end: usize) -> Result<String>;
-            fn text_line(self: &Session, token: usize, offset: usize) -> Result<TextLine>;
+            fn text_line(
+                self: &Session,
+                token: usize,
+                offset: usize,
+                query: LineQuery,
+            ) -> Result<TextLine>;
             fn location(self: &Session, token: usize, offset: usize) -> Result<Point>;
             fn offset(self: &Session, token: usize, point: Point) -> Result<usize>;
             fn apply_range(

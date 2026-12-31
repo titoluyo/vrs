@@ -583,6 +583,13 @@ como interfaz predeterminada y de recuperación.
 
 ## Fase 7.6G en curso
 
+La [lectura de líneas vecinas](parity/phase76g/reader-lines/adjacent.md)
+usa el índice UTF-16 sin copiar el documento completo. En Linux, con
+10 MiB de líneas cortas, pedir la anterior y la siguiente pasó de 12,97
+y 12,88 ms a 2,39 y 2,32 µs de mediana. La línea actual corta pasó
+de 2,40 a 2,47 µs. Se verificaron los extremos contra Qt y diez anuncios
+de Orca en Xvfb y Weston anidado. Queda pendiente la escucha física.
+
 La [repetición de Windows](parity/phase76g/columns/README.md#repetición-nativa-en-windows)
 de `20cba19` pasó tras ajustar los mínimos de las vistas. En Linux,
 los 46 pasos en Xvfb y Sway y la recuperación en Debian sin SDK con dos

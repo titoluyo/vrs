@@ -258,6 +258,10 @@ static int initialView(const QTemporaryDir &dir) {
     int left = 0, right = 0;
     CHECK(restored->textInterface()->textAtOffset(0, QAccessible::LineBoundary, &left, &right).isEmpty());
     CHECK(left == -1 && right == -1);
+    CHECK(restored->textInterface()->textBeforeOffset(0, QAccessible::LineBoundary, &left, &right).isEmpty());
+    CHECK(left == -1 && right == -1);
+    CHECK(restored->textInterface()->textAfterOffset(0, QAccessible::LineBoundary, &left, &right).isEmpty());
+    CHECK(left == -1 && right == -1);
     CHECK(fallback.close());
     return 0;
 }
@@ -298,6 +302,15 @@ int main(int argc, char **argv) {
         const int length = reader->characterCount();
         CHECK(reader->textAtOffset(length - 1, QAccessible::LineBoundary, &left, &right) == line);
         CHECK(left == length - line.size() && right == length);
+        CHECK(reader->textBeforeOffset(length, QAccessible::LineBoundary, &left, &right) == line);
+        CHECK(left == length - line.size() && right == length);
+        CHECK(reader->textAfterOffset(length - int(line.size()) - 1, QAccessible::LineBoundary,
+                                      &left, &right) == line);
+        CHECK(left == length - line.size() && right == length);
+        CHECK(reader->textAfterOffset(length - 1, QAccessible::LineBoundary, &left, &right).isEmpty());
+        CHECK(left == length && right == length);
+        CHECK(reader->textAfterOffset(length, QAccessible::LineBoundary, &left, &right).isEmpty());
+        CHECK(left == -1 && right == -1);
         CHECK(window.progress().indexed == start.indexed);
         window.resize(550, 350);
         app.processEvents();

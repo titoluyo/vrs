@@ -574,6 +574,13 @@ o escribir. El documento presta el fragmento y solo se copia al enviarlo
 a Qt. Se midieron el [coste del índice y de las consultas](../../parity/phase76g/units/README.md)
 y se repitieron las pruebas de dos grupos con Orca.
 
+Para las [líneas vecinas](../../parity/phase76g/reader-lines/adjacent.md)
+el adaptador traduce el tipo de consulta de Qt y normaliza el desplazamiento
+especial de fin de archivo. El puente resuelve la dirección en una llamada
+y devuelve texto propio, posición y presencia. Pedir primero la línea
+actual para deducir el inicio de la siguiente también copiaría una línea
+potencialmente muy larga que el lector nunca solicitó.
+
 ### Aplicación en 7.6G a los avisos de edición
 
 El evento genérico de cambio de documento permitía consultar el texto

@@ -376,7 +376,8 @@ impl Index {
 // aporta dos unidades UTF-16. Los bytes de continuación valen cero aunque
 // queden en otro tramo. Sumar 64 aportes de hasta dos cabe en u8 y permite
 // vectorizar la lectura sin depender del juego de instrucciones del equipo.
-fn units_in(text: &str) -> usize {
+/// Unidades de código UTF-16 de un fragmento UTF-8 sin convertirlo ni copiarlo.
+pub fn units_in(text: &str) -> usize {
     text.as_bytes()
         .chunks(64)
         .map(|chunk| {

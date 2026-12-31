@@ -52,6 +52,14 @@ int inspect(Window &window, bool second) {
             at, QAccessible::LineBoundary, &left, &right);
         CHECK_READER(text->textAtOffset(at, QAccessible::LineBoundary, &start, &end) == expected);
         CHECK_READER(start == left && end == right);
+        const auto previous = text->QAccessibleTextInterface::textBeforeOffset(
+            at, QAccessible::LineBoundary, &left, &right);
+        CHECK_READER(text->textBeforeOffset(at, QAccessible::LineBoundary, &start, &end) == previous);
+        CHECK_READER(start == left && end == right);
+        const auto following = text->QAccessibleTextInterface::textAfterOffset(
+            at, QAccessible::LineBoundary, &left, &right);
+        CHECK_READER(text->textAfterOffset(at, QAccessible::LineBoundary, &start, &end) == following);
+        CHECK_READER(start == left && end == right);
     }
     CHECK_READER(text->selectionCount() == 1);
 #ifdef Q_OS_MACOS

@@ -102,19 +102,19 @@ public:
         // La implementación general de Qt lee el documento entero para buscar LF.
         if (boundary != QAccessible::LineBoundary || at < -1)
             return QAccessibleTextInterface::textAtOffset(at, boundary, start, end);
-        *start = *end = -1;
-        const int count = characterCount();
-        if (!count || at > count)
-            return {};
-        return queryOr(QString(), [this, at, count, start, end] {
-            const auto line = view()->model.text_line(view()->id, size_t(at == -1 ? count : at));
-            const auto value = labelOf(line.text);
-            if (line.start > size_t(count) || value.size() > count - int(line.start))
-                return QString();
-            *start = int(line.start);
-            *end = *start + int(value.size());
-            return value;
-        });
+        return readLine(at, vrs::LineQuery::Current, start, end);
+    }
+    QString textBeforeOffset(int at, QAccessible::TextBoundaryType boundary,
+                             int *start, int *end) const override {
+        if (boundary != QAccessible::LineBoundary || at < -1)
+            return QAccessibleTextInterface::textBeforeOffset(at, boundary, start, end);
+        return readLine(at, vrs::LineQuery::Previous, start, end);
+    }
+    QString textAfterOffset(int at, QAccessible::TextBoundaryType boundary,
+                            int *start, int *end) const override {
+        if (boundary != QAccessible::LineBoundary || at < -1)
+            return QAccessibleTextInterface::textAfterOffset(at, boundary, start, end);
+        return readLine(at, vrs::LineQuery::Following, start, end);
     }
     QRect characterRect(int at) const override {
         if (view()->retired || at < 0)
@@ -156,6 +156,23 @@ public:
     }
 private:
     Editor *view() const { return static_cast<Editor *>(widget()); }
+    QString readLine(int at, vrs::LineQuery query, int *start, int *end) const {
+        *start = *end = -1;
+        const int count = characterCount();
+        if (!count || at > count)
+            return {};
+        return queryOr(QString(), [this, at, count, query, start, end] {
+            const auto line = view()->model.text_line(view()->id, size_t(at == -1 ? count : at), query);
+            if (!line.found)
+                return QString();
+            const auto value = labelOf(line.text);
+            if (line.start > size_t(count) || value.size() > count - int(line.start))
+                return QString();
+            *start = int(line.start);
+            *end = *start + int(value.size());
+            return value;
+        });
+    }
     vrs::Offsets offsets() const {
         if (view()->retired)
             return {};

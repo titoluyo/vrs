@@ -5,6 +5,7 @@ mod columns;
 mod history;
 pub use columns::{TAB_SIZE, TabSize};
 mod index;
+pub use index::units_in as utf16_units;
 mod storage;
 pub use history::DEFAULT_HISTORY_LIMIT;
 use history::History;

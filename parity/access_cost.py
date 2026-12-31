@@ -25,8 +25,8 @@ def core(binary, path, width):
     return dict(width=width, **dict(zip(fields, values, strict=True)))
 
 
-def queries_for(binaries):
-    data = execute(binaries["access-bench"], "-platform", "offscreen")
+def queries_for(binaries, *args):
+    data = execute(binaries["access-bench"], "-platform", "offscreen", *args)
     queries = [json.loads(line) for line in data.splitlines()]
     if len(queries) != 6 or any(
         r["indexed"] >= r["bytes"] or len(r[k]) != 32

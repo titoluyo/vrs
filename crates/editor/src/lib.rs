@@ -16,7 +16,7 @@ use cursors::Cursors;
 pub use navigation::{Line, Target};
 use std::path::{Path, PathBuf};
 use vrs_core::Edit;
-pub use vrs_core::{Document, Error, Position, Selection, TAB_SIZE, TabSize};
+pub use vrs_core::{Document, Error, Position, Selection, TAB_SIZE, TabSize, utf16_units};
 
 #[derive(Debug, PartialEq)]
 pub enum Command {

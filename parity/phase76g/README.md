@@ -213,7 +213,9 @@ También se verificaron las [consultas absolutas](units/README.md) y
 los [avisos de inserción y borrado](edits/README.md) con dos vistas.
 La [consulta de línea](reader-lines/README.md) compara 1536 lecturas
 directas de la interfaz de accesibilidad con el mismo conjunto de
-archivos en ambas versiones.
+archivos en ambas versiones. La [comparación de líneas vecinas](reader-lines/adjacent.md)
+añade las consultas anterior y siguiente y verifica los dos extremos
+de la última línea vacía.
 
 El [ensayo de composición al final de una línea](ime-scroll/README.md)
 verifica el cursor provisional a cuatro escalas y la restauración del

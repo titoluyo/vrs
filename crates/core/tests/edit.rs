@@ -11,6 +11,18 @@ fn range(a: usize, b: usize) -> Selection {
 }
 
 #[test]
+fn utf16_counts_scalars_across_chunk_boundaries() {
+    for pad in 0..=128 {
+        let sample = format!("{}🌍東京e\u{301}\r\n{}", "a".repeat(pad), "👩🏽‍💻".repeat(8));
+        assert_eq!(
+            vrs_core::utf16_units(&sample),
+            sample.encode_utf16().count()
+        );
+    }
+    assert_eq!(vrs_core::utf16_units(""), 0);
+}
+
+#[test]
 fn exact_roundtrip_and_redo_after_save() -> Result {
     let dir = tempfile::tempdir()?;
     let path = dir.path().join("doc");

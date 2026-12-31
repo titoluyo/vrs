@@ -1,7 +1,7 @@
 //! Los índices absolutos externos son unidades UTF-16. Solo se calculan
 //! bajo demanda para los métodos de entrada y las tecnologías de asistencia.
 use super::{Error, Session, ffi};
-use vrs_editor::{Command, Document, Editor, Position, Selection};
+use vrs_editor::{Command, Document, Editor, Position, Selection, utf16_units};
 use vrs_workspace::Error::Closed;
 
 fn position(doc: &Document, units: usize) -> Result<Position, Error> {
@@ -116,7 +116,12 @@ impl Session {
 
     // Qt incluye LF en la línea y admite consultas dentro de un grafema,
     // incluso en el segundo sustituto. Nunca entregar un carácter partido.
-    pub(super) fn text_line(&self, token: usize, offset: usize) -> Result<ffi::TextLine, Error> {
+    pub(super) fn text_line(
+        &self,
+        token: usize,
+        offset: usize,
+        query: ffi::LineQuery,
+    ) -> Result<ffi::TextLine, Error> {
         let doc = self.editor_for(token)?.document();
         let text = doc.text();
         let (byte, units) = if let Some(byte) = doc.byte_at_utf16(offset) {
@@ -131,15 +136,49 @@ impl Session {
             (byte, previous)
         };
         let (left, right) = text.split_at_checked(byte).ok_or(Error::Position)?;
-        let prefix = left.rsplit_once('\n').map_or(left, |(_, tail)| tail);
-        let suffix = right.split_inclusive('\n').next().unwrap_or_default();
-        let start = units
-            .checked_sub(prefix.encode_utf16().count())
+        // Distinguir una línea vacía tras el último LF de la falta de vecina.
+        // Buscar solo en la dirección pedida, sin copiar la línea intermedia.
+        let (prefix, suffix, pivot) = match query {
+            ffi::LineQuery::Previous => {
+                let mut parts = left.rsplitn(3, '\n');
+                let skipped = parts.next().unwrap_or_default();
+                let Some(previous) = parts.next() else {
+                    return Ok(ffi::TextLine::default());
+                };
+                let pivot = units
+                    .checked_sub(utf16_units(skipped) + 1)
+                    .ok_or(Error::Position)?;
+                (previous, "\n", pivot)
+            }
+            ffi::LineQuery::Current => (
+                left.rsplit_once('\n').map_or(left, |(_, tail)| tail),
+                right.split_inclusive('\n').next().unwrap_or_default(),
+                units,
+            ),
+            ffi::LineQuery::Following => {
+                let Some((skipped, rest)) = right.split_once('\n') else {
+                    return Ok(ffi::TextLine::default());
+                };
+                let pivot = units + utf16_units(skipped) + 1;
+                (
+                    "",
+                    rest.split_inclusive('\n').next().unwrap_or_default(),
+                    pivot,
+                )
+            }
+            _ => return Err(Error::Position),
+        };
+        let start = pivot
+            .checked_sub(utf16_units(prefix))
             .ok_or(Error::Position)?;
         let mut line = String::with_capacity(prefix.len() + suffix.len());
         line.push_str(prefix);
         line.push_str(suffix);
-        Ok(ffi::TextLine { start, text: line })
+        Ok(ffi::TextLine {
+            found: true,
+            start,
+            text: line,
+        })
     }
 
     pub(super) fn location(&self, token: usize, offset: usize) -> Result<ffi::Point, Error> {

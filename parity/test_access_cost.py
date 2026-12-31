@@ -32,6 +32,17 @@ class TestAccessCost(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "incompleta"):
             list(summarize(data))
 
+    def test_neighbor_queries_measure_both_directions_on_the_same_documents(self):
+        data = read("reader-lines/adjacent.json")
+        inputs = [row[:2] for row in summarize(read("reader-lines/results.json"))]
+        for key in ("lineNs", "previousNs", "nextNs"):
+            with self.subTest(key=key):
+                self.assertEqual([row[:2] for row in summarize(data, key)], inputs)
+                samples = data["runs"][-1]["rows"][-1][key]
+                samples[-1] = 0
+                with self.assertRaisesRegex(ValueError, "incompleta"):
+                    list(summarize(data, key))
+
     def test_same_input_and_partial_index(self):
         inputs = None
         for turn in range(1, 5):

@@ -43,8 +43,8 @@ El tiempo medido corresponde a la llamada directa y excluye el transporte
 entre procesos, el sintetizador y el repintado. Una consulta que abarca
 una línea de varios MiB aún debe entregar todos esos caracteres. Con el
 índice incompleto la localización puede recorrer el sufijo pendiente.
-Los demás tipos de límite y las consultas de texto anterior y posterior
-siguen delegándose en Qt.
+Esta medición precede a la optimización de las [líneas anterior y
+siguiente](adjacent.md). Los demás tipos de límite siguen delegándose en Qt.
 
 ## Repetición
 
