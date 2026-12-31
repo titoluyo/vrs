@@ -25,15 +25,19 @@ en estos atajos salvo Ctrl+G, que conserva Control. La última vista con
 cambios pide confirmación. Un error de escritura conserva el documento
 y cancela el cierre. Al deshacer un corte se recuperan el texto y la selección.
 
-Para salir, usar File → Exit o buscar `workbench.action.quit` en la
-paleta. En Linux también se puede pulsar Ctrl+Q y en macOS ⌘Q. En
+Para salir, usar File → Exit o la opción Salir del menú de la aplicación
+en macOS. También se puede buscar `workbench.action.quit` en la paleta.
+En Linux se puede pulsar Ctrl+Q y en macOS ⌘Q. En
 Windows Ctrl+Q está reservado para Quick Open View, pendiente de
 implementar. Salir y cerrar la ventana pasan por la [misma confirmación
 de cambios](../parity/phase76g/quit/README.md).
 
 ## Ventana y navegación
 
-Al estrechar la ventana, el [menú compacto](../parity/phase76g/header/README.md)
+En macOS, Cocoa presenta las acciones de la ventana activa en el
+[menú global](../parity/phase76g/macos/README.md#menú-global). En Linux,
+Windows y plataformas sin barra nativa, al estrechar la ventana el
+[menú compacto](../parity/phase76g/header/README.md)
 reúne las acciones de la barra superior. Pulsar el nombre del proyecto
 abre la búsqueda de archivos. Escape devuelve el foco al editor.
 
@@ -274,7 +278,7 @@ dentro de `target/qt/Release`. En Windows se llama `vrs-qt.exe`.
 | Destino | Requisitos y comprobación adicional |
 |---|---|
 | Linux X11 y Wayland | Compilador y cabeceras de OpenGL, complementos xcb y Wayland del SDK. Probar `QT_QPA_PLATFORM=xcb target/qt/window-test` y `env -u DISPLAY QT_QPA_PLATFORM=wayland target/qt/window-test` en sus sesiones respectivas. Si hay varios SDK, indicar en `QT_PLUGIN_PATH` el directorio que contiene `platforms` del SDK elegido |
-| macOS Intel y Apple Silicon | Xcode, SDK de macOS y Qt para la arquitectura activa. Construir en cada arquitectura nativa. Verificar `file` y `otool -L` sobre el ejecutable |
+| macOS Intel y Apple Silicon | Xcode, SDK de macOS y Qt para la arquitectura activa. Construir en cada arquitectura nativa. Verificar `file` y `otool -L` sobre el ejecutable. CTest incluye `cocoa-menu`, que requiere una sesión gráfica y activa dos ventanas de prueba |
 | Windows 11 x64 | Herramientas de Visual Studio 2022, Windows SDK y Rust y Qt x64 MSVC. Usar `-A x64` con el generador de Visual Studio. Incluir `bin` de Qt en PATH. Comprobar `dumpbin /dependents` y el complemento qwindows |
 
 En Linux se puede [comprobar Windows GNU en cruzado](../parity/phase76g/mingw/README.md).

@@ -900,6 +900,9 @@ guardar. Persisten diferencias visuales en los seis casos.
 El [menú compacto de P01](parity/phase76g/header/README.md) conserva las
 acciones al estrechar la ventana. El botón de proyecto abre la búsqueda
 de archivos. Se revisó el efecto sobre los 46 pasos en X11 y Sway.
+Con Cocoa se usa el [menú global por ventana](parity/phase76g/macos/README.md#menú-global).
+AppKit solo se invoca directamente en CTest. La aplicación usa Widgets y
+despacha las acciones al mismo registro en Rust.
 
 La [numeración de documentos sin ruta](parity/phase76g/untitled/README.md)
 coincidió en once acciones de creación, cambio de grupo y cierre en X11.

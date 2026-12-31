@@ -3,6 +3,7 @@
 #include "window.h"
 #include "shell.h"
 #include <QEvent>
+#include <QGuiApplication>
 #include <QMenu>
 #include <QMenuBar>
 #include <QPainter>
@@ -65,9 +66,29 @@ private:
     }
 };
 
+QMenuBar *menuBar(Window &window, QWidget *header) {
+    if (QGuiApplication::platformName() == "cocoa") {
+        auto *bar = new QMenuBar(&window);
+        if (bar->isNativeMenuBar()) {
+            // Cocoa selecciona la barra de la ventana activa.
+            window.setMenuBar(bar);
+            return bar;
+        }
+        delete bar;
+    }
+    auto *bar = new QMenuBar(header);
+    bar->setNativeMenuBar(false);
+    return bar;
+}
+
 void populate(QMenuBar *menus, Window &window) {
-    auto action = [&window](QMenu *menu, const QString &label, const char *id) {
-        menu->addAction(label, &window, [&window, id] { window.command(id); });
+    auto action = [&window](QMenu *menu, const QString &label, const char *id,
+                            QAction::MenuRole role = QAction::NoRole) {
+        // Cocoa decide qué acciones fusionar al insertarlas en el menú.
+        auto *item = new QAction(label, menu);
+        item->setMenuRole(role);
+        QObject::connect(item, &QAction::triggered, &window, [&window, id] { window.command(id); });
+        menu->addAction(item);
     };
     auto *file = menus->addMenu("&File");
     action(file, "New Text File", "workbench.action.files.newUntitledFile");
@@ -78,7 +99,7 @@ void populate(QMenuBar *menus, Window &window) {
     action(file, "Close Editor", "workbench.action.closeActiveEditor");
     action(file, "Close Window", "workbench.action.closeWindow");
     file->addSeparator();
-    action(file, "Exit", "workbench.action.quit");
+    action(file, "Exit", "workbench.action.quit", QAction::QuitRole);
     auto *edit = menus->addMenu("&Edit");
     action(edit, "Undo", "undo");
     action(edit, "Redo", "redo");
@@ -110,27 +131,9 @@ void populate(QMenuBar *menus, Window &window) {
     action(go, "First Editor Group", "workbench.action.focusFirstEditorGroup");
     action(go, "Second Editor Group", "workbench.action.focusSecondEditorGroup");
 }
-}
 
-TitleBar::TitleBar(Window &window, Shell &shell)
-    : QWidget(&shell), menus(new QMenuBar(this)),
-      compact(tool(this, {}, tr("Menú principal"), 38)),
-      quick(new QPushButton(this)), panels(new QWidget(this)) {
-    setFixedHeight(35);
-    auto *brand = new QLabel(" V ", this);
-    brand->setAlignment(Qt::AlignCenter);
-    brand->setGeometry(0, 0, 36, 35);
-    brand->setStyleSheet("color:#27a9ed;font-weight:bold;font-size:18px");
-
-    menus->setNativeMenuBar(false);
-#ifdef Q_OS_LINUX
-    auto uiFont = menus->font();
-    uiFont.setFamilies({QStringLiteral("Noto Sans"), uiFont.family()});
-    menus->setFont(uiFont);
-    menus->setStyleSheet("QMenuBar::item {padding:9px 5px 5px 4px;}");
-    quick->setFont(uiFont);
-#endif
-    populate(menus, window);
+QToolButton *compactButton(QWidget *parent, QMenuBar *menus) {
+    auto *compact = tool(parent, {}, QObject::tr("Menú principal"), 38);
     auto *popup = new QMenu(compact);
     popup->setMinimumWidth(242);
     popup->addActions(menus->actions());
@@ -151,6 +154,29 @@ TitleBar::TitleBar(Window &window, Shell &shell)
     compact->setStyleSheet("QToolButton::menu-indicator {image:none;} "
                            "QToolButton:focus {border:1px solid #0078d4;}");
     compact->move(35, 6);
+    return compact;
+}
+}
+
+TitleBar::TitleBar(Window &window, Shell &shell)
+    : QWidget(&shell), menus(menuBar(window, this)), compact(nullptr),
+      quick(new QPushButton(this)), panels(new QWidget(this)) {
+    setFixedHeight(35);
+    auto *brand = new QLabel(" V ", this);
+    brand->setAlignment(Qt::AlignCenter);
+    brand->setGeometry(0, 0, 36, 35);
+    brand->setStyleSheet("color:#27a9ed;font-weight:bold;font-size:18px");
+
+#ifdef Q_OS_LINUX
+    auto uiFont = menus->font();
+    uiFont.setFamilies({QStringLiteral("Noto Sans"), uiFont.family()});
+    menus->setFont(uiFont);
+    menus->setStyleSheet("QMenuBar::item {padding:9px 5px 5px 4px;}");
+    quick->setFont(uiFont);
+#endif
+    populate(menus, window);
+    if (!menus->isNativeMenuBar())
+        compact = compactButton(this, menus);
 
     quick->setObjectName("commandCenter");
     quick->setAutoDefault(false);
@@ -221,11 +247,13 @@ void TitleBar::resizeEvent(QResizeEvent *event) {
     QWidget::resizeEvent(event);
     const int field = qRound(width() * 0.38);
     const int left = (width() - field) / 2 + 26;
-    const auto menu = menus->sizeHint().boundedTo(size());
-    const bool narrow = width() < 900 || left < menuStart + menu.width();
-    menus->setGeometry(menuStart, (height() - menu.height()) / 2, menu.width(), menu.height());
-    menus->setVisible(!narrow);
-    compact->setVisible(narrow);
+    if (compact) {
+        const auto menu = menus->sizeHint().boundedTo(size());
+        const bool narrow = width() < 900 || left < menuStart + menu.width();
+        menus->setGeometry(menuStart, (height() - menu.height()) / 2, menu.width(), menu.height());
+        menus->setVisible(!narrow);
+        compact->setVisible(narrow);
+    }
     const int panelStart = width() - panels->sizeHint().width();
     panels->setGeometry(panelStart, 0, width() - panelStart, height());
     const int start = std::max(76, left);

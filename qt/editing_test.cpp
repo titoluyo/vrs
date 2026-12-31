@@ -13,6 +13,7 @@
 #include <QKeyEvent>
 #include <QKeySequence>
 #include <QMessageBox>
+#include <QMenuBar>
 #include <QScrollBar>
 #include <QSplitter>
 #include <QTemporaryDir>
@@ -385,18 +386,33 @@ int main(int argc, char **argv) {
     press(view, Qt::Key_Q, {}, "q");
     CHECK(quitting.progress().bytes == size_t(bytes.size() + 3));
     bool prompted = false;
-    QTimer::singleShot(0, &quitting, [&prompted] {
+    const auto cancelQuit = [&prompted] {
         if (auto *box = qobject_cast<QMessageBox *>(QApplication::activeModalWidget())) {
             prompted = true;
             box->reject();
         }
-    });
+    };
+    QTimer::singleShot(0, &quitting, cancelQuit);
     press(view, Qt::Key_Q, primary);
 #ifdef Q_OS_WIN
     CHECK(!prompted && quitting.isVisible());
 #else
     CHECK(prompted && quitting.isVisible());
 #endif
+    auto *menuBar = quitting.findChild<QMenuBar *>();
+    CHECK(menuBar);
+    QAction *quit = nullptr;
+    for (auto *action : menuBar->findChildren<QAction *>()) {
+        if (action->menuRole() == QAction::QuitRole) {
+            CHECK(!quit);
+            quit = action;
+        }
+    }
+    CHECK(quit);
+    prompted = false;
+    QTimer::singleShot(0, &quitting, cancelQuit);
+    quit->trigger();
+    CHECK(prompted && quitting.isVisible() && quitting.editorAt(0) == view);
     CHECK(quitting.progress().bytes == size_t(bytes.size() + 3));
     CHECK(file.open(QIODevice::ReadOnly));
     CHECK(file.readAll() == "zy" + bytes);

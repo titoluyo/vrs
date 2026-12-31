@@ -78,6 +78,46 @@ El ensayo usa el directorio instalado por CMake en la máquina de
 compilación. Quedan por probar los archivos de distribución en otros
 equipos, la recuperación y la interacción en los escritorios físicos.
 
+## Menú global
+
+En P01 la barra se forzaba a modo local incluso en Cocoa. Ahora cada
+ventana registra su propia barra en `QMainWindow`. Qt mueve la única
+acción con `QuitRole` al menú de la aplicación. Los demás comandos usan
+`NoRole` para que la integración no dependa del texto o del idioma.
+En los demás perfiles se conserva el menú local a dos anchos.
+
+Con la [compilación nativa](../../../qt/README.md#construcción-nativa)
+y una sesión gráfica de macOS, ejecutar en cada arquitectura sin Rosetta
+
+```sh
+ctest --test-dir target/qt -C Release -R '^(cocoa-menu|navigation|editing)$' --output-on-failure
+```
+
+- [cocoa-menu](../../../qt/macos/menu_test.mm) usa Objective-C++ solo en
+  el ejecutable de prueba. Abre dos ventanas a 820 y 1280 píxeles lógicos.
+  Selecciona Split Editor desde el menú de AppKit en cada una, escribe
+  una letra acentuada en la segunda, invoca la entrada de ⌘Q y cancela
+  la confirmación. Comprueba la vista, los bytes pendientes y la primera
+  ventana antes de deshacer. Activa diálogos de Qt para automatizar la
+  respuesta. No sintetiza las teclas ni comprueba la voz.
+- Las pruebas portátiles de navegación y edición con `offscreen` cubren
+  la barra local, el menú compacto, la búsqueda y la cancelación de la
+  acción Salir con cambios pendientes. Comprueban el contenido en disco.
+
+En Linux pasaron las 16 pruebas de Qt con rust-analyzer y cinco pruebas
+de ventana por perfil con xcb sobre Xvfb y Wayland sobre Weston. También
+pasaron las cinco en el binario MinGW x64 con Wine. En Xvfb y Sway anidado
+los 46 pasos coincidieron en estado con las tres referencias de cada
+perfil. Las tablas de diferencias globales y por región fueron idénticas
+a las del control anterior de 7.6G. Persisten diferencias de imagen en
+P01 a P06. La CI anota los errores de Clang en las pruebas de AppKit.
+
+En equipo real abrir una copia temporal de un archivo en la aplicación
+instalada. Probar View → Split Editor y ⌘Q después de editar. Cancelar,
+comprobar el foco y los cambios, repetir con Guardar y reabrir. Registrar
+versión de macOS, arquitectura, escalado y lectura con VoiceOver. Repetir
+con la barra en la otra pantalla cuando se disponga de ella.
+
 ## Paquetes internos de macOS
 
 El [empaquetador](../../../scripts/macos_candidate.py) genera dos

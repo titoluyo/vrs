@@ -1096,14 +1096,22 @@ int main(int argc, char **argv) {
         auto *bar = standalone.findChild<QMenuBar *>();
         auto *compact = standalone.findChild<QToolButton *>("compactMenu");
         auto *quick = standalone.findChild<QPushButton *>("commandCenter");
-        CHECK(bar && quick && compact && compact->menu());
-        CHECK(!compact->accessibleName().isEmpty() && !quick->accessibleName().isEmpty());
+        CHECK(bar && quick && !quick->accessibleName().isEmpty());
+        const bool global = bar->isNativeMenuBar();
+        if (global) {
+            CHECK(standalone.menuWidget() == bar && !compact);
+        } else {
+            CHECK(compact && compact->menu() && !compact->accessibleName().isEmpty());
+        }
         // Redimensionar el componente también en compositores que maximizan la ventana.
         auto *header = quick->parentWidget();
         header->resize(820, header->height());
-        CHECK(!bar->isVisible() && compact->isVisible());
-        CHECK(compact->menu()->actions() == bar->actions() && !bar->actions().isEmpty());
-        CHECK(quick->width() == 312 && compact->geometry().right() < quick->x());
+        CHECK(quick->width() == 312 && !bar->actions().isEmpty());
+        if (!global) {
+            CHECK(!bar->isVisible() && compact->isVisible());
+            CHECK(compact->menu()->actions() == bar->actions());
+            CHECK(compact->geometry().right() < quick->x());
+        }
         click(quick, quick->rect().center());
         auto *query = standalone.findChild<QLineEdit *>("query");
         CHECK(query && query->isVisible() && query->placeholderText().contains("Search files"));
@@ -1112,8 +1120,10 @@ int main(int argc, char **argv) {
         app.processEvents();
         CHECK(!query->isVisible());
         header->resize(1440, header->height());
-        CHECK(bar->isVisible() && !compact->isVisible());
-        CHECK(bar->geometry().right() < quick->x());
+        if (!global) {
+            CHECK(bar->isVisible() && !compact->isVisible());
+            CHECK(bar->geometry().right() < quick->x());
+        }
     }
 
     {

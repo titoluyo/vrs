@@ -70,6 +70,18 @@
           "message": 1
         }
       ]
+    },
+    {
+      "owner": "vrs-clang",
+      "pattern": [
+        {
+          "regexp": "^(.+\\.(?:mm|cpp|h|hpp)):(\\d+):(\\d+): ((?:fatal )?error: .+)$",
+          "file": 1,
+          "line": 2,
+          "column": 3,
+          "message": 4
+        }
+      ]
     }
   ]
 }

@@ -70,6 +70,17 @@ class TestAnnotations(unittest.TestCase):
         for line in ("    raise ValueError(message)", "Darwin arm64 vrs-qt", "test ValueError: ok"):
             self.assertIsNone(re.match(rule["regexp"], line))
 
+    def test_cocoa_compiler_diagnostics(self):
+        rule, = self.rules["vrs-clang"]
+        path = "/Users/runner/work/vrs/vrs/qt/macos/menu_test.mm"
+        for reason in ("error: expected expression", "fatal error: 'QMenuBar' file not found"):
+            match = re.match(rule["regexp"], f"{path}:43:9: {reason}")
+            self.assertEqual(match[rule["file"]], path)
+            self.assertEqual(match[rule["line"]], "43")
+            self.assertEqual(match[rule["column"]], "9")
+            self.assertEqual(match[rule["message"]], reason)
+        self.assertIsNone(re.match(rule["regexp"], f"{path}:43:9: note: expanded from macro"))
+
     def test_panic_location_and_deploy_reason(self):
         rule, = self.rules["vrs-rust-panic"]
         for pid in ["", " (12896)"]:
