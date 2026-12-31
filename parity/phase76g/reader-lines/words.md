@@ -136,3 +136,57 @@ y retroceder por palabras. Verificar que el editor sigue respondiendo al
 llegar a ambos extremos y que el lector recupera la selección al volver de
 otra pestaña. Quedan pendientes la escucha física y la validación de GPU,
 IME, paquetes y recuperación en los cinco destinos.
+
+## Lectura y recuperación desde el paquete
+
+Se preparó dos veces el archivo interno de Qt con el mismo ejecutable
+instalado de `3d13abb` y [el empaquetador de Linux](../../../scripts/linux_candidate.py).
+Los archivos comprimidos de 3 013 218 bytes coincidieron byte por byte.
+Se reutilizó sin modificar el archivo de recuperación de egui de
+`9dcced9` y su entrada del índice. El [informe](word-packages.json)
+conserva por separado la revisión, las huellas y los avisos de cada uno.
+Esta comparación mide la repetición del empaquetado de un mismo binario.
+
+En Debian 13 x64, [la prueba de recuperación](../../../scripts/check_recovery.py)
+comprobó el manifiesto y el contenido de cada paquete al extraerlo en
+dos directorios nuevos. En Xvfb se probó el arranque reubicado con
+`--relocate`. En Weston anidado se indicó el directorio de complementos
+con `--plugins` para cargar `libqwayland-generic.so` en el cliente sin
+`DISPLAY`. Falta el arranque reubicado de esta revisión con Wayland del
+sistema en una instalación limpia.
+
+En ambos perfiles se editó el archivo de 400 líneas CRLF con Qt, se
+reabrió y modificó con egui y se retiró el cambio en Qt. Los tres
+guardados de cada recorrido dieron 6786, 6787 y 6786 bytes. Se verificó
+todo el contenido después de cada guardado y al cerrar cada proceso.
+Los seis cierres devolvieron cero. La prueba cubre archivos guardados.
+
+Se repitió el ensayo de voz `VRS_FILES=unicode VRS_VOICE=1` con el
+ejecutable extraído en cada perfil. Las selecciones, el cierre y los
+intervalos de caracteres, palabras y oraciones coincidieron con las
+pruebas del ejecutable de compilación. Los cinco anuncios por recorrido
+produjeron muestras de audio. Los paquetes siguen siendo de uso interno.
+
+## Matriz nativa
+
+La [ejecución 52971681395](https://github.com/titoluyo/vrs/actions/runs/52971681395)
+verificó `3d13abb7c037dd2d6213b5b3e6d096556ad05025` en el primer intento.
+Los diez trabajos terminaron correctamente. CTest incluyó la prueba de
+límites del adaptador en los cuatro sistemas de compilación. Las pruebas
+de AppKit y UI Automation verifican el contenido y la selección del editor
+en su API nativa. La lectura por palabra con tecnología de asistencia se
+probó localmente en Linux mediante AT-SPI.
+
+| Runner | Rust | Qt 6.8.2, CTest e inspección | Arranque reubicado | Minutos Rust + Qt |
+|---|---|---|---|---|
+| Ubuntu x64 | Pasó | Pasó | Omitido en CI | 2 + 2 |
+| macOS 15 Intel | Pasó | Pasó | Pasó | 6 + 7 |
+| macOS 15 Apple Silicon | Pasó | Pasó | Pasó | 2 + 3 |
+| Windows x64 MSVC | Pasó | Pasó | Pasó | 3 + 4 |
+
+El total de `python3 scripts/ci_usage.py 52971681395` fue de 31 minutos
+redondeados por trabajo, incluidos uno de planificación y otro de resumen.
+El cómputo en runners estándar del repositorio público fue de 0 USD.
+Se omitió la tarea opcional de preparar y probar los dos paquetes juntos.
+El runner Windows no acredita un escritorio físico de Windows 11. Esta
+entrega de evidencia usa `[skip ci]` y conserva el código comprobado.

@@ -1,0 +1,132 @@
+{
+  "packages": {
+    "vrs-desktop": {
+      "archive": "1d915969cf3f03b454289fadf4335b38a6e21e1e2abc04d7dcfd983fd901c322",
+      "binary": "7da826c448293730aa104ef855c7fd99e24b70f2233111d16f7c178101cc8e68",
+      "bytes": 7022195,
+      "libraries": [
+        "ld-linux-x86-64.so.2",
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libm.so.6"
+      ],
+      "manifest": "e87ab12b94a7b98fa6fda3d715a0542880a2e8e4876341fd72f9d96539a36a93",
+      "missing": [],
+      "notices": 268,
+      "revision": "9dcced96c5e588c308a5160a88d0932aad2b4678"
+    },
+    "vrs-qt": {
+      "archive": "b087a7caabdcc139731ee0e990afce7ecc8329adac1ba8f01c97eebe6b855918",
+      "binary": "e35245ed521ab83799e9edfee2c2c15db9262c0f0456bf5d1a52b396eadf8679",
+      "bytes": 3013218,
+      "libraries": [
+        "ld-linux-x86-64.so.2",
+        "libGL.so.1",
+        "libQt6Core.so.6",
+        "libQt6Gui.so.6",
+        "libQt6Widgets.so.6",
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libstdc++.so.6"
+      ],
+      "manifest": "d97eb2bbc50ac08a7b67d06223bf17e558ef5f060979ccab518326d0f54952fb",
+      "missing": [],
+      "notices": 67,
+      "revision": "3d13abb7c037dd2d6213b5b3e6d096556ad05025"
+    }
+  },
+  "profiles": {
+    "x11": {
+      "steps": [
+        {
+          "product": "vrs-qt",
+          "exit_code": 0,
+          "bytes": 6786,
+          "before": "1c6db160dc55de11f1976c85ddc1c7df7e72c84c6cfdec127978def9f9f97988",
+          "after": "16833858976892892291e0bf4df1a5443e421e89534f9928105cba9b3868d5f2"
+        },
+        {
+          "product": "vrs-desktop",
+          "exit_code": 0,
+          "bytes": 6787,
+          "before": "16833858976892892291e0bf4df1a5443e421e89534f9928105cba9b3868d5f2",
+          "after": "7598cd74248bd9311ff2c2fc341d9cec1a5914c40c6dcf8768e2958e4881f8ac"
+        },
+        {
+          "product": "vrs-qt",
+          "exit_code": 0,
+          "bytes": 6786,
+          "before": "7598cd74248bd9311ff2c2fc341d9cec1a5914c40c6dcf8768e2958e4881f8ac",
+          "after": "16833858976892892291e0bf4df1a5443e421e89534f9928105cba9b3868d5f2"
+        }
+      ],
+      "qpa": [
+        "libqxcb.so"
+      ],
+      "relocated": {
+        "binary": "e35245ed521ab83799e9edfee2c2c15db9262c0f0456bf5d1a52b396eadf8679",
+        "exit_code": 0,
+        "host": "x86_64",
+        "modules": {},
+        "qpa": "xcb",
+        "runtime": {
+          "kernel": "6.18.64",
+          "product": "debian",
+          "qpa": "xcb",
+          "qt": "6.8.2",
+          "qt_arch": "x86_64",
+          "qt_build": "6.8.2",
+          "system_arch": "x86_64",
+          "version": "13"
+        },
+        "system": "Linux"
+      },
+      "phrases": "3c7cabfc86a2982af247d551119052ef6c44a91d5c014be205ff73c1f3d8cc5f",
+      "voice_samples": [
+        112964,
+        16322,
+        80693,
+        38094,
+        113236
+      ]
+    },
+    "wayland": {
+      "steps": [
+        {
+          "product": "vrs-qt",
+          "exit_code": 0,
+          "bytes": 6786,
+          "before": "1c6db160dc55de11f1976c85ddc1c7df7e72c84c6cfdec127978def9f9f97988",
+          "after": "16833858976892892291e0bf4df1a5443e421e89534f9928105cba9b3868d5f2"
+        },
+        {
+          "product": "vrs-desktop",
+          "exit_code": 0,
+          "bytes": 6787,
+          "before": "16833858976892892291e0bf4df1a5443e421e89534f9928105cba9b3868d5f2",
+          "after": "7598cd74248bd9311ff2c2fc341d9cec1a5914c40c6dcf8768e2958e4881f8ac"
+        },
+        {
+          "product": "vrs-qt",
+          "exit_code": 0,
+          "bytes": 6786,
+          "before": "7598cd74248bd9311ff2c2fc341d9cec1a5914c40c6dcf8768e2958e4881f8ac",
+          "after": "16833858976892892291e0bf4df1a5443e421e89534f9928105cba9b3868d5f2"
+        }
+      ],
+      "qpa": [
+        "libqwayland-generic.so",
+        "libwayland-client.so.0.23.1"
+      ],
+      "relocated": null,
+      "phrases": "3c7cabfc86a2982af247d551119052ef6c44a91d5c014be205ff73c1f3d8cc5f",
+      "voice_samples": [
+        112964,
+        16317,
+        80229,
+        38089,
+        112964
+      ]
+    }
+  }
+}
