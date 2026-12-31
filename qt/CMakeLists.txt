@@ -17,7 +17,7 @@ endif()
 set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 
 include(bridge.cmake)
-add_library(vrs-window STATIC drop.cpp language.cpp extensions.cpp search.cpp ime.cpp accessible.cpp keybindings.cpp keybinding_tools.cpp shortcut_recorder.cpp picker_rows.cpp file_rows.cpp picker_feedback.cpp picker.cpp title_bar.cpp recent.cpp shell.cpp activity.cpp explorer.cpp group.cpp tabs.cpp accessible_tabs.cpp editor_status.cpp window.cpp line_layout.cpp editor.cpp input.cpp dialogs.cpp)
+add_library(vrs-window STATIC drop.cpp language.cpp extensions.cpp search.cpp ime.cpp accessible.cpp keybindings.cpp keybinding_tools.cpp shortcut_recorder.cpp picker_rows.cpp file_rows.cpp picker_feedback.cpp picker.cpp title_bar.cpp recent.cpp shell.cpp activity.cpp explorer.cpp group.cpp tabs.cpp accessible_tabs.cpp editor_status.cpp window.cpp line_layout.cpp editor.cpp mouse.cpp input.cpp dialogs.cpp)
 target_include_directories(vrs-window PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}")
 target_link_libraries(vrs-window PUBLIC Qt6::Widgets vrs-bridge)
 if(MSVC)

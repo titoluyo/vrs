@@ -41,7 +41,7 @@ Las [huellas por ejecución](sessions.json) corresponden a las trazas
 completas, que se guardan una vez por contenido distinto. Ver la
 [referencia](reference.json) y las [pruebas de los informes](../../test_mouse_words.py).
 
-El [adaptador Qt](../../../qt/editor.cpp) usa el intervalo y la distancia
+El [adaptador Qt](../../../qt/mouse.cpp) usa el intervalo y la distancia
 de doble clic del sistema, el centro del píxel y las coordenadas del
 primer gesto. La pulsación de una tecla, la pérdida de foco y los cambios
 de documento cancelan la secuencia. Rust [delimita las palabras](../../../crates/editor/src/words.rs)
@@ -51,6 +51,9 @@ respeta el último salto, y el puente valida ambos extremos antes de
 activar otra vista. La [prueba Qt](../../../qt/editing_test.cpp) consulta
 la selección accesible, la orientación del cursor al invertir el sentido,
 el arrastre por líneas y la cancelación mediante teclado.
+
+El [arrastre fuera de la vista](ARRASTRE.md) amplía el ensayo a la
+selección de más de una pantalla sin nuevos movimientos del ratón.
 
 ## Repetición
 

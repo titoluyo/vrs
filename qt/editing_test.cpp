@@ -7,6 +7,7 @@
 #include <QDir>
 #include <QEventLoop>
 #include <QMouseEvent>
+#include <QFocusEvent>
 #include <QStatusBar>
 #include <QFile>
 #include <QLineEdit>
@@ -213,12 +214,85 @@ static int selectWithMouse(const QTemporaryDir &dir) {
     return 0;
 }
 
+// Solo un movimiento por borde. La selección debe continuar sin eventos
+// nuevos, conservar el ancla y detenerse aunque lleguen movimientos tardíos.
+static int dragSelection(const QTemporaryDir &dir) {
+    QFile source(dir.filePath("drag.txt"));
+    const auto bytes = QByteArray("0123456789").repeated(90) + "\r\n" +
+                       QByteArray("texto café 🌍\r\n").repeated(250);
+    CHECK(source.open(QIODevice::WriteOnly) && source.write(bytes) == bytes.size());
+    source.close();
+    Window window;
+    CHECK(window.openFile(source.fileName()));
+    window.show();
+    QApplication::processEvents();
+    auto *editor = window.editorAt(0);
+    auto *view = editor->viewport();
+    auto *text = QAccessible::queryAccessibleInterface(editor)->textInterface();
+    CHECK(text);
+    const auto origin = view->mapFromGlobal(text->characterRect(0).topLeft()) + QPoint(0, 6);
+    const QPoint below(origin.x(), view->height() + 36);
+    const QPoint right(view->width() + 60, origin.y());
+    const auto send = [view](QEvent::Type type, QPoint point) {
+        const auto button = type == QEvent::MouseMove ? Qt::NoButton : Qt::LeftButton;
+        const auto buttons = type == QEvent::MouseButtonRelease ? Qt::NoButton : Qt::LeftButton;
+        QMouseEvent event(type, point, view->mapToGlobal(point), button, buttons, {});
+        QApplication::sendEvent(view, &event);
+    };
+    const auto wait = [](int ms) {
+        QEventLoop loop;
+        QTimer::singleShot(ms, &loop, &QEventLoop::quit);
+        loop.exec();
+    };
+    const auto moved = [&](auto predicate) {
+        for (int i = 0; i < 60 && !predicate(); ++i)
+            wait(20);
+        return predicate();
+    };
+    send(QEvent::MouseButtonPress, origin);
+    send(QEvent::MouseMove, below);
+    const auto edge = editor->cursor().row;
+    CHECK(edge > 0 && moved([&] { return editor->cursor().row > edge + 3; }));
+    int start = -1, end = -1;
+    text->selection(0, &start, &end);
+    CHECK(start == 0 && end == text->cursorPosition());
+    send(QEvent::MouseMove, QPoint(origin.x(), -36));
+    CHECK(moved([&] { return editor->scrollPosition().row == 0; }));
+    send(QEvent::MouseMove, right);
+    const auto column = editor->cursor().column;
+    CHECK(column > 0 && moved([&] { return editor->cursor().column > column + 10; }));
+    send(QEvent::MouseMove, QPoint(-60, origin.y()));
+    CHECK(moved([&] { return editor->scrollPosition().left == 0; }));
+
+    for (auto stop : {QEvent::MouseButtonRelease, QEvent::UngrabMouse, QEvent::FocusOut}) {
+        send(QEvent::MouseButtonPress, origin);
+        send(QEvent::MouseMove, below);
+        if (stop == QEvent::MouseButtonRelease) {
+            send(stop, below);
+        } else if (stop == QEvent::FocusOut) {
+            QFocusEvent event(stop);
+            QApplication::sendEvent(editor, &event);
+        } else {
+            QEvent event(stop);
+            QApplication::sendEvent(view, &event);
+        }
+        const auto cursor = text->cursorPosition();
+        send(QEvent::MouseMove, right);
+        wait(100);
+        CHECK(text->cursorPosition() == cursor && editor->scrollPosition().row == 0);
+        CHECK(editor->scrollPosition().left == 0);
+    }
+    CHECK(window.close() && source.open(QIODevice::ReadOnly) && source.readAll() == bytes);
+    return 0;
+}
+
 int main(int argc, char **argv) {
     QApplication::setAttribute(Qt::AA_DontUseNativeDialogs);
     QApplication app(argc, argv);
     QTemporaryDir dir;
     CHECK(dir.isValid());
     CHECK(selectWithMouse(dir) == 0);
+    CHECK(dragSelection(dir) == 0);
     CHECK(confirmPaths(dir) == 0);
     {
         QFile source(dir.filePath("indent.txt"));

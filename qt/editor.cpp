@@ -7,10 +7,8 @@
 #include <QClipboard>
 #include <QGuiApplication>
 #include <QKeyEvent>
-#include <QMouseEvent>
 #include <QPainter>
 #include <QScrollBar>
-#include <QStyleHints>
 #include <algorithm>
 #include <limits>
 #include <tuple>
@@ -26,7 +24,9 @@ auto location(vrs::Point point) {
 }
 
 Editor::Editor(Window &window, vrs::Session &session, size_t token)
-    : owner(window), model(session), id(token), widthTimer(new QTimer(this)) {
+    : dragTimer(new QTimer(this)), owner(window), model(session), id(token), widthTimer(new QTimer(this)) {
+    dragTimer->setInterval(38);
+    connect(dragTimer, &QTimer::timeout, this, &Editor::scrollDrag);
     widthTimer->setSingleShot(true);
     connect(widthTimer, &QTimer::timeout, this, &Editor::measureWidths);
     setFont(editorFont());
@@ -54,6 +54,7 @@ Editor::Editor(Window &window, vrs::Session &session, size_t token)
 
 void Editor::retire() {
     retired = true;
+    cancelMouseSelection();
     active = false;
     // hide() enviaría el foco al siguiente control de la ventana hasta
     // que el grupo termine de preparar la nueva vista. Limpiar también
@@ -95,7 +96,7 @@ void Editor::sync(const vrs::Pane &pane, bool reveal) {
     }
     const bool styleChanged = widthChanged || colors.version != palette.version || rustSource != rust;
     if (changed || !pane.active)
-        mouseSelection.reset();
+        cancelMouseSelection();
     if (changed || moved || !pane.active) {
         context.reset();
         clearPreedit();
@@ -235,8 +236,9 @@ bool Editor::event(QEvent *event) {
         }
     }
     if (event->type() == QEvent::FocusOut || event->type() == QEvent::KeyPress ||
-        event->type() == QEvent::Hide)
-        mouseSelection.reset();
+        event->type() == QEvent::Hide || event->type() == QEvent::WindowDeactivate ||
+        event->type() == QEvent::InputMethod)
+        cancelMouseSelection();
     if (event->type() == QEvent::FocusOut)
         clearPreedit();
     if (event->type() == QEvent::FocusIn || event->type() == QEvent::FocusOut)
@@ -520,53 +522,4 @@ vrs::Point Editor::hit(QPoint position, QTextLine::CursorPosition mode) {
     // carácter como para buscar el punto de inserción más cercano.
     const int column = it->second->xToCursor(x + 0.5, mode);
     return {size_t(row), size_t(column)};
-}
-
-void Editor::mousePressEvent(QMouseEvent *event) {
-    if (retired)
-        return;
-    const auto previous = mouseSelection;
-    mouseSelection.reset();
-    if (event->button() == Qt::LeftButton) {
-        const auto point = hit(event->pos());
-        // Qt entrega el tercer clic como una pulsación normal.
-        const auto *hints = QGuiApplication::styleHints();
-        if (previous && !previous->lines && !event->modifiers() &&
-            event->timestamp() - previous->timestamp <= quint64(hints->mouseDoubleClickInterval()) &&
-            (event->pos() - previous->pixel).manhattanLength() <= hints->mouseDoubleClickDistance()) {
-            if (owner.selectSpan(id, point, point, true))
-                mouseSelection = MouseSelection{point, event->pos(), event->timestamp(), true};
-        } else {
-            owner.selectAt(id, point, event->modifiers().testFlag(Qt::ShiftModifier));
-        }
-    } else if (event->button() == Qt::MiddleButton && primaryTimer && !composing()) {
-        owner.pastePrimary(*this, hit(event->pos()));
-    }
-}
-
-void Editor::mouseDoubleClickEvent(QMouseEvent *event) {
-    if (event->button() != Qt::LeftButton || event->modifiers() || composing())
-        return mousePressEvent(event);
-    if (retired)
-        return;
-    const auto point = hit(event->pos());
-    if (owner.selectSpan(id, point, point, false))
-        mouseSelection = MouseSelection{point, event->pos(), event->timestamp(), false};
-}
-
-void Editor::mouseMoveEvent(QMouseEvent *event) {
-    if (retired)
-        return;
-    if (event->buttons().testFlag(Qt::LeftButton)) {
-        if (event->pos().y() < 0 || event->pos().y() >= viewport()->height()) {
-            auto *scroll = verticalScrollBar();
-            scroll->triggerAction(event->pos().y() < 0 ? QAbstractSlider::SliderSingleStepSub
-                                                       : QAbstractSlider::SliderSingleStepAdd);
-        }
-        const auto point = hit(event->pos());
-        if (mouseSelection)
-            owner.selectSpan(id, mouseSelection->origin, point, mouseSelection->lines);
-        else
-            owner.selectAt(id, point, true);
-    }
 }

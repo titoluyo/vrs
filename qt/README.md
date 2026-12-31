@@ -9,7 +9,10 @@ La ventana anterior sigue disponible mediante
 Abrir un archivo con `target/qt/vrs-qt ruta/al/archivo`. Se puede escribir
 antes de terminar de construir el índice. Usar las flechas, Inicio, Fin,
 Av Pág o Re Pág para navegar, Mayús para extender la selección y arrastrar
-con el ratón para seleccionar texto. Para comprobar el flujo
+con el ratón para seleccionar texto. Con el botón izquierdo pulsado,
+[mantener el puntero fuera del editor](../parity/phase76g/mouse-words/ARRASTRE.md)
+amplía la selección. Volver al interior detiene el desplazamiento y
+permite ajustar el extremo. Soltar termina el gesto. Para comprobar el flujo
 [P05](../parity/phase76c/README.md) abrir un archivo con al menos 150 líneas.
 
 1. Dividir con Ctrl+\ y saltar a la línea 150 con Ctrl+G.

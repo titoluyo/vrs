@@ -1211,7 +1211,10 @@ Falta validar los gestos físicos, incluida Opción en macOS.
 La [selección con el ratón](parity/phase76g/mouse-words/README.md)
 compara doble y triple clic y arrastre en ambas direcciones. Comprueba
 el contenido copiado y distingue la selección de línea de la copia
-automática de la fila sin selección. El [ensayo guiado de ratón](parity/phase76g/mouse-words/README.md#guardado-guiado)
+automática de la fila sin selección. El [arrastre fuera del editor](parity/phase76g/mouse-words/ARRASTRE.md)
+continúa con el puntero quieto y conserva el ancla en ambos ejes.
+Se comparó el texto copiado en Xvfb y Sway anidado.
+El [ensayo guiado de ratón](parity/phase76g/mouse-words/README.md#guardado-guiado)
 comprueba cinco guardados y reaperturas consecutivas con perfiles aislados.
 
 El [guardado entre pestañas](parity/phase76g/conflicts/README.md#ruta-reservada-tras-el-borrado-externo)

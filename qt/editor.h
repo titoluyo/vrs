@@ -53,6 +53,14 @@ private:
     void mousePressEvent(QMouseEvent *) override;
     void mouseDoubleClickEvent(QMouseEvent *) override;
     void mouseMoveEvent(QMouseEvent *) override;
+    void mouseReleaseEvent(QMouseEvent *) override;
+    bool viewportEvent(QEvent *) override;
+    void stopDrag();
+    void cancelMouseSelection();
+    void extendDrag();
+    void scrollDrag();
+    QTimer *dragTimer;
+    std::optional<QPoint> dragPoint;
     struct MouseSelection {
         vrs::Point origin;
         QPoint pixel;

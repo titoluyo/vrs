@@ -1,0 +1,140 @@
+{
+  "binaries": {
+    "code": "1211cf04b2b83bd76856e971817272d6a2da79458b8eb6702261762e656b2bae",
+    "before": "5d6aebc9182cd4ef2f7e7204a2f5c677a65c1edee92df662d37f541b4ca88f0f",
+    "interval32": "c3ac65ff01e3e16e84631956867bda6e1442f91608decdf9b644980952087fe4",
+    "after": "b4ddd0c50b7b22fe2cc9898efece0e1b09e3150b625bd33565bbf3662f82d7d5"
+  },
+  "profiles": {
+    "x11": {
+      "ref1": [
+        {"edge": "down", "seconds": 0.15, "focus": true, "prefix": true, "length": 998, "breaks": 35},
+        {"edge": "down", "seconds": 1.6, "focus": true, "prefix": true, "length": 3318, "breaks": 163},
+        {"edge": "right", "seconds": 0.15, "focus": true, "prefix": true, "length": 384, "breaks": 0},
+        {"edge": "right", "seconds": 1.6, "focus": true, "prefix": true, "length": 384, "breaks": 0}
+      ],
+      "ref2": [
+        {"edge": "down", "seconds": 0.15, "focus": true, "prefix": true, "length": 1014, "breaks": 35},
+        {"edge": "down", "seconds": 1.6, "focus": true, "prefix": true, "length": 3284, "breaks": 162},
+        {"edge": "right", "seconds": 0.15, "focus": true, "prefix": true, "length": 384, "breaks": 0},
+        {"edge": "right", "seconds": 1.6, "focus": true, "prefix": true, "length": 384, "breaks": 0}
+      ],
+      "ref3": [
+        {"edge": "down", "seconds": 0.15, "focus": true, "prefix": true, "length": 386, "breaks": 1},
+        {"edge": "down", "seconds": 1.6, "focus": true, "prefix": true, "length": 3246, "breaks": 159},
+        {"edge": "right", "seconds": 0.15, "focus": true, "prefix": true, "length": 384, "breaks": 0},
+        {"edge": "right", "seconds": 1.6, "focus": true, "prefix": true, "length": 384, "breaks": 0}
+      ],
+      "ref4": [
+        {"edge": "down", "seconds": 0.15, "focus": true, "prefix": true, "length": 1194, "breaks": 45},
+        {"edge": "down", "seconds": 1.6, "focus": true, "prefix": true, "length": 3372, "breaks": 166},
+        {"edge": "right", "seconds": 0.15, "focus": true, "prefix": true, "length": 384, "breaks": 0},
+        {"edge": "right", "seconds": 1.6, "focus": true, "prefix": true, "length": 384, "breaks": 0}
+      ],
+      "before": [
+        {"edge": "down", "seconds": 0.15, "focus": true, "prefix": true, "length": 998, "breaks": 35},
+        {"edge": "down", "seconds": 1.6, "focus": true, "prefix": true, "length": 998, "breaks": 35},
+        {"edge": "right", "seconds": 0.15, "focus": true, "prefix": true, "length": 109, "breaks": 0},
+        {"edge": "right", "seconds": 1.6, "focus": true, "prefix": true, "length": 109, "breaks": 0}
+      ],
+      "interval32-1": [
+        {"edge": "down", "seconds": 0.15, "focus": true, "prefix": true, "length": 1196, "breaks": 46},
+        {"edge": "down", "seconds": 1.6, "focus": true, "prefix": true, "length": 3680, "breaks": 184},
+        {"edge": "right", "seconds": 0.15, "focus": true, "prefix": true, "length": 384, "breaks": 0},
+        {"edge": "right", "seconds": 1.6, "focus": true, "prefix": true, "length": 384, "breaks": 0}
+      ],
+      "interval32-2": [
+        {"edge": "down", "seconds": 0.15, "focus": true, "prefix": true, "length": 1196, "breaks": 46},
+        {"edge": "down", "seconds": 1.6, "focus": true, "prefix": true, "length": 3734, "breaks": 187},
+        {"edge": "right", "seconds": 0.15, "focus": true, "prefix": true, "length": 384, "breaks": 0},
+        {"edge": "right", "seconds": 1.6, "focus": true, "prefix": true, "length": 384, "breaks": 0}
+      ],
+      "interval32-3": [
+        {"edge": "down", "seconds": 0.15, "focus": true, "prefix": true, "length": 1304, "breaks": 52},
+        {"edge": "down", "seconds": 1.6, "focus": true, "prefix": true, "length": 3626, "breaks": 181},
+        {"edge": "right", "seconds": 0.15, "focus": true, "prefix": true, "length": 384, "breaks": 0},
+        {"edge": "right", "seconds": 1.6, "focus": true, "prefix": true, "length": 384, "breaks": 0}
+      ],
+      "after1": [
+        {"edge": "down", "seconds": 0.15, "focus": true, "prefix": true, "length": 1196, "breaks": 46},
+        {"edge": "down", "seconds": 1.6, "focus": true, "prefix": true, "length": 3194, "breaks": 157},
+        {"edge": "right", "seconds": 0.15, "focus": true, "prefix": true, "length": 384, "breaks": 0},
+        {"edge": "right", "seconds": 1.6, "focus": true, "prefix": true, "length": 384, "breaks": 0}
+      ],
+      "after2": [
+        {"edge": "down", "seconds": 0.15, "focus": true, "prefix": true, "length": 1196, "breaks": 46},
+        {"edge": "down", "seconds": 1.6, "focus": true, "prefix": true, "length": 3248, "breaks": 160},
+        {"edge": "right", "seconds": 0.15, "focus": true, "prefix": true, "length": 384, "breaks": 0},
+        {"edge": "right", "seconds": 1.6, "focus": true, "prefix": true, "length": 384, "breaks": 0}
+      ],
+      "after3": [
+        {"edge": "down", "seconds": 0.15, "focus": true, "prefix": true, "length": 1196, "breaks": 46},
+        {"edge": "down", "seconds": 1.6, "focus": true, "prefix": true, "length": 2924, "breaks": 142},
+        {"edge": "right", "seconds": 0.15, "focus": true, "prefix": true, "length": 384, "breaks": 0},
+        {"edge": "right", "seconds": 1.6, "focus": true, "prefix": true, "length": 384, "breaks": 0}
+      ]
+    },
+    "wayland": {
+      "ref1": [
+        {"edge": "down", "seconds": 0.15, "focus": true, "prefix": true, "length": 998, "breaks": 35},
+        {"edge": "down", "seconds": 1.6, "focus": true, "prefix": true, "length": 3338, "breaks": 165},
+        {"edge": "right", "seconds": 0.15, "focus": true, "prefix": true, "length": 384, "breaks": 0},
+        {"edge": "right", "seconds": 1.6, "focus": true, "prefix": true, "length": 384, "breaks": 0}
+      ],
+      "ref2": [
+        {"edge": "down", "seconds": 0.15, "focus": true, "prefix": true, "length": 1194, "breaks": 45},
+        {"edge": "down", "seconds": 1.6, "focus": true, "prefix": true, "length": 3066, "breaks": 149},
+        {"edge": "right", "seconds": 0.15, "focus": true, "prefix": true, "length": 384, "breaks": 0},
+        {"edge": "right", "seconds": 1.6, "focus": true, "prefix": true, "length": 384, "breaks": 0}
+      ],
+      "ref3": [
+        {"edge": "down", "seconds": 0.15, "focus": true, "prefix": true, "length": 1392, "breaks": 56},
+        {"edge": "down", "seconds": 1.6, "focus": true, "prefix": true, "length": 3264, "breaks": 160},
+        {"edge": "right", "seconds": 0.15, "focus": true, "prefix": true, "length": 384, "breaks": 0},
+        {"edge": "right", "seconds": 1.6, "focus": true, "prefix": true, "length": 384, "breaks": 0}
+      ],
+      "before": [
+        {"edge": "down", "seconds": 0.15, "focus": true, "prefix": true, "length": 998, "breaks": 35},
+        {"edge": "down", "seconds": 1.6, "focus": true, "prefix": true, "length": 998, "breaks": 35},
+        {"edge": "right", "seconds": 0.15, "focus": true, "prefix": true, "length": 109, "breaks": 0},
+        {"edge": "right", "seconds": 1.6, "focus": true, "prefix": true, "length": 109, "breaks": 0}
+      ],
+      "interval32-1": [
+        {"edge": "down", "seconds": 0.15, "focus": true, "prefix": true, "length": 1304, "breaks": 52},
+        {"edge": "down", "seconds": 1.6, "focus": true, "prefix": true, "length": 3248, "breaks": 160},
+        {"edge": "right", "seconds": 0.15, "focus": true, "prefix": true, "length": 384, "breaks": 0},
+        {"edge": "right", "seconds": 1.6, "focus": true, "prefix": true, "length": 384, "breaks": 0}
+      ],
+      "interval32-2": [
+        {"edge": "down", "seconds": 0.15, "focus": true, "prefix": true, "length": 1196, "breaks": 46},
+        {"edge": "down", "seconds": 1.6, "focus": true, "prefix": true, "length": 3680, "breaks": 184},
+        {"edge": "right", "seconds": 0.15, "focus": true, "prefix": true, "length": 384, "breaks": 0},
+        {"edge": "right", "seconds": 1.6, "focus": true, "prefix": true, "length": 384, "breaks": 0}
+      ],
+      "interval32-3": [
+        {"edge": "down", "seconds": 0.15, "focus": true, "prefix": true, "length": 1304, "breaks": 52},
+        {"edge": "down", "seconds": 1.6, "focus": true, "prefix": true, "length": 3572, "breaks": 178},
+        {"edge": "right", "seconds": 0.15, "focus": true, "prefix": true, "length": 384, "breaks": 0},
+        {"edge": "right", "seconds": 1.6, "focus": true, "prefix": true, "length": 384, "breaks": 0}
+      ],
+      "after1": [
+        {"edge": "down", "seconds": 0.15, "focus": true, "prefix": true, "length": 1196, "breaks": 46},
+        {"edge": "down", "seconds": 1.6, "focus": true, "prefix": true, "length": 3194, "breaks": 157},
+        {"edge": "right", "seconds": 0.15, "focus": true, "prefix": true, "length": 384, "breaks": 0},
+        {"edge": "right", "seconds": 1.6, "focus": true, "prefix": true, "length": 384, "breaks": 0}
+      ],
+      "after2": [
+        {"edge": "down", "seconds": 0.15, "focus": true, "prefix": true, "length": 1196, "breaks": 46},
+        {"edge": "down", "seconds": 1.6, "focus": true, "prefix": true, "length": 3194, "breaks": 157},
+        {"edge": "right", "seconds": 0.15, "focus": true, "prefix": true, "length": 384, "breaks": 0},
+        {"edge": "right", "seconds": 1.6, "focus": true, "prefix": true, "length": 384, "breaks": 0}
+      ],
+      "after3": [
+        {"edge": "down", "seconds": 0.15, "focus": true, "prefix": true, "length": 1196, "breaks": 46},
+        {"edge": "down", "seconds": 1.6, "focus": true, "prefix": true, "length": 3194, "breaks": 157},
+        {"edge": "right", "seconds": 0.15, "focus": true, "prefix": true, "length": 384, "breaks": 0},
+        {"edge": "right", "seconds": 1.6, "focus": true, "prefix": true, "length": 384, "breaks": 0}
+      ]
+    }
+  }
+}

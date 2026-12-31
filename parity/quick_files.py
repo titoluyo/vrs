@@ -114,6 +114,7 @@ def main():
     mode.add_argument("--line-bindings", action="store_true", help="Consultar los atajos de inserción de líneas")
     mode.add_argument("--palette", action="store_true", help="Consultar atajos desde la paleta")
     mode.add_argument("--words", action="store_true", help="Seleccionar y borrar por palabra")
+    mode.add_argument("--drag-scroll", action="store_true", help="Arrastrar fuera del editor")
     mode.add_argument("--mouse-words", action="store_true", help="Seleccionar palabras con el ratón")
     mode.add_argument("--track", action="store_true", help="Saltar y arrastrar la barra del editor")
     mode.add_argument("--columns", action="store_true", help="Redimensionar las barras laterales")
@@ -141,6 +142,10 @@ def main():
         import quick_cycle
         capture(args, quick_cycle.setup, quick_cycle.exercise)
         check = quick_cycle.validate
+    elif args.drag_scroll:
+        import drag_scroll
+        capture(args, drag_scroll.setup, drag_scroll.exercise)
+        check = drag_scroll.validate
     elif args.mouse_words:
         import mouse_words
         capture(args, mouse_words.setup, mouse_words.exercise)
