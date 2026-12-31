@@ -112,6 +112,16 @@ perfil. Las tablas de diferencias globales y por región fueron idénticas
 a las del control anterior de 7.6G. Persisten diferencias de imagen en
 P01 a P06. La CI anota los errores de Clang en las pruebas de AppKit.
 
+En la [matriz pública de `ba8fb67`](https://github.com/titoluyo/vrs/actions/runs/52901260197)
+pasaron los diez trabajos. En macOS 15
+[Intel](https://github.com/titoluyo/vrs/actions/runs/52901260197/job/163776482200)
+y [Apple Silicon](https://github.com/titoluyo/vrs/actions/runs/52901260197/job/163776482154)
+pasaron CTest con `cocoa-menu`, instalación y arranque reubicado. La
+prueba de AppKit usa el binario de CTest. La de instalación abre la
+aplicación empaquetada. El cómputo estándar sumó 27 minutos redondeados,
+0 USD en este repositorio público. Se incluyó el trabajo de resumen
+al consultar `python3 scripts/ci_usage.py 52901260197` tras el cierre.
+
 En equipo real abrir una copia temporal de un archivo en la aplicación
 instalada. Probar View → Split Editor y ⌘Q después de editar. Cancelar,
 comprobar el foco y los cambios, repetir con Guardar y reabrir. Registrar

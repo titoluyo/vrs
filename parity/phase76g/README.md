@@ -10,8 +10,8 @@ paridad, la accesibilidad y la validación de rendimiento.
 |---|---|---|
 | Linux x64 X11 | [46 pasos en Xvfb y atajos](ATAJOS.md), 14 pruebas Qt con [contraste](CONTRASTE.md) y [escala forzada](ESCALA.md), [arrastre de archivos](ARRASTRE.md), [selección entre ventanas](SELECCION.md) y [recuperación con cierre normal](exit/x11-recovery.json) | Instalación en otro equipo, GPU, escalado del escritorio, IME en sesión física y Orca con voz |
 | Linux x64 Wayland | [46 pasos con Sway anidado](sway/README.md), 14 pruebas con Weston anidado, [selección entre procesos](SELECCION.md#wayland-anidado), [contraste](CONTRASTE.md) y [escalado del compositor](ESCALA.md#escalado-del-compositor), [arrastre de archivos](ARRASTRE.md) y [recuperación sin DISPLAY](exit/wayland-recovery.json) | Escritorio real con sus propios controles, distintas pantallas físicas, [confirmaciones consecutivas](composition/README.md) y Orca en sesión física |
-| macOS Intel | Rust, CTest y [arranque reubicado con Cocoa en CI](macos/README.md#ejecución-nativa-en-actions) | Paquete en equipo independiente, Retina, menú global, VoiceOver, firma y recuperación |
-| macOS Apple Silicon | Rust, CTest y [arranque reubicado nativo sin Rosetta](macos/README.md#ejecución-nativa-en-actions) | Misma matriz en arm64 físico y prueba con dos pantallas |
+| macOS Intel | Rust, CTest y [arranque reubicado con Cocoa en CI](macos/README.md#ejecución-nativa-en-actions) y [menú de AppKit](macos/README.md#menú-global) | Paquete en equipo independiente, Retina, menú con teclado, VoiceOver, firma y recuperación |
+| macOS Apple Silicon | Rust, CTest y [arranque reubicado nativo sin Rosetta](macos/README.md#ejecución-nativa-en-actions) y [menú de AppKit](macos/README.md#menú-global) | Misma matriz en arm64 físico y prueba con dos pantallas |
 | Windows 11 x64 | [MSVC con instalación y arranque en CI](windows/README.md), [compilación cruzada con Qt y CXX usando MinGW](mingw/README.md) y [ejecución bajo Wine](wine/README.md) | Probar en Windows 11 sin SDK, DPI por monitor, AltGr, IME, Narrador y recuperación |
 
 La [primera matriz pública](https://github.com/titoluyo/vrs/actions/runs/52894832335)
