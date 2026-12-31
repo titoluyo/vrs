@@ -10,6 +10,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
+from native_cases import spoken
 import native_editing as editing
 import native_recovery as runner
 
@@ -130,6 +131,12 @@ class NativeEditingTests(unittest.TestCase):
                     self.run_case(lambda *args, **kwargs: None, tabs=True)
                 self.assertFalse((self.output / "report.json").exists())
             shutil.rmtree(self.output)
+
+    def test_letters_are_not_shown_as_conjunctions(self):
+        for _, keys, _ in editing.tab_case()[1]:
+            text = spoken(runner.instructions("Linux", keys))
+            self.assertIn(f"→ escribe la letra {keys[-1]} → Ctrl+S", text)
+            self.assertNotIn("→ y →", text)
 
     def test_repeat_an_untouched_step_and_record_it(self):
         texts = iter([None, "x", "y"])

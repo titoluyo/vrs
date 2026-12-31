@@ -12,7 +12,7 @@ import tempfile
 
 from check_install import check_macos_desktop, check_windows, digest, qt_modules
 from compare_arch import arch_binary, checked_digest
-from native_cases import GUIDES, IME_CHECKS, instructions, recovery_case, recovery_cases, word_case
+from native_cases import GUIDES, IME_CHECKS, instructions, recovery_case, recovery_cases, spoken, word_case
 from native_conflict import run_conflict
 from native_ime import linux_input
 from native_prompts import confirm, recovery_options, repeat
@@ -142,7 +142,7 @@ def play_case(output, system, qpa, case, apps, verify_installation, *, conflict=
                                        verify_installation)
             else:
                 print(f"{i}/{len(steps)} · {name} · Pulsa en el editor de {path.name} y ejecuta", flush=True)
-                print(" → ".join(sequence), flush=True)
+                print(spoken(sequence), flush=True)
                 subprocess.run([apps[name], path], cwd=home, env=env, check=True)
             # Un archivo modificado nunca se repite. Podría ocultar una pérdida de datos.
             if attempt is not None or path.read_bytes() != previous.encode() or not repeat(i):

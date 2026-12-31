@@ -113,6 +113,11 @@ def instructions(system, keys):
             *(edit.get(key, key) for key in keys), f"{primary}+S", f"{primary}+Mayús+W"]
 
 
+def spoken(sequence):
+    """Una «y» suelta entre flechas se lee como conjunción. Nombrar las letras."""
+    return " → ".join(f"escribe la letra {key}" if len(key) == 1 else key for key in sequence)
+
+
 def recovery_cases(with_editing, *, full_input=False, ime=False, clipboard=False):
     cases = {}
     if with_editing or full_input:
@@ -130,7 +135,7 @@ def recovery_cases(with_editing, *, full_input=False, ime=False, clipboard=False
 
 GUIDES = {
     "words": "Edición por palabras",
-    "tabs": ("Recorrido de pestañas. Antes de escribir x o y comprueba que está activo "
+    "tabs": ("Recorrido de pestañas. Antes de escribir la letra comprueba que está activo "
              "sesión 東京.txt. En muchos portátiles Av Pág es Fn+Abajo y Re Pág es Fn+Arriba. "
              "Si sigues en un archivo sin nombre, cierra sin escribir ni guardar y repite el paso."),
     "mouse": ("Selección con el ratón. En los arrastres mantén pulsado el segundo clic y suelta "

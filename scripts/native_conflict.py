@@ -4,7 +4,7 @@ import hashlib
 import subprocess
 import sys
 
-from native_cases import instructions
+from native_cases import instructions, spoken
 from native_prompts import confirm
 from smoke_install import environment
 
@@ -19,7 +19,7 @@ def run_conflict(path, system, qpa, apps, home, env, sequence, initial, verify_i
     external = b"r" + original
     commands = writer_steps(system)
     print("Conflicto · deja Qt abierto y vuelve a la terminal después de cada instrucción.")
-    print("En Qt ejecuta solo", " → ".join(sequence[:-2]), flush=True)
+    print("En Qt ejecuta solo", spoken(sequence[:-2]), flush=True)
     with subprocess.Popen([apps["vrs-qt"], path], cwd=home, env=env) as pending:
         def verify(expected):
             if pending.poll() is not None:
@@ -35,7 +35,7 @@ def run_conflict(path, system, qpa, apps, home, env, sequence, initial, verify_i
             profile.mkdir()
             settings = environment(profile, system, qpa)
             settings.pop("VRS_INSTALL_REPORT")
-            print(f"Mantén Qt abierto. En egui ({index + 1}/2) ejecuta", " → ".join(commands[index]), flush=True)
+            print(f"Mantén Qt abierto. En egui ({index + 1}/2) ejecuta", spoken(commands[index]), flush=True)
             subprocess.run([apps["vrs-desktop"], path], cwd=profile, env=settings, check=True)
             return verify(expected)
 
@@ -47,7 +47,7 @@ def run_conflict(path, system, qpa, apps, home, env, sequence, initial, verify_i
             confirm("¿Apareció el error de cambio externo y se mantuvo la x pendiente? Responde aquí.")
             blocked = verify(external)
             restored = write(1, original)
-            print("En Qt vuelve a guardar y cierra", " → ".join(sequence[-2:]), flush=True)
+            print("En Qt vuelve a guardar y cierra", spoken(sequence[-2:]), flush=True)
         except BaseException:
             if pending.poll() is None:
                 print("Cierra la ventana de prueba de Qt sin guardar para finalizar.", flush=True)
