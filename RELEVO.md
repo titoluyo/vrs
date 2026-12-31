@@ -43,6 +43,9 @@ tamaño. La prueba aislada de arrastre a 1280 usa WA_DontShowOnScreen.
 
 ## Repetir en una copia limpia
 
+Para Omarchy, sigue la [guía de validación física](OMARCHY.md). Incluye
+prerrequisitos, comandos, resultados que entregar y el [prompt actualizado](OMARCHY.md#8-prompt-para-la-siguiente-llm).
+
 Usar Rust estable con Clippy, rustfmt, rust-analyzer y rust-src, Python
 3.12 y Qt dinámico según [qt/README.md](qt/README.md#construcción-nativa).
 Ejecutar también los controles de AGENTS.md, incluidos los de Rust con
@@ -66,7 +69,7 @@ python3 scripts/arch_session.py --linux wayland
 
 Seguir la [guía de Arch](packaging/arch/README.md) para las dependencias
 y el informe de recuperación. Para probar en una sesión X11 real usar
-`-platform xcb` y `--linux x11`. Conservar el informe y anotar revisión,
+`-platform xcb` y `--linux xcb`. Conservar el informe y anotar revisión,
 resolución, escala y compositor. Evitar capturas con datos personales.
 El workspace de esta entrega tenía menos de 0,5 GiB libres. Comprobar
 `df -h .` antes de recompilar. Los archivos de target son locales y los

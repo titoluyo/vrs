@@ -1,5 +1,7 @@
 # Compilar y empaquetar VRS Qt en Omarchy o Arch Linux
 
+Para validar la fase 7.6G en un equipo físico, empieza por la [guía de Omarchy](../../OMARCHY.md).
+
 El paquete de prueba `vrs-qt-preview` para Linux x86_64 instala
 `/usr/bin/vrs-qt` y un acceso al menú de aplicaciones. Conserva las
 asociaciones de archivos del escritorio. Usa Qt 6 del sistema mediante
