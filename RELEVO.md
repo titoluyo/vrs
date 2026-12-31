@@ -99,7 +99,11 @@ registros bajo target/g76/overflow no estarán en otro clon.
    también el árbol accesible cuando una vista queda fuera de pantalla.
 2. Agrupar la próxima validación nativa importante de pestañas, menús y
    grupos en la matriz completa de Actions. Revisar antes el presupuesto
-   y el SHA. No cambiar facturación. La última matriz antes de este paso
+   y el SHA. No cambiar facturación. La última matriz completa es
+   [53021118490](https://github.com/titoluyo/vrs/actions/runs/53021118490)
+   en `40b5d78`, diez trabajos correctos, 26 minutos redondeados y 0 USD de
+   cómputo. Incluye el orden de lectura de los grupos en Windows MSVC y en
+   ambos macOS, sin acreditar sesiones físicas. La anterior al paso de grupos
    fue [52989653701](https://github.com/titoluyo/vrs/actions/runs/52989653701)
    en `a3521a9`, diez trabajos correctos, 29 minutos redondeados y 0 USD
    de cómputo estándar público según `python3 scripts/ci_usage.py 52989653701`.
