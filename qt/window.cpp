@@ -13,6 +13,7 @@
 #include <QAccessible>
 #include <QKeyEvent>
 #include <QLabel>
+#include <QShortcut>
 #include <QSplitter>
 #include <QStatusBar>
 #include <QTimer>
@@ -44,6 +45,19 @@ Window::Window(QSettings *preferences)
             report(error);
         }
     });
+#ifdef Q_OS_MACOS
+    // Entregar el atajo como tecla para conservar un solo resolvedor.
+    for (const auto &[key, mods] : {std::pair{Qt::Key_Tab, Qt::KeyboardModifiers(Qt::MetaModifier)},
+             std::pair{Qt::Key_Tab, Qt::MetaModifier | Qt::ShiftModifier},
+             std::pair{Qt::Key_Backtab, Qt::MetaModifier | Qt::ShiftModifier}}) {
+        auto *shortcut = new QShortcut(QKeySequence(QKeyCombination(mods, key)), this);
+        connect(shortcut, &QShortcut::activated, this, [this, key = key, mods = mods] {
+            auto *target = focusWidget() ? focusWidget() : this;
+            QKeyEvent press(QEvent::KeyPress, key, mods);
+            QCoreApplication::sendEvent(target, &press);
+        });
+    }
+#endif
 }
 
 Window::~Window() {

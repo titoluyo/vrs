@@ -17,6 +17,7 @@
 #include <QMenuBar>
 #include <QPushButton>
 #include <QToolButton>
+#include <QShortcut>
 #include <QScrollBar>
 #include <QSettings>
 #include <QSplitter>
@@ -1501,7 +1502,21 @@ int main(int argc, char **argv) {
     const auto ctrl = Qt::ControlModifier;
     const auto release = Qt::Key_Control;
 #endif
+#ifdef Q_OS_MACOS
+    // Cocoa solo entrega Ctrl+Tab como atajo. El editor no debe reservarlo.
+    QKeyEvent offered(QEvent::ShortcutOverride, Qt::Key_Tab, ctrl);
+    offered.ignore();
+    QCoreApplication::sendEvent(window.focusWidget(), &offered);
+    CHECK(!offered.isAccepted());
+    const auto shortcuts = window.findChildren<QShortcut *>(Qt::FindDirectChildrenOnly);
+    const auto cycle = std::find_if(shortcuts.begin(), shortcuts.end(), [](const auto *shortcut) {
+        return shortcut->key() == QKeySequence(QKeyCombination(Qt::MetaModifier, Qt::Key_Tab));
+    });
+    CHECK(cycle != shortcuts.end());
+    emit (*cycle)->activated();
+#else
     key(window, Qt::Key_Tab, ctrl);
+#endif
     CHECK(tabs->currentIndex() == 2 && recent->isVisible() && recent->count() == 3);
     CHECK(recent->currentRow() == 1 && recent->currentItem()->text().contains("a.txt"));
     const QPersistentModelIndex original(recent->currentIndex());

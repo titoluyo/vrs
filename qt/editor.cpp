@@ -265,7 +265,7 @@ bool Editor::event(QEvent *event) {
         auto *key = static_cast<QKeyEvent *>(event);
         // El resolvedor también decide si salir durante una secuencia.
         // Durante la composición solo el método de entrada recibe la tecla.
-        if (key->modifiers() != Qt::AltModifier) {
+        if (key->modifiers() != Qt::AltModifier && !tabShortcut(*key)) {
             event->accept();
             return true;
         }

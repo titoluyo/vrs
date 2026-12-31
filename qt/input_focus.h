@@ -1,6 +1,18 @@
 #pragma once
 #include <QEvent>
+#include <QKeyEvent>
 #include <QWidget>
+
+// Cocoa se reserva Ctrl+Tab. Qt lo ofrece como atajo y no envía después KeyPress.
+inline bool tabShortcut(const QKeyEvent &event) {
+#ifdef Q_OS_MACOS
+    return event.modifiers().testFlag(Qt::MetaModifier)
+        && (event.key() == Qt::Key_Tab || event.key() == Qt::Key_Backtab);
+#else
+    Q_UNUSED(event);
+    return false;
+#endif
+}
 
 // Un control puede seguir recibiendo eventos encolados tras perder el foco.
 // Consumir las teclas evita que Qt las propague a la ventana. El IME debe
