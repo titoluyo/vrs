@@ -20,6 +20,7 @@ Extensions::Extensions(Window &owner, vrs::Session &session)
     heading->setContentsMargins(4, 0, 0, 0);
     heading->addWidget(headingLabel(header, "Extensions"), 1);
     auto *add = tool(header, "+", tr("Importar carpeta de extensión"));
+    add->setObjectName("importExtension");
     add->setFocusPolicy(Qt::TabFocus);
     heading->addWidget(add);
     layout->addWidget(header);
@@ -32,7 +33,6 @@ Extensions::Extensions(Window &owner, vrs::Session &session)
     filter->setStyleSheet("QLineEdit {background:#313131;border:1px solid #3c3c3c;"
                           "padding:0 6px;border-radius:4px;font-size:13px;}"
                           "QLineEdit:focus {border-color:#0078d4;}");
-    filter->installEventFilter(&window);
     filter->installEventFilter(this);
     layout->addWidget(filter);
     layout->addSpacing(11);
@@ -42,7 +42,6 @@ Extensions::Extensions(Window &owner, vrs::Session &session)
     installed->setFocusPolicy(Qt::TabFocus);
     installed->setCheckable(true);
     installed->setChecked(true);
-    installed->installEventFilter(&window);
     installed->setFixedHeight(28);
     installed->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Fixed);
     installed->setStyleSheet("QPushButton {text-align:left;font-weight:bold;background:transparent;"
@@ -73,8 +72,12 @@ Extensions::Extensions(Window &owner, vrs::Session &session)
     connect(filter, &QLineEdit::textChanged, this, &Extensions::filterRows);
     connect(installed, &QPushButton::toggled, this, &Extensions::filterRows);
     connect(list, &QListWidget::itemClicked, this, [this](QListWidgetItem *item) { apply(list->row(item)); });
-    list->installEventFilter(&window);
     list->installEventFilter(this);
+    // El último filtro instalado comprueba el foco y resuelve el contexto
+    // antes de que la lista o el campo interpreten las teclas locales.
+    QWidget *controls[] = {add, filter, installed, list};
+    for (auto *control : controls)
+        control->installEventFilter(&window);
 }
 
 bool Extensions::eventFilter(QObject *source, QEvent *event) {
@@ -103,19 +106,29 @@ bool Extensions::eventFilter(QObject *source, QEvent *event) {
 }
 
 void Extensions::focusFilter() {
-    refresh();
     filter->setFocus();
 }
 
-void Extensions::sync(const QString &language, uint64_t version) {
-    if (isVisible() && (currentLanguage != language || catalog.version != version)) {
-        currentLanguage = language;
+void Extensions::showEvent(QShowEvent *event) {
+    QWidget::showEvent(event);
+    // Ctrl+B también puede mostrar la lista después de cambiar de archivo.
+    if (refreshPending)
         refresh();
-    }
+}
+
+void Extensions::sync(const QString &language, uint64_t version) {
+    if (currentLanguage == language && catalog.version == version)
+        return;
+    currentLanguage = language;
+    if (isVisible())
+        refresh();
+    else
+        refreshPending = true;
 }
 
 void Extensions::refresh() {
     catalog = model.resources();
+    refreshPending = false;
     list->clear();
     QSet<size_t> packages;
     for (const auto &entry : catalog.entries) {

@@ -208,6 +208,10 @@ void Shell::showExtensions() {
     extensions->focusFilter();
 }
 
+bool Shell::extensionControl(const QWidget *control) const {
+    return control && extensions->isAncestorOf(control);
+}
+
 void Shell::syncExtensions(const QString &language, uint64_t version) {
     extensions->sync(language, version);
 }

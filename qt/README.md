@@ -183,6 +183,10 @@ no inicia sesiones ni establece conexiones externas.
   cuenta los paquetes importados. Se puede plegar sin borrar la búsqueda.
   Flecha abajo desde el filtro enfoca el primer recurso disponible.
   Intro aplica el tema o inserta el fragmento seleccionado.
+  Ctrl+1 desde la lista, el filtro, + o Installed vuelve al primer grupo.
+  Escape vuelve al grupo activo. La búsqueda se conserva al ocultar
+  la barra con Ctrl+B y se actualizan los recursos disponibles al cambiar
+  el lenguaje del archivo.
   Al dejar el editor, la [selección](../parity/phase76g/selection-focus/README.md)
   usa el color inactivo del tema aunque el mismo grupo permanezca activo.
 - Tab aplica [sangría](../parity/phase76g/indent/README.md) a un bloque

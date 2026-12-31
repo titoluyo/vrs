@@ -8,6 +8,7 @@
 #include <QLineEdit>
 #include <QListWidget>
 #include <QTemporaryDir>
+#include <QToolButton>
 #include <QPushButton>
 #include <cstdio>
 
@@ -86,6 +87,8 @@ int main(int argc, char **argv) {
         const auto matches = resources->findItems(label, Qt::MatchContains);
         if (matches.size() != 1)
             return false;
+        if (resources->isVisible())
+            resources->setFocus();
         resources->setCurrentItem(matches.first());
         QKeyEvent event(QEvent::KeyPress, Qt::Key_Return, Qt::NoModifier);
         QApplication::sendEvent(resources, &event);
@@ -113,10 +116,43 @@ int main(int argc, char **argv) {
     CHECK(window.progress().revision == revision);
     installed->click();
     CHECK(resources->isVisible() && filter->text() == "HOLA");
+    filter->setFocus();
     filter->setText("testfn");
     QApplication::sendEvent(filter, &down);
     CHECK(window.focusWidget() == resources && resources->currentItem());
     CHECK(resources->currentItem()->text().contains("Prueba unitaria"));
+    // La lista sigue visible y la fila habilitada después de Ctrl+1.
+    QKeyEvent back(QEvent::KeyPress, Qt::Key_1, Qt::ControlModifier);
+    QApplication::sendEvent(resources, &back);
+    CHECK(window.focusWidget() == editor);
+    CHECK(resources->isVisible());
+    CHECK(first.isValid() && resources->currentItem());
+    const auto toggle = [&window] { window.command("workbench.action.toggleSidebarVisibility"); };
+    toggle();
+    CHECK(!resources->isVisible());
+    toggle();
+    CHECK(first.isValid() && resources->isVisible() && resources->currentItem());
+    CHECK(resources->currentItem()->text().contains("Prueba unitaria"));
+    QKeyEvent late(QEvent::KeyPress, Qt::Key_Return, Qt::NoModifier);
+    QApplication::sendEvent(resources, &late);
+    CHECK(window.progress().revision == revision && text->text(0, -1) == QString::fromUtf8(initial));
+    QApplication::sendEvent(filter, &down);
+    CHECK(window.focusWidget() == editor);
+    auto *add = window.findChild<QToolButton *>("importExtension");
+    CHECK(add);
+    for (QWidget *button : QList<QWidget *>{installed, add}) {
+        button->setFocus();
+        CHECK(window.focusWidget() == button);
+        QApplication::sendEvent(button, &back);
+        CHECK(window.focusWidget() == editor && window.progress().revision == revision);
+        button->setFocus();
+        QKeyEvent escape(QEvent::KeyPress, Qt::Key_Escape, Qt::NoModifier);
+        QApplication::sendEvent(button, &escape);
+        CHECK(window.focusWidget() == editor && filter->text() == "testfn");
+    }
+    filter->setFocus();
+    QApplication::sendEvent(filter, &down);
+    CHECK(window.focusWidget() == resources);
     QKeyEvent repeated(QEvent::KeyPress, Qt::Key_Return, Qt::NoModifier, {}, true);
     QKeyEvent modified(QEvent::KeyPress, Qt::Key_Return, Qt::ControlModifier);
     QApplication::sendEvent(resources, &repeated);
@@ -140,5 +176,28 @@ int main(int argc, char **argv) {
     CHECK(activate("Restaurar tema"));
     CHECK(background() == QColor("#1f1f1f"));
     CHECK(source.open(QIODevice::ReadOnly) && source.readAll() == initial);
+    // Ctrl+B vuelve a mostrar la barra sin invocar la orden Extensiones.
+    filter->setText("testfn");
+    toggle();
+    CHECK(!resources->isVisible());
+    QFile plain(dir.filePath("plain.txt"));
+    CHECK(plain.open(QIODevice::WriteOnly));
+    plain.close();
+    CHECK(window.openFile(plain.fileName()));
+    toggle();
+    CHECK(empty->isVisible() && !resources->isVisible() && count->text() == "1");
+    toggle();
+    CHECK(window.openFile(source.fileName()));
+    toggle();
+    CHECK(resources->isVisible() && !empty->isVisible() && filter->text() == "testfn");
+    window.command("workbench.action.splitEditor");
+    CHECK(window.groupCount() == 2 && window.focusWidget() == window.editorAt(1));
+    installed->setFocus();
+    QKeyEvent escape(QEvent::KeyPress, Qt::Key_Escape, Qt::NoModifier);
+    QApplication::sendEvent(installed, &escape);
+    CHECK(window.focusWidget() == window.editorAt(1));
+    add->setFocus();
+    QApplication::sendEvent(add, &back);
+    CHECK(window.focusWidget() == window.editorAt(0) && filter->text() == "testfn");
     return 0;
 }

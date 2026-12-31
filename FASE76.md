@@ -1283,6 +1283,11 @@ reutiliza las filas del catálogo local. Se impide que una selección tardía
 aplique un tema o inserte un fragmento oculto. El recuento de paquetes
 se conserva al filtrar y plegar la sección. El catálogo remoto queda fuera
 de esta prueba.
+El [regreso al editor](parity/phase76g/resources-filter/TECLADO.md)
+desde los botones de Extensiones usa el mismo contexto que la lista.
+Se conservan el filtro y la selección al alternar la barra sin cambios
+de lenguaje o catálogo. Se probó que una tecla tardía en la lista
+no inserte un fragmento en el documento.
 
 El [guardado entre pestañas](parity/phase76g/conflicts/README.md#ruta-reservada-tras-el-borrado-externo)
 reserva la ruta del documento abierto tras un borrado externo. Se probó

@@ -28,6 +28,7 @@ public:
     void toggleSecondary();
     void showExplorer();
     void showExtensions();
+    bool extensionControl(const QWidget *control) const;
     void syncExtensions(const QString &language, uint64_t version);
     void dockSearch(QWidget *widget, bool project);
     void focusActive(QWidget &editor);

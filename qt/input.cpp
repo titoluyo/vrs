@@ -144,6 +144,9 @@ vrs::Input translate(const QKeyEvent &event, int page) {
 bool Window::eventFilter(QObject *object, QEvent *event) {
     if (event->type() != QEvent::KeyPress)
         return QMainWindow::eventFilter(object, event);
+    const bool extension = shell->extensionControl(qobject_cast<QWidget *>(object));
+    if (extension && focusWidget() != object)
+        return true;
     try {
         const auto &key = *static_cast<QKeyEvent *>(event);
         const auto directive = [&] {
@@ -151,7 +154,7 @@ bool Window::eventFilter(QObject *object, QEvent *event) {
                 return session->panel_key(translate(key, 1));
             if (object->objectName() == "files" || object->objectName() == "projectHeader")
                 return session->explorer_key(translate(key, 1));
-            if (object->objectName() == "extensions" || object->objectName() == "resources")
+            if (extension)
                 return session->extension_key(translate(key, 1));
             return session->search_key(translate(key, 1));
         }();

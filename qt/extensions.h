@@ -15,6 +15,7 @@ public:
     void sync(const QString &language, uint64_t version);
 private:
     bool eventFilter(QObject *, QEvent *) override;
+    void showEvent(QShowEvent *) override;
     void refresh();
     void filterRows();
     bool available(int row) const;
@@ -28,4 +29,5 @@ private:
     QListWidget *list;
     vrs::Resources catalog{};
     QString currentLanguage;
+    bool refreshPending = true;
 };
