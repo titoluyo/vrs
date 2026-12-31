@@ -235,17 +235,19 @@ usar GitHub CLI autenticada y Python 3.12 desde la raíz.
 
 ```sh
 gh run list --workflow ci.yml --limit 5
-python3 scripts/ci_usage.py 52305382450
+python3 scripts/ci_usage.py 52894832335
 ```
 
 Sustituir el número por el identificador de la ejecución. El [informe](scripts/ci_usage.py)
 lee los tiempos de cada intento, descarta trabajos reutilizados y redondea
-cada duración al minuto superior. Con las [tarifas estándar de GitHub](https://docs.github.com/en/billing/reference/actions-runner-pricing)
-se estima el cómputo bruto en USD. La facturación de la cuenta determina
+cada duración al minuto superior antes de sumar los minutos. En el repositorio
+público los [runners estándar de GitHub](https://docs.github.com/en/billing/reference/actions-runner-pricing)
+de esta matriz tienen cómputo gratuito. Los importes por trabajo representan
+el equivalente bruto en privado. La facturación de la cuenta determina
 el saldo, descuentos, almacenamiento y cargos. Revisar las tarifas al cambiar
 los runners. Una ejecución bloqueada antes de arrancar carece de resumen.
 
-Como referencia, las seis últimas ejecuciones correctas anteriores a A.2.1
+En el repositorio privado, las seis últimas ejecuciones correctas anteriores a A.2.1
 promediaron 0,564 USD por matriz completa, de los cuales 0,424 USD
 correspondieron a Intel. A igualdad de tiempos, una corrección sin Intel
 costaría unos 0,152 USD contando un minuto de Linux para cada uno de los

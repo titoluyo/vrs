@@ -1,4 +1,4 @@
-"""Duración observada en Actions y estimación del cómputo antes de descuentos."""
+"""Duración de Actions y equivalente bruto si el repositorio fuera privado."""
 
 import argparse
 from datetime import datetime
@@ -25,9 +25,10 @@ def jobs(run_id):
 def report(records):
     yield "### Cómputo de Actions por intento"
     yield ""
-    yield "| Intento | Trabajo | Estado | Segundos | Minutos redondeados | USD estimados |"
+    yield "| Intento | Trabajo | Estado | Segundos | Minutos redondeados | USD en privado |"
     yield "|---:|---|---|---:|---:|---:|"
     total = 0
+    total_minutes = 0
     omitted = 0
     seen = set()
     for job in sorted(records, key=lambda j: j["run_attempt"]):
@@ -47,16 +48,23 @@ def report(records):
         minutes = ceil(seconds / 60)
         cost = minutes * RATES[runner]
         total += cost
+        total_minutes += minutes
         name = job["name"].replace("|", " ").replace("\n", " ")
         yield (
             f"| {job['run_attempt']} | {name} | {job['conclusion']} | "
             f"{seconds:g} | {minutes} | {cost / 1000:.3f} |"
         )
     yield ""
-    yield f"**Total estimado de trabajos medidos · {total / 1000:.3f} USD**"
+    yield f"**Minutos redondeados de los trabajos medidos · {total_minutes}**"
     yield ""
     yield (
-        f"Excluidos · {omitted} trabajos en curso, sin pasos o sin tarifa conocida. "
+        "Con runners estándar de GitHub en un repositorio público, "
+        "el cómputo es gratuito (0 USD). "
+        f"En privado el equivalente bruto sería {total / 1000:.3f} USD."
+    )
+    yield ""
+    yield (
+        f"Excluidos · {omitted} (en curso, sin pasos o sin tarifa conocida). "
         "El propio resumen se mide al volver a consultar la ejecución terminada. "
         "El cálculo omite almacenamiento y descuentos del plan."
     )
