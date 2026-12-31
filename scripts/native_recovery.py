@@ -12,6 +12,7 @@ import tempfile
 from check_install import check_macos_desktop, check_windows, digest, qt_modules
 from compare_arch import arch_binary, checked_digest
 from native_cases import GUIDES, instructions, recovery_case, recovery_cases, word_case
+from native_conflict import conflict_option, run_conflict
 from smoke_install import environment, relocate, run as smoke
 
 
@@ -44,15 +45,15 @@ def validate_host(diagnostic, desktop):
         check_macos_desktop(desktop, runtime["qt_arch"])
 
 
-def guided(source, output, system, qpa, cases, *, desktop=None):
+def guided(source, output, system, qpa, cases, *, desktop=None, conflict=False):
     if source.is_dir():
-        return _guided(source, output, system, qpa, cases, desktop)
+        return _guided(source, output, system, qpa, cases, desktop, conflict)
     if system != "Linux" or not source.is_file() or not source.name.endswith(".pkg.tar.zst"):
         raise ValueError("Se requiere el paquete local de Arch o una instalación de prueba")
     with tempfile.TemporaryDirectory() as directory:
         work = Path(directory).resolve()
         checksum = arch_binary(source, work)
-        report = _guided(work / "usr", output, system, qpa, cases, desktop)
+        report = _guided(work / "usr", output, system, qpa, cases, desktop, conflict)
         if checked_digest(source) != checksum:
             raise ValueError("El paquete cambió durante la prueba")
         report["archive"] = checksum
@@ -75,7 +76,7 @@ def session_context(system):
     return context
 
 
-def _guided(prefix, output, system, qpa, cases, desktop):
+def _guided(prefix, output, system, qpa, cases, desktop, conflict):
     """Comparte la verificación de copias y perfiles entre recorridos nativos."""
     if output.is_relative_to(prefix):
         raise ValueError("El destino de prueba debe estar fuera del paquete")
@@ -106,12 +107,13 @@ def _guided(prefix, output, system, qpa, cases, desktop):
             directory = output / name
             directory.mkdir()
         print(GUIDES[name])
-        report[name] = play_case(directory, system, qpa, case, apps, verify_installation)
+        report[name] = play_case(directory, system, qpa, case, apps, verify_installation,
+                                 conflict=conflict and name == "recovery")
     verify_installation()
     return report
 
 
-def play_case(output, system, qpa, case, apps, verify_installation):
+def play_case(output, system, qpa, case, apps, verify_installation, *, conflict=False):
     path = output / "sesión 東京.txt"
     previous, steps = case
     with path.open("xb") as stream:
@@ -127,13 +129,20 @@ def play_case(output, system, qpa, case, apps, verify_installation):
         env = environment(home, system, qpa)
         env.pop("VRS_INSTALL_REPORT")
         sequence = instructions(system, keys)
-        print(f"{i}/{len(steps)} · {name} · Pulsa en el editor de {path.name} y ejecuta", flush=True)
-        print(" → ".join(sequence), flush=True)
-        subprocess.run([apps[name], path], cwd=home, env=env, check=True)
+        attempt = None
+        if conflict and i == 1:
+            attempt = run_conflict(path, system, qpa, apps, home, env, sequence, previous,
+                                   verify_installation)
+        else:
+            print(f"{i}/{len(steps)} · {name} · Pulsa en el editor de {path.name} y ejecuta", flush=True)
+            print(" → ".join(sequence), flush=True)
+            subprocess.run([apps[name], path], cwd=home, env=env, check=True)
         if path.read_bytes() != expected.encode():
             raise ValueError(f"El paso {i} no conservó los bytes esperados")
         records.append(dict(product=name, before=before, after=digest(path), exit_code=0,
                             bytes=path.stat().st_size, instructions=sequence))
+        if attempt is not None:
+            records[-1]["conflict"] = attempt
         previous = expected
     return records
 
@@ -144,9 +153,9 @@ def write_report(output, report):
         stream.write("\n")
 
 
-def exercise(source, desktop, output, system, qpa, *, with_editing=False, full_input=False):
+def exercise(source, desktop, output, system, qpa, *, with_editing=False, full_input=False, conflict=False):
     cases = recovery_cases(with_editing, full_input=full_input)
-    report = guided(source, output, system, qpa, cases, desktop=desktop)
+    report = guided(source, output, system, qpa, cases, desktop=desktop, conflict=conflict)
     write_report(output, report)
 
 
@@ -159,13 +168,14 @@ def main():
     parser.add_argument("--with-editing", action="store_true", help="Probar también los atajos por palabra")
     parser.add_argument("--full-input", action="store_true",
                         help="Probar palabras, pestañas y ratón antes de recuperar con egui")
+    conflict_option(parser)
     args = parser.parse_args()
     system = platform.system()
     if system not in ("Windows", "Darwin", "Linux"):
         parser.error("Sistema sin perfil de prueba")
     exercise(args.source.resolve(strict=True), args.desktop.resolve(strict=True),
              args.output.resolve(), system, backend(system, args.linux),
-             with_editing=args.with_editing, full_input=args.full_input)
+             with_editing=args.with_editing, full_input=args.full_input, conflict=args.conflict)
     print(args.output / "report.json")
 
 

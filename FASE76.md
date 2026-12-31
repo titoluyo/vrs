@@ -1283,12 +1283,23 @@ Los [informes de las sesiones guiadas](parity/phase76g/paired-keys/README.md#ent
 distinguen el complemento Qt de los indicios disponibles sobre la sesión
 gráfica del equipo. Hace falta identificar por separado el hardware físico.
 
+Con [`--conflict`](parity/phase76g/guided/CONFLICTO.md) egui escribe
+mientras Qt conserva una edición sin guardar. El ensayo verifica los bytes
+del otro proceso tras el intento fallido, la restauración y el reintento
+desde la misma ventana. El cotejo exige la misma variante en ambas sesiones.
+
 El [cotejo de informes](parity/phase76g/paired-keys/README.md#comparar-los-informes)
 verifica por separado los guardados del control y los del ensayo con
 egui de otra revisión. El lanzador de Arch admite `--fallback` con otra
 compilación conservada. En macOS y Windows se identifica la revisión
 del inventario en los dos informes. Se requiere la sesión gráfica
 de cada destino para acreditar la recuperación.
+
+La [matriz nativa de `17f3617`](https://github.com/titoluyo/vrs/actions/runs/52942897916)
+agrupó los cambios de pestañas, grupos y confirmaciones de guardado. Pasaron
+los diez trabajos, incluidos Qt y Rust en Linux, Windows MSVC y ambas
+arquitecturas de macOS. El [registro de resultados](parity/phase76g/guided/CONFLICTO.md#matriz-nativa)
+distingue la CI del ensayo guiado posterior.
 
 ## Matriz de validación
 

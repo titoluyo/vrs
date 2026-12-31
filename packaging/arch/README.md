@@ -70,6 +70,12 @@ añade `--full-input` al primer comando o al comando de repetición. El
 abre trece ventanas sucesivas. Puedes aprovechar la misma compilación
 para repetirlo desde otra sesión, eligiendo el protocolo correspondiente.
 
+Para [probar un conflicto con egui](../../parity/phase76g/guided/CONFLICTO.md),
+añade `--conflict`. Puedes combinarlo con `--full-input`. En la sección de
+recuperación deja Qt abierto y vuelve a la terminal después de escribir
+la x. El lanzador espera dos respuestas y abre dos ventanas adicionales
+de egui, de una en una. Confirma solo si observaste lo indicado.
+
 Guarda la ruta del paquete que muestra `--repeat` y el identificador del
 commit. Si conservas otra compilación, puedes [probar egui de la versión
 anterior](#volver-a-una-versión-anterior-de-egui) sin recompilar.

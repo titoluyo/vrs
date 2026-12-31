@@ -88,7 +88,8 @@ class WindowsCandidateTests(unittest.TestCase):
         for altered in (False, True):
             dest = self.base / ("changed" if altered else "clean")
 
-            def simulate(qt, output, system, backend, case, *, desktop):
+            def simulate(qt, output, system, backend, case, *, desktop, conflict=False):
+                self.assertTrue(conflict)
                 self.assertEqual((system, backend), ("Windows", "windows"))
                 self.assertEqual(case, {"recovery": recovery_case()})
                 self.assertEqual(output, dest / "session")
@@ -97,7 +98,7 @@ class WindowsCandidateTests(unittest.TestCase):
                     (qt / "manifest.json").write_bytes(b"changed")
                 return {"mode": "guided", "recovery": []}
 
-            argv = ["packaged_recovery.py", str(self.index), str(dest)]
+            argv = ["packaged_recovery.py", str(self.index), str(dest), "--conflict"]
             with (patch("sys.argv", argv), patch("builtins.print"),
                   patch.object(session.platform, "system", return_value="Windows"),
                   patch.object(session, "guided", side_effect=simulate)):

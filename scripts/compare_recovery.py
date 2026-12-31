@@ -7,6 +7,7 @@ from pathlib import Path
 import re
 
 from check_install import MODULES
+from native_conflict import writer_steps
 from native_recovery import backend, instructions, recovery_cases, rollback_info, validate_host
 from smoke_install import check_abi, validate_runtime
 
@@ -68,6 +69,16 @@ def check_steps(report, system, cases):
             expected = dict(product=product, instructions=instructions(system, keys), exit_code=0,
                             before=hashlib.sha256(previous.encode()).hexdigest(),
                             after=hashlib.sha256(saved.encode()).hexdigest(), bytes=len(saved.encode()))
+            if name == "recovery" and i == 1 and "conflict" in record:
+                attempt = record["conflict"]
+                if not isinstance(attempt["terminal"], bool) or attempt["confirmed"] is not True:
+                    raise ValueError("Falta confirmar el conflicto durante la recuperación")
+                external = hashlib.sha256(("r" + previous).encode()).hexdigest()
+                expected["conflict"] = dict(
+                    writer="vrs-desktop", instructions=writer_steps(system), written=external,
+                    blocked=external, restored=expected["before"], confirmed=True,
+                    terminal=attempt["terminal"],
+                )
             if record != expected or type(record["exit_code"]) is not int:
                 raise ValueError(f"Resultado inesperado en {name} · paso {i}")
             previous = saved
@@ -110,11 +121,15 @@ def compare(control, trial):
             raise ValueError("Binarios incompatibles con el diagnóstico de Qt")
         desktops.append(desktop)
         check_steps(report, system, cases)
+    conflict = trial["recovery"][0].get("conflict")
+    if control["recovery"][0].get("conflict") != conflict:
+        raise ValueError("Difieren los ensayos de conflicto")
     selection = rollback_info(revision, prior, *desktops, prior_index)
     if selection["revisions"] != rollback["revisions"]:
         raise ValueError("Selección de editores inesperada")
     return dict(system=system, qpa=diagnostic["qpa"], arch=diagnostic["runtime"]["qt_arch"],
                 session=context, qt_revision=revision, egui_previous=prior,
+                conflict=None if conflict is None else {"terminal": conflict["terminal"]},
                 saved_bytes={case: [step["bytes"] for step in trial[case]] for case in cases})
 
 

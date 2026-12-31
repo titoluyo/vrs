@@ -117,7 +117,7 @@ class TrialTests(unittest.TestCase):
         launch.assert_not_called()
 
     def test_trial_records_sources_and_uses_isolated_artifacts(self):
-        def guided(package, output, system, qpa, cases, *, desktop):
+        def guided(package, output, system, qpa, cases, *, desktop, conflict=False):
             self.assertEqual((system, qpa, list(cases)), ("Linux", "wayland", ["words", "recovery"]))
             self.assertEqual(desktop.read_bytes(), b"egui")
             output.mkdir()
@@ -166,10 +166,11 @@ class TrialTests(unittest.TestCase):
     def test_fallback_preserves_both_pairs_and_repeat_command(self):
         prior = self.prepare_pair()
         argv = ["scripts/arch_session.py", "--linux", "wayland", "--repeat", str(self.package),
-                "--fallback", str(prior), "--full-input"]
+                "--fallback", str(prior), "--full-input", "--conflict"]
 
-        def guided(package, output, system, qpa, cases, *, desktop):
+        def guided(package, output, system, qpa, cases, *, desktop, conflict=False):
             self.assertEqual(package, self.package)
+            self.assertTrue(conflict)
             self.assertEqual(desktop, prior.parent / "vrs-desktop")
             self.assertEqual((system, qpa, list(cases)), ("Linux", "wayland", ["words", "tabs", "mouse", "recovery"]))
             output.mkdir()
@@ -209,7 +210,7 @@ class TrialTests(unittest.TestCase):
     def test_fallback_mutation_during_trial_prevents_reporting(self):
         prior = self.prepare_pair()
 
-        def changed(package, output, system, qpa, cases, *, desktop):
+        def changed(package, output, system, qpa, cases, *, desktop, conflict=False):
             output.mkdir()
             index = prior.parent / "session.json"
             index.write_bytes(index.read_bytes() + b"\n")

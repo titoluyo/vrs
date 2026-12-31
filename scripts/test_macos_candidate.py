@@ -87,7 +87,7 @@ class MacPackages(unittest.TestCase):
             self.build(packages, arch=arch, probe=False)
             index = packages / "packages.json"
             dest = self.base / f"output-{arch}"
-            argv = ["packaged_recovery.py", str(index), str(dest), "--with-editing"]
+            argv = ["packaged_recovery.py", str(index), str(dest), "--with-editing", "--conflict"]
             with (self.subTest(arch=arch), patch("sys.argv", argv), patch("builtins.print"),
                   patch.object(session.platform, "system", return_value="Darwin"),
                   patch.object(session.platform, "machine", return_value=arch),
@@ -95,6 +95,7 @@ class MacPackages(unittest.TestCase):
                 session.main()
                 run.assert_called_once()
                 qt, _, system, backend, cases = run.call_args.args
+                self.assertTrue(run.call_args.kwargs["conflict"])
                 self.assertEqual((system, backend), ("Darwin", "cocoa"))
                 self.assertEqual(list(cases), ["words", "recovery"])
                 self.assertEqual(mac.executable(qt).read_bytes(), self.binary.read_bytes())

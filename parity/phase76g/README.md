@@ -110,6 +110,8 @@ Se añadió una [prueba de guardado desde dos ventanas](conflicts/README.md)
 con recuperación del documento y mediciones del coste en Unicode.
 El [aviso de conflicto](conflicts/LECTOR.md) se comprueba también con
 Orca tras pulsar Ctrl+S y al confirmar el cierre de una pestaña.
+El [ensayo de conflicto entre Qt y egui](guided/CONFLICTO.md) verifica
+la conservación de la edición pendiente al recuperar el archivo original.
 Al [guardar simultáneamente](concurrency/README.md), 48 pares de procesos
 de VRS en Linux y Wine conservaron ambas ediciones, una en disco y la otra
 disponible para su recuperación.

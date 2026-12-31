@@ -44,6 +44,27 @@ class ComparisonTests(unittest.TestCase):
         rollback = self.trial["rollback"]
         del rollback["previous_source_sha256"], rollback["previous_archive"]
 
+    def test_both_revisions_must_verify_the_same_conflict(self):
+        first = self.control["recovery"][0]
+        original, _ = recovery.recovery_cases(False)["recovery"]
+        external = sha256(("r" + original).encode()).hexdigest()
+        first["conflict"] = dict(writer="vrs-desktop", written=external, blocked=external,
+                                 restored=first["before"], terminal=True, confirmed=True,
+                                 instructions=recovery.writer_steps("Linux"))
+        with self.assertRaisesRegex(ValueError, "conflicto"):
+            recovery.compare(self.control, self.trial)
+        self.trial["recovery"][0]["conflict"] = deepcopy(first["conflict"])
+        self.assertEqual(recovery.compare(self.control, self.trial)["conflict"], {"terminal": True})
+        for key, value in (("blocked", first["after"]), ("written", first["before"]),
+                           ("restored", external), ("terminal", 1), ("confirmed", False),
+                           ("instructions", recovery.writer_steps("Darwin"))):
+            with self.subTest(key=key):
+                control, trial = deepcopy(self.control), deepcopy(self.trial)
+                for report in (control, trial):
+                    report["recovery"][0]["conflict"][key] = value
+                with self.assertRaises(ValueError):
+                    recovery.compare(control, trial)
+
     def test_windows_client_and_msvc(self):
         self.emulate("Windows", "windows", "x86_64", abi="msvc", host_os={"windows_11": True})
         result = recovery.compare(self.control, self.trial)
@@ -144,14 +165,20 @@ class ComparisonTests(unittest.TestCase):
                     self.assertEqual(sessions[mode], expected)
 
     def test_full_input_evidence_checks_each_save_on_both_linux_backends(self):
-        samples = json.loads((ROOT.parent / "guided/full-input.json").read_bytes())
-        for qpa in ("xcb", "wayland"):
-            report = samples[qpa]
-            self.assertEqual(report["diagnostic"]["qpa"], qpa)
-            self.assertEqual(recovery.check_diagnostic(report["diagnostic"]), "Linux")
-            self.assertEqual(report["binaries"]["vrs-qt"], report["diagnostic"]["binary"])
-            recovery.check_steps(report, "Linux", recovery.recovery_cases(True, full_input=True))
-        self.assertEqual(samples["xcb"]["binaries"], samples["wayland"]["binaries"])
+        for filename in ("full-input.json", "conflict.json"):
+            samples = json.loads((ROOT.parent / "guided" / filename).read_bytes())
+            for qpa in ("xcb", "wayland"):
+                with self.subTest(filename=filename, qpa=qpa):
+                    report = samples[qpa]
+                    self.assertEqual(report["diagnostic"]["qpa"], qpa)
+                    self.assertEqual(recovery.check_diagnostic(report["diagnostic"]), "Linux")
+                    self.assertEqual(report["binaries"]["vrs-qt"], report["diagnostic"]["binary"])
+                    recovery.check_steps(report, "Linux", recovery.recovery_cases(True, full_input=True))
+                    first = report["recovery"][0]
+                    self.assertEqual("conflict" in first, filename == "conflict.json")
+                    if "conflict" in first:
+                        self.assertFalse(first["conflict"]["terminal"])
+            self.assertEqual(samples["xcb"]["binaries"], samples["wayland"]["binaries"])
 
     def test_extra_input_must_be_complete_and_match_even_if_both_reports_agree(self):
         sample = json.loads((ROOT.parent / "guided/full-input.json").read_bytes())["xcb"]
