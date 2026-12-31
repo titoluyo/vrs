@@ -135,3 +135,33 @@ el punto recibido en coordenadas locales y la identidad del control
 devuelto al lector. Pasó en Linux con escalas 1, 1,25 y 2 con las dos
 versiones de Qt. Se reserva el trabajo manual de Apple Silicon para
 consultar la geometría nativa sin repetir la matriz entera.
+
+### Separación de las flechas
+
+La [ejecución de Apple Silicon](https://github.com/titoluyo/vrs/actions/runs/52928713766)
+de `2f5ff27` identificó las dos flechas. En una barra de 190 × 32, el
+botón derecho empezaba en (169, 0) y medía 21 × 32. Al consultar su
+centro (179, 15), el lector obtenía `ScrollLeftButton`. La coordenada
+local era correcta y el botón derecho era visible y tenía interfaz.
+La ejecución consumió cuatro minutos redondeados de cómputo público
+gratuito. La tarea de Rust se omitió al elegir un único destino de Qt.
+
+El [estilo de la barra](../../../qt/tabs.cpp) reserva dos franjas
+contiguas y usa la misma métrica de ancho para colocarlas que Qt para
+dimensionar los botones. Se refleja la posición según la dirección de
+lectura. En la [prueba de ventana](../../../qt/tests.cpp) se exigen dos
+flechas con área positiva, contenidas en la barra y sin intersección
+entre sí. Se conservan las consultas en el centro de cada una, antes
+y después de superponer el cierre de una pestaña.
+
+La nueva aserción detectó intersección en Linux con Qt 6.8.2 tanto con
+el estilo predeterminado de offscreen como con Windows. El alcance del
+solapamiento en Linux no impedía distinguir los dos centros. Se probaron
+los centros con xcb en Xvfb y Wayland en Weston anidado, con Qt 6.8.2 y
+6.10.3. La inspección del paquete MinGW x64 y los ensayos de ventana y
+navegación bajo Wine también pasaron.
+
+Con los nuevos límites pasaron los doce recorridos de ratón de la tabla
+anterior, los 19 casos de CTest en cada versión, arquitectura, actionlint
+y 425 pruebas Python. Las pruebas con el estilo Windows de Linux y Wine
+son distintas de la compilación nativa con MSVC.

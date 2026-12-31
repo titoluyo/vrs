@@ -194,3 +194,36 @@ pruebas pasaron con MinGW bajo Wine. En Xvfb y Sway anidado las cuatro
 series de 46 pasos conservaron estado, capturas e informes de regiones
 frente a `dcf16f3`. Pasaron arquitectura, actionlint y 425 pruebas Python.
 El código Rust se mantuvo en la revisión validada en la primera matriz.
+
+## Recuperación en Debian 13.8
+
+Se [empaquetó](../README.md#repetición-en-debian-13-x64) dos veces la
+revisión `cb539b7` a partir de los mismos binarios de Linux x64. Los dos
+directorios coincidieron byte a byte, incluido el [índice de los paquetes](packages.json)
+con SHA-256 `96d4670ae55ef84d25451e460fdc446cd39f266a260305601959d2a78877e4d5`.
+Se verificó la instalación y la reubicación de Qt 6.8.2 en contenedores
+Debian sin SDK, sin red externa y con sistema raíz de solo lectura.
+El primer intento se interrumpió antes de arrancar el contenedor por
+falta de espacio en el anfitrión. Se liberó caché de los perfiles de
+prueba y se repitió el ensayo.
+
+En Xvfb y Weston anidado, Qt abrió y guardó el archivo, egui lo editó y
+Qt volvió a abrirlo y recuperó el primer guardado. Se probó el egui de
+la misma revisión y el paquete conservado de `c6fa4dc`. Los [cuatro
+recorridos](recovery.json) produjeron 6786, 6787 y 6786 bytes. En cada
+uno coincidieron los hashes del primer y el último guardado y los tres
+procesos se cerraron con código cero. Esta prueba cubre los documentos
+guardados y deja fuera las ediciones pendientes en memoria.
+
+Para repetir, seguir la [preparación de Debian](../debian13/README.md#repetición)
+y conservar los dos directorios de candidatos con sus índices originales.
+
+```bash
+bash packaging/debian13/check.sh target/candidatos
+bash packaging/debian13/check.sh target/candidatos --fallback target/anteriores
+```
+
+Tras los cambios de accesibilidad se repitieron las cuatro series de
+`--status` con idénticos bytes. También pasaron los doce gestos de
+[cierre de pestañas](../middle-close/CLIP.md) con Qt 6.8.2 y 6.10.3
+en Xvfb y Sway. La serie de 6.10.3 se reinició tras liberar espacio.

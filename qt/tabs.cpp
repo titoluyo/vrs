@@ -16,6 +16,17 @@ class TabStyle final : public QProxyStyle {
 public:
     QRect subElementRect(SubElement element, const QStyleOption *option,
                          const QWidget *widget) const override {
+        if (element == SE_TabBarScrollLeftButton || element == SE_TabBarScrollRightButton) {
+            // QTabBar aplica el ancho del estilo al colocar cada flecha. En
+            // macOS los orígenes nativos pueden dejar un botón sobre el otro.
+            // Reservar dos franjas contiguas con la misma métrica que usa Qt.
+            const auto *style = widget ? widget->style() : this;
+            const int width = style->pixelMetric(PM_TabBarScrollButtonWidth, option, widget);
+            const auto bar = option->rect;
+            const int count = element == SE_TabBarScrollLeftButton ? 2 : 1;
+            const QRect button(bar.right() + 1 - count * width, bar.top(), width, bar.height());
+            return visualRect(option->direction, bar, button);
+        }
         if (element == SE_TabBarTabRightButton) {
             if (const auto *tab = qstyleoption_cast<const QStyleOptionTab *>(option))
                 return alignedRect(tab->direction, Qt::AlignRight | Qt::AlignVCenter,

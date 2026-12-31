@@ -211,10 +211,17 @@ static int overflowingTabs(const QTemporaryDir &dir) {
     action->actionInterface()->doAction(QAccessibleActionInterface::pressAction());
     CHECK(tabs->count() == 2 && window.editorAt(0) == editor);
     CHECK(!second->state().offscreen);
+    QRect previousArrow;
+    int arrows = 0;
     for (auto *arrow : tabs->findChildren<QToolButton *>()) {
         if (!arrow->isVisible() || arrow->arrowType() == Qt::NoArrow)
             continue;
-        const auto point = arrow->geometry().center();
+        ++arrows;
+        const auto box = arrow->geometry();
+        CHECK(!box.isEmpty() && tabs->rect().contains(box));
+        CHECK(!previousArrow.intersects(box));
+        previousArrow = box;
+        const auto point = box.center();
         const auto screen = tabs->mapToGlobal(point);
         CHECK(!second->rect().contains(screen));
         CHECK(hitsArrow(tabs, bar, arrow, screen));
@@ -231,6 +238,7 @@ static int overflowingTabs(const QTemporaryDir &dir) {
         middle(tabs, point, QEvent::MouseButtonRelease);
         CHECK(tabs->count() == 2 && window.editorAt(0) == editor);
     }
+    CHECK(arrows == 2);
     CHECK(bar->selectionInterface()->select(second));
     QApplication::processEvents();
     CHECK(!action->state().offscreen && !action->rect().isEmpty());
