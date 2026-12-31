@@ -10,6 +10,7 @@ class Picker;
 class SearchPanel;
 class Shell;
 class QTimer;
+class QMessageBox;
 class QSettings;
 class EditorStatus;
 
@@ -51,6 +52,7 @@ private:
     Editor *dropTarget(const QDropEvent &event) const;
     void refresh(bool reveal, bool tick = false);
     void perform(vrs::Directive directive);
+    vrs::Choice confirmSave(const QString &target);
     bool resolveDialogs(vrs::Directive directive);
     void report(const std::exception &error);
     Group *groupAt(int index) const;
@@ -62,6 +64,7 @@ private:
     LanguageTools *language;
     QWidget *retired;
     Group *lastClosed = nullptr;
+    QMessageBox *lastPrompt = nullptr;
     QTimer *timer;
     EditorStatus *status;
 };

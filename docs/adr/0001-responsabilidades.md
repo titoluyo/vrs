@@ -336,6 +336,17 @@ la × a cargo de `removeTab` producía consultas caducadas aun conservando
 el editor. Al retirar un grupo se desactivan sus controles hasta la
 destrucción diferida. La sesión Rust mantiene la autoridad sobre la vista.
 
+La [confirmación de guardado](../../parity/phase76g/conflicts/LECTOR.md)
+se crea de nuevo en cada pregunta. La ventana mantiene deshabilitada
+la última alerta cerrada mientras el lector procesa sus botones. Al
+responder la pregunta siguiente programa la eliminación de la anterior.
+Una alerta local en la pila caducaba durante estas consultas. Reutilizar
+los botones para la pregunta siguiente expondría otra decisión a una
+acción tardía. Rust sigue ligando cada respuesta a la vista y revisión
+correspondientes. Qt anuncia el mensaje completo al comunicar un error
+o confirmar un guardado. El adaptador usa el resultado de la operación
+y no clasifica los errores por su texto traducido.
+
 ### Aplicación en 7.6D
 
 **Contexto y decisión.** El árbol de Qt consume la proyección de

@@ -1,7 +1,11 @@
 #include "window.h"
+#include "status_feedback.h"
 #include "controls.h"
 #include "shell.h"
+#include <QAction>
+#include <QClipboard>
 #include <QCloseEvent>
+#include <QGuiApplication>
 #include <QFileDialog>
 #include "picker.h"
 #include "search.h"
@@ -40,6 +44,45 @@ void Window::perform(vrs::Directive directive) {
         close();
 }
 
+vrs::Choice Window::confirmSave(const QString &target) {
+    auto *dialog = new QMessageBox(QMessageBox::Question, tr("Cambios sin guardar"), {},
+                                  QMessageBox::Save | QMessageBox::Discard | QMessageBox::Cancel, this);
+    // Orca anuncia el nombre de la alerta antes del botón Guardar.
+    dialog->setAccessibleName(tr("Cambios sin guardar · %1").arg(target));
+    dialog->setTextFormat(Qt::PlainText);
+#ifdef Q_OS_LINUX
+    // La etiqueta seleccionable de Qt envía cambios de texto a AT-SPI
+    // aunque no expone una interfaz de edición.
+    if (QAccessible::isActive()) {
+        dialog->setTextInteractionFlags(Qt::NoTextInteraction);
+        dialog->setContextMenuPolicy(Qt::ActionsContextMenu);
+        dialog->addAction(tr("Copiar ruta"), QKeySequence::Copy, dialog, [dialog, target] {
+            if (dialog->isVisible() && dialog->isEnabled())
+                QGuiApplication::clipboard()->setText(target);
+        });
+    }
+#endif
+    dialog->setText(tr("¿Guardar los cambios de «%1»?").arg(target));
+    dialog->setDefaultButton(QMessageBox::Save);
+    dialog->setEscapeButton(QMessageBox::Cancel);
+    const auto button = dialog->exec();
+
+    // El lector aún consulta los botones después del cierre. Una respuesta
+    // tardía nunca debe llegar a la pregunta del documento siguiente.
+    dialog->setEnabled(false);
+    if (lastPrompt)
+        lastPrompt->deleteLater();
+    lastPrompt = QAccessible::isActive() ? dialog : nullptr;
+    if (!lastPrompt)
+        dialog->deleteLater();
+
+    if (button == QMessageBox::Save)
+        return vrs::Choice::Save;
+    if (button == QMessageBox::Discard)
+        return vrs::Choice::Discard;
+    return vrs::Choice::Cancel;
+}
+
 // El modelo conserva la continuación. Qt solo resuelve la pregunta actual.
 bool Window::resolveDialogs(vrs::Directive directive) {
     using vrs::Task;
@@ -59,7 +102,7 @@ bool Window::resolveDialogs(vrs::Directive directive) {
             shell->restorePanel();
         refresh(directive.task == Task::Reveal);
         if (directive.saved)
-            statusBar()->showMessage(tr("Guardado"), 2500);
+            showOutcome(statusBar(), tr("Guardado"), 2500);
         auto choice = Choice::Cancel;
         QString path;
         switch (directive.task) {
@@ -75,23 +118,9 @@ bool Window::resolveDialogs(vrs::Directive directive) {
                 session->clear_command_history();
             return false;
         }
-        case Task::Confirm: {
-            const auto target = labelOf(session->confirmation_target(directive.question));
-            QMessageBox dialog(QMessageBox::Question, tr("Cambios sin guardar"), {},
-                               QMessageBox::Save | QMessageBox::Discard | QMessageBox::Cancel, this);
-            // Orca anuncia el nombre de la alerta al entrar, antes del botón Guardar.
-            dialog.setAccessibleName(tr("Cambios sin guardar · %1").arg(target));
-            dialog.setTextFormat(Qt::PlainText);
-            dialog.setText(tr("¿Guardar los cambios de «%1»?").arg(target));
-            dialog.setDefaultButton(QMessageBox::Save);
-            dialog.setEscapeButton(QMessageBox::Cancel);
-            const auto button = dialog.exec();
-            if (button == QMessageBox::Save)
-                choice = Choice::Save;
-            else if (button == QMessageBox::Discard)
-                choice = Choice::Discard;
+        case Task::Confirm:
+            choice = confirmSave(labelOf(session->confirmation_target(directive.question)));
             break;
-        }
         case Task::SaveAs:
             path = QFileDialog::getSaveFileName(this, tr("Guardar como"));
             choice = Choice::Path;

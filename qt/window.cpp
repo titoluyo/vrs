@@ -1,4 +1,5 @@
 #include "window.h"
+#include "status_feedback.h"
 #include "editor.h"
 #include "tabs.h"
 #include "editor_status.h"
@@ -63,7 +64,7 @@ void Window::beginComposition() {
 }
 
 void Window::report(const std::exception &error) {
-    statusBar()->showMessage(QString::fromUtf8(error.what()));
+    showOutcome(statusBar(), QString::fromUtf8(error.what()));
 }
 
 bool Window::openFile(const QString &path) {

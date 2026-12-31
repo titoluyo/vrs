@@ -4,6 +4,7 @@
 #include <QAccessible>
 #include <QListWidget>
 #include <QAbstractButton>
+#include <QClipboard>
 #include <QDir>
 #include <QEventLoop>
 #include <QMouseEvent>
@@ -15,6 +16,7 @@
 #include <QKeySequence>
 #include <QMessageBox>
 #include <QMenuBar>
+#include <QPointer>
 #include <QScrollBar>
 #include <QStyleOptionSlider>
 #include <QSplitter>
@@ -132,15 +134,40 @@ static int confirmPaths(const QTemporaryDir &dir) {
     CHECK(window.editorAt(0)->accessibleName().contains(name + " 東京"));
     QStringList questions, alerts;
     bool plain = true;
+    QPointer<QMessageBox> previous, oldest;
+    bool isolated = true;
     auto answer = [&](QMessageBox::StandardButton button) {
         auto *box = qobject_cast<QMessageBox *>(QApplication::activeModalWidget());
         if (!box)
             return;
+        if (previous) {
+            isolated &= previous != box && !previous->isVisible() && !previous->isEnabled();
+            // El botón pertenece al diálogo anterior, incluso durante la siguiente pregunta.
+            previous->button(QMessageBox::Save)->click();
+            isolated &= QApplication::activeModalWidget() == box;
+        }
+        oldest = previous;
+        previous = box;
         questions << QDir::fromNativeSeparators(box->text());
         auto *alert = QAccessible::queryAccessibleInterface(box);
         if (alert)
             alerts << QDir::fromNativeSeparators(alert->text(QAccessible::Name));
         plain &= box->textFormat() == Qt::PlainText;
+#ifdef Q_OS_LINUX
+        if (QAccessible::isActive()) {
+            plain &= box->textInteractionFlags() == Qt::NoTextInteraction;
+            const auto actions = box->actions();
+            const auto copy = std::find_if(actions.begin(), actions.end(), [](const QAction *action) {
+                return action->shortcut().matches(QKeySequence::Copy) == QKeySequence::ExactMatch;
+            });
+            plain &= copy != actions.end();
+            if (copy != actions.end()) {
+                (*copy)->trigger();
+                const auto path = QDir::fromNativeSeparators(QApplication::clipboard()->text());
+                plain &= path.endsWith("/" + name) && questions.last().contains(path);
+            }
+        }
+#endif
         box->button(button)->click();
     };
     QTimer::singleShot(0, &window, [&] {
@@ -153,7 +180,11 @@ static int confirmPaths(const QTemporaryDir &dir) {
     CHECK(alerts[1].contains("東京/" + name));
     CHECK(questions[0].contains("uno/" + name));
     CHECK(questions[1].contains("東京/" + name));
-    CHECK(plain);
+    CHECK(plain && isolated);
+    QApplication::sendPostedEvents(nullptr, QEvent::DeferredDelete);
+    CHECK(!oldest && bool(previous) == QAccessible::isActive());
+    if (previous)
+        CHECK(!previous->isEnabled() && !previous->isVisible());
     CHECK(window.progress().bytes == 7);
     const auto cancelled = questions;
     questions.clear();
@@ -161,7 +192,7 @@ static int confirmPaths(const QTemporaryDir &dir) {
         answer(QMessageBox::Save);
         QTimer::singleShot(0, &window, [&] { answer(QMessageBox::Discard); });
     });
-    CHECK(window.close() && questions == cancelled);
+    CHECK(window.close() && questions == cancelled && isolated);
     CHECK(first.open(QIODevice::ReadOnly) && first.readAll() == "xbase\r\n");
     CHECK(second.open(QIODevice::ReadOnly) && second.readAll() == "base\r\n");
     return 0;

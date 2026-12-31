@@ -16,7 +16,7 @@ export QT_QPA_PLATFORM=xcb QT_LINUX_ACCESSIBILITY_ALWAYS_ON=1
 export VRS_SAMPLE="$HOME/reader.txt" VRS_QUICK=0
 case "${VRS_FILES:-}" in
     1|button|history) VRS_QUICK=1 ;;
-    group|burst|cycle|close|recent|start-file|start-folder|unicode)
+    conflict|group|burst|cycle|close|recent|start-file|start-folder|unicode)
         VRS_QUICK=1
         export QT_LOGGING_RULES="qt.accessibility.cache.debug=true"
         ;;
@@ -136,6 +136,7 @@ xvfb-run -a -s '-screen 0 1440x960x24 -dpi 96' dbus-run-session -- sh -eu -c '
         case "$VRS_FILES" in
             history) probe=atspi_history ;;
             close) probe=atspi_close ;;
+            conflict) probe=atspi_conflict ;;
             group) probe=atspi_group ;;
             burst) probe=atspi_burst ;;
             cycle) probe=atspi_cycle ;;
@@ -231,4 +232,8 @@ fi
 if [ "$VRS_QUICK" = 1 ] && [ "${VRS_VOICE:-}" = 1 ]; then
     /usr/bin/python3 parity/orca_voice.py "$HOME" >"$HOME/voice.json"
     cat "$HOME/voice.json"
+fi
+if [ "${VRS_FILES:-}" = conflict ]; then
+    /usr/bin/python3 parity/atspi_conflict.py --reader >"$HOME/conflict.json"
+    cat "$HOME/conflict.json"
 fi

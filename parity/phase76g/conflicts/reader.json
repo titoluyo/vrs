@@ -1,0 +1,345 @@
+{
+  "before": {
+    "binary": "55615bac42b86a719cb420b6438b2bdcf55e8ae29da934ab415bc0cdb95bf7e8",
+    "x11": {
+      "initial": [
+        "Editor de texto nota.txt, grupo 0",
+        "xuno"
+      ],
+      "steps": [
+        {
+          "action": "save",
+          "editor": [
+            "Editor de texto nota.txt, grupo 0",
+            "xuno"
+          ],
+          "disk": "otra versión 🌐\r\n"
+        },
+        {
+          "action": "close",
+          "editor": [
+            "Editor de texto nota.txt, grupo 0",
+            "xuno"
+          ],
+          "disk": "otra versión 🌐\r\n"
+        },
+        {
+          "action": "retry",
+          "editor": [
+            "Editor de texto nota.txt, grupo 0",
+            "xuno"
+          ],
+          "disk": "xuno"
+        }
+      ],
+      "speech": [
+        "confirm"
+      ],
+      "missing": {
+        "AlertMessage": 824,
+        "Button": 28,
+        "Grouping": 12
+      },
+      "invalid": 9
+    },
+    "wayland": {
+      "initial": [
+        "Editor de texto nota.txt, grupo 0",
+        "xuno"
+      ],
+      "steps": [
+        {
+          "action": "save",
+          "editor": [
+            "Editor de texto nota.txt, grupo 0",
+            "xuno"
+          ],
+          "disk": "otra versión 🌐\r\n"
+        },
+        {
+          "action": "close",
+          "editor": [
+            "Editor de texto nota.txt, grupo 0",
+            "xuno"
+          ],
+          "disk": "otra versión 🌐\r\n"
+        },
+        {
+          "action": "retry",
+          "editor": [
+            "Editor de texto nota.txt, grupo 0",
+            "xuno"
+          ],
+          "disk": "xuno"
+        }
+      ],
+      "speech": [
+        "confirm"
+      ],
+      "missing": {
+        "AlertMessage": 872,
+        "Button": 33,
+        "Grouping": 29
+      },
+      "invalid": 10
+    }
+  },
+  "intermediate": {
+    "binary": "fd1cb4b26f7e9da25699fdeb519f43982a662a393a4d46bf123e49c97bbae13a",
+    "x11": {
+      "initial": [
+        "Editor de texto nota.txt, grupo 0",
+        "xuno"
+      ],
+      "steps": [
+        {
+          "action": "save",
+          "editor": [
+            "Editor de texto nota.txt, grupo 0",
+            "xuno"
+          ],
+          "disk": "otra versión 🌐\r\n"
+        },
+        {
+          "action": "close",
+          "editor": [
+            "Editor de texto nota.txt, grupo 0",
+            "xuno"
+          ],
+          "disk": "otra versión 🌐\r\n"
+        },
+        {
+          "action": "retry",
+          "editor": [
+            "Editor de texto nota.txt, grupo 0",
+            "xuno"
+          ],
+          "disk": "xuno"
+        }
+      ],
+      "speech": [
+        "Error al guardar · El archivo cambió fuera de esta ventana. Usa «Guardar como» en otra ruta para conservar tu versión.",
+        "confirm",
+        "Error al guardar · El archivo cambió fuera de esta ventana. Usa «Guardar como» en otra ruta para conservar tu versión.",
+        "Guardado"
+      ],
+      "missing": {
+        "AlertMessage": 811,
+        "Button": 28,
+        "Grouping": 12
+      },
+      "invalid": 0
+    },
+    "wayland": {
+      "initial": [
+        "Editor de texto nota.txt, grupo 0",
+        "xuno"
+      ],
+      "steps": [
+        {
+          "action": "save",
+          "editor": [
+            "Editor de texto nota.txt, grupo 0",
+            "xuno"
+          ],
+          "disk": "otra versión 🌐\r\n"
+        },
+        {
+          "action": "close",
+          "editor": [
+            "Editor de texto nota.txt, grupo 0",
+            "xuno"
+          ],
+          "disk": "otra versión 🌐\r\n"
+        },
+        {
+          "action": "retry",
+          "editor": [
+            "Editor de texto nota.txt, grupo 0",
+            "xuno"
+          ],
+          "disk": "xuno"
+        }
+      ],
+      "speech": [
+        "Error al guardar · El archivo cambió fuera de esta ventana. Usa «Guardar como» en otra ruta para conservar tu versión.",
+        "confirm",
+        "Error al guardar · El archivo cambió fuera de esta ventana. Usa «Guardar como» en otra ruta para conservar tu versión.",
+        "Guardado"
+      ],
+      "missing": {
+        "AlertMessage": 871,
+        "Button": 33,
+        "Grouping": 29
+      },
+      "invalid": 0
+    }
+  },
+  "after": {
+    "binary": "c3fef1ac3cded63786659b8eca6288a700cf5215bf8f44a8096bad3ed3d34a71",
+    "6.8.2": {
+      "x11": {
+        "initial": [
+          "Editor de texto nota.txt, grupo 0",
+          "xuno"
+        ],
+        "steps": [
+          {
+            "action": "save",
+            "editor": [
+              "Editor de texto nota.txt, grupo 0",
+              "xuno"
+            ],
+            "disk": "otra versión 🌐\r\n"
+          },
+          {
+            "action": "close",
+            "editor": [
+              "Editor de texto nota.txt, grupo 0",
+              "xuno"
+            ],
+            "disk": "otra versión 🌐\r\n"
+          },
+          {
+            "action": "retry",
+            "editor": [
+              "Editor de texto nota.txt, grupo 0",
+              "xuno"
+            ],
+            "disk": "xuno"
+          }
+        ],
+        "speech": [
+          "Error al guardar · El archivo cambió fuera de esta ventana. Usa «Guardar como» en otra ruta para conservar tu versión.",
+          "confirm",
+          "Error al guardar · El archivo cambió fuera de esta ventana. Usa «Guardar como» en otra ruta para conservar tu versión.",
+          "Guardado"
+        ],
+        "missing": {},
+        "invalid": 0
+      },
+      "wayland": {
+        "initial": [
+          "Editor de texto nota.txt, grupo 0",
+          "xuno"
+        ],
+        "steps": [
+          {
+            "action": "save",
+            "editor": [
+              "Editor de texto nota.txt, grupo 0",
+              "xuno"
+            ],
+            "disk": "otra versión 🌐\r\n"
+          },
+          {
+            "action": "close",
+            "editor": [
+              "Editor de texto nota.txt, grupo 0",
+              "xuno"
+            ],
+            "disk": "otra versión 🌐\r\n"
+          },
+          {
+            "action": "retry",
+            "editor": [
+              "Editor de texto nota.txt, grupo 0",
+              "xuno"
+            ],
+            "disk": "xuno"
+          }
+        ],
+        "speech": [
+          "Error al guardar · El archivo cambió fuera de esta ventana. Usa «Guardar como» en otra ruta para conservar tu versión.",
+          "confirm",
+          "Error al guardar · El archivo cambió fuera de esta ventana. Usa «Guardar como» en otra ruta para conservar tu versión.",
+          "Guardado"
+        ],
+        "missing": {},
+        "invalid": 0
+      }
+    },
+    "6.10.3": {
+      "x11": {
+        "initial": [
+          "Editor de texto nota.txt, grupo 0",
+          "xuno"
+        ],
+        "steps": [
+          {
+            "action": "save",
+            "editor": [
+              "Editor de texto nota.txt, grupo 0",
+              "xuno"
+            ],
+            "disk": "otra versión 🌐\r\n"
+          },
+          {
+            "action": "close",
+            "editor": [
+              "Editor de texto nota.txt, grupo 0",
+              "xuno"
+            ],
+            "disk": "otra versión 🌐\r\n"
+          },
+          {
+            "action": "retry",
+            "editor": [
+              "Editor de texto nota.txt, grupo 0",
+              "xuno"
+            ],
+            "disk": "xuno"
+          }
+        ],
+        "speech": [
+          "Error al guardar · El archivo cambió fuera de esta ventana. Usa «Guardar como» en otra ruta para conservar tu versión.",
+          "confirm",
+          "Error al guardar · El archivo cambió fuera de esta ventana. Usa «Guardar como» en otra ruta para conservar tu versión.",
+          "Guardado"
+        ],
+        "missing": {},
+        "invalid": 0
+      },
+      "wayland": {
+        "initial": [
+          "Editor de texto nota.txt, grupo 0",
+          "xuno"
+        ],
+        "steps": [
+          {
+            "action": "save",
+            "editor": [
+              "Editor de texto nota.txt, grupo 0",
+              "xuno"
+            ],
+            "disk": "otra versión 🌐\r\n"
+          },
+          {
+            "action": "close",
+            "editor": [
+              "Editor de texto nota.txt, grupo 0",
+              "xuno"
+            ],
+            "disk": "otra versión 🌐\r\n"
+          },
+          {
+            "action": "retry",
+            "editor": [
+              "Editor de texto nota.txt, grupo 0",
+              "xuno"
+            ],
+            "disk": "xuno"
+          }
+        ],
+        "speech": [
+          "Error al guardar · El archivo cambió fuera de esta ventana. Usa «Guardar como» en otra ruta para conservar tu versión.",
+          "confirm",
+          "Error al guardar · El archivo cambió fuera de esta ventana. Usa «Guardar como» en otra ruta para conservar tu versión.",
+          "Guardado"
+        ],
+        "missing": {},
+        "invalid": 0
+      }
+    }
+  }
+}

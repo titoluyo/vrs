@@ -736,6 +736,10 @@ recuperación en otra ruta y se midió el tiempo de apertura y guardado
 hasta 50 MiB. La [reserva durante el guardado](parity/phase76g/concurrency/README.md)
 evitó la pérdida de ediciones en 48 pares de procesos de VRS en Linux
 y Wine. Otros programas pueden escribir entre la lectura y el reemplazo.
+La [prueba del conflicto con Orca](parity/phase76g/conflicts/LECTOR.md)
+verifica el error al guardar, el intento al cerrar y la confirmación del
+reintento. Se comprobó la conservación de los dos textos en Xvfb y en
+Weston anidado con Qt 6.8.2 y 6.10.3.
 
 Se verificó la [sustitución de Qt sin recompilar](parity/phase76g/runtime/README.md)
 en Linux con dos versiones de las bibliotecas y tres repeticiones por
