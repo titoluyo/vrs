@@ -116,8 +116,9 @@ def compare(control, trial):
             current = fingerprint(control[key])
             if current != trial[key] or current == fingerprint(rollback["previous_" + key]):
                 raise ValueError(f"Paquetes incompatibles en {key}")
-    cases = recovery_cases("words" in control, full_input="tabs" in control, ime="ime" in control)
-    known = set(recovery_cases(True, full_input=True, ime=True))
+    cases = recovery_cases("words" in control, full_input="tabs" in control,
+                           ime="ime" in control, clipboard="clipboard" in control)
+    known = set(recovery_cases(True, full_input=True, ime=True, clipboard=True))
     for report in (control, trial):
         if known.intersection(report) != cases.keys():
             raise ValueError("Ambos ensayos deben incluir los mismos recorridos completos")

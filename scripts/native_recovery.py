@@ -162,8 +162,9 @@ def write_report(output, report):
         stream.write("\n")
 
 
-def exercise(source, desktop, output, system, qpa, *, with_editing=False, full_input=False, ime=False, conflict=False):
-    cases = recovery_cases(with_editing, full_input=full_input, ime=ime)
+def exercise(source, desktop, output, system, qpa, *, with_editing=False, full_input=False,
+             ime=False, conflict=False, clipboard=False):
+    cases = recovery_cases(with_editing, full_input=full_input, ime=ime, clipboard=clipboard)
     report = guided(source, output, system, qpa, cases, desktop=desktop, conflict=conflict)
     write_report(output, report)
 
@@ -182,7 +183,8 @@ def main():
         parser.error("Sistema sin perfil de prueba")
     exercise(args.source.resolve(strict=True), args.desktop.resolve(strict=True),
              args.output.resolve(), system, backend(system, args.linux),
-             with_editing=args.with_editing, full_input=args.full_input, ime=args.ime, conflict=args.conflict)
+             with_editing=args.with_editing, full_input=args.full_input, ime=args.ime,
+             conflict=args.conflict, clipboard=args.clipboard)
     print(args.output / "report.json")
 
 

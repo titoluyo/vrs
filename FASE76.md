@@ -1348,6 +1348,13 @@ Los [informes de las sesiones guiadas](parity/phase76g/paired-keys/README.md#ent
 distinguen el complemento Qt de los indicios disponibles sobre la sesión
 gráfica del equipo. Hace falta identificar por separado el hardware físico.
 
+Con [`--clipboard`](parity/phase76g/guided/PORTAPAPELES.md) se prueba
+el foco de Extensiones, la cancelación de una secuencia de atajos y
+el corte de un grafema. Qt deshace, pega y guarda. egui vuelve a abrir
+el documento y Qt recupera los bytes originales tras la segunda edición.
+En Xvfb y Weston anidado se comprobaron los tres guardados con egui
+de `d1adcf0` y con el de `17f3617`.
+
 Con [`--conflict`](parity/phase76g/guided/CONFLICTO.md) egui escribe
 mientras Qt conserva una edición sin guardar. El ensayo verifica los bytes
 del otro proceso tras el intento fallido, la restauración y el reintento

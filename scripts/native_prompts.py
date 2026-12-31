@@ -4,6 +4,8 @@
 def recovery_options(parser):
     parser.add_argument("--full-input", action="store_true",
                         help="Probar palabras, pestañas y ratón antes de recuperar con egui")
+    parser.add_argument("--clipboard", action="store_true",
+                        help="Probar foco, corte, deshacer y pegado. Reemplaza el portapapeles.")
     parser.add_argument("--ime", action="store_true",
                         help="Probar composición, cancelación y recuperación. Requiere un IME para 日 y terminal.")
     parser.add_argument("--conflict", action="store_true",

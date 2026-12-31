@@ -166,13 +166,14 @@ class TrialTests(unittest.TestCase):
     def test_fallback_preserves_both_pairs_and_repeat_command(self):
         prior = self.prepare_pair()
         argv = ["scripts/arch_session.py", "--linux", "wayland", "--repeat", str(self.package),
-                "--fallback", str(prior), "--full-input", "--ime", "--conflict"]
+                "--fallback", str(prior), "--full-input", "--clipboard", "--ime", "--conflict"]
 
         def guided(package, output, system, qpa, cases, *, desktop, conflict=False):
             self.assertEqual(package, self.package)
             self.assertTrue(conflict)
             self.assertEqual(desktop, prior.parent / "vrs-desktop")
-            self.assertEqual((system, qpa, list(cases)), ("Linux", "wayland", ["words", "tabs", "mouse", "ime", "recovery"]))
+            self.assertEqual((system, qpa), ("Linux", "wayland"))
+            self.assertEqual(list(cases), ["words", "tabs", "mouse", "clipboard", "ime", "recovery"])
             output.mkdir()
             return dict(archive=session.digest(package), binaries={"vrs-desktop": session.digest(desktop)})
 

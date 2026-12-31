@@ -74,7 +74,8 @@ def main():
     root = args.output.resolve()
     root.mkdir(mode=0o700, parents=True, exist_ok=False)
     with editors(args.index, args.fallback, root, target) as (qt, desktop, info):
-        cases = recovery_cases(args.with_editing, full_input=args.full_input, ime=args.ime)
+        cases = recovery_cases(args.with_editing, full_input=args.full_input,
+                               ime=args.ime, clipboard=args.clipboard)
         report = guided(qt, root / "session", system, backend(system, None), cases,
                         desktop=desktop, conflict=args.conflict)
     write_report(root, dict(report, **info))

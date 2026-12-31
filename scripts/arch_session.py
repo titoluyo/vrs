@@ -92,7 +92,7 @@ def verified_session(package):
     return info, hashlib.sha256(raw).hexdigest()
 
 
-def trial(package, qpa, fallback=None, *, full_input=False, ime=False, conflict=False):
+def trial(package, qpa, fallback=None, *, full_input=False, ime=False, conflict=False, clipboard=False):
     info, index = verified_session(package)
     selected = info
     desktop = package.parent / "vrs-desktop"
@@ -108,7 +108,7 @@ def trial(package, qpa, fallback=None, *, full_input=False, ime=False, conflict=
     # Una repetición conserva incluso el directorio de un intento interrumpido.
     directory = Path(tempfile.mkdtemp(prefix="ensayo-", dir=package.parent))
     output = directory / "prueba"
-    cases = recovery_cases(True, full_input=full_input, ime=ime)
+    cases = recovery_cases(True, full_input=full_input, ime=ime, clipboard=clipboard)
     report = guided(package, output, "Linux", qpa, cases, desktop=desktop, conflict=conflict)
     if (report["archive"] != info["archive"]
             or report["binaries"]["vrs-desktop"] != selected["desktop_sha256"]):
@@ -156,12 +156,15 @@ def main():
         repeat.extend(["--fallback", str(fallback)])
     if args.full_input:
         repeat.append("--full-input")
+    if args.clipboard:
+        repeat.append("--clipboard")
     if args.ime:
         repeat.append("--ime")
     if args.conflict:
         repeat.append("--conflict")
     print(shlex.join(repeat), flush=True)
-    print(trial(package, qpa, fallback, full_input=args.full_input, ime=args.ime, conflict=args.conflict))
+    print(trial(package, qpa, fallback, full_input=args.full_input, ime=args.ime,
+                conflict=args.conflict, clipboard=args.clipboard))
 
 
 if __name__ == "__main__":

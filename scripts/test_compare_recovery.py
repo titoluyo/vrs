@@ -44,6 +44,38 @@ class ComparisonTests(unittest.TestCase):
         rollback = self.trial["rollback"]
         del rollback["previous_source_sha256"], rollback["previous_archive"]
 
+    def test_clipboard_recovery_with_current_and_previous_egui(self):
+        samples = json.loads((ROOT.parent / "guided/clipboard.json").read_bytes())
+        cases = recovery.recovery_cases(False, clipboard=True)
+        for qpa in ("xcb", "wayland"):
+            current, prior = (samples[k][qpa] for k in ("current", "previous"))
+            for report in (current, prior):
+                self.assertEqual(recovery.check_diagnostic(report["diagnostic"]), "Linux")
+                self.assertEqual(report["diagnostic"]["qpa"], qpa)
+                self.assertEqual(report["binaries"]["vrs-qt"], report["diagnostic"]["binary"])
+                recovery.session_details(report["session"], "Linux", qpa)
+                recovery.check_steps(report, "Linux", cases)
+                steps = report["clipboard"]
+                self.assertEqual(steps[0]["before"], steps[-1]["after"])
+                self.assertEqual([step["bytes"] for step in steps], [51, 37, 36])
+                self.assertFalse(report["recovery"][0]["conflict"]["terminal"])
+            self.assertEqual(current["diagnostic"], prior["diagnostic"])
+            self.assertNotEqual(current["binaries"]["vrs-desktop"], prior["binaries"]["vrs-desktop"])
+            self.assertEqual(current["clipboard"], prior["clipboard"])
+            self.assertEqual(current["recovery"], prior["recovery"])
+
+    def test_comparison_rejects_missing_steps_and_incorrect_paste(self):
+        samples = json.loads((ROOT.parent / "guided/clipboard.json").read_bytes())
+        steps = samples["current"]["xcb"]["clipboard"]
+        self.control["clipboard"] = steps
+        with self.assertRaisesRegex(ValueError, "recorridos"):
+            recovery.compare(self.control, self.trial)
+        self.trial["clipboard"] = deepcopy(steps)
+        self.assertEqual(recovery.compare(self.control, self.trial)["saved_bytes"]["clipboard"], [51, 37, 36])
+        for bad in (steps[:2], [dict(steps[0], after=steps[0]["before"]), *steps[1:]]):
+            with self.assertRaisesRegex(ValueError, "clipboard"):
+                recovery.compare(dict(self.control, clipboard=bad), dict(self.trial, clipboard=bad))
+
     def test_ime_evidence_in_isolated_linux_sessions(self):
         reports = json.loads((ROOT.parent / "guided/ime.json").read_bytes())
         for qpa in ("xcb", "wayland"):

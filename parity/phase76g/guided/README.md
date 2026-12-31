@@ -9,6 +9,10 @@ en la terminal. El lanzador no envía
 pulsaciones al escritorio. Para las pruebas automatizadas de Debian
 y Wine se comparte el mismo texto y la misma secuencia de ediciones.
 
+La opción [`--clipboard`](PORTAPAPELES.md) añade una prueba de foco,
+corte, deshacer, pegado y reapertura en los dos editores. Reemplaza el
+portapapeles del escritorio. Se activa por separado de `--full-input`.
+
 ## Preparar el equipo de destino
 
 Usar Python 3.12 y una cuenta de pruebas. Se necesitan los scripts

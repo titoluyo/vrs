@@ -70,6 +70,11 @@ añade `--full-input` al primer comando o al comando de repetición. El
 abre trece ventanas sucesivas. Puedes aprovechar la misma compilación
 para repetirlo desde otra sesión, eligiendo el protocolo correspondiente.
 
+El [ensayo de portapapeles](../../parity/phase76g/guided/PORTAPAPELES.md)
+añade tres ventanas con `--clipboard`. **Reemplaza el portapapeles**.
+Guarda antes su contenido y copia texto de prueba. Puedes añadir la opción
+al comando con `--repeat` para usar el mismo paquete.
+
 Para [probar un conflicto con egui](../../parity/phase76g/guided/CONFLICTO.md),
 añade `--conflict`. Puedes combinarlo con `--full-input`. En la sección de
 recuperación deja Qt abierto y vuelve a la terminal después de escribir

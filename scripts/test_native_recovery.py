@@ -62,6 +62,35 @@ class RecoveryTests(unittest.TestCase):
         self.assertEqual(recovery.instructions("Windows", ["shift+Right", "x"]),
                          ["Ctrl+Inicio", "Mayús+Derecha", "x", "Ctrl+S", "Ctrl+Mayús+W"])
 
+    def test_clipboard_requires_opt_in_and_translates_the_full_sequence(self):
+        self.assertNotIn("clipboard", recovery.recovery_cases(True, full_input=True, ime=True))
+        cases = recovery.recovery_cases(False, clipboard=True)
+        self.assertEqual(list(cases), ["clipboard", "recovery"])
+        initial, steps = cases["clipboard"]
+        self.assertEqual([app for app, _, _ in steps], ["vrs-qt", "vrs-desktop", "vrs-qt"])
+        self.assertEqual([saved for _, _, saved in steps], ["👩🏽‍💻" + initial, "r" + initial, initial])
+        for system, primary, home in [("Darwin", "Cmd", "Cmd+Arriba"), ("Windows", "Ctrl", "Ctrl+Inicio"),
+                                      ("Linux", "Ctrl", "Ctrl+Inicio")]:
+            with self.subTest(system=system):
+                self.assertEqual(recovery.instructions(system, steps[0][1]), [
+                    home, "Mayús+Derecha", f"{primary}+Mayús+X", "q", f"{primary}+1",
+                    f"{primary}+K", "Escape", f"{primary}+X", f"{primary}+Z", home,
+                    f"{primary}+V", f"{primary}+S", f"{primary}+Mayús+W",
+                ])
+
+    def test_clipboard_wrong_paste_prevents_egui_launch_and_report(self):
+        launched = []
+
+        def wrong_paste(command, **options):
+            launched.append(command[0].name)
+            path = command[1]
+            path.write_bytes(b"q" + path.read_bytes())
+
+        with self.assertRaisesRegex(ValueError, "paso 1"):
+            self.execute(wrong_paste, clipboard=True)
+        self.assertEqual(launched, ["vrs-qt"])
+        self.assertFalse((self.output / "report.json").exists())
+
     def test_native_apple_architecture_required(self):
         for arch, cpu in (("x86_64", 0x01000007), ("arm64", 0x0100000C)):
             report = dict(system="Darwin", runtime=dict(qt_arch=arch))
@@ -81,14 +110,14 @@ class RecoveryTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     recovery.validate_host(data, self.egui)
 
-    def execute(self, simulate, source=None, *, with_editing=False, full_input=False, ime=False):
+    def execute(self, simulate, source=None, *, with_editing=False, full_input=False, ime=False, clipboard=False):
         report = dict(binary=recovery.digest(self.qt), modules={}, system="Linux", runtime={})
         with (patch.dict(os.environ, DISPLAY=":1"),
               patch.object(recovery, "smoke", return_value=report),
               patch("builtins.print"),
               patch.object(subprocess, "run", side_effect=simulate)):
             recovery.exercise(source or self.prefix, self.egui, self.output, "Linux", "xcb",
-                              with_editing=with_editing, full_input=full_input, ime=ime)
+                              with_editing=with_editing, full_input=full_input, ime=ime, clipboard=clipboard)
 
     def test_isolated_ibus_lookup_needs_a_unique_file_for_this_display(self):
         config = self.root / "private"
