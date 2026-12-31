@@ -20,6 +20,7 @@
 #include <QMimeData>
 #include <QPointer>
 #include <QScrollBar>
+#include <QStatusBar>
 #include <QTreeWidget>
 #include <QTemporaryDir>
 #include <cstdio>
@@ -32,6 +33,39 @@ static void key(QWidget *target, int code, Qt::KeyboardModifiers mods = {}, cons
     QKeyEvent event(QEvent::KeyPress, code, mods, text);
     QApplication::sendEvent(target, &event);
     QApplication::processEvents();
+}
+
+// Entregar al editor eventos encolados antes de enfocar la barra lateral.
+// La vista sigue activa en el modelo, pero el destinatario ya es otro.
+static int lateInput(Window &window, Editor *editor, QLineEdit *filter,
+                     QAccessibleTextInterface *text, const QString &original) {
+    const auto before = window.progress().revision;
+    auto *clipboard = QGuiApplication::clipboard();
+    const auto intact = [&] {
+        return window.focusWidget() == filter && window.progress().revision == before
+            && text->text(0, -1) == original && text->selectionCount() == 1
+            && editor->inputMethodQuery(Qt::ImCurrentSelection).toString() == "001"
+            && !editor->composing() && clipboard->text() == "BASE";
+    };
+    CHECK(editor->activeView() && intact());
+    QInputMethodEvent commit;
+    commit.setCommitString("本");
+    QApplication::sendEvent(editor, &commit);
+    CHECK(intact() && !commit.isAccepted());
+    QInputMethodEvent amend;
+    amend.setCommitString("字", 0, 3);
+    QApplication::sendEvent(editor, &amend);
+    CHECK(intact() && !amend.isAccepted());
+    QInputMethodEvent preedit("ほん", {});
+    QApplication::sendEvent(editor, &preedit);
+    CHECK(intact() && !preedit.isAccepted());
+    key(editor, Qt::Key_X, Qt::ControlModifier);
+    CHECK(intact());
+    key(editor, Qt::Key_V, Qt::ControlModifier);
+    CHECK(intact());
+    key(editor, Qt::Key_A, {}, "a");
+    CHECK(intact());
+    return 0;
 }
 
 // Simular el procesamiento de eventos durante una lectura diferida de otra aplicación.
@@ -362,8 +396,21 @@ int main(int argc, char **argv) {
     auto *filter = window.findChild<QLineEdit *>("extensions");
     CHECK(filter && filter->isVisible() && window.focusWidget() == filter);
     CHECK(text->selectionCount() == 1 && app.clipboard()->text() == "BASE");
+    CHECK(lateInput(window, editor, filter, text, original) == 0);
     key(filter, Qt::Key_1, primary);
     CHECK(window.focusWidget() == editor && text->selectionCount() == 1);
+    // P06. La segunda tecla pertenece a la secuencia fallida. No puede
+    // caer en la edición de texto ni en los atajos nativos de Qt.
+    for (int code : {Qt::Key_A, Qt::Key_X, Qt::Key_V, Qt::Key_Escape}) {
+        key(editor, Qt::Key_K, primary);
+        CHECK(!window.statusBar()->currentMessage().isEmpty());
+        const bool plain = code == Qt::Key_A || code == Qt::Key_Escape;
+        key(editor, code, plain ? Qt::NoModifier : primary, code == Qt::Key_A ? "a" : "");
+        CHECK(window.statusBar()->currentMessage().isEmpty());
+        CHECK(window.progress().revision == before && text->text(0, -1) == original);
+        CHECK(editor->inputMethodQuery(Qt::ImCurrentSelection).toString() == "001");
+        CHECK(window.focusWidget() == editor && app.clipboard()->text() == "BASE");
+    }
     if (app.platformName() == "offscreen" || x11)
         CHECK(clipboardFocus(window, editor, filter, text, original) == 0);
     key(editor, Qt::Key_X, primary);

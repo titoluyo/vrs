@@ -1,0 +1,22 @@
+{
+  "app": "qt",
+  "binary": "d80e9e6651c890970af56f99d06266aa885a8e1eeb5b5c1f2f3a9482679f2204",
+  "profile": "x11",
+  "engine": "table:cangjie5",
+  "difference_percent": {
+    "scroll": 18.85085,
+    "candidate": 0.0,
+    "cancel": 0.0,
+    "again": 18.85085,
+    "suffix": 0.0
+  },
+  "files": {
+    "selected": "e2bfe02351834309f76f8d6fd096a839388b33129075cf682f140638e59f91db",
+    "scrolled": "e2bfe02351834309f76f8d6fd096a839388b33129075cf682f140638e59f91db",
+    "candidates": "e2bfe02351834309f76f8d6fd096a839388b33129075cf682f140638e59f91db",
+    "cancel": "e2bfe02351834309f76f8d6fd096a839388b33129075cf682f140638e59f91db",
+    "again": "e2bfe02351834309f76f8d6fd096a839388b33129075cf682f140638e59f91db",
+    "commit": "876e93e3ed9d779f017e94f4138a0ae113a82934c9c07c002f6995f2dabec733",
+    "undo": "e2bfe02351834309f76f8d6fd096a839388b33129075cf682f140638e59f91db"
+  }
+}

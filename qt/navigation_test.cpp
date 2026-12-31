@@ -32,7 +32,7 @@
 namespace {
 void key(Window &window, int code, Qt::KeyboardModifiers mods = {}, QEvent::Type type = QEvent::KeyPress) {
     QKeyEvent event(type, code, mods);
-    QApplication::sendEvent(window.editorAt(0), &event);
+    QApplication::sendEvent(window.focusWidget(), &event);
     QApplication::processEvents();
 }
 

@@ -1272,6 +1272,12 @@ En las cuatro líneas seleccionadas la diferencia RGB con el foco en la
 barra lateral bajó de 83,20 % a 17,59 % en Xvfb y Sway anidado. Sigue
 abierta la diferencia de color para la palabra `001` de P06.
 
+La [prueba de entrada tardía](parity/phase76g/late-input/README.md)
+reproduce la sustitución de una selección después de enfocar Extensiones.
+El editor descarta las teclas y la composición dirigidas a la vista
+anterior. Se probó la cancelación de Ctrl+K, la edición con IBus y los
+reemplazos del protocolo de Wayland en sesiones virtuales de Linux.
+
 El [filtro de Extensiones](parity/phase76g/resources-filter/README.md)
 reutiliza las filas del catálogo local. Se impide que una selección tardía
 aplique un tema o inserte un fragmento oculto. El recuento de paquetes
