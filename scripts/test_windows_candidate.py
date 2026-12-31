@@ -9,6 +9,7 @@ import unittest
 from unittest.mock import patch
 
 import candidate_pair as pair
+import ci_packages
 import windows_candidate as candidate
 from check_install import digest
 from native_recovery import recovery_case, word_case
@@ -48,6 +49,26 @@ class WindowsCandidateTests(unittest.TestCase):
              patch.object(candidate, "metadata_for", return_value={}), \
              patch.object(candidate, "document", side_effect=notices):
             candidate.build(self.qt, self.egui, self.base, dest, target)
+
+    def test_ci_checks_both_zip_pairs_before_launching_the_extracted_editor(self):
+        with patch.object(candidate, "metadata_for", return_value={}), \
+             patch.object(candidate, "document", side_effect=inventory), \
+             patch.object(pair, "run", return_value="a" * 40) as revision, \
+             patch.object(ci_packages.smoke_install, "run") as smoke:
+            runtime = {"qt": ci_packages.QT, "qt_build": ci_packages.QT}
+            smoke.return_value = dict(binary=digest(self.bin / "vrs-qt.exe"), runtime=runtime)
+            result = ci_packages.verify_pair(self.qt, self.egui, self.work, "Windows", "x86_64")
+            smoke.assert_called_once_with(self.work / "edición 東京/vrs-qt", "Windows", "windows", "x86_64")
+            self.assertEqual(result["inventory"]["target"], candidate.MSVC)
+            self.assertEqual(result["index"], digest(self.work / "first/packages.json"))
+            revision.side_effect = ["a" * 40, "b" * 40]
+            with self.assertRaisesRegex(ValueError, "difieren"):
+                ci_packages.verify_pair(self.qt, self.egui, self.base / "drift", "Windows", "x86_64")
+            smoke.assert_called_once()
+
+    def test_ci_only_accepts_the_native_msvc_target_for_windows(self):
+        with self.assertRaises(ValueError):
+            ci_packages.native_target("Windows", "arm64")
 
     def test_guided_session_publishes_only_after_verifying_the_pair(self):
         self.build(self.packages)

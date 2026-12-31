@@ -1,0 +1,84 @@
+"""Repetir el empaquetado interno y probar Qt desde los archivos recuperados."""
+
+import argparse
+import json
+from pathlib import Path
+import platform
+import subprocess
+import tempfile
+
+from cargo_notices import ROOT
+from check_install import digest
+import macos_candidate as mac
+from packaged_recovery import extracted
+import smoke_install
+import windows_candidate as windows
+
+
+QT = "6.8.2"
+LICENSES = ROOT / "packaging/qtbase" / QT
+
+
+def native_target(system, arch):
+    if system == "Windows" and arch == "x86_64":
+        return windows.MSVC
+    if system == "Darwin" and arch in mac.TARGETS:
+        return mac.TARGETS[arch]
+    raise ValueError(f"Sin par nativo para {system} {arch}")
+
+
+def verify_pair(prefix, desktop, work, system, arch):
+    target = native_target(system, arch)
+    qpa = "windows" if system == "Windows" else "cocoa"
+    binary = digest(desktop)
+
+    def package(name):
+        output = work / name
+        if system == "Windows":
+            windows.build(prefix, desktop, LICENSES, output, target)
+        else:
+            mac.build(prefix, desktop, LICENSES, output, arch, False)
+        return output / "packages.json"
+
+    with extracted(package("first"), work / "control", target) as (original, control):
+        if original["packages"]["vrs-desktop"]["binary"] != binary:
+            raise ValueError("El paquete de recuperación no contiene el egui compilado")
+    root = work / "edición 東京"
+    with extracted(package("second"), root, target) as (data, checksum):
+        if control != checksum:
+            raise ValueError("Los índices de los dos pares de paquetes difieren")
+        result = smoke_install.run(root / "vrs-qt", system, qpa, arch)
+        if result["binary"] != data["packages"]["vrs-qt"]["binary"]:
+            raise ValueError("Qt se ejecutó con otro binario")
+        runtime = result["runtime"]
+        if runtime["qt"] != QT or runtime["qt_build"] != QT:
+            raise ValueError(f"Los textos de Qt {QT} no corresponden al SDK o al runtime")
+    return dict(index=checksum, inventory=data, smoke=result)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("prefix", type=Path)
+    parser.add_argument("--arch", required=True, choices=("arm64", "x86_64"))
+    args = parser.parse_args()
+    system = platform.system()
+    target = native_target(system, args.arch)
+    prefix = args.prefix.resolve(strict=True)
+    # El inventario de avisos usa los metadatos del workspace sin acceso a la red.
+    subprocess.run(["cargo", "fetch", "--locked", "--target", target], cwd=ROOT, check=True)
+    with tempfile.TemporaryDirectory() as temp:
+        work = Path(temp).resolve()
+        subprocess.run([
+            "cargo", "build", "--release", "--locked", "-p", "vrs-desktop",
+            "--target", target, "--target-dir", work / "cargo",
+        ], cwd=ROOT, check=True)
+        executable = "vrs-desktop.exe" if system == "Windows" else "vrs-desktop"
+        desktop = work / "cargo" / target / "release" / executable
+        result = verify_pair(prefix, desktop, work, system, args.arch)
+        print(json.dumps(result, sort_keys=True))
+        print(f"::notice::Dos pares idénticos y arranque de Qt {QT} · {target} · "
+              f"SHA-256 de packages.json {result['index']}")
+
+
+if __name__ == "__main__":
+    main()

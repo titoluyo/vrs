@@ -9,6 +9,7 @@ import unittest
 from unittest.mock import patch
 
 import candidate_pair as pair
+import ci_packages
 from check_install import digest
 import macos_candidate as mac
 import packaged_recovery as session
@@ -56,6 +57,22 @@ class MacPackages(unittest.TestCase):
              patch.object(mac, "document", side_effect=notices), \
              patch.object(mac, "layout"), patch.object(mac, "check"):
             mac.build(self.qt, self.desktop, self.base, dest, arch, probe)
+
+    def test_ci_repeats_native_archives_and_rejects_a_different_runtime(self):
+        with patch.object(pair, "run", return_value="a" * 40), \
+             patch.object(mac, "metadata_for", return_value={}), \
+             patch.object(mac, "document", side_effect=notices), \
+             patch.object(mac, "layout"), patch.object(mac, "check"), \
+             patch.object(ci_packages.smoke_install, "run") as smoke:
+            runtime = {"qt": ci_packages.QT, "qt_build": ci_packages.QT}
+            smoke.return_value = dict(binary=digest(self.binary), runtime=runtime)
+            result = ci_packages.verify_pair(self.qt, self.desktop, self.copy, "Darwin", "arm64")
+            smoke.assert_called_once_with(self.copy / "edición 東京/vrs-qt", "Darwin", "cocoa", "arm64")
+            self.assertFalse(result["inventory"]["static_probe"])
+            self.assertEqual(result["inventory"]["target"], self.target)
+            runtime["qt"] = "6.9.0"
+            with self.assertRaisesRegex(ValueError, "textos de Qt"):
+                ci_packages.verify_pair(self.qt, self.desktop, self.out, "Darwin", "arm64")
 
     def test_native_recovery_cannot_run_a_static_probe(self):
         self.build(self.out)

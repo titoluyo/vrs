@@ -225,6 +225,18 @@ antes de compilar. Cada etiqueta exige su arquitectura y ABI. La prueba de
 Windows exige que el proceso Qt y el sistema coincidan con ese destino.
 Linux usa el SDK en la CI y comprueba la reubicación por separado en Debian.
 
+Para validar cambios importantes de distribución con la matriz completa,
+usar `gh workflow run ci.yml --ref main -f packages=true`. Solo esta opción
+añade la compilación release de egui y el
+[ensayo de empaquetado](scripts/ci_packages.py) a los trabajos Qt de macOS y
+Windows. Cada uno crea dos pares desde los mismos binarios, verifica los
+archivos extraídos, compara los índices y comprueba el arranque de Qt desde
+una copia reubicada. El trabajo anota la huella del índice y elimina los
+archivos temporales. Los [textos de Qt Base](packaging/qtbase/README.md)
+corresponden al SDK 6.8.2. El ensayo mide la repetibilidad del empaquetado
+con entradas idénticas. Quedan por comprobar las compilaciones independientes,
+la recuperación interactiva con egui y las instalaciones en equipos sin SDK.
+
 La caché de dependencias compiladas distingue sistema, arquitectura, versión
 de Rust y entradas de Cargo. Solo se guarda desde `main` tras una validación
 correcta. La primera ejecución por clave incluye el coste de poblarla.

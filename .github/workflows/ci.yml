@@ -8,6 +8,11 @@ on:
   pull_request:
     paths-ignore: ['**/*.md']
   workflow_dispatch:
+    inputs:
+      packages:
+        description: Repetir empaquetado interno y arranque desde ZIP y tar.gz
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -151,6 +156,10 @@ jobs:
               }
               END {print "::notice::" file info}'
           done
+
+      - name: Verificar los paquetes de Qt y egui sin distribuirlos
+        if: runner.os != 'Linux' && inputs.packages
+        run: python -X utf8 scripts/ci_packages.py target/install --arch ${{ steps.host.outputs.arch }}
 
   usage:
     needs: [plan, check, qt]
