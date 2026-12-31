@@ -87,3 +87,74 @@ p50 y p95 del control y p50 y p95 de la candidata.
   en ambos perfiles. Las trazas de estados y consultas coincidieron byte
   a byte con el [control](../orca/unicode/unicode.json). Se completaron
   los cinco mensajes en cada perfil. No hubo escucha humana.
+
+## Recorridos de la revisión 5045952
+
+Se ejecutaron los 46 pasos con el [mismo binario](packages.json) en
+Xvfb y Sway 1.10.1 anidado con XWayland deshabilitado. En cada perfil,
+`check_state.py --qt-input` coincidió con las tres referencias de
+VS Code 1.151.1 en gestos, nombre de documento, indicador de cambios,
+foco de ventana, portapapeles y huellas de archivos. La prueba de Sway
+se repitió completa tras agotar el espacio temporal al iniciar P05.
+
+Porcentaje mediano de píxeles distintos frente a la primera referencia
+en las capturas de cada caso, sin máscaras.
+
+| Caso | Pasos | Xvfb | Sway |
+|---|---:|---:|---:|
+| P01 | 9 | 10,62 % | 12,01 % |
+| P02 | 6 | 8,48 % | 10,82 % |
+| P03 | 8 | 9,74 % | 11,04 % |
+| P04 | 8 | 11,27 % | 12,35 % |
+| P05 | 7 | 12,65 % | 12,71 % |
+| P06 | 8 | 11,50 % | 11,58 % |
+
+Las 46 capturas en cada perfil superan la variación entre referencias.
+La mayor diferencia está en la tabla de atajos de P06, con 21,86 % y
+21,92 %. Siguen parciales los seis casos. Las señales de la ventana
+no acreditan el foco de cada control ni el estado interno de cada vista.
+Ver los resultados de [Xvfb](x11-results.csv) y [Sway](wayland-results.csv)
+y las 324 medidas por región en [Xvfb](x11-regions.csv) y
+[Sway](wayland-regions.csv).
+
+### Recuperación en Debian 13.8 x64
+
+Se empaquetaron dos veces los mismos ejecutables. Coincidieron los
+dos pares de archivos comprimidos y el índice. Esto verifica el
+empaquetado en este equipo. Falta repetir la compilación en otro equipo.
+
+La reubicación sin SDK pasó en Xvfb. En el anfitrión la prueba limpia
+de Wayland no encontró el complemento fuera de las rutas del sistema.
+La recuperación pasó al indicar su directorio con `--plugins` sin
+probar la reubicación. Para comprobar ambas operaciones se usó la
+[imagen de ejecución](../../../packaging/debian13/check.sh) que incluye
+`qt6-wayland` de Debian. El primer intento agotó el espacio al crear
+el contenedor. Se liberaron artefactos de compilación y se repitió el
+procedimiento completo sin cambiar el editor ni el aislamiento.
+
+La imagen sin SDK, con la raíz de solo lectura y sin red externa, pasó
+el arranque reubicado en Xvfb y Weston anidado. En cada perfil se probó
+Qt → egui → Qt tanto con el [par actual](packages.json) como con el
+[egui anterior](../command-reader/README.md#recuperación-después-de-la-corrección-de-foco)
+del índice `56b5fff6`. Las cuatro secuencias de
+[guardados y aperturas](recovery.json) coincidieron en los bytes
+(6786 → 6787 → 6786) y en las huellas del documento tras cada guardado.
+Los doce procesos se cerraron con código cero. Solo se comprueban
+archivos guardados. La recuperación de cambios en memoria y las
+pruebas en equipos físicos quedan fuera de este ensayo.
+
+### Integración del puente
+
+La [matriz nativa de 5045952](https://github.com/titoluyo/vrs/actions/runs/52905588909)
+terminó con diez trabajos aprobados. Se comprobaron el enlace CXX,
+las pruebas de Rust y Qt y la instalación en Linux, Windows MSVC,
+macOS Apple Silicon e Intel. Los clientes de AppKit y UI Automation
+pasaron con el nuevo puente. Estos resultados corresponden a máquinas
+de CI. Faltan las sesiones de escritorio físicas, incluido Windows 11.
+
+`python3 scripts/ci_usage.py 52905588909` contabilizó 28 minutos
+redondeados con todos los trabajos terminados. Sumados a las dos
+[matrices de lectores](../LECTORES.md#pruebas-nativas-y-nombre-de-archivo)
+son 80 minutos de runners públicos estándar y 0 USD de cómputo.
+La consulta de caché siguió mostrando 13 entradas y 3 157 503 083 bytes.
+La entrega posterior de estos resultados omite la CI con `[skip ci]`.
