@@ -255,10 +255,69 @@ static int hiddenComposition() {
     return 0;
 }
 
+static int closedPicker() {
+    QTemporaryDir dir;
+    CHECK(dir.isValid());
+    QFile file(dir.filePath("café.txt"));
+    const auto original = QStringLiteral("東京\r\n").toUtf8();
+    CHECK(file.open(QIODevice::WriteOnly));
+    CHECK(file.write(original) == original.size());
+    file.close();
+    Window window;
+    CHECK(window.openFile(file.fileName()));
+    window.show();
+    QApplication::processEvents();
+    auto *editor = window.editorAt(0);
+    auto *query = window.findChild<QLineEdit *>("query");
+    auto *bindings = window.findChild<QTreeWidget *>("keybindings");
+    CHECK(editor && query && bindings);
+    const auto primary = Qt::ControlModifier;
+    key(editor, Qt::Key_A, {}, "a");
+    CHECK(window.windowTitle().contains("●"));
+    key(editor, Qt::Key_P, primary);
+    CHECK(window.focusWidget() == query);
+    key(query, Qt::Key_Escape);
+    CHECK(!query->isVisible() && window.focusWidget() == editor);
+    // La confirmación pendiente del campo cerrado no puede convertir
+    // la segunda tecla de Abrir atajos en un guardado del documento.
+    key(editor, Qt::Key_K, primary);
+    QInputMethodEvent late;
+    late.setCommitString("本");
+    QApplication::sendEvent(query, &late);
+    key(editor, Qt::Key_S, primary);
+    CHECK(file.open(QIODevice::ReadOnly));
+    const auto saved = file.readAll();
+    if (saved != original)
+        std::fprintf(stderr, "archivo de prueba: %s\n", saved.toHex().constData());
+    CHECK(saved == original);
+    CHECK(!late.isAccepted() && query->text().isEmpty() && bindings->isVisible());
+    CHECK(window.focusWidget() == query);
+    auto *clipboard = QGuiApplication::clipboard();
+    clipboard->setText("BASE");
+    bindings->setCurrentItem(bindings->topLevelItem(0));
+    CHECK(bindings->currentItem());
+    key(bindings, Qt::Key_C, primary);
+    CHECK(clipboard->text() == "BASE");
+    key(bindings, Qt::Key_Escape);
+    CHECK(bindings->isVisible() && window.focusWidget() == query);
+    bindings->setFocus();
+    key(query, Qt::Key_A, {}, "a");
+    CHECK(query->text().isEmpty() && window.focusWidget() == bindings);
+    key(bindings, Qt::Key_C, primary);
+    CHECK(QJsonDocument::fromJson(clipboard->text().toUtf8()).object().contains("command"));
+    key(bindings, Qt::Key_Escape);
+    CHECK(!bindings->isVisible() && window.focusWidget() == editor);
+    clipboard->setText("BASE");
+    key(bindings, Qt::Key_C, primary);
+    CHECK(clipboard->text() == "BASE");
+    return 0;
+}
+
 int main(int argc, char **argv) {
     QApplication app(argc, argv);
     CHECK(bracketKeys() == 0);
     CHECK(hiddenComposition() == 0);
+    CHECK(closedPicker() == 0);
     QTemporaryDir dir;
     CHECK(dir.isValid());
     QFile file(dir.filePath("one.txt"));

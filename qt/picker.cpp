@@ -1,6 +1,7 @@
 #include "picker.h"
 #include "file_rows.h"
 #include "controls.h"
+#include "input_focus.h"
 #include "window.h"
 #include "shell.h"
 #include "title_bar.h"
@@ -204,6 +205,8 @@ void Picker::hideResults() {
 }
 
 void Picker::updateResults(bool changed, const QString &removed) {
+    if (mode == Task::Ignored)
+        return;
     const auto text = query->text().toUtf8();
     // Si aún no se navegó con las flechas, seguir al mejor resultado de cada lote.
     if (changed) {
@@ -393,6 +396,11 @@ void Picker::cancel() {
 }
 
 bool Picker::eventFilter(QObject *object, QEvent *event) {
+    // El campo se reutiliza. Una edición tardía con el selector cerrado
+    // volvería a filtrar sobre una sesión cancelada y anularía el próximo atajo.
+    if ((object == query || object == bindings)
+        && discardLateInput(*static_cast<QWidget *>(object), event))
+        return true;
     if (isHidden())
         return false;
     if (object == parentWidget() && event->type() == QEvent::Resize)

@@ -1,5 +1,6 @@
 #include "search.h"
 #include "controls.h"
+#include "input_focus.h"
 #include "editor.h"
 #include "shell.h"
 #include "window.h"
@@ -128,11 +129,8 @@ bool SearchPanel::eventFilter(QObject *object, QEvent *event) {
     const auto type = event->type();
     if (type == QEvent::FocusOut || type == QEvent::WindowDeactivate)
         waiting = 0;
-    if ((type == QEvent::KeyPress || type == QEvent::InputMethod)
-        && owner.focusWidget() != object) {
-        event->setAccepted(type == QEvent::KeyPress);
+    if (discardLateInput(*static_cast<QWidget *>(object), event))
         return true;
-    }
     if (type != QEvent::KeyPress)
         return false;
     auto *key = static_cast<QKeyEvent *>(event);

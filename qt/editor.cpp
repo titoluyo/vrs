@@ -2,6 +2,7 @@
 #include "editor_font.h"
 #include "window.h"
 #include "controls.h"
+#include "input_focus.h"
 #include <QTimer>
 #include <QElapsedTimer>
 #include <QClipboard>
@@ -257,14 +258,8 @@ void Editor::refreshMetrics() {
 }
 
 bool Editor::event(QEvent *event) {
-    // Una vista activa puede conservar su selección mientras otro control
-    // tiene el teclado. Descartar envíos tardíos antes de tocar la preedición
-    // o el portapapeles. Consumir la tecla evita propagarla a la ventana.
-    if ((event->type() == QEvent::KeyPress || event->type() == QEvent::InputMethod)
-        && owner.focusWidget() != this) {
-        event->setAccepted(event->type() == QEvent::KeyPress);
+    if (discardLateInput(*this, event))
         return true;
-    }
     if (event->type() == QEvent::ShortcutOverride) {
         auto *key = static_cast<QKeyEvent *>(event);
         // El resolvedor también decide si salir durante una secuencia.

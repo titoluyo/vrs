@@ -1348,6 +1348,11 @@ Los [informes de las sesiones guiadas](parity/phase76g/paired-keys/README.md#ent
 distinguen el complemento Qt de los indicios disponibles sobre la sesión
 gráfica del equipo. Hace falta identificar por separado el hardware físico.
 
+En P04 y P06, [cerrar el acceso rápido](parity/phase76g/late-input/SELECTOR.md)
+impide que una confirmación tardía del IME anule la secuencia para
+abrir Atajos y provoque un guardado involuntario. También se comprueba
+que la tabla de Atajos solo copie una asignación cuando tiene el foco.
+
 El [ensayo de búsqueda](parity/phase76g/BUSQUEDA.md) comprueba que un
 resultado tardío no cambie el archivo ni el foco del editor. Recorre
 257 coincidencias por lotes, la cancelación con Escape y la llegada de

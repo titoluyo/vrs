@@ -59,6 +59,9 @@ en rust-analyzer. Entrega intermedia con `[skip ci]`. Quedan pendientes
 la ejecución nativa de esta revisión en macOS Intel, Apple Silicon y
 Windows 11 y los teclados físicos en los cinco destinos.
 
+La [prueba del selector](SELECTOR.md) cubre la entrega de un evento
+de composición tras cancelar Ctrl+P y el portapapeles de Atajos.
+
 ## Repetir en Omarchy
 
 Desde la raíz con las [dependencias de Arch](../../../packaging/arch/README.md#preparar-el-equipo).
