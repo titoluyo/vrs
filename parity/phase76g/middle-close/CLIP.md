@@ -122,3 +122,16 @@ los botones visibles de desplazamiento por su geometría, incluidas las
 flechas deshabilitadas. Después consulta los cierres y pestañas dentro
 del área restante. Las anotaciones de los Mac no incluyen el orden de
 apilamiento, por lo que no confirman el mecanismo exacto del fallo.
+
+### Segunda matriz nativa
+
+En [`cb539b7`](https://github.com/titoluyo/vrs/actions/runs/52927879599)
+se repitió el fallo en ambos Mac con la geometría nativa, antes de mover
+el cierre. La prueba añadida en Linux cubre un caso de apilamiento que
+por sí solo no explica el resultado de los Mac. Pasaron las otras ocho
+tareas. Se midieron 26 minutos redondeados de cómputo público gratuito.
+Se amplió el diagnóstico de esta aserción con la geometría del botón,
+el punto recibido en coordenadas locales y la identidad del control
+devuelto al lector. Pasó en Linux con escalas 1, 1,25 y 2 con las dos
+versiones de Qt. Se reserva el trabajo manual de Apple Silicon para
+consultar la geometría nativa sin repetir la matriz entera.

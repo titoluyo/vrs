@@ -157,6 +157,28 @@ static void middle(QWidget *widget, QPoint pos, QEvent::Type type) {
     QApplication::sendEvent(widget, &event);
 }
 
+static bool hitsArrow(QTabBar *tabs, QAccessibleInterface *bar, QToolButton *arrow, QPoint screen) {
+    auto *expected = QAccessible::queryAccessibleInterface(arrow);
+    auto *actual = bar->childAt(screen.x(), screen.y());
+    if (expected && actual == expected)
+        return true;
+
+    // Las anotaciones de CTest deben distinguir el desplazamiento de la
+    // geometría, la identidad del control y la ausencia de interfaz nativa.
+    const auto back = tabs->mapFromGlobal(screen);
+    const auto box = arrow->geometry();
+    const auto *hit = actual ? actual->object() : nullptr;
+    std::fprintf(stderr,
+        "Fallo en %d: %s rect=(%d,%d %dx%d) barra=%dx%d local=(%d,%d) interfaz=%d "
+        "padre=%d visible=%d destino=%s nombre=%s mismo=%d\n",
+        __LINE__, qPrintable(arrow->objectName()), box.x(), box.y(), box.width(), box.height(),
+        tabs->width(), tabs->height(), back.x(), back.y(), int(expected != nullptr),
+        int(arrow->parentWidget() == tabs), int(arrow->isVisibleTo(tabs)),
+        hit ? hit->metaObject()->className() : "-", hit ? qPrintable(hit->objectName()) : "-",
+        int(hit == arrow));
+    return false;
+}
+
 static int overflowingTabs(const QTemporaryDir &dir) {
     Window window;
     CHECK(window.openFile(dir.filePath("primera.txt")));
@@ -195,15 +217,14 @@ static int overflowingTabs(const QTemporaryDir &dir) {
         const auto point = arrow->geometry().center();
         const auto screen = tabs->mapToGlobal(point);
         CHECK(!second->rect().contains(screen));
-        auto *control = QAccessible::queryAccessibleInterface(arrow);
-        CHECK(control && bar->childAt(screen.x(), screen.y()) == control);
+        CHECK(hitsArrow(tabs, bar, arrow, screen));
         // Un cierre recortado puede ocupar el mismo punto que una flecha
         // aunque ni se dibuje ni acepte el clic en ese punto.
         const auto original = close->pos();
         close->move(point - close->rect().center());
         close->raise();
         CHECK(!action->rect().contains(screen));
-        CHECK(bar->childAt(screen.x(), screen.y()) == control);
+        CHECK(hitsArrow(tabs, bar, arrow, screen));
         close->move(original);
         arrow->raise();
         middle(tabs, start, QEvent::MouseButtonPress);
