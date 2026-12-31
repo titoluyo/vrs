@@ -16,6 +16,12 @@ Layout *arrange(QWidget *parent, int margin = 0) {
     return layout;
 }
 
+// Un rótulo puede recortarse. Con una fuente ancha, su texto no debe fijar
+// el mínimo de la ventana, ni siquiera desde una vista lateral oculta.
+inline void decorative(QLabel *label) {
+    label->setMinimumWidth(1);
+}
+
 // Aplicar la negrita sin crear un documento HTML ni emitir cambios de
 // texto editable al mostrar una etiqueta estática con AT-SPI activo.
 inline QLabel *headingLabel(QWidget *parent, const QString &title) {
@@ -23,6 +29,7 @@ inline QLabel *headingLabel(QWidget *parent, const QString &title) {
     label->setTextFormat(Qt::PlainText);
     label->setText(title);
     label->setStyleSheet("font-weight:bold;");
+    decorative(label);
     return label;
 }
 

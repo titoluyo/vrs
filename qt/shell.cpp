@@ -115,6 +115,7 @@ Shell::Shell(Window &window, vrs::Session &session, QSettings *settings)
     auto *message = new QLabel(tr("Chat is unavailable in VRS."), secondary);
     message->setAlignment(Qt::AlignCenter);
     message->setWordWrap(true);
+    decorative(message);
     message->setStyleSheet("color:#aaa;");
     body->addWidget(message, 1);
     columns->addWidget(secondary);

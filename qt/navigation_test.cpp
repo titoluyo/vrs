@@ -919,6 +919,18 @@ int narrowSplit() {
     return 0;
 }
 
+int wideFont() {
+    // Windows sin fuentes instaladas usa caracteres mucho más anchos. Ampliar
+    // el espaciado reproduce el caso con cualquier fuente del sistema.
+    const auto original = QApplication::font();
+    auto wide = original;
+    wide.setLetterSpacing(QFont::AbsoluteSpacing, 6);
+    QApplication::setFont(wide);
+    const int result = narrowSplit();
+    QApplication::setFont(original);
+    return result;
+}
+
 int manyGroups(const QTemporaryDir &dir) {
     Window window;
     CHECK(window.openProject(dir.path()) && window.openFile(dir.filePath("a.txt")));
@@ -1247,6 +1259,7 @@ int main(int argc, char **argv) {
     }
     CHECK(panelButtons(dir) == 0);
     CHECK(narrowSplit() == 0);
+    CHECK(wideFont() == 0);
     CHECK(manyGroups(dir) == 0);
     CHECK(activityViews(dir) == 0);
     CHECK(narrowColumns(dir, false) == 0);

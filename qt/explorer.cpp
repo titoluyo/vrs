@@ -139,6 +139,7 @@ Explorer::Explorer(Window &window)
     layout->addWidget(space, 1);
     for (auto label : {"Outline", "Timeline"}) {
         auto *section = new QLabel(QStringLiteral("›   ") + label, this);
+        decorative(section);
         section->setFixedHeight(28);
         section->setStyleSheet("border-top:1px solid #2b2b2b; padding-left:12px; font-weight:bold;");
         section->setToolTip(tr("Vista pendiente de integración"));

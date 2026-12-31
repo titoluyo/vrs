@@ -57,6 +57,7 @@ Extensions::Extensions(Window &owner, vrs::Session &session)
     layout->addLayout(section);
     // Esta vista comparte el ancho mínimo con el explorador incluso cuando está oculta.
     empty->setWordWrap(true);
+    decorative(empty);
     empty->setObjectName("emptyResources");
     empty->setContentsMargins(4, 6, 4, 6);
     layout->addWidget(empty);

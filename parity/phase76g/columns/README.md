@@ -197,3 +197,20 @@ Los cuatro recorridos de Qt → egui → Qt produjeron 6 786, 6 787 y 6 786
 bytes. El último archivo coincidió con el primer guardado en cada caso.
 Los doce procesos de edición terminaron con código cero. Quedan fuera de
 este ensayo las ediciones sin guardar y las sesiones físicas independientes.
+
+## Dos grupos y búsqueda a 640 en Windows
+
+La [matriz de 0db6420](https://github.com/titoluyo/vrs/actions/runs/53003897551)
+pasó en Linux y en los dos macOS. En Windows falló `narrowSplit` porque el
+mínimo de la ventana superaba 640. Con el complemento `offscreen` de MinGW
+sobre Wine se reprodujo el fallo, con un mínimo de 676. Con `windows` y
+FreeType medía 563, por lo que el ensayo habitual de Wine no lo detecta.
+
+Los rótulos de Explorer, Outline, Timeline, Extensions y Chat fijaban el
+ancho con su texto, también desde las vistas ocultas. Ahora pueden
+recortarse. El mínimo en ese mismo ensayo bajó a 520. `wideFont` repite la
+prueba con más espacio entre letras y falla sin el cambio también en Linux.
+
+Las 46 capturas de Xvfb son idénticas píxel a píxel a las del ejecutable
+anterior. Pasaron los 19 casos de CTest con Qt 6.8.2 y con 6.12.1. Falta
+repetir el trabajo nativo de Windows.
