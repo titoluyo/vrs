@@ -6,7 +6,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from atspi_unicode import check, reader_events
+from atspi_unicode import ANNOUNCEMENTS, check, check_characters, reader_events
 from reader_files import SAMPLES, verify_samples, write_samples
 
 ROOT = Path(__file__).parent / "phase76g" / "orca" / "unicode"
@@ -40,6 +40,33 @@ class UnicodeSelectionTest(unittest.TestCase):
         digest = sha256((ROOT / "unicode.json").read_text("utf8").encode()).hexdigest()
         for profile in ("x11", "wayland"):
             self.assertEqual(runs[profile], [digest] * 3)
+
+    def test_each_position_returns_three_complete_graphemes_or_empty_neighbors(self):
+        path = ROOT.parent.parent / "reader-lines/atspi-characters.json"
+        states = json.loads(path.read_bytes())
+        for index, rows in zip((0, 1, 0), states, strict=True):
+            check_characters(index, rows)
+        self.assertEqual(states[0], states[2])
+        # Sustituto bajo del globo, seguido de CRLF. Un lector debe recibir
+        # el carácter entero y no la segunda unidad por separado.
+        self.assertEqual(states[0][8][1:], [[7, 9, "🌍"], [9, 11, "\r\n"]])
+        states[0][8][1][0] = 8
+        with self.assertRaisesRegex(ValueError, "UTF-16 8"):
+            check_characters(0, states[0])
+        with self.assertRaisesRegex(ValueError, "Faltan"):
+            check_characters(1, states[1][:-1])
+
+    def test_character_runs_and_speech(self):
+        root = ROOT.parent.parent / "reader-lines"
+        data = json.loads((root / "character-runs.json").read_bytes())
+        for key, path in (("states", ROOT / "unicode.json"), ("characters", root / "atspi-characters.json")):
+            self.assertEqual(data[key], sha256(path.read_text("utf8").encode()).hexdigest())
+        for profile in ("x11", "wayland"):
+            runs = data["profiles"][profile]
+            self.assertEqual(len(runs), 3)
+            for run in runs:
+                self.assertEqual([row["message"] for row in run["voice"]], ANNOUNCEMENTS)
+                self.assertTrue(all(row["samples"] > 0 and row["peak"] > 0 for row in run["voice"]))
 
     def test_lost_selection_or_stale_announcement(self):
         data = record()

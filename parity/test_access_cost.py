@@ -43,6 +43,23 @@ class TestAccessCost(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "incompleta"):
                     list(summarize(data, key))
 
+    def test_character_queries_match_the_line_trials(self):
+        data = read("reader-lines/characters.json")
+        self.assertNotEqual(data["binaries"]["before"], data["binaries"]["after"])
+        self.assertEqual([r["version"] for r in data["runs"]], ["before", "after", "after", "before"] * 2)
+        inputs = [row[:2] for row in summarize(read("reader-lines/results.json"))]
+        for key in ("lineNs", "characterNs", "beforeCharNs", "afterCharNs"):
+            with self.subTest(key=key):
+                self.assertEqual([row[:2] for row in summarize(data, key)], inputs)
+
+    def test_previous_character_follow_up(self):
+        data = read("reader-lines/characters-repeat.json")
+        self.assertNotEqual(data["binaries"]["sdk"], data["binaries"]["candidate"])
+        self.assertEqual([row["kind"] for row in data["samples"]], ["sdk", "candidate", "candidate", "sdk"] * 6)
+        for row in data["samples"]:
+            self.assertEqual(len(row["ns"]), 32)
+            self.assertTrue(all(t > 0 for t in row["ns"]))
+
     def test_same_input_and_partial_index(self):
         inputs = None
         for turn in range(1, 5):

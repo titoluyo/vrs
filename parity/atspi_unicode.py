@@ -53,7 +53,40 @@ def check(record):
     return record == dict(states=states, orca=events)
 
 
-def snapshot(atspi):
+def check_characters(index, rows):
+    # Grafemas conocidos de los dos archivos, incluidos CRLF y el acento combinado.
+    groups = [(*"uno ", "e\u0301", " ", "🌍", "\r\n", *"dos"),
+              ("a", "🌍", "\r\n", "東", "京", "\r\n")][index]
+    if "".join(groups) != SAMPLES[index][1]:
+        raise ValueError("La muestra ya no corresponde al control de caracteres")
+    empty = [-1, -1, ""]
+    ranges = [empty]
+    offset = 0
+    for group in groups:
+        end = offset + units(group)
+        ranges.append([offset, end, group])
+        offset = end
+    ranges.append(empty)
+    if len(rows) != offset:
+        raise ValueError("Faltan posiciones en el control de caracteres")
+    for i, (start, end, _) in enumerate(ranges[1:-1]):
+        for at in range(start, end):
+            if rows[at] != ranges[i:i + 3]:
+                raise ValueError(f"Rango AT-SPI inesperado en la posición UTF-16 {at}")
+
+
+def characters(atspi, text, index):
+    rows = []
+    for offset in range(units(SAMPLES[index][1])):
+        results = (atspi.Text.get_text_before_offset(text, offset, atspi.TextBoundaryType.CHAR),
+                   atspi.Text.get_string_at_offset(text, offset, atspi.TextGranularity.CHAR),
+                   atspi.Text.get_text_after_offset(text, offset, atspi.TextBoundaryType.CHAR))
+        rows.append([[r.start_offset, r.end_offset, r.content] for r in results])
+    check_characters(index, rows)
+    return rows
+
+
+def snapshot(atspi, index):
     editor, = (node for node in descendants(atspi.get_desktop(0))
                if node.get_role() == atspi.Role.TEXT
                and node.get_state_set().contains(atspi.StateType.FOCUSED)
@@ -61,11 +94,12 @@ def snapshot(atspi):
     text = editor.get_text_iface()
     selection = atspi.Text.get_selection(text, 0) if atspi.Text.get_n_selections(text) else None
     start, end = (selection.start_offset, selection.end_offset) if selection else (0, 0)
-    return dict(name=editor.get_name(), text=atspi.Text.get_text(text, 0, -1),
-                editable=editor.get_state_set().contains(atspi.StateType.EDITABLE),
-                count=atspi.Text.get_character_count(text), selection=[start, end],
-                caret=atspi.Text.get_caret_offset(text),
-                selected=atspi.Text.get_text(text, start, end))
+    state = dict(name=editor.get_name(), text=atspi.Text.get_text(text, 0, -1),
+                 editable=editor.get_state_set().contains(atspi.StateType.EDITABLE),
+                 count=atspi.Text.get_character_count(text), selection=[start, end],
+                 caret=atspi.Text.get_caret_offset(text),
+                 selected=atspi.Text.get_text(text, start, end))
+    return characters(atspi, text, index), state
 
 
 def sample():
@@ -77,15 +111,22 @@ def sample():
     def send(keys):
         subprocess.run(["xdotool", "key", "--delay", "90", *keys], check=True, timeout=5)
 
-    result = []
+    result, readings = [], []
     speech = os.environ.get("VRS_VOICE") == "1"
-    for keys in [
-        ["ctrl+Home"] + ["Right"] * 4 + ["shift+Right"] * 3,
-        ["ctrl+Page_Up", "ctrl+Home", "Down", "Home", "shift+Right", "shift+Right"],
-        ["ctrl+w"],
+    for index, keys in [
+        (0, ["ctrl+Home"] + ["Right"] * 4 + ["shift+Right"] * 3),
+        (1, ["ctrl+Page_Up", "ctrl+Home", "Down", "Home", "shift+Right", "shift+Right"]),
+        (0, ["ctrl+w"]),
     ]:
-        sleep(0.5)
-        if speech and keys[0] == "ctrl+Page_Up":
+        # El primer Ctrl puede cortar el anuncio inicial antes de que Orca lea el editor.
+        sleep(1.5 if speech and not result else 0.5)
+        if speech and keys[0] == "ctrl+Home":
+            # Con las tres pulsaciones seguidas Orca puede agrupar «é 🌍».
+            # Dejar que anuncie el espacio antes de seleccionar el globo.
+            send(keys[:-1])
+            sleep(1)
+            keys = keys[-1:]
+        elif speech and keys[0] == "ctrl+Page_Up":
             # Dejar terminar el anuncio del segundo editor antes de mover el cursor.
             send(keys[:1])
             sleep(1.5)
@@ -95,7 +136,11 @@ def sample():
             keys = ["shift+End"]
         send(keys)
         sleep(1.5 if speech else 0.8)
-        result.append(snapshot(Atspi))
+        ranges, state = snapshot(Atspi, index)
+        readings.append(ranges)
+        result.append(state)
+    with (Path.home() / "characters.json").open("x", encoding="utf8") as stream:
+        print(json.dumps(readings, ensure_ascii=False), file=stream)
     return result
 
 

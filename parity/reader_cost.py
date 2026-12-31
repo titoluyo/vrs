@@ -1,4 +1,4 @@
-"""Comparar las consultas de línea accesible en dos versiones de access-bench."""
+"""Comparar las consultas accesibles en dos versiones de access-bench."""
 
 import argparse
 from hashlib import sha256
@@ -44,9 +44,13 @@ def main():
     parser.add_argument("after", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--adjacent", action="store_true", help="Incluir las dos líneas vecinas")
+    parser.add_argument("--characters", action="store_true", help="Incluir los tres límites de carácter")
     args = parser.parse_args()
     options = ("--adjacent",) if args.adjacent else ()
     metrics = ("lineNs", "previousNs", "nextNs") if args.adjacent else ("lineNs",)
+    if args.characters:
+        options += ("--characters",)
+        metrics += ("characterNs", "beforeCharNs", "afterCharNs")
     fields = ("bytes", "wide", "units", *metrics)
     binaries = {"before": args.before.resolve(strict=True), "after": args.after.resolve(strict=True)}
     hashes = {name: sha256(path.read_bytes()).hexdigest() for name, path in binaries.items()}
@@ -58,7 +62,7 @@ def main():
             runs.append(dict(version=name, rows=[{k: row[k] for k in fields} for row in rows]))
     data = dict(binaries=hashes, runs=runs)
     for field in metrics:
-        if args.adjacent:
+        if args.adjacent or args.characters:
             print(field)
         for row in summarize(data, field):
             print(*row)

@@ -632,6 +632,13 @@ la consulta pasó de 13,25 ms a 2,37 µs en líneas cortas y de 13,04 ms
 a 82,19 µs en líneas largas. Falta la medición del recorrido completo
 con lectores en los cinco destinos.
 
+La [consulta accesible por carácter](parity/phase76g/reader-lines/characters.md)
+usa la línea que contiene el grafema y consulta la vecina al cruzar el
+salto. En archivos Unicode de 10 MiB, la mediana de la lectura directa del
+grafema actual bajó de 84,21 ms a 6,25 µs en líneas cortas y de 82,71 ms
+a 199,87 µs en largas. La prueba de AT-SPI revisa también los grafemas
+anterior y siguiente al cambiar de pestaña. Faltan las sesiones físicas.
+
 La [prueba de texto y selección](parity/phase76g/LECTORES.md) contrasta
 el control de Qt con AppKit y UI Automation al cambiar de pestaña y
 volver al documento anterior. En `6d7d626` pasaron los diez trabajos,

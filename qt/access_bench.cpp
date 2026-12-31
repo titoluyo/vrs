@@ -73,6 +73,30 @@ int measure(int bytes, bool wide) {
         positions.append(timer.nsecsElapsed());
         CHECK(cursor.isValid() && cursor.toInt() == length);
     }
+    QJsonArray characters, beforeChars, afterChars;
+    if (QCoreApplication::arguments().contains("--characters")) {
+        // Consultar desde el interior de un grafema con modificador y ZWJ.
+        const QString cluster = QStringLiteral("👩🏽‍💻");
+        const int offset = int(sample.indexOf(cluster));
+        CHECK(offset > 0);
+        for (int i = 0; i < 32; ++i) {
+            const int start = at - i * (wide ? int(sample.size()) : int(row.size())) + offset;
+            const int finish = start + int(cluster.size());
+            int begin = -1, end = -1;
+            timer.start();
+            const auto current = text->textAtOffset(start + 1, QAccessible::CharBoundary, &begin, &end);
+            characters.append(timer.nsecsElapsed());
+            CHECK(current == cluster && begin == start && end == finish);
+            timer.start();
+            const auto before = text->textBeforeOffset(finish, QAccessible::CharBoundary, &begin, &end);
+            beforeChars.append(timer.nsecsElapsed());
+            CHECK(before == cluster && begin == start && end == finish);
+            timer.start();
+            const auto after = text->textAfterOffset(start - 1, QAccessible::CharBoundary, &begin, &end);
+            afterChars.append(timer.nsecsElapsed());
+            CHECK(after == cluster && begin == start && end == finish);
+        }
+    }
     QJsonArray previous, next;
     if (QCoreApplication::arguments().contains("--adjacent")) {
         const int width = int(row.size());
@@ -95,6 +119,11 @@ int measure(int bytes, bool wide) {
     QJsonObject result{{"bytes", qint64(initial.bytes)}, {"wide", wide}, {"units", length},
         {"indexed", qint64(initial.indexed)}, {"firstCountNs", cold}, {"countNs", sizes},
         {"lineNs", lines}, {"rangeNs", fragments}, {"selectionNs", selections}, {"imeNs", positions}};
+    if (!characters.isEmpty()) {
+        result.insert("characterNs", characters);
+        result.insert("beforeCharNs", beforeChars);
+        result.insert("afterCharNs", afterChars);
+    }
     if (!previous.isEmpty()) {
         result.insert("previousNs", previous);
         result.insert("nextNs", next);

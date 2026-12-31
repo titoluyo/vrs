@@ -1,0 +1,191 @@
+{
+  "binary": "70b1a5827b4f52c694c0a6b9b9bbc4aa5658d4fbd98177cb77d628bfd2e6ab73",
+  "characters": "9b404331fb8f9fb2e076debc4635c251cd92add3adbe09f0e2d2d1b8ae8632f5",
+  "states": "bf8373f92a4437400f6784510bb85fd2d283cee6837212fe5fc628ad8e3d2586",
+  "profiles": {
+    "x11": [
+      {
+        "voice": [
+          {
+            "message": "Editor de texto edición 東京.txt, grupo 0 text.",
+            "samples": 112964,
+            "peak": 30301
+          },
+          {
+            "message": "🌍",
+            "samples": 16311,
+            "peak": 30286
+          },
+          {
+            "message": "Editor de texto otro.txt, grupo 0 text.",
+            "samples": 80237,
+            "peak": 30303
+          },
+          {
+            "message": "東京",
+            "samples": 38092,
+            "peak": 30306
+          },
+          {
+            "message": "Editor de texto edición 東京.txt, grupo 0 text.",
+            "samples": 112970,
+            "peak": 30304
+          }
+        ],
+        "reader_warnings": 1
+      },
+      {
+        "voice": [
+          {
+            "message": "Editor de texto edición 東京.txt, grupo 0 text.",
+            "samples": 112964,
+            "peak": 30301
+          },
+          {
+            "message": "🌍",
+            "samples": 16308,
+            "peak": 30220
+          },
+          {
+            "message": "Editor de texto otro.txt, grupo 0 text.",
+            "samples": 80247,
+            "peak": 30266
+          },
+          {
+            "message": "東京",
+            "samples": 38091,
+            "peak": 30291
+          },
+          {
+            "message": "Editor de texto edición 東京.txt, grupo 0 text.",
+            "samples": 112836,
+            "peak": 30297
+          }
+        ],
+        "reader_warnings": 1
+      },
+      {
+        "voice": [
+          {
+            "message": "Editor de texto edición 東京.txt, grupo 0 text.",
+            "samples": 112964,
+            "peak": 30301
+          },
+          {
+            "message": "🌍",
+            "samples": 16324,
+            "peak": 30181
+          },
+          {
+            "message": "Editor de texto otro.txt, grupo 0 text.",
+            "samples": 80695,
+            "peak": 30292
+          },
+          {
+            "message": "東京",
+            "samples": 38093,
+            "peak": 30307
+          },
+          {
+            "message": "Editor de texto edición 東京.txt, grupo 0 text.",
+            "samples": 113238,
+            "peak": 30303
+          }
+        ],
+        "reader_warnings": 1
+      }
+    ],
+    "wayland": [
+      {
+        "voice": [
+          {
+            "message": "Editor de texto edición 東京.txt, grupo 0 text.",
+            "samples": 112964,
+            "peak": 30301
+          },
+          {
+            "message": "🌍",
+            "samples": 16319,
+            "peak": 30208
+          },
+          {
+            "message": "Editor de texto otro.txt, grupo 0 text.",
+            "samples": 80226,
+            "peak": 30302
+          },
+          {
+            "message": "東京",
+            "samples": 38085,
+            "peak": 30307
+          },
+          {
+            "message": "Editor de texto edición 東京.txt, grupo 0 text.",
+            "samples": 112956,
+            "peak": 30288
+          }
+        ],
+        "reader_warnings": 1
+      },
+      {
+        "voice": [
+          {
+            "message": "Editor de texto edición 東京.txt, grupo 0 text.",
+            "samples": 112964,
+            "peak": 30301
+          },
+          {
+            "message": "🌍",
+            "samples": 16308,
+            "peak": 30274
+          },
+          {
+            "message": "Editor de texto otro.txt, grupo 0 text.",
+            "samples": 80247,
+            "peak": 30303
+          },
+          {
+            "message": "東京",
+            "samples": 38099,
+            "peak": 30301
+          },
+          {
+            "message": "Editor de texto edición 東京.txt, grupo 0 text.",
+            "samples": 112960,
+            "peak": 30301
+          }
+        ],
+        "reader_warnings": 1
+      },
+      {
+        "voice": [
+          {
+            "message": "Editor de texto edición 東京.txt, grupo 0 text.",
+            "samples": 112964,
+            "peak": 30301
+          },
+          {
+            "message": "🌍",
+            "samples": 16313,
+            "peak": 30230
+          },
+          {
+            "message": "Editor de texto otro.txt, grupo 0 text.",
+            "samples": 80237,
+            "peak": 30306
+          },
+          {
+            "message": "東京",
+            "samples": 38022,
+            "peak": 30309
+          },
+          {
+            "message": "Editor de texto edición 東京.txt, grupo 0 text.",
+            "samples": 112965,
+            "peak": 30297
+          }
+        ],
+        "reader_warnings": 1
+      }
+    ]
+  }
+}

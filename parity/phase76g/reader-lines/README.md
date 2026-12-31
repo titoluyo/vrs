@@ -44,7 +44,8 @@ entre procesos, el sintetizador y el repintado. Una consulta que abarca
 una línea de varios MiB aún debe entregar todos esos caracteres. Con el
 índice incompleto la localización puede recorrer el sufijo pendiente.
 Esta medición precede a la optimización de las [líneas anterior y
-siguiente](adjacent.md). Los demás tipos de límite siguen delegándose en Qt.
+siguiente](adjacent.md). La [lectura por carácter](characters.md) se optimizó
+posteriormente. Los demás tipos de límite siguen delegándose en Qt.
 
 ## Repetición
 

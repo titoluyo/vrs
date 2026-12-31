@@ -31,6 +31,29 @@ int client(Window &window, bool second) {
 }
 #endif
 
+int checkBoundaries(QAccessibleTextInterface *text, const QString &value) {
+    int start = -1, end = -1;
+    for (auto boundary : {QAccessible::LineBoundary, QAccessible::CharBoundary}) {
+        // Contrastar con el algoritmo general del SDK, incluso entre sustitutos y en CRLF.
+        for (int at = -2; at <= value.size() + 1; ++at) {
+            int left = -1, right = -1;
+            const auto expected = text->QAccessibleTextInterface::textAtOffset(
+                at, boundary, &left, &right);
+            CHECK_READER(text->textAtOffset(at, boundary, &start, &end) == expected);
+            CHECK_READER(start == left && end == right);
+            const auto previous = text->QAccessibleTextInterface::textBeforeOffset(
+                at, boundary, &left, &right);
+            CHECK_READER(text->textBeforeOffset(at, boundary, &start, &end) == previous);
+            CHECK_READER(start == left && end == right);
+            const auto following = text->QAccessibleTextInterface::textAfterOffset(
+                at, boundary, &left, &right);
+            CHECK_READER(text->textAfterOffset(at, boundary, &start, &end) == following);
+            CHECK_READER(start == left && end == right);
+        }
+    }
+    return 0;
+}
+
 int inspect(Window &window, bool second) {
     QApplication::processEvents();
     const auto sample = sampleFor(second);
@@ -45,22 +68,7 @@ int inspect(Window &window, bool second) {
     text->selection(0, &start, &end);
     CHECK_READER(start == sample.start() && end == sample.end());
     CHECK_READER(text->text(start, end) == sample.selection);
-    // Contrastar con el algoritmo general del SDK, incluso entre sustitutos y en CRLF.
-    for (int at = -2; at <= sample.text.size() + 1; ++at) {
-        int left = -1, right = -1;
-        const auto expected = text->QAccessibleTextInterface::textAtOffset(
-            at, QAccessible::LineBoundary, &left, &right);
-        CHECK_READER(text->textAtOffset(at, QAccessible::LineBoundary, &start, &end) == expected);
-        CHECK_READER(start == left && end == right);
-        const auto previous = text->QAccessibleTextInterface::textBeforeOffset(
-            at, QAccessible::LineBoundary, &left, &right);
-        CHECK_READER(text->textBeforeOffset(at, QAccessible::LineBoundary, &start, &end) == previous);
-        CHECK_READER(start == left && end == right);
-        const auto following = text->QAccessibleTextInterface::textAfterOffset(
-            at, QAccessible::LineBoundary, &left, &right);
-        CHECK_READER(text->textAfterOffset(at, QAccessible::LineBoundary, &start, &end) == following);
-        CHECK_READER(start == left && end == right);
-    }
+    CHECK_READER(checkBoundaries(text, sample.text) == 0);
     CHECK_READER(text->selectionCount() == 1);
 #ifdef Q_OS_MACOS
     if (QApplication::platformName() == "cocoa")
@@ -72,9 +80,27 @@ int inspect(Window &window, bool second) {
     return 0;
 }
 
+int complexBoundaries(const QTemporaryDir &dir) {
+    Window window;
+    const auto value = QStringLiteral("👩🏽‍💻e\u0301\r\n\n🇪🇸🇨🇱\nאבג أَ e\u0301\r\n👩🏽‍💻");
+    QFile file(dir.filePath("clusters.txt"));
+    CHECK_READER(file.open(QIODevice::WriteOnly | QIODevice::NewOnly));
+    const auto bytes = value.toUtf8();
+    CHECK_READER(file.write(bytes) == bytes.size());
+    file.close();
+    CHECK_READER(window.openFile(file.fileName()));
+    auto *node = QAccessible::queryAccessibleInterface(window.editorAt(0));
+    CHECK_READER(node && node->textInterface());
+    CHECK_READER(checkBoundaries(node->textInterface(), value) == 0);
+    CHECK_READER(window.close());
+    CHECK_READER(file.open(QIODevice::ReadOnly) && file.readAll() == bytes);
+    return 0;
+}
+
 int exercise() {
     QTemporaryDir dir;
     CHECK_READER(dir.isValid());
+    CHECK_READER(complexBoundaries(dir) == 0);
     Window window;
     for (bool second : {false, true}) {
         const auto sample = sampleFor(second);

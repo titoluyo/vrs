@@ -243,6 +243,10 @@ no inicia sesiones ni establece conexiones externas.
   solicitan a Rust la línea actual, anterior o siguiente y su inicio en
   UTF-16. La consulta conserva el progreso del índice y distingue una
   línea vacía al final del archivo de una línea inexistente.
+  Con [`CharBoundary`](../parity/phase76g/reader-lines/characters.md),
+  Qt segmenta los grafemas de la línea consultada y, al cruzar el salto,
+  de la vecina. Devuelve el grafema completo incluso si la posición
+  indicada cae dentro de un par de sustitutos o de un salto CRLF.
 
 Ver [las pruebas y sus límites](../parity/phase76e/README.md). La búsqueda
 por nombre muestra hasta 100 resultados del servicio. Con el campo de Ctrl+P

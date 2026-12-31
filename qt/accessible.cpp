@@ -2,6 +2,7 @@
 #include "controls.h"
 #include "window.h"
 #include <QAccessibleWidget>
+#include <QTextBoundaryFinder>
 #include <algorithm>
 #include <limits>
 
@@ -99,22 +100,28 @@ public:
     }
     QString textAtOffset(int at, QAccessible::TextBoundaryType boundary,
                          int *start, int *end) const override {
-        // La implementación general de Qt lee el documento entero para buscar LF.
-        if (boundary != QAccessible::LineBoundary || at < -1)
-            return QAccessibleTextInterface::textAtOffset(at, boundary, start, end);
-        return readLine(at, vrs::LineQuery::Current, start, end);
+        // Qt consulta el documento completo para calcular estos límites.
+        if (boundary == QAccessible::CharBoundary)
+            return readCharacter(at, vrs::LineQuery::Current, start, end);
+        if (boundary == QAccessible::LineBoundary && at >= -1)
+            return readLine(at, vrs::LineQuery::Current, start, end, characterCount());
+        return QAccessibleTextInterface::textAtOffset(at, boundary, start, end);
     }
     QString textBeforeOffset(int at, QAccessible::TextBoundaryType boundary,
                              int *start, int *end) const override {
-        if (boundary != QAccessible::LineBoundary || at < -1)
-            return QAccessibleTextInterface::textBeforeOffset(at, boundary, start, end);
-        return readLine(at, vrs::LineQuery::Previous, start, end);
+        if (boundary == QAccessible::CharBoundary)
+            return readCharacter(at, vrs::LineQuery::Previous, start, end);
+        if (boundary == QAccessible::LineBoundary && at >= -1)
+            return readLine(at, vrs::LineQuery::Previous, start, end, characterCount());
+        return QAccessibleTextInterface::textBeforeOffset(at, boundary, start, end);
     }
     QString textAfterOffset(int at, QAccessible::TextBoundaryType boundary,
                             int *start, int *end) const override {
-        if (boundary != QAccessible::LineBoundary || at < -1)
-            return QAccessibleTextInterface::textAfterOffset(at, boundary, start, end);
-        return readLine(at, vrs::LineQuery::Following, start, end);
+        if (boundary == QAccessible::CharBoundary)
+            return readCharacter(at, vrs::LineQuery::Following, start, end);
+        if (boundary == QAccessible::LineBoundary && at >= -1)
+            return readLine(at, vrs::LineQuery::Following, start, end, characterCount());
+        return QAccessibleTextInterface::textAfterOffset(at, boundary, start, end);
     }
     QRect characterRect(int at) const override {
         if (view()->retired || at < 0)
@@ -156,9 +163,8 @@ public:
     }
 private:
     Editor *view() const { return static_cast<Editor *>(widget()); }
-    QString readLine(int at, vrs::LineQuery query, int *start, int *end) const {
+    QString readLine(int at, vrs::LineQuery query, int *start, int *end, int count) const {
         *start = *end = -1;
-        const int count = characterCount();
         if (!count || at > count)
             return {};
         return queryOr(QString(), [this, at, count, query, start, end] {
@@ -172,6 +178,56 @@ private:
             *end = *start + int(value.size());
             return value;
         });
+    }
+    QString readCharacter(int at, vrs::LineQuery query, int *start, int *end) const {
+        *start = *end = -1;
+        const int count = characterCount();
+        if (at == -1)
+            at = count;
+        if (!count || at < 0 || at > count || (at == 0 && query == vrs::LineQuery::Previous))
+            return {};
+        // El último LF puede dejar una línea vacía. El carácter anterior al
+        // final siempre contiene la última unidad UTF-16 del documento.
+        if (at == count) {
+            if (query != vrs::LineQuery::Previous)
+                return {};
+            --at;
+            query = vrs::LineQuery::Current;
+        }
+
+        // Un LF termina el grafema incluso en CRLF. Se puede segmentar su
+        // línea de forma independiente, también si at parte un sustituto.
+        int base, limit;
+        const auto line = readLine(at, vrs::LineQuery::Current, &base, &limit, count);
+        if (base < 0 || at < base || at > limit)
+            return {};
+        QTextBoundaryFinder finder(QTextBoundaryFinder::Grapheme, line);
+        finder.setPosition(at - base);
+        if (!finder.isAtBoundary())
+            finder.toPreviousBoundary();
+        int left = int(finder.position());
+        if (query == vrs::LineQuery::Previous) {
+            if (!left) {
+                // Qt conserva el extremo 0 al preguntar desde el interior
+                // del primer grafema del documento.
+                if (!base) {
+                    *end = 0;
+                    return {};
+                }
+                return readCharacter(base - 1, vrs::LineQuery::Current, start, end);
+            }
+            left = int(finder.toPreviousBoundary());
+        } else if (query == vrs::LineQuery::Following) {
+            left = int(finder.toNextBoundary());
+            if (left == line.size())
+                return readCharacter(limit, vrs::LineQuery::Current, start, end);
+        }
+        const int right = int(finder.toNextBoundary());
+        if (left < 0 || right <= left)
+            return {};
+        *start = base + left;
+        *end = base + right;
+        return line.mid(left, right - left);
     }
     vrs::Offsets offsets() const {
         if (view()->retired)
