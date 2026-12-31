@@ -4,7 +4,9 @@
 #include <QMouseEvent>
 #include <QPainter>
 #include <QProxyStyle>
+#include <QRegion>
 #include <QStyleOptionTab>
+#include <QToolButton>
 #include <algorithm>
 
 namespace {
@@ -31,6 +33,10 @@ Tabs::Tabs(QWidget *parent, size_t group) : QTabBar(parent), group(group) {
     setAttribute(Qt::WA_Hover);
     setExpanding(false);
     setUsesScrollButtons(true);
+    // Aquí solo existen los controles de desplazamiento de QTabBar.
+    // Evitar recorrer todos los cierres en cada consulta del lector.
+    for (auto *button : findChildren<QToolButton *>(Qt::FindDirectChildrenOnly))
+        scrollButtons.append(button);
     setFocusPolicy(Qt::NoFocus);
     setAccessibleName(tr("Pestañas del grupo"));
     setDrawBase(false);
@@ -46,12 +52,24 @@ bool Tabs::event(QEvent *event) {
     return QTabBar::event(event);
 }
 
-int Tabs::hoveredIndex() const {
-    return rect().contains(hoverPosition) ? tabAt(hoverPosition) : -1;
+QRect Tabs::tabArea() const {
+    // tabAt y tabRect incluyen la parte desplazada y la que queda bajo
+    // las flechas, incluso cuando una de ellas está deshabilitada.
+    QRegion covered;
+    for (const auto &button : scrollButtons) {
+        if (button && button->isVisibleTo(this))
+            covered += QRect(button->x(), 0, button->width(), height());
+    }
+    // Las flechas pueden solaparse y ocupar todo el ancho de un grupo.
+    return covered.isEmpty() ? rect() : (QRegion(rect()) - covered).boundingRect();
+}
+
+int Tabs::visibleTabAt(QPoint point) const {
+    return tabArea().contains(point) ? tabAt(point) : -1;
 }
 
 bool Tabs::pointsAt(const QWidget *close) const {
-    const int index = hoveredIndex();
+    const int index = visibleTabAt(hoverPosition);
     return index >= 0 && tabButton(index, RightSide) == close;
 }
 
@@ -60,7 +78,7 @@ void Tabs::mousePressEvent(QMouseEvent *event) {
     if (event->button() != Qt::MiddleButton)
         return QTabBar::mousePressEvent(event);
     // QTabBar también emite tabBarClicked al presionar el botón central.
-    const int index = tabAt(event->position().toPoint());
+    const int index = visibleTabAt(event->position().toPoint());
     if (index >= 0 && isTabEnabled(index))
         closingToken = tabData(index);
     event->accept();
@@ -77,7 +95,7 @@ void Tabs::mouseReleaseEvent(QMouseEvent *event) {
     if (event->button() != Qt::MiddleButton)
         return QTabBar::mouseReleaseEvent(event);
     event->accept();
-    const int index = tabAt(event->position().toPoint());
+    const int index = visibleTabAt(event->position().toPoint());
     const bool close = index >= 0 && isTabEnabled(index) && closingToken.isValid()
         && closingToken == tabData(index);
     closingToken.clear();
@@ -118,10 +136,12 @@ QSize Tabs::tabSizeHint(int i) const {
 
 void Tabs::paintEvent(QPaintEvent *) {
     QPainter painter(this);
-    const int hovered = hoveredIndex();
+    const auto visible = tabArea();
+    painter.setClipRect(visible);
+    const int hovered = visibleTabAt(hoverPosition);
     for (int i = 0; i < count(); ++i) {
         const auto box = tabRect(i);
-        if (!box.intersects(rect()))
+        if (!box.intersects(visible))
             continue;
         const bool selected = i == currentIndex();
         if (selected || hovered == i) {

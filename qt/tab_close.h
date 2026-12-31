@@ -15,6 +15,10 @@ public:
         tabs = parent;
     }
 
+    QRect visibleBox() const {
+        return tabs ? tabs->tabArea().translated(-pos()).intersected(rect()) : rect();
+    }
+
     void sync(const QString &name, bool modified, bool current) {
         setAccessibleName(tr("Cerrar %1").arg(name));
         setAccessibleDescription(modified ? tr("Cambios sin guardar") : QString());
@@ -31,11 +35,16 @@ private:
     bool dirty = false;
     bool selected = false;
 
+    bool hitButton(const QPoint &point) const override {
+        return visibleBox().contains(point);
+    }
+
     void paintEvent(QPaintEvent *) override {
         const bool overButton = underMouse();
         if (!dirty && !selected && !overButton && !(tabs && tabs->pointsAt(this)))
             return;
         QPainter painter(this);
+        painter.setClipRect(visibleBox());
         painter.setRenderHint(QPainter::Antialiasing);
         const bool dot = dirty && !overButton;
         const QColor ink(!selected && dot ? "#aaaaaa" : "#cccccc");

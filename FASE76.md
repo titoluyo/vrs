@@ -1227,6 +1227,10 @@ recupera el gesto de egui. Qt comprueba la identidad de la vista entre
 la pulsación y la liberación. Al cerrar en segundo plano, el registro de
 Rust conserva el grupo activo y el historial de archivos recientes. La
 última vista con cambios se activa antes de confirmar el cierre.
+Si la [barra se desborda](parity/phase76g/middle-close/CLIP.md),
+soltar sobre una flecha o fuera del grupo cancela el gesto. El lector
+puede seleccionar una pestaña desplazada y cerrar la vista cuando la
+× vuelve a estar visible. Se verificó con Qt 6.8.2 y 6.10.3 en Linux.
 
 La [prueba de retirada con Orca](parity/phase76g/history-reader/README.md)
 activa la × mediante AT-SPI y distingue dos archivos del mismo nombre.

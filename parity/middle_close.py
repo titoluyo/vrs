@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 from time import monotonic, sleep
 
+import tab_clip
 from fixture import digest, files, verify
 from x11 import X11, xd
 
@@ -96,7 +97,11 @@ def main():
     parser.add_argument("output", type=Path)
     parser.add_argument("--wayland", action="store_true")
     parser.add_argument("--container", action="store_true", help="Solo en un contenedor aislado")
+    parser.add_argument("--release", choices=tab_clip.RELEASE,
+                        help="Probar el borde de la barra de pestañas de Qt")
     args = parser.parse_args()
+    if args.release and args.app != "qt":
+        parser.error("El ensayo de las flechas de la barra requiere Qt")
     if os.getenv("VRS_PRIVATE_XVFB") != "1" or not os.getenv("XAUTHORITY"):
         parser.error("Se requiere un servidor Xvfb privado")
     if args.app == "code" and verify(args.binary.resolve().parent / "resources/app") != json.loads(
@@ -107,9 +112,14 @@ def main():
         from sway_flow import capture
     else:
         from x11 import capture
-    capture(args, setup, partial(exercise, egui=args.app == "vrs"))
+    if args.release:
+        capture(args, tab_clip.setup, partial(tab_clip.exercise, release=args.release))
+        check = partial(tab_clip.validate, release=args.release)
+    else:
+        capture(args, setup, partial(exercise, egui=args.app == "vrs"))
+        check = validate
     states = json.loads((args.output / "states.json").read_bytes())
-    validate(states)
+    check(states)
     print(digest(args.binary), [state["title"] for state in states])
 
 

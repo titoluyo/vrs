@@ -1,4 +1,5 @@
 #include "tabs.h"
+#include "tab_close.h"
 #include <QAccessibleWidget>
 
 // El objeto que Qt registra debe seguir a la vista, incluso si se cierra
@@ -75,7 +76,7 @@ public:
     QRect rect() const override {
         if (!attached() || !tabs()->isVisible())
             return {};
-        const auto box = tabs()->tabRect(index()).intersected(tabs()->rect());
+        const auto box = tabs()->tabRect(index()).intersected(tabs()->tabArea());
         return QRect(tabs()->mapToGlobal(box.topLeft()), box.size());
     }
     QAccessible::State state() const override {
@@ -131,6 +132,32 @@ private:
     int index() const { return entry()->index; }
 };
 
+// QToolButton anuncia su rectángulo completo incluso fuera de la barra.
+class AccessibleClose final : public QAccessibleWidget {
+public:
+    explicit AccessibleClose(TabClose *close) : QAccessibleWidget(close, QAccessible::Button) {}
+    QRect rect() const override {
+        if (!widget()->isVisible())
+            return {};
+        const auto box = button()->visibleBox();
+        return QRect(widget()->mapToGlobal(box.topLeft()), box.size());
+    }
+    QAccessible::State state() const override {
+        auto result = QAccessibleWidget::state();
+        result.offscreen = !result.invisible && rect().isEmpty();
+        result.pressed = button()->isDown();
+        return result;
+    }
+    QStringList actionNames() const override { return {pressAction()}; }
+    void doAction(const QString &action) override {
+        if (action == pressAction() && widget()->isEnabled() && !rect().isEmpty())
+            button()->click();
+    }
+
+private:
+    TabClose *button() const { return static_cast<TabClose *>(widget()); }
+};
+
 class AccessibleTabs final : public QAccessibleWidget, public QAccessibleSelectionInterface {
 public:
     explicit AccessibleTabs(Tabs *bar) : QAccessibleWidget(bar, QAccessible::PageTabList) {}
@@ -157,9 +184,11 @@ public:
     }
     QAccessibleInterface *childAt(int x, int y) const override {
         const auto point = tabs()->mapFromGlobal(QPoint(x, y));
+        if (!tabs()->rect().contains(point))
+            return nullptr;
         if (auto *control = tabs()->childAt(point))
             return QAccessible::queryAccessibleInterface(control);
-        return child(tabs()->tabAt(point));
+        return tabs()->tabArea().contains(point) ? child(tabs()->tabAt(point)) : nullptr;
     }
     void *interface_cast(QAccessible::InterfaceType type) override {
         if (type == QAccessible::SelectionInterface)
@@ -193,6 +222,9 @@ void Tabs::installAccessibility() {
         QAccessible::installFactory([](const QString &, QObject *object) -> QAccessibleInterface * {
             if (auto *bar = dynamic_cast<Tabs *>(object))
                 return new AccessibleTabs(bar);
+            if (auto *close = dynamic_cast<TabClose *>(object);
+                close && dynamic_cast<Tabs *>(close->parentWidget()))
+                return new AccessibleClose(close);
             if (auto *tab = dynamic_cast<TabItem *>(object))
                 return new AccessibleTab(tab);
             return nullptr;

@@ -457,9 +457,8 @@ int convertIndentation() {
     CHECK(window.selectAt(editor->token(), {1, 5}, false));
     const auto revision = window.progress().revision;
     indent->click();
-    QApplication::processEvents();
     auto *menu = indent->findChild<QMenu *>();
-    CHECK(menu && menu->actions().size() == 5);
+    CHECK(menu && menu->isVisible() && menu->actions().size() == 5);
     auto *spaces = menu->actions().at(3);
     CHECK(spaces->text() == "Convert Indentation to Spaces");
     CHECK(menu->actions().last()->text() == "Convert Indentation to Tabs");
@@ -505,7 +504,9 @@ int statusPosition() {
     indent->setFocus();
     QKeyEvent choose(QEvent::KeyPress, Qt::Key_Return, {});
     QApplication::sendEvent(indent, &choose);
-    QApplication::processEvents();
+    // La apertura es síncrona. El evento sintético no tiene un número
+    // de serie de Wayland y el compositor puede cerrar el menú al
+    // procesar eventos. Comprobar la respuesta de Qt antes de cederle el turno.
     auto *menu = indent->findChild<QMenu *>();
     CHECK(menu && menu->isVisible() && menu->actions().size() == 5);
     auto *choices = menu->actions().front()->menu();

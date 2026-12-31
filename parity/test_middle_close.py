@@ -6,6 +6,7 @@ from pathlib import Path
 import unittest
 
 from middle_close import validate
+import tab_clip
 
 
 class MiddleCloseTest(unittest.TestCase):
@@ -31,3 +32,24 @@ class MiddleCloseTest(unittest.TestCase):
                 validate([*rows[:5], {**rows[5], field: value}, *rows[6:]])
         with self.assertRaises(ValueError):
             validate(rows[:-1])
+
+
+class TabClipTest(unittest.TestCase):
+    def test_only_a_release_on_the_tab_closes_it(self):
+        for release, target in (("outside", "g"), ("arrow", "g"), ("inside", "f")):
+            with self.subTest(release=release):
+                steps = [*"abcdefgh", "first", release, "target"]
+                rows = [
+                    dict(step=step, title=f"{name}.txt — VRS", focus=True)
+                    for step, name in zip(steps, "abcdefghaa" + target, strict=True)
+                ]
+                rows[-1]["clipboard"] = target
+                tab_clip.validate(rows, release)
+                other = "f" if target == "g" else "g"
+                for change in (dict(clipboard=other), dict(title=f"{other}.txt — VRS"),
+                               dict(clipboard=other, title=f"{other}.txt — VRS")):
+                    with self.assertRaisesRegex(ValueError, "target"):
+                        tab_clip.validate([*rows[:-1], {**rows[-1], **change}], release)
+                rows[-2]["focus"] = False
+                with self.assertRaisesRegex(ValueError, release):
+                    tab_clip.validate(rows, release)

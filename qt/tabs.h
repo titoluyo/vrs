@@ -1,5 +1,6 @@
 #pragma once
 #include <QHash>
+#include <QPointer>
 #include <QSet>
 #include <QVariant>
 #include <QTabBar>
@@ -14,6 +15,7 @@ public:
     QSize minimumTabSizeHint(int i) const override { return tabSizeHint(i); }
     void paintEvent(QPaintEvent *) override;
 
+    QRect tabArea() const;
     bool pointsAt(const QWidget *close) const;
     void setLabel(int index, const QString &name, const QString &detail);
     QString label(int index) const;
@@ -30,7 +32,8 @@ protected:
 
 private:
     const size_t group;
-    int hoveredIndex() const;
+    QList<QPointer<QWidget>> scrollButtons;
+    int visibleTabAt(QPoint point) const;
     QPoint hoverPosition{-1, -1};
     QVariant closingToken;
     QHash<qulonglong, TabItem *> items;

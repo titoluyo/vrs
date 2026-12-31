@@ -151,6 +151,73 @@ static int tabHover(const QTemporaryDir &dir) {
     return 0;
 }
 
+static void middle(QWidget *widget, QPoint pos, QEvent::Type type) {
+    const auto held = type == QEvent::MouseButtonRelease ? Qt::NoButton : Qt::MiddleButton;
+    QMouseEvent event(type, pos, widget->mapToGlobal(pos), Qt::MiddleButton, held, {});
+    QApplication::sendEvent(widget, &event);
+}
+
+static int overflowingTabs(const QTemporaryDir &dir) {
+    Window window;
+    CHECK(window.openFile(dir.filePath("primera.txt")));
+    CHECK(window.openFile(dir.filePath("segunda.txt")));
+    window.show();
+    QApplication::processEvents();
+    auto *tabs = window.findChild<QTabBar *>();
+    CHECK(tabs && tabs->count() == 2);
+    auto *bar = QAccessible::queryAccessibleInterface(tabs);
+    CHECK(bar && bar->selectionInterface());
+    auto *second = bar->child(1);
+    CHECK(second && bar->selectionInterface()->select(bar->child(0)));
+    const int width = tabs->tabRect(0).width() + tabs->tabRect(1).width() / 2;
+    tabs->setFixedWidth(width);
+    QApplication::processEvents();
+    const auto partial = tabs->tabRect(1);
+    const auto start = QPoint(partial.left() + 1, partial.center().y());
+    const auto outside = QPoint(width + 1, start.y());
+    CHECK(tabs->rect().contains(start) && partial.contains(outside));
+    auto *editor = window.editorAt(0);
+    middle(tabs, start, QEvent::MouseButtonPress);
+    middle(tabs, outside, QEvent::MouseButtonRelease);
+    CHECK(tabs->count() == 2 && window.editorAt(0) == editor);
+    const auto global = tabs->mapToGlobal(outside);
+    CHECK(!bar->childAt(global.x(), global.y()));
+    auto *close = tabs->tabButton(1, QTabBar::RightSide);
+    auto *action = QAccessible::queryAccessibleInterface(close);
+    CHECK(action && action->state().offscreen && action->rect().isEmpty());
+    CHECK(action->actionInterface());
+    action->actionInterface()->doAction(QAccessibleActionInterface::pressAction());
+    CHECK(tabs->count() == 2 && window.editorAt(0) == editor);
+    CHECK(!second->state().offscreen);
+    for (auto *arrow : tabs->findChildren<QToolButton *>()) {
+        if (!arrow->isVisible() || arrow->arrowType() == Qt::NoArrow)
+            continue;
+        const auto point = arrow->geometry().center();
+        const auto screen = tabs->mapToGlobal(point);
+        CHECK(!second->rect().contains(screen));
+        CHECK(bar->childAt(screen.x(), screen.y()) == QAccessible::queryAccessibleInterface(arrow));
+        middle(tabs, start, QEvent::MouseButtonPress);
+        middle(tabs, point, QEvent::MouseButtonRelease);
+        CHECK(tabs->count() == 2 && window.editorAt(0) == editor);
+    }
+    CHECK(bar->selectionInterface()->select(second));
+    QApplication::processEvents();
+    CHECK(!action->state().offscreen && !action->rect().isEmpty());
+    CHECK(action->rect().contains(close->mapToGlobal(close->rect().center())));
+    // Si las dos flechas ocupan la barra entera no hay pestaña que pulsar.
+    tabs->setFixedWidth(1);
+    QApplication::processEvents();
+    CHECK(second->state().offscreen && second->rect().isEmpty());
+    CHECK(action->state().offscreen && action->rect().isEmpty());
+    tabs->setFixedWidth(width * 2);
+    QApplication::processEvents();
+    CHECK(!second->state().offscreen && !action->state().offscreen);
+    action->actionInterface()->doAction(QAccessibleActionInterface::pressAction());
+    CHECK(tabs->count() == 1 && tabs->tabText(0) == "primera.txt");
+    CHECK(window.close());
+    return 0;
+}
+
 static int middleClose(const QTemporaryDir &dir) {
     Window window;
     CHECK(window.openFile(dir.filePath("primera.txt")));
@@ -159,11 +226,6 @@ static int middleClose(const QTemporaryDir &dir) {
     QApplication::processEvents();
     auto *tabs = window.findChild<QTabBar *>();
     CHECK(tabs && tabs->count() == 2 && tabs->currentIndex() == 1);
-    auto middle = [](QWidget *widget, QPoint pos, QEvent::Type type) {
-        const auto held = type == QEvent::MouseButtonRelease ? Qt::NoButton : Qt::MiddleButton;
-        QMouseEvent event(type, pos, widget->mapToGlobal(pos), Qt::MiddleButton, held, {});
-        QApplication::sendEvent(widget, &event);
-    };
     const auto first = tabs->tabRect(0).center();
     auto *editor = window.editorAt(0);
     middle(tabs, first, QEvent::MouseButtonPress);
@@ -285,6 +347,7 @@ int main(int argc, char **argv) {
     CHECK(insertAfterActive(dir) == 0);
     CHECK(tabHover(dir) == 0);
     CHECK(middleClose(dir) == 0);
+    CHECK(overflowingTabs(dir) == 0);
     CHECK(retiredGroup(dir) == 0);
     const auto path = dir.filePath(QStringLiteral("edición-例.txt"));
     const auto line = QStringLiteral("é 👩🏽‍💻\r\n");

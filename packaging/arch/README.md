@@ -317,6 +317,35 @@ caso=$(mktemp -d "$HOME/vrs-pestanas.XXXXXX") &&
    modificado sigue en C. Para terminar, guarda solo en esta carpeta de
    prueba. Anota el paso y el archivo activo si algo difiere.
 
+### Cancelar el cierre al salir de la barra
+
+Con el [paquete extraído](#probar-sin-instalar), abre ocho archivos
+desechables en otra carpeta desde la misma terminal.
+
+```bash
+(
+set -eu
+caso=$(mktemp -d "$HOME/vrs-borde.XXXXXX")
+for letra in a b c d e f g h; do
+    printf '%s\n' "$letra" > "$caso/$letra.txt"
+done
+QT_QPA_PLATFORM=wayland "$prueba/usr/bin/vrs-qt" "$caso"
+)
+```
+
+1. Abre los ocho archivos con doble clic en orden alfabético. Desde H,
+   pulsa Ctrl+Av Pág para volver a A. Ajusta el ancho de la ventana hasta
+   ver el principio de G junto a las flechas de desplazamiento.
+2. Mantén pulsado el botón central en la parte visible de G y suéltalo
+   sobre la flecha derecha. A debe seguir activa. Pulsa dos veces
+   Ctrl+Re Pág y comprueba que aparece `g`.
+3. Vuelve a A con dos pulsaciones de Ctrl+Av Pág. Repite el gesto,
+   soltando esta vez sobre el botón de dividir el editor. Debes volver
+   a obtener `g` tras dos pulsaciones de Ctrl+Re Pág.
+4. Vuelve a A y haz un clic central completo sobre la parte visible de
+   G. Ahora dos pulsaciones de Ctrl+Re Pág deben mostrar `f`. Anota
+   si Hyprland intercepta el gesto.
+
 ### Comprobar el retorno del foco en Hyprland
 
 Para repetir la [prueba de dos grupos](../../parity/phase76g/orca/sway/README.md)
