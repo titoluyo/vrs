@@ -97,3 +97,63 @@ completaron 13 guardados cada una con el contenido esperado, incluidos
 los cambios entre Qt y egui. Este ensayo deja pendientes la instalación
 en un equipo Arch independiente, la sesión de Omarchy, los lectores
 de pantalla y el rendimiento con GPU física.
+
+## Instalación, cambio de versión y retirada con pacman
+
+Se ensayó el paso de `15c105fcf47e` a `dc797d2775ad` y la vuelta al
+primero. El paquete anterior es la segunda compilación del
+[ensayo público](public.json). El nuevo pasó las 17 pruebas de CTest
+activadas por la receta y la inspección de la instalación. Ambos se
+construyeron en Debian x86_64 con makepkg 7 y Qt 6.8.2. El índice de
+Arch volvió a responder HTTP 403. Se omitió la comprobación de makepkg
+contra la base de Arch en el laboratorio local.
+
+| Sesión privada | Ciclo de pacman | Documento al volver a la versión anterior |
+|---|---|---|
+| X11 en Xvfb | [Tres instalaciones verificadas](pacman-xcb.json) | [Tres guardados](return-xcb.json) |
+| Wayland en Weston anidado | [Tres instalaciones verificadas](pacman-wayland.json) | [Tres guardados](return-wayland.json) |
+
+Se usó la [imagen de Debian 13.8](../../../packaging/debian13/Dockerfile)
+sin SDK, con raíz de solo lectura, sin red exterior ni privilegios.
+Se aportaron pacman, vercmp, fakeroot, zstd y sus bibliotecas en un
+directorio temporal. El diagnóstico de los editores usó las bibliotecas
+del sistema. En la prueba preliminar fuera del contenedor, fakeroot
+avisó al simular el propietario de los archivos. Los dos informes del
+contenedor registran cero avisos de propietario. La prueba comprueba
+permisos y contenido bajo fakeroot. La propiedad real de root requiere
+la instalación nativa.
+
+El [ensayo](../../../scripts/arch_transaction.py) confirmó el rechazo por
+dependencias ausentes y por conflicto con un archivo ajeno. Después usó
+`--assume-installed` para las tres dependencias en la base temporal.
+En Debian se usó `--simulate-deps`. En [Arch](../../../packaging/arch/README.md#ensayar-la-instalación-en-una-raíz-temporal)
+se consulta además la base del equipo con `pacman -T`. Se comprobó cada
+versión instalada con `pacman -Qkk`, el inventario de 124 archivos y
+el arranque de una copia reubicada en una ruta Unicode. Tras la retirada,
+pacman dejó de reconocer el paquete y solo quedó el archivo ajeno.
+
+### Segunda pasada con edición durante la vuelta atrás
+
+Un controlador de laboratorio repitió las transacciones y usó las
+[funciones de entrada en pantalla privada](../../../scripts/check_recovery.py)
+para editar un archivo fuera de la raíz de pacman. Para reproducir la
+secuencia se usa el [caso de recuperación](../../../scripts/native_cases.py)
+con los siguientes puntos de intervención tras verificar cada instalación.
+
+1. Tras actualizar, Qt de `dc797d2` sustituyó el primer grafema por `x`.
+2. Tras reinstalar el paquete anterior, el egui de `15c105f` conservado
+   por separado insertó `r` al inicio.
+3. Qt de `15c105f` eliminó esa letra. Se retiró el paquete y se volvió
+   a leer el archivo.
+
+Cada guardado coincidió byte a byte con el contenido esperado, incluidos
+los CRLF. Se obtuvieron 6786, 6787 y 6786 bytes. Los seis procesos
+salieron con código cero. La huella final tras la retirada coincidió
+con la del primer guardado. Las [pruebas](../../../scripts/test_arch_transaction.py)
+cotejan las huellas con ambos paquetes y el egui conservado.
+
+La orden de transacción por sí sola solo ejecuta el diagnóstico de Qt.
+La edición guiada de Omarchy se hace por separado. Quedan pendientes la
+resolución real de dependencias y los hooks de instalación en Arch,
+la sesión física con Hyprland y los demás destinos de 7.6G. Esta prueba
+cubre documentos guardados.

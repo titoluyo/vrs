@@ -188,6 +188,35 @@ sumas de los paquetes completos en `archives`. Compara únicamente
 compilaciones locales de confianza. Conserva el paquete que corresponde
 a la suma registrada al probarlo.
 
+## Ensayar la instalación en una raíz temporal
+
+Desde la raíz del repositorio, usa el paquete local de confianza creado
+con `build.sh`. Si ya usaste `arch_session.py`, asigna a `pkg` la ruta del
+paquete que apareció después de `--repeat`. Conserva su archivo `.sha256`
+al lado. Este ensayo ejecuta el binario. Una suma correcta por sí sola
+no garantiza la procedencia.
+
+En Omarchy con Hyprland, ejecuta sin sudo y con fakeroot de base-devel
+
+```bash
+python3 scripts/arch_transaction.py "$pkg" --linux wayland
+```
+
+Para probar también una actualización y la vuelta atrás, asigna a
+`anterior` la ruta de un paquete local de versión inferior y ejecuta
+
+```bash
+python3 scripts/arch_transaction.py "$pkg" --previous "$anterior" --linux wayland
+```
+
+Para X11 usa `--linux xcb`. El único acceso a la base del sistema es
+la consulta de dependencias con `pacman -T`. La prueba usa una raíz y una
+base temporales sin repositorios, simula allí las dependencias y comprueba
+que pacman protege un archivo ajeno. Comprueba versión, integridad,
+arranque de Qt y retirada. No instala VRS en el equipo. Comparte el JSON
+de la salida si quieres registrar el resultado. La sesión guiada de
+edición y recuperación produce un informe independiente.
+
 ## Probar sin instalar
 
 Desde la misma terminal, tras comprobar que el paquete se creó correctamente,

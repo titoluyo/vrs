@@ -1,0 +1,86 @@
+{
+  "steps": [
+    {
+      "action": "install",
+      "version": "r1798689513.g15c105fcf47e-1",
+      "archive": "85ef32b601e228f833a5fa0c43d5f4f67a3c837817031a3e09308d4648fd232e",
+      "installed_files": 124,
+      "diagnostic": {
+        "system": "Linux",
+        "host": "x86_64",
+        "qpa": "wayland",
+        "binary": "238424d290860bf2c547e7d999cda53a568814f090386177b15d6bb150e42414",
+        "runtime": {
+          "kernel": "6.18.64",
+          "product": "debian",
+          "qpa": "wayland",
+          "qt": "6.8.2",
+          "qt_arch": "x86_64",
+          "qt_build": "6.8.2",
+          "system_arch": "x86_64",
+          "version": "13"
+        },
+        "exit_code": 0,
+        "modules": {}
+      }
+    },
+    {
+      "action": "upgrade",
+      "version": "r1798706771.gdc797d2775ad-1",
+      "archive": "6684744a62e0b21330ba59ee054451649b82f9820e3534fde9355be890146824",
+      "installed_files": 124,
+      "diagnostic": {
+        "system": "Linux",
+        "host": "x86_64",
+        "qpa": "wayland",
+        "binary": "6203036e9393ec5611e57b6dbeb43f0175f9c1104bd578ebd724279d94f1b713",
+        "runtime": {
+          "kernel": "6.18.64",
+          "product": "debian",
+          "qpa": "wayland",
+          "qt": "6.8.2",
+          "qt_arch": "x86_64",
+          "qt_build": "6.8.2",
+          "system_arch": "x86_64",
+          "version": "13"
+        },
+        "exit_code": 0,
+        "modules": {}
+      }
+    },
+    {
+      "action": "rollback",
+      "version": "r1798689513.g15c105fcf47e-1",
+      "archive": "85ef32b601e228f833a5fa0c43d5f4f67a3c837817031a3e09308d4648fd232e",
+      "installed_files": 124,
+      "diagnostic": {
+        "system": "Linux",
+        "host": "x86_64",
+        "qpa": "wayland",
+        "binary": "238424d290860bf2c547e7d999cda53a568814f090386177b15d6bb150e42414",
+        "runtime": {
+          "kernel": "6.18.64",
+          "product": "debian",
+          "qpa": "wayland",
+          "qt": "6.8.2",
+          "qt_arch": "x86_64",
+          "qt_build": "6.8.2",
+          "system_arch": "x86_64",
+          "version": "13"
+        },
+        "exit_code": 0,
+        "modules": {}
+      }
+    }
+  ],
+  "removed": true,
+  "conflict_rejected": true,
+  "missing_rejected": true,
+  "owner_warnings": 0,
+  "host_deps_checked": false,
+  "virtual_dependencies": [
+    "qt6-base",
+    "gcc-libs",
+    "glibc"
+  ]
+}

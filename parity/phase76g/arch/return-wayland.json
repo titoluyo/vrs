@@ -1,0 +1,64 @@
+{
+  "qpa": "wayland",
+  "recovery": [
+    {
+      "product": "vrs-qt",
+      "binary": "6203036e9393ec5611e57b6dbeb43f0175f9c1104bd578ebd724279d94f1b713",
+      "before": "1c6db160dc55de11f1976c85ddc1c7df7e72c84c6cfdec127978def9f9f97988",
+      "after": "16833858976892892291e0bf4df1a5443e421e89534f9928105cba9b3868d5f2",
+      "bytes": 6786,
+      "exit_code": 0,
+      "libraries": [
+        "libQt6Core.so.6.8.2",
+        "libQt6DBus.so.6.8.2",
+        "libQt6Gui.so.6.8.2",
+        "libQt6WaylandClient.so.6.8.2",
+        "libQt6Widgets.so.6.8.2",
+        "libbradient.so",
+        "libcomposeplatforminputcontextplugin.so",
+        "libqgif.so",
+        "libqico.so",
+        "libqjpeg.so",
+        "libqwayland-generic.so",
+        "libwayland-client.so.0.23.1",
+        "libxdg-shell.so"
+      ]
+    },
+    {
+      "product": "vrs-desktop",
+      "binary": "14bcaf2a964946b9a124c700da789f7592e07a5628a928b47d102f41ea342456",
+      "before": "16833858976892892291e0bf4df1a5443e421e89534f9928105cba9b3868d5f2",
+      "after": "7598cd74248bd9311ff2c2fc341d9cec1a5914c40c6dcf8768e2958e4881f8ac",
+      "bytes": 6787,
+      "exit_code": 0,
+      "libraries": [
+        "libwayland-client.so.0.23.1"
+      ]
+    },
+    {
+      "product": "vrs-qt",
+      "binary": "238424d290860bf2c547e7d999cda53a568814f090386177b15d6bb150e42414",
+      "before": "7598cd74248bd9311ff2c2fc341d9cec1a5914c40c6dcf8768e2958e4881f8ac",
+      "after": "16833858976892892291e0bf4df1a5443e421e89534f9928105cba9b3868d5f2",
+      "bytes": 6786,
+      "exit_code": 0,
+      "libraries": [
+        "libQt6Core.so.6.8.2",
+        "libQt6DBus.so.6.8.2",
+        "libQt6Gui.so.6.8.2",
+        "libQt6WaylandClient.so.6.8.2",
+        "libQt6Widgets.so.6.8.2",
+        "libbradient.so",
+        "libcomposeplatforminputcontextplugin.so",
+        "libqgif.so",
+        "libqico.so",
+        "libqjpeg.so",
+        "libqwayland-generic.so",
+        "libwayland-client.so.0.23.1",
+        "libxdg-shell.so"
+      ]
+    }
+  ],
+  "egui_revision": "15c105fcf47e4a3a8859fab47fcc66d2d7537b7c",
+  "after_removal": "16833858976892892291e0bf4df1a5443e421e89534f9928105cba9b3868d5f2"
+}

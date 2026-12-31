@@ -688,7 +688,10 @@ de recuperación en Wine. Queda repetir el proceso con MSVC en Windows 11.
 El [ensayo de empaquetado para Arch](parity/phase76g/arch/README.md)
 compara el contenido instalado y los metadatos de dos compilaciones.
 Comprueba la recuperación con el ejecutable extraído de makepkg.
-Falta validar el ciclo completo con pacman y Hyprland en Omarchy.
+El [ciclo de pacman en una raíz temporal](parity/phase76g/arch/README.md#instalación-cambio-de-versión-y-retirada-con-pacman)
+probó actualización, vuelta atrás y retirada bajo Xvfb y Weston. Se
+recuperó un documento de Qt con el egui y el Qt anteriores. Falta la
+instalación nativa con dependencias de Arch y Hyprland en Omarchy.
 
 El [ensayo de teclado con paquetes locales](parity/phase76g/host/README.md)
 permite comprobar tres ediciones sucesivas en cada escritorio sin compilar
