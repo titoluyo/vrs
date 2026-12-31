@@ -6,7 +6,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from atspi_unicode import ANNOUNCEMENTS, check, check_characters, reader_events, valid_removal
+from atspi_unicode import ANNOUNCEMENTS, check, check_characters, check_phrases, reader_events, valid_removal
 from reader_files import SAMPLES, verify_samples, write_samples
 
 ROOT = Path(__file__).parent / "phase76g" / "orca" / "unicode"
@@ -67,6 +67,26 @@ class UnicodeSelectionTest(unittest.TestCase):
             for run in runs:
                 self.assertEqual([row["message"] for row in run["voice"]], ANNOUNCEMENTS)
                 self.assertTrue(all(row["samples"] > 0 and row["peak"] > 0 for row in run["voice"]))
+
+    def test_words_and_sentences_include_line_breaks_and_stop_at_end(self):
+        root = ROOT.parent.parent / "reader-lines"
+        path = root / "atspi-phrases.json"
+        states = json.loads(path.read_bytes())
+        for index, row in zip((0, 1, 0), states, strict=True):
+            check_phrases(index, row)
+        self.assertEqual(states[0], states[2])
+        for change in (dict(separator=[6, 9, " 🌍"]), dict(alias=[11, 14, "dos"]),
+                       dict(word_end=[14, 14, ""]), dict(accent=[4, 5, "e"])):
+            with self.assertRaises(ValueError):
+                check_phrases(0, states[0] | change)
+        runs = json.loads((root / "phrase-runs.json").read_bytes())
+        digest = sha256(path.read_text("utf8").encode()).hexdigest()
+        for profile in ("x11", "wayland"):
+            self.assertEqual(len(runs[profile]), 3)
+            for run in runs[profile]:
+                self.assertEqual(run["phrases"], digest)
+                self.assertEqual([r["message"] for r in run["voice"]], ANNOUNCEMENTS)
+                self.assertTrue(all(r["samples"] > 0 and r["peak"] > 0 for r in run["voice"]))
 
     def test_lost_selection_or_stale_announcement(self):
         data = record()

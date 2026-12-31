@@ -86,6 +86,41 @@ def characters(atspi, text, index):
     return rows
 
 
+def check_phrases(index, rows):
+    # No depender de la segmentación por palabras del japonés del SDK.
+    first = "a" if index else "uno"
+    line, following = SAMPLES[index][1].split("\r\n", 1)
+    middle = units(line) + 2
+    count = middle + units(following)
+    empty = [-1, -1, ""]
+    expected = dict(first=[0, len(first), first], sentence=[0, middle, line + "\r\n"],
+                    next=[middle, count, following], end=empty, alias=empty)
+    if index == 0:
+        expected.update(accent=[4, 6, "e\u0301"], separator=[6, 11, " 🌍\r\n"],
+                        last=[11, 14, "dos"], word_end=empty, word_alias=empty)
+    if rows != expected:
+        raise ValueError("El lector recibió una palabra u oración incorrecta")
+
+
+def phrases(atspi, text, index):
+    granularity = atspi.TextGranularity
+    count = units(SAMPLES[index][1])
+
+    def read(offset, kind):
+        result = atspi.Text.get_string_at_offset(text, offset, kind)
+        return [result.start_offset, result.end_offset, result.content]
+
+    rows = dict(first=read(0, granularity.WORD), sentence=read(2, granularity.SENTENCE),
+                next=read(count - 1, granularity.SENTENCE), end=read(count, granularity.SENTENCE),
+                alias=read(-1, granularity.SENTENCE))
+    if index == 0:
+        rows.update(accent=read(5, granularity.WORD), separator=read(8, granularity.WORD),
+                    last=read(11, granularity.WORD), word_end=read(count, granularity.WORD),
+                    word_alias=read(-1, granularity.WORD))
+    check_phrases(index, rows)
+    return rows
+
+
 def snapshot(atspi, index):
     editor, = (node for node in descendants(atspi.get_desktop(0))
                if node.get_role() == atspi.Role.TEXT
@@ -99,7 +134,7 @@ def snapshot(atspi, index):
                  count=atspi.Text.get_character_count(text), selection=[start, end],
                  caret=atspi.Text.get_caret_offset(text),
                  selected=atspi.Text.get_text(text, start, end))
-    return characters(atspi, text, index), state
+    return characters(atspi, text, index), phrases(atspi, text, index), state
 
 
 def valid_removal(record):
@@ -156,7 +191,7 @@ def sample():
     def send(keys):
         subprocess.run(["xdotool", "key", "--delay", "90", *keys], check=True, timeout=5)
 
-    result, readings = [], []
+    result, readings, phrases_read = [], [], []
     speech = os.environ.get("VRS_VOICE") == "1"
     for index, keys in [
         (0, ["ctrl+Home"] + ["Right"] * 4 + ["shift+Right"] * 3),
@@ -185,9 +220,12 @@ def sample():
         else:
             send(keys)
             sleep(delay)
-        ranges, state = snapshot(Atspi, index)
+        ranges, items, state = snapshot(Atspi, index)
         readings.append(ranges)
+        phrases_read.append(items)
         result.append(state)
+    with (Path.home() / "phrases.json").open("x", encoding="utf8") as stream:
+        print(json.dumps(phrases_read, indent=2, ensure_ascii=False), file=stream)
     with (Path.home() / "characters.json").open("x", encoding="utf8") as stream:
         print(json.dumps(readings, ensure_ascii=False), file=stream)
     return result

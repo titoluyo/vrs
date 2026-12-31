@@ -43,14 +43,18 @@ class TestAccessCost(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "incompleta"):
                     list(summarize(data, key))
 
-    def test_character_queries_match_the_line_trials(self):
-        data = read("reader-lines/characters.json")
-        self.assertNotEqual(data["binaries"]["before"], data["binaries"]["after"])
-        self.assertEqual([r["version"] for r in data["runs"]], ["before", "after", "after", "before"] * 2)
+    def test_character_and_word_queries_match_the_line_trials(self):
         inputs = [row[:2] for row in summarize(read("reader-lines/results.json"))]
-        for key in ("lineNs", "characterNs", "beforeCharNs", "afterCharNs"):
-            with self.subTest(key=key):
-                self.assertEqual([row[:2] for row in summarize(data, key)], inputs)
+        for name, fields in (
+            ("characters", ("characterNs", "beforeCharNs", "afterCharNs")),
+            ("words", ("wordNs", "beforeWordNs", "afterWordNs")),
+        ):
+            data = read(f"reader-lines/{name}.json")
+            self.assertNotEqual(data["binaries"]["before"], data["binaries"]["after"])
+            self.assertEqual([r["version"] for r in data["runs"]], ["before", "after", "after", "before"] * 2)
+            for key in ("lineNs", *fields):
+                with self.subTest(name=name, key=key):
+                    self.assertEqual([row[:2] for row in summarize(data, key)], inputs)
 
     def test_previous_character_follow_up(self):
         data = read("reader-lines/characters-repeat.json")

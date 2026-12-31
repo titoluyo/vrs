@@ -628,6 +628,13 @@ int main(int argc, char **argv) {
         CHECK(reader->textAfterOffset(length - int(line.size()) - 1, QAccessible::CharBoundary,
                                       &left, &right) == "e\u0301");
         CHECK(left == length - line.size() && right == left + 2);
+        CHECK(reader->textAfterOffset(length - int(line.size()) - 1, QAccessible::WordBoundary,
+                                      &left, &right) == "e\u0301");
+        CHECK(left == length - line.size() && right == left + 2);
+        CHECK(reader->textAtOffset(length - 2, QAccessible::SentenceBoundary, &left, &right) == line);
+        CHECK(left == length - line.size() && right == length);
+        CHECK(reader->textBeforeOffset(-1, QAccessible::SentenceBoundary, &left, &right) == line);
+        CHECK(left == length - line.size() && right == length);
         CHECK(window.progress().indexed == start.indexed);
         window.resize(550, 350);
         app.processEvents();

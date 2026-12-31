@@ -97,6 +97,27 @@ int measure(int bytes, bool wide) {
             CHECK(after == cluster && begin == start && end == finish);
         }
     }
+    QJsonArray words, beforeWords, afterWords;
+    if (QCoreApplication::arguments().contains("--words")) {
+        const QString word = QStringLiteral("café");
+        for (int i = 0; i < 32; ++i) {
+            const int start = at - i * (wide ? int(sample.size()) : int(row.size()));
+            const int finish = start + int(word.size());
+            int begin = -1, end = -1;
+            timer.start();
+            const auto current = text->textAtOffset(start + 2, QAccessible::WordBoundary, &begin, &end);
+            words.append(timer.nsecsElapsed());
+            CHECK(current == word && begin == start && end == finish);
+            timer.start();
+            const auto before = text->textBeforeOffset(finish, QAccessible::WordBoundary, &begin, &end);
+            beforeWords.append(timer.nsecsElapsed());
+            CHECK(before == word && begin == start && end == finish);
+            timer.start();
+            const auto after = text->textAfterOffset(start - 1, QAccessible::WordBoundary, &begin, &end);
+            afterWords.append(timer.nsecsElapsed());
+            CHECK(after == word && begin == start && end == finish);
+        }
+    }
     QJsonArray previous, next;
     if (QCoreApplication::arguments().contains("--adjacent")) {
         const int width = int(row.size());
@@ -123,6 +144,11 @@ int measure(int bytes, bool wide) {
         result.insert("characterNs", characters);
         result.insert("beforeCharNs", beforeChars);
         result.insert("afterCharNs", afterChars);
+    }
+    if (!words.isEmpty()) {
+        result.insert("wordNs", words);
+        result.insert("beforeWordNs", beforeWords);
+        result.insert("afterWordNs", afterWords);
     }
     if (!previous.isEmpty()) {
         result.insert("previousNs", previous);

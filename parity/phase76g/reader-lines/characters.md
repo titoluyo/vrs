@@ -11,7 +11,7 @@ incluido el par CRLF. Qt puede usar `QTextBoundaryFinder::Grapheme` sobre
 esa línea. Al cruzar el salto se lee también la línea vecina. Se conservan
 los desplazamientos absolutos en UTF-16 y la respuesta de Qt cuando falta
 el carácter solicitado. No cambia el modelo de edición ni el contrato CXX.
-Las consultas de palabras y oraciones siguen a cargo de Qt.
+La [entrega posterior](words.md) cubre las consultas de palabras y oraciones.
 
 ## Coste directo
 

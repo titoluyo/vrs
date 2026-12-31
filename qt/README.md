@@ -250,6 +250,10 @@ no inicia sesiones ni establece conexiones externas.
   Qt segmenta los grafemas de la línea consultada y, al cruzar el salto,
   de la vecina. Devuelve el grafema completo incluso si la posición
   indicada cae dentro de un par de sustitutos o de un salto CRLF.
+  Para [palabras y oraciones](../parity/phase76g/reader-lines/words.md)
+  se detiene la búsqueda al alcanzar el principio o el final del texto.
+  Si un separador entre palabras cubre varias líneas, el adaptador amplía
+  la consulta hasta encontrar sus extremos.
 
 Ver [las pruebas y sus límites](../parity/phase76e/README.md). La búsqueda
 por nombre muestra hasta 100 resultados del servicio. Con el campo de Ctrl+P

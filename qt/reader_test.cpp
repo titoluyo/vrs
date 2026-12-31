@@ -6,6 +6,7 @@
 #include <QEventLoop>
 #include <QFile>
 #include <QTemporaryDir>
+#include <QTextBoundaryFinder>
 #include <QTimer>
 #ifdef Q_OS_WIN
 #include <QProcess>
@@ -31,14 +32,28 @@ int client(Window &window, bool second) {
 }
 #endif
 
-int checkBoundaries(QAccessibleTextInterface *text, const QString &value) {
+int checkBoundaries(QAccessibleTextInterface *text, const QString &value, const QString &initial) {
     int start = -1, end = -1;
-    for (auto boundary : {QAccessible::LineBoundary, QAccessible::CharBoundary}) {
+    for (auto boundary : {QAccessible::LineBoundary, QAccessible::CharBoundary,
+                          QAccessible::WordBoundary, QAccessible::SentenceBoundary}) {
         // Contrastar con el algoritmo general del SDK, incluso entre sustitutos y en CRLF.
         for (int at = -2; at <= value.size() + 1; ++at) {
             int left = -1, right = -1;
-            const auto expected = text->QAccessibleTextInterface::textAtOffset(
-                at, boundary, &left, &right);
+            // En Qt 6.8.2 el algoritmo de referencia puede no terminar
+            // en un separador inicial o al final de una palabra u oración.
+            QString expected;
+            if (boundary == QAccessible::WordBoundary && at == 0) {
+                expected = initial;
+                left = 0;
+                right = int(initial.size());
+            } else if ((at == -1 || at == value.size()) && boundary == QAccessible::WordBoundary) {
+                QTextBoundaryFinder finder(QTextBoundaryFinder::Word, value);
+                finder.toEnd();
+                if (!(finder.boundaryReasons() & QTextBoundaryFinder::EndOfItem))
+                    expected = text->QAccessibleTextInterface::textAtOffset(at, boundary, &left, &right);
+            } else if (boundary != QAccessible::SentenceBoundary || (at != -1 && at != value.size())) {
+                expected = text->QAccessibleTextInterface::textAtOffset(at, boundary, &left, &right);
+            }
             CHECK_READER(text->textAtOffset(at, boundary, &start, &end) == expected);
             CHECK_READER(start == left && end == right);
             const auto previous = text->QAccessibleTextInterface::textBeforeOffset(
@@ -68,7 +83,7 @@ int inspect(Window &window, bool second) {
     text->selection(0, &start, &end);
     CHECK_READER(start == sample.start() && end == sample.end());
     CHECK_READER(text->text(start, end) == sample.selection);
-    CHECK_READER(checkBoundaries(text, sample.text) == 0);
+    CHECK_READER(checkBoundaries(text, sample.text, second ? "a" : "uno") == 0);
     CHECK_READER(text->selectionCount() == 1);
 #ifdef Q_OS_MACOS
     if (QApplication::platformName() == "cocoa")
@@ -82,7 +97,8 @@ int inspect(Window &window, bool second) {
 
 int complexBoundaries(const QTemporaryDir &dir) {
     Window window;
-    const auto value = QStringLiteral("👩🏽‍💻e\u0301\r\n\n🇪🇸🇨🇱\nאבג أَ e\u0301\r\n👩🏽‍💻");
+    const auto value = QStringLiteral("👩🏽‍💻e\u0301\r\n\n🇪🇸🇨🇱\nאבג أَ e\u0301\r\n👩🏽‍💻"
+                                      "\nfoo_bar 3.5. Uno!\r\n   \n\n...\n\n\nfin");
     QFile file(dir.filePath("clusters.txt"));
     CHECK_READER(file.open(QIODevice::WriteOnly | QIODevice::NewOnly));
     const auto bytes = value.toUtf8();
@@ -91,9 +107,34 @@ int complexBoundaries(const QTemporaryDir &dir) {
     CHECK_READER(window.openFile(file.fileName()));
     auto *node = QAccessible::queryAccessibleInterface(window.editorAt(0));
     CHECK_READER(node && node->textInterface());
-    CHECK_READER(checkBoundaries(node->textInterface(), value) == 0);
+    CHECK_READER(checkBoundaries(node->textInterface(), value, QStringLiteral("👩🏽‍💻")) == 0);
     CHECK_READER(window.close());
     CHECK_READER(file.open(QIODevice::ReadOnly) && file.readAll() == bytes);
+    return 0;
+}
+
+int separatedWords(const QTemporaryDir &dir) {
+    const auto gap = QStringLiteral("...\r\n\n").repeated(4096);
+    const auto bytes = (QStringLiteral("uno") + gap + QStringLiteral("dos")).toUtf8();
+    QFile file(dir.filePath("gap.txt"));
+    CHECK_READER(file.open(QIODevice::WriteOnly | QIODevice::NewOnly));
+    CHECK_READER(file.write(bytes) == bytes.size());
+    file.close();
+    Window window;
+    CHECK_READER(window.openFile(file.fileName()));
+    auto *node = QAccessible::queryAccessibleInterface(window.editorAt(0));
+    CHECK_READER(node && node->textInterface());
+    auto *text = node->textInterface();
+    const int middle = 3 + int(gap.size() / 2);
+    const int last = 3 + int(gap.size());
+    int left, right;
+    CHECK_READER(text->textAtOffset(middle, QAccessible::WordBoundary, &left, &right) == gap);
+    CHECK_READER(left == 3 && right == last);
+    CHECK_READER(text->textBeforeOffset(middle, QAccessible::WordBoundary, &left, &right) == "uno");
+    CHECK_READER(left == 0 && right == 3);
+    CHECK_READER(text->textAfterOffset(middle, QAccessible::WordBoundary, &left, &right) == "dos");
+    CHECK_READER(left == last && right == last + 3);
+    CHECK_READER(window.close());
     return 0;
 }
 
@@ -101,6 +142,7 @@ int exercise() {
     QTemporaryDir dir;
     CHECK_READER(dir.isValid());
     CHECK_READER(complexBoundaries(dir) == 0);
+    CHECK_READER(separatedWords(dir) == 0);
     Window window;
     for (bool second : {false, true}) {
         const auto sample = sampleFor(second);

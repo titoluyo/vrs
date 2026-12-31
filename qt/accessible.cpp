@@ -11,6 +11,31 @@ int boundedOffset(size_t offset) {
     return int(std::min(offset, size_t(std::numeric_limits<int>::max())));
 }
 
+// Un extremo negativo indica que falta contexto en esa dirección.
+// Qt agrupa los separadores entre palabras, incluso si contienen LF.
+struct WordSpan { int start, end; };
+
+WordSpan wordSpan(const QString &value, int at, vrs::LineQuery query) {
+    QTextBoundaryFinder finder(QTextBoundaryFinder::Word, value);
+    finder.setPosition(at);
+    const auto edge = [&finder] {
+        return finder.boundaryReasons() & (QTextBoundaryFinder::StartOfItem | QTextBoundaryFinder::EndOfItem);
+    };
+    const auto step = [&finder, &edge](bool forward) {
+        while ((forward ? finder.toNextBoundary() : finder.toPreviousBoundary()) >= 0)
+            if (edge())
+                return int(finder.position());
+        return -1;
+    };
+    if (query == vrs::LineQuery::Following)
+        return {step(true), step(true)};
+    const int left = edge() ? at : step(false);
+    if (query == vrs::LineQuery::Previous)
+        return {step(false), left};
+    finder.setPosition(at);
+    return {left, step(true)};
+}
+
 // Una vista que Rust ya cerró puede seguir en Qt durante el cambio de grupo.
 // Devolver un valor vacío si su identificador ya no se puede resolver.
 template<typename T, typename Read>
@@ -101,24 +126,30 @@ public:
     QString textAtOffset(int at, QAccessible::TextBoundaryType boundary,
                          int *start, int *end) const override {
         // Qt consulta el documento completo para calcular estos límites.
-        if (boundary == QAccessible::CharBoundary)
-            return readCharacter(at, vrs::LineQuery::Current, start, end);
+        if (boundary == QAccessible::WordBoundary)
+            return readWord(at, vrs::LineQuery::Current, start, end);
+        if (boundary == QAccessible::CharBoundary || boundary == QAccessible::SentenceBoundary)
+            return readUnit(at, boundary, vrs::LineQuery::Current, start, end);
         if (boundary == QAccessible::LineBoundary && at >= -1)
             return readLine(at, vrs::LineQuery::Current, start, end, characterCount());
         return QAccessibleTextInterface::textAtOffset(at, boundary, start, end);
     }
     QString textBeforeOffset(int at, QAccessible::TextBoundaryType boundary,
                              int *start, int *end) const override {
-        if (boundary == QAccessible::CharBoundary)
-            return readCharacter(at, vrs::LineQuery::Previous, start, end);
+        if (boundary == QAccessible::WordBoundary)
+            return readWord(at, vrs::LineQuery::Previous, start, end);
+        if (boundary == QAccessible::CharBoundary || boundary == QAccessible::SentenceBoundary)
+            return readUnit(at, boundary, vrs::LineQuery::Previous, start, end);
         if (boundary == QAccessible::LineBoundary && at >= -1)
             return readLine(at, vrs::LineQuery::Previous, start, end, characterCount());
         return QAccessibleTextInterface::textBeforeOffset(at, boundary, start, end);
     }
     QString textAfterOffset(int at, QAccessible::TextBoundaryType boundary,
                             int *start, int *end) const override {
-        if (boundary == QAccessible::CharBoundary)
-            return readCharacter(at, vrs::LineQuery::Following, start, end);
+        if (boundary == QAccessible::WordBoundary)
+            return readWord(at, vrs::LineQuery::Following, start, end);
+        if (boundary == QAccessible::CharBoundary || boundary == QAccessible::SentenceBoundary)
+            return readUnit(at, boundary, vrs::LineQuery::Following, start, end);
         if (boundary == QAccessible::LineBoundary && at >= -1)
             return readLine(at, vrs::LineQuery::Following, start, end, characterCount());
         return QAccessibleTextInterface::textAfterOffset(at, boundary, start, end);
@@ -179,14 +210,61 @@ private:
             return value;
         });
     }
-    QString readCharacter(int at, vrs::LineQuery query, int *start, int *end) const {
+    QString readWord(int at, vrs::LineQuery query, int *start, int *end) const {
         *start = *end = -1;
         const int count = characterCount();
         if (at == -1)
             at = count;
         if (!count || at < 0 || at > count || (at == 0 && query == vrs::LineQuery::Previous))
             return {};
-        // El último LF puede dejar una línea vacía. El carácter anterior al
+
+        int base, limit;
+        auto value = readLine(std::min(at, count - 1), vrs::LineQuery::Current, &base, &limit, count);
+        while (base >= 0 && base <= at && at <= limit && !value.isEmpty()) {
+            const auto span = wordSpan(value, at - base, query);
+            // Ampliar por líneas completas. Duplicar el alcance evita recorrer
+            // miles de líneas en blanco con una llamada a Rust por línea.
+            const int width = limit - base;
+            int ignored;
+            if (query != vrs::LineQuery::Following && span.start < 0 && base > 0) {
+                const int old = base;
+                readLine(std::max(0, base - width), vrs::LineQuery::Current, &base, &ignored, count);
+                if (base < 0 || base >= old)
+                    return {};
+            } else if (query != vrs::LineQuery::Previous && span.end < 0 && limit < count) {
+                const int old = limit;
+                readLine(limit + std::min(width - 1, count - 1 - limit),
+                         vrs::LineQuery::Current, &ignored, &limit, count);
+                if (limit <= old)
+                    return {};
+            } else {
+                if (query == vrs::LineQuery::Following && span.start < 0)
+                    return {};
+                if (query == vrs::LineQuery::Previous && span.end <= 0) {
+                    *end = 0;
+                    return {};
+                }
+                const int left = std::max(0, span.start);
+                const int right = span.end < 0 ? width : span.end;
+                if (left >= right)
+                    return {};
+                *start = base + left;
+                *end = base + right;
+                return value.mid(left, right - left);
+            }
+            value = text(base, limit);
+        }
+        return {};
+    }
+    QString readUnit(int at, QAccessible::TextBoundaryType boundary, vrs::LineQuery query,
+                     int *start, int *end) const {
+        *start = *end = -1;
+        const int count = characterCount();
+        if (at == -1)
+            at = count;
+        if (!count || at < 0 || at > count || (at == 0 && query == vrs::LineQuery::Previous))
+            return {};
+        // El último LF puede dejar una línea vacía. La unidad anterior al
         // final siempre contiene la última unidad UTF-16 del documento.
         if (at == count) {
             if (query != vrs::LineQuery::Previous)
@@ -195,13 +273,15 @@ private:
             query = vrs::LineQuery::Current;
         }
 
-        // Un LF termina el grafema incluso en CRLF. Se puede segmentar su
+        // El LF termina grafemas y oraciones. Se puede segmentar su
         // línea de forma independiente, también si at parte un sustituto.
         int base, limit;
         const auto line = readLine(at, vrs::LineQuery::Current, &base, &limit, count);
         if (base < 0 || at < base || at > limit)
             return {};
-        QTextBoundaryFinder finder(QTextBoundaryFinder::Grapheme, line);
+        const auto type = boundary == QAccessible::CharBoundary
+            ? QTextBoundaryFinder::Grapheme : QTextBoundaryFinder::Sentence;
+        QTextBoundaryFinder finder(type, line);
         finder.setPosition(at - base);
         if (!finder.isAtBoundary())
             finder.toPreviousBoundary();
@@ -209,18 +289,18 @@ private:
         if (query == vrs::LineQuery::Previous) {
             if (!left) {
                 // Qt conserva el extremo 0 al preguntar desde el interior
-                // del primer grafema del documento.
+                // de la primera unidad del documento.
                 if (!base) {
                     *end = 0;
                     return {};
                 }
-                return readCharacter(base - 1, vrs::LineQuery::Current, start, end);
+                return readUnit(base - 1, boundary, vrs::LineQuery::Current, start, end);
             }
             left = int(finder.toPreviousBoundary());
         } else if (query == vrs::LineQuery::Following) {
             left = int(finder.toNextBoundary());
             if (left == line.size())
-                return readCharacter(limit, vrs::LineQuery::Current, start, end);
+                return readUnit(limit, boundary, vrs::LineQuery::Current, start, end);
         }
         const int right = int(finder.toNextBoundary());
         if (left < 0 || right <= left)

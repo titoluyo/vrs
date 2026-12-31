@@ -45,12 +45,16 @@ def main():
     parser.add_argument("output", type=Path)
     parser.add_argument("--adjacent", action="store_true", help="Incluir las dos líneas vecinas")
     parser.add_argument("--characters", action="store_true", help="Incluir los tres límites de carácter")
+    parser.add_argument("--words", action="store_true", help="Incluir las tres consultas de palabra")
     args = parser.parse_args()
     options = ("--adjacent",) if args.adjacent else ()
     metrics = ("lineNs", "previousNs", "nextNs") if args.adjacent else ("lineNs",)
     if args.characters:
         options += ("--characters",)
         metrics += ("characterNs", "beforeCharNs", "afterCharNs")
+    if args.words:
+        options += ("--words",)
+        metrics += ("wordNs", "beforeWordNs", "afterWordNs")
     fields = ("bytes", "wide", "units", *metrics)
     binaries = {"before": args.before.resolve(strict=True), "after": args.after.resolve(strict=True)}
     hashes = {name: sha256(path.read_bytes()).hexdigest() for name, path in binaries.items()}
@@ -62,7 +66,7 @@ def main():
             runs.append(dict(version=name, rows=[{k: row[k] for k in fields} for row in rows]))
     data = dict(binaries=hashes, runs=runs)
     for field in metrics:
-        if args.adjacent or args.characters:
+        if options:
             print(field)
         for row in summarize(data, field):
             print(*row)

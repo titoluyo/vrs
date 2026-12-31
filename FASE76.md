@@ -639,6 +639,12 @@ grafema actual bajó de 84,21 ms a 6,25 µs en líneas cortas y de 82,71 ms
 a 199,87 µs en largas. La prueba de AT-SPI revisa también los grafemas
 anterior y siguiente al cambiar de pestaña. Faltan las sesiones físicas.
 
+La [lectura por palabra y oración](parity/phase76g/reader-lines/words.md)
+evita bloqueos al consultar los extremos del documento en Qt 6.8.2.
+En 10 MiB la mediana de la consulta directa de palabra bajó de 97,56 ms
+a 3,64 µs en líneas cortas y de 91,94 ms a 223,71 µs en largas.
+Se comprobaron 150 respuestas de AT-SPI en Xvfb y Weston anidado.
+
 La [prueba de texto y selección](parity/phase76g/LECTORES.md) contrasta
 el control de Qt con AppKit y UI Automation al cambiar de pestaña y
 volver al documento anterior. En `6d7d626` pasaron los diez trabajos,
