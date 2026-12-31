@@ -114,6 +114,8 @@ bool Window::resolveDialogs(vrs::Directive directive) {
             path = QFileDialog::getOpenFileName(this, tr("Abrir archivo"));
             choice = Choice::Path;
             break;
+        case Task::Indentation:
+        case Task::TabWidth:
         case Task::GoLine:
         case Task::Keyboard:
         case Task::Palette:

@@ -185,6 +185,14 @@ void Window::tab(size_t token, vrs::TabAction action) {
     }
 }
 
+void Window::chooseIndentation(size_t token) {
+    try {
+        perform(session->indentation_picker(token));
+    } catch (const std::exception &error) {
+        report(error);
+    }
+}
+
 void Window::setIndentation(size_t token, bool spaces, size_t width) {
     try {
         session->set_indentation(token, spaces, width);

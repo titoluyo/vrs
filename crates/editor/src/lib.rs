@@ -24,6 +24,8 @@ pub enum Command {
     Paste { text: String, line: bool },
     Cut,
     SetIndentation(Indentation),
+    DetectIndentation,
+    TrimTrailingWhitespace,
     ConvertIndentation { spaces: bool },
     Indent,
     Outdent,
@@ -216,6 +218,11 @@ impl Editor {
                 self.cursors.active.preferred_column = None;
                 return Ok(());
             }
+            Command::DetectIndentation => {
+                self.indentation = Indentation::detect(self.doc.text());
+                return Ok(());
+            }
+            Command::TrimTrailingWhitespace => return self.trim_trailing_whitespace(),
             Command::SetIndentation(value) => {
                 self.indentation = value;
                 return Ok(());

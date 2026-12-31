@@ -208,8 +208,11 @@ el resultado junto con `git rev-parse HEAD` para identificar la revisión.
 
 En la ventana con el ejemplo, la barra de estado debe mostrar `Spaces: 2`. Selecciona las tres líneas,
 pulsa Tab y luego Mayús+Tab. Comprueba que recuperas la sangría inicial.
-Desde la barra cambia a `Indent Using Tabs` y elige 4. El cambio por sí
-solo debe conservar los bytes. Prueba también editar, deshacer, guardar,
+Pulsa `Spaces: 2`, elige `Indent Using Tabs` y cancela con Esc en la
+segunda lista. Comprueba que sigue indicando `Spaces: 2`. Repite y pulsa
+3 e Intro. Debe aparecer `Tab Size: 3` sin alterar el texto. Con
+`Change Tab Display Size` cambia a 4 y comprueba que el modo sigue siendo
+tabuladores. Prueba también editar, deshacer, guardar,
 cerrar y volver a abrir el ejemplo. La detección se repite al abrirlo.
 Si hay algún error, conserva el mensaje de la terminal y el resultado
 de `pacman -Q qt6-base qt6-wayland hyprland`. Evita compartir datos personales.

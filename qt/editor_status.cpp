@@ -3,7 +3,6 @@
 #include "window.h"
 #include "editor.h"
 #include <QKeyEvent>
-#include <QMenu>
 
 EditorStatus::EditorStatus(Window &window)
     : QWidget(&window), owner(window), position(new QToolButton(this)),
@@ -23,28 +22,7 @@ EditorStatus::EditorStatus(Window &window)
     indentation->setToolTip(tr("Cambiar la sangría del documento"));
     indentation->setCursor(Qt::PointingHandCursor);
     connect(indentation, &QToolButton::clicked, this, [this] {
-        auto *menu = new QMenu(indentation);
-        menu->setAttribute(Qt::WA_DeleteOnClose);
-        for (bool spaces : {true, false}) {
-            auto *choices = menu->addMenu(spaces ? tr("Indent Using Spaces") : tr("Indent Using Tabs"));
-            for (size_t width : {2u, 4u, 8u}) {
-                auto *action = choices->addAction(QString::number(qulonglong(width)));
-                connect(action, &QAction::triggered, this, [this, view = token, spaces, width] {
-                    owner.setIndentation(view, spaces, width);
-                });
-            }
-        }
-        menu->addSeparator();
-        for (bool spaces : {true, false}) {
-            auto *action = menu->addAction(spaces ? tr("Convert Indentation to Spaces")
-                                                  : tr("Convert Indentation to Tabs"));
-            connect(action, &QAction::triggered, this, [this, view = token, spaces] {
-                if (view == token)
-                    owner.command(spaces ? "editor.action.indentationToSpaces"
-                                         : "editor.action.indentationToTabs");
-            });
-        }
-        menu->popup(indentation->mapToGlobal(QPoint(0, -menu->sizeHint().height())));
+        owner.chooseIndentation(token);
     });
     details->setTextFormat(Qt::PlainText);
     details->setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Preferred);

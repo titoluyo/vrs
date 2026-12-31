@@ -190,6 +190,8 @@ mod generated {
             FindProject,
             CloseSearch,
             GoLine,
+            Indentation,
+            TabWidth,
             Quick,
             Palette,
             Keyboard,
@@ -236,7 +238,14 @@ mod generated {
             label: String,
             marks: Vec<FileMark>,
         }
+        struct IndentOption {
+            title: String,
+            section: String,
+            marks: Vec<FileMark>,
+            selected: bool,
+        }
         struct Matches {
+            indentation: Vec<IndentOption>,
             task: Task,
             bindings: Vec<Keybinding>,
             rows: Vec<FileRow>,
@@ -342,6 +351,7 @@ mod generated {
         extern "Rust" {
             type Session;
             fn session() -> Box<Session>;
+            fn indentation_picker(self: &mut Session, token: usize) -> Result<Directive>;
             fn set_indentation(
                 self: &mut Session,
                 token: usize,

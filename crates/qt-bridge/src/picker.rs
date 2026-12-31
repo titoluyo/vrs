@@ -1,4 +1,5 @@
 //! La opción conserva la ruta nativa o la acción de la lista que se mostró.
+mod indent;
 mod keyboard;
 mod palette;
 use super::{
@@ -13,11 +14,13 @@ use vrs_services::files::{self, Files, Location, highlights, split_location};
 use vrs_workspace::{OpenMode, ViewId};
 
 enum Mode {
+    Indent(ViewId, indent::Stage),
     Quick(Option<Files>),
     Keyboard,
 }
 
 enum Item {
+    Indent(ViewId, indent::Operation),
     File(PathBuf, Option<Location>),
     Command(Action),
 }
@@ -143,10 +146,14 @@ impl Session {
         picker.generation += 1;
         let mut rows = Vec::new();
         let mut bindings = Vec::new();
+        let mut indentation = Vec::new();
         let mut pending = false;
         // La tecla solo elige el prefijo inicial. Cambiarlo invalida también
         // las filas y los resultados pendientes de la consulta anterior.
         let task = match mode {
+            Mode::Indent(view, stage) => {
+                stage.filter(*view, query, &mut picker.items, &mut indentation)
+            }
             Mode::Keyboard => {
                 bindings =
                     keyboard::filter(query, Platform::current(), picker.keybinding_precedence);
@@ -197,6 +204,7 @@ impl Session {
             }
         };
         Ok(Matches {
+            indentation,
             task,
             bindings,
             rows,
@@ -250,6 +258,7 @@ impl Session {
         let item = self.picker.items.swap_remove(row);
         self.cancel_input();
         match item {
+            Item::Indent(view, op) => self.choose_indent(view, op),
             Item::Command(action) => {
                 let directive = self.dispatch(action)?;
                 if action != Action::ClearCommandHistory {

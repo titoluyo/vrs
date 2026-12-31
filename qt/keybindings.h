@@ -6,6 +6,7 @@
 class QListWidget;
 QAbstractItemDelegate *commandRenderer(QListWidget *list, const std::function<void()> &inspect);
 QString commandId(QListWidget *list);
+void addIndentOption(QListWidget *list, const vrs::IndentOption &entry);
 void addCommand(QListWidget *list, const vrs::Keybinding &entry);
 
 class Keybindings final : public QTreeWidget {

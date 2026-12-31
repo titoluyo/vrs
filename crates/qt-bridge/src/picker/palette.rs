@@ -4,7 +4,7 @@ use crate::ffi::Keybinding;
 use vrs_commands::{Action, Platform};
 
 // Los títulos del perfil son ASCII. Los desplazamientos para Qt cuentan unidades UTF-16.
-fn title_marks(title: &str, query: &str) -> Vec<FileMark> {
+pub(super) fn title_marks(title: &str, query: &str) -> Vec<FileMark> {
     if query.is_empty() {
         return Vec::new();
     }

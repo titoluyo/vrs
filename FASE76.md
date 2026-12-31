@@ -1105,8 +1105,10 @@ de Linux y Windows. En macOS se conserva ⌘X para cortar.
 
 La [sangría por documento](parity/phase76g/spaces/README.md) se detecta
 al abrir. Qt permite ajustar el ancho y el uso de espacios o tabuladores
-desde la barra de estado. El cambio conserva el índice, las selecciones
-y el historial. La [conversión explícita](parity/phase76g/convert/README.md)
+desde la barra de estado. El [selector en dos pasos](parity/phase76g/indent-width/README.md)
+admite anchos de 1 a 8 y conserva el índice, las selecciones y el
+historial. También permite volver a detectar la sangría y recortar
+espacios finales en un paso de historial. La [conversión explícita](parity/phase76g/convert/README.md)
 cambia los prefijos del documento entero desde la paleta o la barra de
 estado. Se puede deshacer en un solo paso. Al pulsar
 [Intro](parity/phase76g/enter/README.md) se continúa la sangría de texto

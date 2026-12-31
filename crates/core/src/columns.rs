@@ -2,61 +2,71 @@
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum TabSize {
+    One,
     Two,
+    Three,
     #[default]
     Four,
+    Five,
+    Six,
+    Seven,
     Eight,
 }
 
 impl TabSize {
+    pub const ALL: [Self; 8] = [
+        Self::One,
+        Self::Two,
+        Self::Three,
+        Self::Four,
+        Self::Five,
+        Self::Six,
+        Self::Seven,
+        Self::Eight,
+    ];
+
     pub const fn width(self) -> usize {
-        match self {
-            Self::Two => 2,
-            Self::Four => 4,
-            Self::Eight => 8,
-        }
+        self as usize + 1
     }
 }
 
 pub const TAB_SIZE: usize = TabSize::Four.width();
 
-/// Antes del primer tabulador la longitud es común a todos los perfiles.
-/// Después basta el avance desde una parada alineada para cada ancho.
+/// El prefijo antes del primer tabulador y el sufijo después del último
+/// son comunes a todos los anchos. Solo las paradas dependen del perfil.
 /// Cambiar de perfil no vuelve a recorrer el documento ni invalida el índice.
 #[derive(Default, Copy, Clone)]
 pub(super) struct Columns {
     leading: usize,
-    aligned: [usize; 3],
+    aligned: [usize; TabSize::ALL.len()],
+    trailing: usize,
 }
 
 impl Columns {
-    const SIZES: [TabSize; 3] = [TabSize::Two, TabSize::Four, TabSize::Eight];
-
     pub fn advance(&mut self, scalars: usize) {
         if self.aligned[0] == 0 {
             self.leading += scalars;
         } else {
-            for column in &mut self.aligned {
-                *column += scalars;
-            }
+            self.trailing += scalars;
         }
     }
 
     pub fn tab(&mut self) {
-        for size in Self::SIZES {
-            let column = &mut self.aligned[size as usize];
-            *column += size.width() - *column % size.width();
+        for size in TabSize::ALL {
+            let width = size.width();
+            self.aligned[size as usize] += self.trailing - self.trailing % width + width;
         }
+        self.trailing = 0;
     }
 
     pub fn append(&mut self, next: Self) {
         self.advance(next.leading);
         if next.aligned[0] != 0 {
-            for size in Self::SIZES {
+            for size in TabSize::ALL {
                 let i = size as usize;
-                self.aligned[i] =
-                    self.aligned[i] - self.aligned[i] % size.width() + next.aligned[i];
+                self.aligned[i] += self.trailing - self.trailing % size.width() + next.aligned[i];
             }
+            self.trailing = next.trailing;
         }
     }
 
@@ -65,7 +75,7 @@ impl Columns {
         if aligned == 0 {
             self.leading
         } else {
-            self.leading - self.leading % size.width() + aligned
+            self.leading - self.leading % size.width() + aligned + self.trailing
         }
     }
 }

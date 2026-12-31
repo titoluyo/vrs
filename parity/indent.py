@@ -7,10 +7,13 @@ import os
 from pathlib import Path
 from time import monotonic, sleep
 
+from PIL import Image
+
 import paste
 from fixture import digest, verify
 from x11 import X11, xd
 
+STATUS = "café 🌍  \r\nfin\t\r\n"
 ORIGINAL = "uno é\r\n\tdos\r\n\r\n\t\ttres 🌍\r\nfin\r\n"
 SPACES = "uno é\r\n  dos\r\n\r\n    tres 🌍\r\nfin\r\n"
 STEPS = {
@@ -85,6 +88,8 @@ def exercise(code, window, pid, out, *, args, content):
     sleep(0.35)
     if args.paste_lines:
         return paste.exercise(screen, out)
+    if args.status:
+        return status_picker(screen, out, content, reference=args.app == "code")
     if args.shift_delete:
         return shift_delete(screen, out, content)
     if args.insert_lines or args.line_palette:
@@ -133,6 +138,76 @@ def save_changed(screen, path, name, *keys, delay=92):
         raise ValueError(f"El archivo no cambió en {name}")
     check_document(screen, name)
     return path.read_bytes().decode()
+
+
+def validate_status(states):
+    expected = {str(width): " " * width + STATUS for width in range(1, 9)}
+    expected.update(tabs="\t" + STATUS, trim="café 🌍\r\nfin\r\n")
+    if states != expected:
+        raise ValueError("El selector de sangría produjo bytes inesperados")
+
+
+def wait_status(screen, output, widths, *, wait_theme=False):
+    # Perfil oscuro de P06, 1280 × 800. El segundo selector puede aparecer
+    # varios cuadros después de cerrar el primero. Evitar teclear en el editor.
+    deadline = monotonic() + 6
+    while monotonic() < deadline:
+        screen.capture(output)
+        with Image.open(output) as image:
+            if widths:
+                # El octavo renglón solo existe en la lista de anchos.
+                if image.crop((355, 206, 370, 221)).getextrema()[0][1] > 120:
+                    return
+            else:
+                red, _, blue = image.getpixel((723, 54))[:3]
+                # Al arrancar bajo carga, Code aún puede mostrar el tema
+                # provisional. Solo la referencia fija el color del campo.
+                ready = not wait_theme or image.getpixel((723, 18))[0] == 49
+                if ready and blue - red > 60:
+                    return
+        sleep(0.1)
+    raise ValueError(f"No apareció la lista de sangría en {output.name}")
+
+
+def status_picker(screen, out, content, *, reference):
+    path = out / "project/a.txt"
+    states = {}
+
+    def actions():
+        xd("mousemove", 989, 785, "click", 1)
+        sleep(0.55)
+        wait_status(
+            screen, out / ("current.png" if states else "actions.png"), False,
+            wait_theme=reference and not states,
+        )
+
+    def choose(width_key, *keys):
+        actions()
+        xd("key", "--delay", 125, *keys, "Return")
+        sleep(0.55)
+        wait_status(screen, out / ("current.png" if states else "widths.png"), True)
+        xd("key", "--delay", 125, width_key, "Return")
+        sleep(0.4)
+
+    def insert(name):
+        states[name] = save_changed(screen, path, name, "ctrl+Home", "Tab")
+        if save_changed(screen, path, name, "ctrl+z") != content:
+            raise ValueError(f"Deshacer no recuperó el original en {name}")
+
+    sleep(2)  # Esperar el tema de la referencia en un perfil recién creado.
+    for width in (4, 1, 2, 3, 5, 6, 7, 8):
+        choose("End" if width == 4 else str(width))
+        insert(str(width))
+    choose("3", "Down")
+    insert("tabs")
+    actions()
+    xd("key", "--delay", 125, "Up", "Return")
+    sleep(0.5)
+    states["trim"] = save_changed(screen, path, "trim")
+    validate_status(states)
+    (out / "states.json").write_text(json.dumps(states, ensure_ascii=False, indent=2) + "\n", "utf8")
+    if save_changed(screen, path, "trim", "ctrl+z") != content:
+        raise ValueError("El recorte no se deshizo en un paso")
 
 
 def focus_editor(screen):
@@ -276,6 +351,7 @@ def main():
     mode.add_argument("--insert-lines", action="store_true", help="Insertar línea encima o debajo")
     mode.add_argument("--enter", action="store_true", help="Continuar sangría al pulsar Intro")
     mode.add_argument("--convert", action="store_true", help="Convertir la sangría del archivo")
+    mode.add_argument("--status", action="store_true", help="Elegir la sangría desde la barra de estado")
     mode.add_argument("--spaces", action="store_true", help="Sangría de dos espacios")
     mode.add_argument("--paste-lines", action="store_true", help="Cortar y pegar líneas")
     mode.add_argument("--copy-lines", action="store_true", help="Copiar sin selección")
@@ -288,7 +364,11 @@ def main():
         Path(__file__).with_name("builtin-linux.json").read_text("utf8")
     ):
         raise ValueError("Referencia de Linux distinta")
+    if args.status and args.app == "vrs":
+        parser.error("El selector de sangría requiere Code o Qt")
     content = COPY_LINES if args.copy_lines else ORIGINAL
+    if args.status:
+        content = STATUS
     if args.shift_delete:
         content = CUT
     if args.insert_lines or args.line_palette:

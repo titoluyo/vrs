@@ -14,7 +14,6 @@
 #include <QListWidget>
 #include <QMouseEvent>
 #include <QLineEdit>
-#include <QMenu>
 #include <QMenuBar>
 #include <QPushButton>
 #include <QToolButton>
@@ -440,6 +439,12 @@ int quickSide() {
     return 0;
 }
 
+void pickerKey(QLineEdit *query, int code, const QString &text = {}) {
+    QKeyEvent event(QEvent::KeyPress, code, {}, text);
+    QApplication::sendEvent(query, &event);
+    QApplication::processEvents();
+}
+
 int convertIndentation() {
     QTemporaryDir dir;
     QFile file(dir.filePath("indent.txt"));
@@ -457,14 +462,16 @@ int convertIndentation() {
     CHECK(window.selectAt(editor->token(), {1, 5}, false));
     const auto revision = window.progress().revision;
     indent->click();
-    auto *menu = indent->findChild<QMenu *>();
-    CHECK(menu && menu->isVisible() && menu->actions().size() == 5);
-    auto *spaces = menu->actions().at(3);
-    CHECK(spaces->text() == "Convert Indentation to Spaces");
-    CHECK(menu->actions().last()->text() == "Convert Indentation to Tabs");
-    spaces->trigger();
-    menu->close();
+    auto *query = window.findChild<QLineEdit *>("query");
+    auto *options = window.findChild<QListWidget *>("options");
+    CHECK(query && options && options->isVisible() && options->count() == 7);
+    CHECK(options->item(4)->text() == "Convert Indentation to Spaces");
+    CHECK(options->item(5)->text() == "Convert Indentation to Tabs");
+    pickerKey(query, Qt::Key_unknown, "convert indentation to s");
+    CHECK(options->count() == 1 && options->currentItem()->text() == "Convert Indentation to Spaces");
+    click(options->viewport(), options->visualItemRect(options->currentItem()).center());
     QApplication::processEvents();
+    CHECK(!query->isVisible() && window.focusWidget() == editor);
     CHECK(indent->text() == "Spaces: 4" && editor->cursor().column == 8);
     CHECK(window.progress().revision == revision + 1);
     window.command("editor.action.indentationToSpaces");
@@ -504,20 +511,27 @@ int statusPosition() {
     indent->setFocus();
     QKeyEvent choose(QEvent::KeyPress, Qt::Key_Return, {});
     QApplication::sendEvent(indent, &choose);
-    // La apertura es síncrona. El evento sintético no tiene un número
-    // de serie de Wayland y el compositor puede cerrar el menú al
-    // procesar eventos. Comprobar la respuesta de Qt antes de cederle el turno.
-    auto *menu = indent->findChild<QMenu *>();
-    CHECK(menu && menu->isVisible() && menu->actions().size() == 5);
-    auto *choices = menu->actions().front()->menu();
-    CHECK(choices && choices->actions().size() == 3);
-    // Si la fuente de sustitución es proporcional, una «a» puede medir
-    // dos espacios y llegar a la misma parada con anchos dos y cuatro.
-    auto *eight = choices->actions().back();
-    CHECK(eight->text() == "8");
-    eight->trigger();
-    menu->close();
     QApplication::processEvents();
+    auto *options = window.findChild<QListWidget *>("options");
+    CHECK(options && options->isVisible() && options->count() == 7);
+    CHECK(query->accessibleName() == "Select Action" && window.focusWidget() == query);
+    CHECK(options->currentRow() == 0 && options->item(0)->text() == "Indent Using Spaces");
+    CHECK(options->item(0)->data(Qt::AccessibleDescriptionRole).toString() == "change view");
+    pickerKey(query, Qt::Key_Return);
+    CHECK(query->accessibleName() == "Select Tab Size for Current File");
+    CHECK(options->count() == 8 && options->currentRow() == 3);
+    pickerKey(query, Qt::Key_End);
+    CHECK(options->currentRow() == 3);
+    pickerKey(query, Qt::Key_8, "8");
+    CHECK(options->count() == 1 && options->currentItem()->text() == "8");
+    pickerKey(query, Qt::Key_Escape);
+    CHECK(!options->isVisible() && window.focusWidget() == editor);
+    CHECK(indent->text() == "Spaces: 4" && window.progress().revision == revision);
+    indent->click();
+    pickerKey(query, Qt::Key_Return);
+    pickerKey(query, Qt::Key_8, "8");
+    pickerKey(query, Qt::Key_Return);
+    CHECK(!query->isVisible() && window.focusWidget() == editor);
     CHECK(indent->text() == "Spaces: 8" && button->text() == "Ln 1, Col 9");
     CHECK(editor->horizontalScrollBar()->maximum() == 0);
     CHECK(editor->inputMethodQuery(Qt::ImCursorRectangle).toRect().x() > before.x());

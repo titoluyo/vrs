@@ -169,19 +169,23 @@ no inicia sesiones ni establece conexiones externas.
   de sangría. Con un cursor, Tab conserva la expansión de fragmentos y,
   si no hay coincidencia, avanza a la siguiente parada con espacios o
   inserta un tabulador según el documento.
-- El botón **Spaces** o **Tab Size** de la barra de estado abre un menú
-  con anchos de 2, 4 y 8 columnas. Cambia las inserciones futuras y el
-  ancho visible de los tabuladores en todas las vistas del documento.
-  Conserva el texto, la selección y el historial. Al volver a abrir el
-  archivo se [detecta la sangría](../parity/phase76g/spaces/README.md)
-  de nuevo. En documentos nuevos se usan cuatro espacios.
+- Pulsa **Spaces** o **Tab Size** en la barra de estado. En el
+  [selector](../parity/phase76g/indent-width/README.md), busca **Indent
+  Using Spaces** o **Indent Using Tabs**, pulsa Intro y elige un ancho de
+  1 a 8. **Change Tab Display Size** conserva el modo de inserción.
+  Esc cancela. El cambio se aplica en todas las vistas del documento y
+  conserva el texto, la selección y el historial. **Detect Indentation
+  from Content** repite la [detección](../parity/phase76g/spaces/README.md)
+  que se realiza al abrir. En documentos nuevos se usan cuatro espacios.
+- **Trim Trailing Whitespace** quita los espacios y tabuladores al final
+  de cada línea. Ctrl+Z deshace el recorte de todo el documento.
 - Intro [continúa la sangría](../parity/phase76g/enter/README.md)
   hasta donde empieza la selección o está el cursor. El prefijo nuevo
   usa el modo del documento. El resto de la línea conserva sus espacios.
   Ctrl+Z deshace el salto y su sangría juntos.
 - Para [convertir la sangría existente](../parity/phase76g/convert/README.md),
   usa **Convert Indentation to Spaces** o **Convert Indentation to Tabs**
-  en ese menú o desde F1. Se aplica al documento completo con el ancho
+  en el selector de sangría o desde F1. Se aplica al documento completo con el ancho
   actual, incluso si solo hay una palabra seleccionada. Ctrl+Z recupera
   el texto anterior. Las inserciones siguientes usan el modo elegido.
 - Ctrl+← y Ctrl+→ desplazan el cursor [por palabra](../parity/phase76g/words/README.md).

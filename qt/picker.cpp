@@ -20,6 +20,10 @@
 
 using vrs::Task;
 
+static bool indentationPicker(Task task) {
+    return task == Task::Indentation || task == Task::TabWidth;
+}
+
 Picker::Picker(Window &window, vrs::Session &session, const Shell &theme)
     : QFrame(&window), owner(window), shell(theme), model(session), query(new QLineEdit(this)), feedback(query),
       list(new QListWidget(this)),
@@ -143,7 +147,7 @@ void Picker::switchMode(Task task) {
     mode = task;
     list->setItemDelegate(task == Task::Quick ? files : commands);
     if (task != Task::Keyboard) {
-        const bool compact = task == Task::Quick || task == Task::Palette;
+        const bool compact = task == Task::Quick || task == Task::Palette || indentationPicker(task);
         list->setVerticalScrollMode(task == Task::Palette ? QAbstractItemView::ScrollPerPixel
                                                         : QAbstractItemView::ScrollPerItem);
         // La altura mínima implícita de QListWidget comprimía el espacio
@@ -155,6 +159,8 @@ void Picker::switchMode(Task task) {
         query->setFixedHeight(compact ? 28 : 27);
     }
     const auto label = task == Task::Quick ? tr("Search files by name") :
+        task == Task::Indentation ? tr("Select Action") :
+        task == Task::TabWidth ? tr("Select Tab Size for Current File") :
         task == Task::Keyboard ? tr("Keyboard Shortcuts") :
         task == Task::GoLine ? tr("Go to Line") : tr("Command Palette");
     query->setAccessibleName(label);
@@ -216,6 +222,9 @@ void Picker::updateResults(bool changed, const QString &removed) {
         } else {
             if (mode == Task::Keyboard) {
                 bindings->replace(matches.bindings, query->text().trimmed());
+            } else if (indentationPicker(mode)) {
+                for (const auto &entry : matches.indentation)
+                    addIndentOption(list, entry);
             } else if (mode == Task::Palette) {
                 for (const auto &entry : matches.bindings)
                     addCommand(list, entry);
@@ -236,7 +245,7 @@ void Picker::updateResults(bool changed, const QString &removed) {
         list->setCurrentRow(0);
     if (mode == Task::Quick)
         feedback.files(*list, poll->isActive(), removed);
-    else if (mode == Task::Palette)
+    else if (mode == Task::Palette || indentationPicker(mode))
         feedback.commands(*list);
     place();
 }
@@ -298,7 +307,7 @@ void Picker::place() {
     const int width = std::min(602, parentWidget()->width() - 16);
     const bool history = mode == Task::Quick && query->text().isEmpty();
     const int rows = std::clamp(list->count(), history ? 0 : 1, 14);
-    const bool compact = mode == Task::Quick || mode == Task::Palette;
+    const bool compact = mode == Task::Quick || mode == Task::Palette || indentationPicker(mode);
     const int partial = mode == Task::Palette && list->count() > rows ? 6 : 0;
     const int height = std::min(parentWidget()->height() - 18, compact ? 49 + 22 * rows + partial : 48 + 23 * rows);
     const int frame = compact ? frameWidth() : 0;
@@ -454,7 +463,7 @@ bool Picker::eventFilter(QObject *object, QEvent *event) {
         list->setCurrentRow((next + count) % count);
         if (mode == Task::Quick)
             feedback.files(*list, poll->isActive());
-        else if (mode == Task::Palette)
+        else if (mode == Task::Palette || indentationPicker(mode))
             feedback.commands(*list);
     }
     return true;

@@ -281,7 +281,7 @@ fn switching_tab_stops_keeps_progress_across_blocks_and_edits() -> Result {
             assert!(doc.undo());
         }
         let progress = doc.advance_index(0);
-        for size in [TabSize::Two, TabSize::Four, TabSize::Eight] {
+        for size in TabSize::ALL {
             let mut column = prefix.len();
             for c in row.chars() {
                 column += if c == '\t' {

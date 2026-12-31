@@ -44,12 +44,10 @@ impl Session {
         if self.tabs.active().token() != token {
             return Err(vrs_app::Error::Stale.into());
         }
-        let size = match width {
-            2 => TabSize::Two,
-            4 => TabSize::Four,
-            8 => TabSize::Eight,
-            _ => return Err(vrs_app::Error::InvalidReply.into()),
-        };
+        let size = TabSize::ALL
+            .into_iter()
+            .find(|size| size.width() == width)
+            .ok_or(vrs_app::Error::InvalidReply)?;
         self.tabs
             .execute(Command::SetIndentation(Indentation { size, spaces }))?;
         Ok(())

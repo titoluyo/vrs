@@ -90,6 +90,41 @@ impl Editor {
         Ok(Cow::Owned(text))
     }
 
+    /// Recortar únicamente espacios y tabuladores finales. Conservar las
+    /// secuencias CRLF y no fusionar dos saltos separados por una fila vacía.
+    pub(super) fn trim_trailing_whitespace(&mut self) -> Result<(), Error> {
+        let mut changes = Vec::new();
+        let mut offset = 0;
+        let mut after_cr = false;
+        for part in self.doc.text().split_inclusive(['\r', '\n']) {
+            let line = part.trim_end_matches(['\r', '\n']);
+            let keep = if line.ends_with([' ', '\t']) {
+                line.len()
+                    - line
+                        .graphemes(true)
+                        .rev()
+                        .take_while(|g| matches!(*g, " " | "\t"))
+                        .map(str::len)
+                        .sum::<usize>()
+            } else {
+                line.len()
+            };
+            if keep < line.len() {
+                let join = after_cr && keep == 0 && part.ends_with('\n');
+                changes.push((
+                    offset + keep..offset + line.len(),
+                    if join { "\r" } else { "" },
+                ));
+            }
+            after_cr = part.ends_with('\r');
+            offset += part.len();
+        }
+        if changes.is_empty() {
+            return Ok(());
+        }
+        self.edit_ranges(0, changes)
+    }
+
     /// Cambiar solo la sangría inicial del documento, en un único paso de historial.
     /// Una tabulación equivale al ancho completo, incluso tras espacios sueltos.
     pub(super) fn convert_indentation(&mut self, spaces: bool) -> Result<(), Error> {

@@ -131,7 +131,7 @@ public:
                      tr("Configure Keybinding for %1"), tr("Configure Keybinding"), inspect) {}
 
     QSize sizeHint(const QStyleOptionViewItem &option, const QModelIndex &index) const override {
-        if (index.data(CommandId).isValid())
+        if (index.data(Marks).isValid())
             return {100, 22};
         return QStyledItemDelegate::sizeHint(option, index);
     }
@@ -139,13 +139,15 @@ public:
     void paint(QPainter *p, const QStyleOptionViewItem &option, const QModelIndex &index) const override {
         const auto keys = index.data(Qt::UserRole).toString();
         // Los saltos usan la presentación de lista habitual.
-        if (!index.data(Qt::UserRole).isValid()) {
+        if (!index.data(Marks).isValid()) {
             QStyledItemDelegate::paint(p, option, index);
             return;
         }
         QStyleOptionViewItem row(option);
         initStyleOption(&row, index);
-        row.state.setFlag(QStyle::State_MouseOver, pointed(index));
+        const bool command = index.data(CommandId).isValid();
+        if (command)
+            row.state.setFlag(QStyle::State_MouseOver, pointed(index));
         const auto text = row.text;
         row.text.clear();
         auto *style = row.widget ? row.widget->style() : QApplication::style();
@@ -158,7 +160,7 @@ public:
         p->setRenderHint(QPainter::Antialiasing);
         const auto metrics = p->fontMetrics();
         const bool action = row.state.testFlag(QStyle::State_Selected) || row.state.testFlag(QStyle::State_MouseOver);
-        int x = row.rect.right() - (action ? 19 : 0);
+        int x = row.rect.right() - (command && action ? 19 : 0);
         const auto section = index.data(Section).toString();
         if (!section.isEmpty() && index.row() > 0) {
             p->fillRect(row.rect.left() + 4, row.rect.top(), row.rect.width() - 8, 1, QColor("#3c3c3c"));
@@ -200,19 +202,35 @@ QString commandId(QListWidget *list) {
     return list->currentItem() ? list->currentItem()->data(CommandId).toString() : QString();
 }
 
+static void highlight(QListWidgetItem *item, const rust::Vec<vrs::FileMark> &ranges) {
+    QList<QTextLayout::FormatRange> marks;
+    QTextCharFormat emphasis;
+    emphasis.setForeground(QColor("#2aaaff"));
+    emphasis.setFontWeight(QFont::Bold);
+    for (const auto &mark : ranges)
+        marks.append({int(mark.start), int(mark.length), emphasis});
+    item->setData(Marks, QVariant::fromValue(marks));
+}
+
+void addIndentOption(QListWidget *list, const vrs::IndentOption &entry) {
+    const auto title = labelOf(entry.title);
+    const auto section = labelOf(entry.section);
+    auto *item = new QListWidgetItem(title, list);
+    highlight(item, entry.marks);
+    item->setData(Section, section);
+    item->setData(Qt::AccessibleDescriptionRole, section);
+    item->setData(Qt::AccessibleTextRole, title);
+    if (entry.selected)
+        list->setCurrentItem(item);
+}
+
 void addCommand(QListWidget *list, const vrs::Keybinding &entry) {
     const auto title = labelOf(entry.title);
     const auto keys = labelOf(entry.keys);
     auto *item = new QListWidgetItem(title, list);
     item->setData(CommandId, labelOf(entry.id));
     item->setData(Qt::UserRole, keys);
-    QList<QTextLayout::FormatRange> marks;
-    QTextCharFormat emphasis;
-    emphasis.setForeground(QColor("#2aaaff"));
-    emphasis.setFontWeight(QFont::Bold);
-    for (const auto &mark : entry.marks)
-        marks.append({int(mark.start), int(mark.length), emphasis});
-    item->setData(Marks, QVariant::fromValue(marks));
+    highlight(item, entry.marks);
     item->setData(Recent, entry.recent);
     item->setData(Similar, entry.similar);
     const auto *previous = list->item(list->count() - 2);

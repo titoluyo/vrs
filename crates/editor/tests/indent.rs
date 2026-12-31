@@ -363,3 +363,47 @@ fn inserting_next_to_a_different_line_ending_does_not_merge_two_breaks() -> Resu
     }
     Ok(())
 }
+
+#[test]
+fn explicit_widths_and_detection_keep_history_and_text() -> Result {
+    use vrs_editor::{Indentation, TabSize};
+    let original = "x\r\n  texto\r\n    🌍";
+    let mut e = Editor::new(Document::new(original.into()));
+    for (index, size) in TabSize::ALL.into_iter().enumerate() {
+        assert_eq!(size.width(), index + 1);
+        e.execute(Command::SetIndentation(Indentation { size, spaces: true }))?;
+        e.execute(Command::Indent)?;
+        assert_eq!(
+            e.document().text(),
+            format!("{}{original}", " ".repeat(index + 1))
+        );
+        e.execute(Command::Undo)?;
+        assert_eq!(e.document().text(), original);
+    }
+    let revision = e.revision();
+    e.execute(Command::DetectIndentation)?;
+    assert_eq!(e.revision(), revision);
+    assert_eq!(e.indentation().size, TabSize::Two);
+    e.execute(Command::Redo)?;
+    assert_eq!(e.document().text(), format!("        {original}"));
+    Ok(())
+}
+
+#[test]
+fn trim_trailing_is_one_undo_and_preserves_unicode_and_empty_rows() -> Result {
+    let original = "🌍 \t\r\n \u{301} \n\ta\u{a0}\t\r  \n\u{600}  \nfin  ";
+    let mut e = Editor::new(Document::new(original.into()));
+    e.select(select(1, 0))?;
+    e.execute(Command::TrimTrailingWhitespace)?;
+    assert_eq!(
+        e.document().text(),
+        "🌍\r\n \u{301}\n\ta\u{a0}\r\r\n\u{600} \nfin"
+    );
+    assert_eq!(e.selection(), select(1, 0));
+    e.execute(Command::TrimTrailingWhitespace)?;
+    assert_eq!(e.revision(), 1);
+    e.execute(Command::Undo)?;
+    assert_eq!(e.document().text(), original);
+    assert_eq!(e.selection(), select(1, 0));
+    Ok(())
+}

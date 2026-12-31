@@ -32,6 +32,7 @@ public:
     void explore(uint64_t generation, size_t row, bool permanent);
     void reload();
     void tab(size_t token, vrs::TabAction action);
+    void chooseIndentation(size_t token);
     void setIndentation(size_t token, bool spaces, size_t width);
     void command(const char *id);
     Editor *editorAt(int index) const;

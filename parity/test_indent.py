@@ -7,10 +7,40 @@ import unittest
 from pathlib import Path
 from unittest.mock import Mock, patch
 
-from indent import INSERT_LINES, LINE_CASES, check_document, enter, insert_and_mark, save_changed, shift_delete
+from PIL import Image
+
+from indent import (
+    INSERT_LINES, LINE_CASES, check_document, enter, insert_and_mark, save_changed,
+    shift_delete, validate_status, wait_status,
+)
 
 
 class IndentTest(unittest.TestCase):
+    def test_widths_tabs_and_trim_match_reference_bytes(self):
+        path = Path(__file__).parent / "phase76g/indent-width/code.json"
+        states = json.loads(path.read_text("utf8"))
+        validate_status(states)
+        for key in states:
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                validate_status({**states, key: states[key].replace("\r", "")})
+
+    @patch("indent.sleep")
+    def test_wait_until_widths_replace_actions(self, sleep):
+        actions = Image.new("RGB", (1280, 800), "#222222")
+        actions.putpixel((723, 54), (4, 57, 94))
+        ready = actions.copy()
+        ready.putpixel((723, 18), (49, 49, 49))
+        widths = actions.copy()
+        widths.putpixel((360, 212), (204, 204, 204))
+        screen = Mock()
+        frames = iter([actions, ready, ready, widths])
+        screen.capture.side_effect = lambda path: next(frames).save(path)
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "status.png"
+            wait_status(screen, path, False, wait_theme=True)
+            wait_status(screen, path, True)
+        self.assertEqual(sleep.call_count, 2)
+
     @patch("indent.sleep")
     def test_wait_for_save(self, sleep):
         screen = Mock()

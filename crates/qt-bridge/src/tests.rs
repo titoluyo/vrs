@@ -1845,3 +1845,50 @@ fn pointer_spans_validate_both_endpoints_before_changing_view() -> Result {
     assert_eq!(s.selected(first)?, "👩🏽‍💻 café\r\n");
     Ok(())
 }
+
+#[test]
+fn indentation_picker_checks_view_generation_and_mode() -> Result {
+    let mut s = session();
+    let token = s.tabs.active().token();
+    s.insert(token, "x\r\n  texto\r\n    fin  ")?;
+    let revision = s.tabs.current().revision();
+    assert_eq!(s.indentation_picker(token)?.task, Task::Indentation);
+    let actions = s.filter("")?;
+    assert_eq!(actions.indentation.len(), 7);
+    let tabs = s.filter("using tabs")?;
+    assert!(s.choose(actions.generation, 0).is_err());
+    assert_eq!(s.choose(tabs.generation, 0)?.task, Task::TabWidth);
+    let widths = s.filter("")?;
+    assert_eq!(widths.indentation.len(), 8);
+    assert!(widths.indentation[3].selected);
+    assert!(s.choose_beside(widths.generation, 2).is_err());
+    s.choose(widths.generation, 2)?;
+    assert_eq!(s.tabs.current().indentation().size.width(), 3);
+    assert!(!s.tabs.current().indentation().spaces);
+    s.indentation_picker(token)?;
+    let display = s.filter("display")?;
+    s.choose(display.generation, 0)?;
+    let six = s.filter("6")?;
+    s.choose(six.generation, 0)?;
+    assert_eq!(s.tabs.current().indentation().size.width(), 6);
+    assert!(!s.tabs.current().indentation().spaces);
+    s.indentation_picker(token)?;
+    let detect = s.filter("detect")?;
+    s.choose(detect.generation, 0)?;
+    assert_eq!(s.tabs.current().indentation().size.width(), 2);
+    assert!(s.tabs.current().indentation().spaces);
+    assert_eq!(s.tabs.current().revision(), revision);
+    s.indentation_picker(token)?;
+    let trim = s.filter("trim")?;
+    s.choose(trim.generation, 0)?;
+    assert!(s.tabs.current().document().text().ends_with("fin"));
+    s.command("undo")?;
+    assert!(s.tabs.current().document().text().ends_with("fin  "));
+    s.indentation_picker(token)?;
+    let actions = s.filter("")?;
+    s.cancel_input();
+    assert!(s.choose(actions.generation, 0).is_err());
+    s.command("workbench.action.splitEditor")?;
+    assert!(s.indentation_picker(token).is_err());
+    Ok(())
+}
