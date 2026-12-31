@@ -134,3 +134,26 @@ seguir la [comprobación humana](../LECTORES.md#comprobación-humana).
 Recorrer también la línea anterior y la siguiente, incluido el salto
 final de `otro.txt`. Registrar la versión del lector y de Qt, el tipo de
 sesión, los anuncios omitidos o repetidos y el estado de la selección.
+
+## Verificación de la revisión publicada
+
+En [`2a688b6`](https://github.com/titoluyo/vrs/commit/2a688b6607f0c0645857b79567e170e2200c7e41)
+se repitieron los 46 pasos en Xvfb y Sway anidado. En cada perfil
+pasaron las comprobaciones de estado contra las tres referencias.
+Comparadas con el [control de VRS](../scroll/track/README.md),
+las 92 imágenes RGB fueron idénticas píxel a píxel. También coincidieron
+los CSV de diferencias globales y de las 324 regiones de cada perfil.
+La comparación con VS Code sigue superando el ruido de referencia en
+cada paso. Los seis casos continúan parciales.
+
+La [matriz nativa](https://github.com/titoluyo/vrs/actions/runs/52917646302)
+pasó los diez trabajos al primer intento. Comprobó Rust y Qt 6.8.2
+en Linux x64, Windows MSVC x64 y ambas arquitecturas de macOS. Incluyó
+las pruebas de UI Automation en Windows y de AppKit en ambos Mac. Estos
+controles en runners no acreditan Narrador ni VoiceOver en equipos
+independientes. Tampoco acreditan la sustitución de las bibliotecas
+en Linux que se probó en la [siguiente entrega](../runtime/README.md#metadatos-de-qt-en-linux).
+
+Tras completar el trabajo de resumen, `python3 scripts/ci_usage.py 52917646302`
+contabilizó 34 minutos redondeados de cómputo estándar público, 0 USD.
+La consulta de caché registró 13 entradas y 3 157 503 083 bytes.

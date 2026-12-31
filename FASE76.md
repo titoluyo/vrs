@@ -733,6 +733,9 @@ Se verificó la [sustitución de Qt sin recompilar](parity/phase76g/runtime/READ
 en Linux con dos versiones de las bibliotecas y tres repeticiones por
 perfil. Se conservó el mismo ejecutable y se compararon los bytes
 guardados en los doce recorridos de recuperación.
+Al ampliar la [prueba de sustitución](parity/phase76g/runtime/README.md#metadatos-de-qt-en-linux)
+a toda la suite de Qt se corrigieron las copias de metadatos en Linux.
+Pasaron 19 pruebas con cada juego de bibliotecas, incluido el arranque.
 
 Se probó también una [compilación modificada de Qt Core](parity/phase76g/swap/README.md)
 con Windows GNU bajo Wine. El diagnóstico registra la versión en uso y

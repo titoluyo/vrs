@@ -23,6 +23,12 @@ target_link_libraries(vrs-window PUBLIC Qt6::Widgets vrs-bridge)
 if(MSVC)
     target_compile_options(vrs-window PUBLIC /utf-8)
 endif()
+# En ELF, -fPIE puede copiar los metadatos de Qt en el ejecutable. Otra
+# biblioteca Qt puede mantener su propia dirección para la misma clase.
+# Usar referencias indirectas sin cambiar el enlace PIE de los ejecutables.
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux" AND CMAKE_CXX_COMPILER_ID MATCHES "^(GNU|Clang)$")
+    add_compile_options(-fPIC)
+endif()
 add_executable(vrs-qt main.cpp install_check.cpp)
 target_link_libraries(vrs-qt PRIVATE vrs-window)
 include(deploy.cmake)
@@ -53,6 +59,14 @@ if(BUILD_TESTING)
     add_executable(window-test tests.cpp)
     target_link_libraries(window-test PRIVATE vrs-window)
     add_test(NAME lifecycle COMMAND window-test -platform offscreen)
+    if(CMAKE_SYSTEM_NAME STREQUAL "Linux" AND CMAKE_READELF)
+        foreach(program IN ITEMS vrs-qt window-test)
+            add_test(NAME relocations-${program}
+                COMMAND "${CMAKE_READELF}" -Wr "$<TARGET_FILE:${program}>")
+            set_tests_properties(relocations-${program} PROPERTIES
+                FAIL_REGULAR_EXPRESSION "R_[A-Za-z0-9_]+_COPY[^\n]*@Qt_6")
+        endforeach()
+    endif()
     add_executable(layout-test layout_test.cpp)
     target_link_libraries(layout-test PRIVATE vrs-window)
     add_test(NAME layout COMMAND layout-test -platform offscreen)

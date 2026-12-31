@@ -54,3 +54,60 @@ Esto prueba dos juegos concretos de bibliotecas en el equipo de compilación.
 Siguen pendientes la instalación en equipos limpios, las bibliotecas
 modificadas por un usuario, macOS y Windows, la selección de una versión
 mantenida y la revisión de licencias y fuentes para distribución.
+
+## Metadatos de Qt en Linux
+
+La [revisión del lector](../reader-lines/adjacent.md#verificación-de-la-revisión-publicada)
+pasaba las 17 pruebas con Qt 6.8.2. Con el mismo ejecutable y las bibliotecas
+6.10.3 del ensayo anterior, la búsqueda de `QTabBar` en la ventana inicial
+no devolvía ningún objeto. El lector aislado seguía funcionando. En el
+conjunto completo fallaron 9 pruebas, incluidas dos terminaciones por
+señal en los ejecutables de prueba de edición y navegación.
+
+En Debian 13 x64 con GCC 14.2 y CMake 3.31.6, `readelf -Wr` mostró
+reubicaciones `R_X86_64_COPY` para `QTabBar::staticMetaObject` y
+`QToolButton::staticMetaObject` en `window-test`. Una copia de estos datos
+en el ejecutable puede tener una dirección distinta a la que usa la
+biblioteca al comprobar la clase de un objeto. Recompilar únicamente el
+archivo de la prueba con `-fPIC` restauró la búsqueda y el ciclo de ventana.
+El ejecutable del editor tenía otras dos copias de datos de Qt, de
+`QString` y `QByteArray`. El fallo de las pruebas no demuestra un cierre
+del editor en uso normal.
+
+Se ajustó [CMake](../../../qt/CMakeLists.txt) para compilar los ejecutables
+con `-fPIC` en Linux con GCC o Clang. Se conserva la posición independiente
+al enlazar. La biblioteca estática de la ventana ya usaba esa opción.
+Se añadieron controles de reubicaciones de datos de Qt con `readelf`
+cuando está disponible. Ambos detectaron las copias en los binarios
+anteriores. Después, `readelf -h` siguió mostrando ejecutables PIE y
+ninguna reubicación de copia de Qt en los dos controles.
+
+| Prueba en Linux | Qt 6.8.2 | Sustitución por Qt 6.10.3 |
+|---|---:|---:|
+| CTest en `2a688b6` | 17/17 | 8/17 |
+| CTest con la corrección y los dos controles nuevos | 19/19 | 19/19 |
+| Ventana y lector en Xvfb y Weston anidado | 4/4 | 4/4 |
+| Arranque de la instalación con `--check-install` | Pasó | Pasó |
+
+El binario corregido de Linux tiene SHA-256
+`246c938dacf448e50be7a8297cdcdc4afcb1fd4116ebb75b7926eed22c9113b1`.
+Se verificó la instalación y pasaron formato, Clippy, actionlint, grafo,
+258 pruebas del workspace con rust-analyzer, una del laboratorio Rust y
+412 de Python. Esta entrega intermedia omite Actions con `[skip ci]`.
+Se usó GCC. Quedan por comprobar Clang en Linux y los escritorios físicos.
+
+Para repetir el ensayo con las bibliotecas extraídas y verificadas en
+[Repetición](#repetición), usar un directorio de compilación nuevo con
+el SDK Qt 6.8.2, rust-analyzer y rust-src. Desde la raíz del proyecto
+
+```sh
+cmake -S qt -B target/qt-runtime -DCMAKE_BUILD_TYPE=Release -DVRS_TEST_RUST_ANALYZER=ON
+cmake --build target/qt-runtime --parallel 2
+ctest --test-dir target/qt-runtime -C Release --output-on-failure
+qt="$PWD/target/prueba-qt/PySide6/Qt"
+LD_LIBRARY_PATH="$qt/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" QT_PLUGIN_PATH="$qt/plugins" \
+    ctest --test-dir target/qt-runtime -C Release --output-on-failure
+```
+
+La sustitución se limita al último proceso y sus hijos. Cada compilación
+de Qt puede resolver de forma distinta las referencias a datos externos.
