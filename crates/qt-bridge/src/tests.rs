@@ -317,6 +317,35 @@ fn cycle_is_scoped_to_group_and_commits_on_release() -> Result {
 }
 
 #[test]
+fn reader_lines_include_lf_and_accept_both_units_of_an_emoji() -> Result {
+    let mut s = session();
+    let token = s.tabs.active().token();
+    let input = "a\r🌍\r\n\ne\u{301}\u{2028}b\n";
+    s.insert(token, input)?;
+    let before = s.progress(false);
+    for (range, expected) in [
+        (0..6, "a\r🌍\r\n"),
+        (6..7, "\n"),
+        (7..12, "e\u{301}\u{2028}b\n"),
+        (12..13, ""),
+    ] {
+        let start = range.start;
+        for at in range {
+            let line = s.text_line(token, at)?;
+            assert_eq!(line.start, start);
+            assert_eq!(line.text, expected);
+        }
+    }
+    for invalid in [13, usize::MAX] {
+        assert!(s.text_line(token, invalid).is_err());
+    }
+    assert!(s.text_line(usize::MAX, 0).is_err());
+    assert_eq!(s.progress(false).revision, before.revision);
+    assert_eq!(s.progress(false).indexed, before.indexed);
+    Ok(())
+}
+
+#[test]
 fn access_is_per_view_and_rejects_split_graphemes() -> Result {
     let mut s = session();
     let first = s.tabs.active().token();

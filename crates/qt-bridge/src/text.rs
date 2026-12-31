@@ -114,6 +114,34 @@ impl Session {
             .to_owned())
     }
 
+    // Qt incluye LF en la línea y admite consultas dentro de un grafema,
+    // incluso en el segundo sustituto. Nunca entregar un carácter partido.
+    pub(super) fn text_line(&self, token: usize, offset: usize) -> Result<ffi::TextLine, Error> {
+        let doc = self.editor_for(token)?.document();
+        let text = doc.text();
+        let (byte, units) = if let Some(byte) = doc.byte_at_utf16(offset) {
+            (byte, offset)
+        } else {
+            let previous = offset.checked_sub(1).ok_or(Error::Position)?;
+            let byte = doc.byte_at_utf16(previous).ok_or(Error::Position)?;
+            let scalar = text.get(byte..).and_then(|s| s.chars().next());
+            if scalar.is_none_or(|c| c.len_utf16() != 2) {
+                return Err(Error::Position);
+            }
+            (byte, previous)
+        };
+        let (left, right) = text.split_at_checked(byte).ok_or(Error::Position)?;
+        let prefix = left.rsplit_once('\n').map_or(left, |(_, tail)| tail);
+        let suffix = right.split_inclusive('\n').next().unwrap_or_default();
+        let start = units
+            .checked_sub(prefix.encode_utf16().count())
+            .ok_or(Error::Position)?;
+        let mut line = String::with_capacity(prefix.len() + suffix.len());
+        line.push_str(prefix);
+        line.push_str(suffix);
+        Ok(ffi::TextLine { start, text: line })
+    }
+
     pub(super) fn location(&self, token: usize, offset: usize) -> Result<ffi::Point, Error> {
         let doc = self.editor_for(token)?.document();
         let at = doc.utf16_position(position(doc, offset)?)?;

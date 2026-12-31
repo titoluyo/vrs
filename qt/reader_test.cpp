@@ -45,6 +45,15 @@ int inspect(Window &window, bool second) {
     text->selection(0, &start, &end);
     CHECK_READER(start == sample.start() && end == sample.end());
     CHECK_READER(text->text(start, end) == sample.selection);
+    // Contrastar con el algoritmo general del SDK, incluso entre sustitutos y en CRLF.
+    for (int at = -2; at <= sample.text.size() + 1; ++at) {
+        int left = -1, right = -1;
+        const auto expected = text->QAccessibleTextInterface::textAtOffset(
+            at, QAccessible::LineBoundary, &left, &right);
+        CHECK_READER(text->textAtOffset(at, QAccessible::LineBoundary, &start, &end) == expected);
+        CHECK_READER(start == left && end == right);
+    }
+    CHECK_READER(text->selectionCount() == 1);
 #ifdef Q_OS_MACOS
     if (QApplication::platformName() == "cocoa")
         return readCocoa(window.winId(), sample);

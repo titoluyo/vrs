@@ -205,6 +205,9 @@ La [prueba del método de entrada de Sway](textv3/README.md) comprueba
 el texto alrededor del cursor y ambas orientaciones de una selección larga.
 También se verificaron las [consultas absolutas](units/README.md) y
 los [avisos de inserción y borrado](edits/README.md) con dos vistas.
+La [consulta de línea](reader-lines/README.md) compara 1536 lecturas
+directas de la interfaz de accesibilidad con el mismo conjunto de
+archivos en ambas versiones.
 
 ## Integración continua
 

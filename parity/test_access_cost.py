@@ -6,6 +6,8 @@ import json
 from pathlib import Path
 import unittest
 
+from reader_cost import summarize
+
 ROOT = Path(__file__).parent / "phase76g"
 
 
@@ -14,6 +16,22 @@ def read(path):
 
 
 class TestAccessCost(unittest.TestCase):
+    def test_line_queries_have_the_same_documents_and_all_timings(self):
+        data = read("reader-lines/results.json")
+        stats = list(summarize(data))
+        self.assertEqual([row[1] for row in stats], ["corta", "larga"] * 3)
+        for _, _, p50, p95, new50, new95 in stats:
+            self.assertLessEqual(p50, p95)
+            self.assertLessEqual(new50, new95)
+        first = data["runs"][0]["rows"][0]
+        first["units"] += 1
+        with self.assertRaisesRegex(ValueError, "documentos"):
+            list(summarize(data))
+        first["units"] -= 1
+        first["lineNs"].pop()
+        with self.assertRaisesRegex(ValueError, "incompleta"):
+            list(summarize(data))
+
     def test_same_input_and_partial_index(self):
         inputs = None
         for turn in range(1, 5):

@@ -200,6 +200,9 @@ no inicia sesiones ni establece conexiones externas.
   de inserción más cercana. La [consulta accesible](../parity/phase76g/ESCALA.md)
   identifica el carácter bajo el píxel. Al cambiar de fuente se conserva la
   visibilidad del cursor o el desplazamiento manual si estaba fuera de la vista.
+  Para [leer una línea](../parity/phase76g/reader-lines/README.md),
+  `textAtOffset` con `LineBoundary` solicita a Rust el texto de esa línea
+  y su inicio en UTF-16. La consulta conserva el progreso del índice.
 
 Ver [las pruebas y sus límites](../parity/phase76e/README.md). La búsqueda
 por nombre muestra hasta 100 resultados del servicio. Con el campo de Ctrl+P

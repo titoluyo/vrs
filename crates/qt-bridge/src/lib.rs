@@ -306,6 +306,10 @@ mod generated {
             removed: String,
             inserted: String,
         }
+        struct TextLine {
+            start: usize,
+            text: String,
+        }
         struct InputContext {
             text: String,
             cursor: usize,
@@ -438,6 +442,7 @@ mod generated {
             fn offsets(self: &Session, token: usize) -> Result<Offsets>;
             fn length(self: &Session, token: usize) -> Result<usize>;
             fn range(self: &Session, token: usize, start: usize, end: usize) -> Result<String>;
+            fn text_line(self: &Session, token: usize, offset: usize) -> Result<TextLine>;
             fn location(self: &Session, token: usize, offset: usize) -> Result<Point>;
             fn offset(self: &Session, token: usize, point: Point) -> Result<usize>;
             fn apply_range(

@@ -255,6 +255,9 @@ static int initialView(const QTemporaryDir &dir) {
     CHECK(restored && restored->textInterface() && restored->textInterface()->text(0, -1) == "uno");
     fallback.command("undo");
     CHECK(tabs->count() == 3 && restored->textInterface()->characterCount() == 0);
+    int left = 0, right = 0;
+    CHECK(restored->textInterface()->textAtOffset(0, QAccessible::LineBoundary, &left, &right).isEmpty());
+    CHECK(left == -1 && right == -1);
     CHECK(fallback.close());
     return 0;
 }
@@ -270,7 +273,8 @@ int main(int argc, char **argv) {
     CHECK(middleClose(dir) == 0);
     CHECK(retiredGroup(dir) == 0);
     const auto path = dir.filePath(QStringLiteral("edición-例.txt"));
-    const auto bytes = QByteArray("é 👩🏽‍💻\r\n").repeated(50000);
+    const auto line = QStringLiteral("é 👩🏽‍💻\r\n");
+    const auto bytes = line.toUtf8().repeated(50000);
     QFile file(path);
     CHECK(file.open(QIODevice::WriteOnly));
     CHECK(file.write(bytes) == bytes.size());
@@ -287,6 +291,14 @@ int main(int argc, char **argv) {
         const auto start = window.progress();
         CHECK(start.bytes == size_t(bytes.size()));
         CHECK(start.indexed > 0 && start.indexed < start.bytes);
+        auto *node = QAccessible::queryAccessibleInterface(window.editorAt(0));
+        CHECK(node && node->textInterface());
+        auto *reader = node->textInterface();
+        int left = -1, right = -1;
+        const int length = reader->characterCount();
+        CHECK(reader->textAtOffset(length - 1, QAccessible::LineBoundary, &left, &right) == line);
+        CHECK(left == length - line.size() && right == length);
+        CHECK(window.progress().indexed == start.indexed);
         window.resize(550, 350);
         app.processEvents();
         window.resize(1280, 800);

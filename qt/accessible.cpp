@@ -97,6 +97,25 @@ public:
             return labelOf(view()->model.range(view()->id, size_t(start), size_t(end)));
         });
     }
+    QString textAtOffset(int at, QAccessible::TextBoundaryType boundary,
+                         int *start, int *end) const override {
+        // La implementación general de Qt lee el documento entero para buscar LF.
+        if (boundary != QAccessible::LineBoundary || at < -1)
+            return QAccessibleTextInterface::textAtOffset(at, boundary, start, end);
+        *start = *end = -1;
+        const int count = characterCount();
+        if (!count || at > count)
+            return {};
+        return queryOr(QString(), [this, at, count, start, end] {
+            const auto line = view()->model.text_line(view()->id, size_t(at == -1 ? count : at));
+            const auto value = labelOf(line.text);
+            if (line.start > size_t(count) || value.size() > count - int(line.start))
+                return QString();
+            *start = int(line.start);
+            *end = *start + int(value.size());
+            return value;
+        });
+    }
     QRect characterRect(int at) const override {
         if (view()->retired || at < 0)
             return {};

@@ -47,7 +47,7 @@ int measure(int bytes, bool wide) {
     QApplication::processEvents();
     const auto complete = window.progress();
     CHECK(complete.indexed == complete.bytes && initial.revision == complete.revision);
-    QJsonArray sizes, fragments, selections, positions;
+    QJsonArray sizes, fragments, selections, positions, lines;
     for (int i = 0; i < 32; ++i) {
         timer.start();
         const auto count = text->characterCount();
@@ -58,6 +58,11 @@ int measure(int bytes, bool wide) {
         const auto phrase = text->text(start, start + int(sample.size()));
         fragments.append(timer.nsecsElapsed());
         CHECK(phrase == sample);
+        int begin = -1, end = -1;
+        timer.start();
+        const auto line = text->textAtOffset(start, QAccessible::LineBoundary, &begin, &end);
+        lines.append(timer.nsecsElapsed());
+        CHECK(line == row && begin == start - start % int(row.size()) && end == begin + row.size());
         int a = -1, b = -1;
         timer.start();
         text->selection(0, &a, &b);
@@ -71,7 +76,7 @@ int measure(int bytes, bool wide) {
     CHECK(window.progress().revision == initial.revision && window.close());
     QJsonObject result{{"bytes", qint64(initial.bytes)}, {"wide", wide}, {"units", length},
         {"indexed", qint64(initial.indexed)}, {"firstCountNs", cold}, {"countNs", sizes},
-        {"rangeNs", fragments}, {"selectionNs", selections}, {"imeNs", positions}};
+        {"lineNs", lines}, {"rangeNs", fragments}, {"selectionNs", selections}, {"imeNs", positions}};
     std::puts(QJsonDocument(result).toJson(QJsonDocument::Compact).constData());
     std::fflush(stdout);
     return 0;

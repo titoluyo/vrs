@@ -583,6 +583,13 @@ como interfaz predeterminada y de recuperación.
 
 ## Fase 7.6G en curso
 
+La [lectura accesible por línea](parity/phase76g/reader-lines/README.md)
+transfiere por CXX solo la línea solicitada, incluidos los caracteres
+del salto. En Linux con Qt 6.8.2 y archivos de 10 MiB, la mediana de
+la consulta pasó de 13,25 ms a 2,37 µs en líneas cortas y de 13,04 ms
+a 82,19 µs en líneas largas. Falta la medición del recorrido completo
+con lectores en los cinco destinos.
+
 La [prueba de texto y selección](parity/phase76g/LECTORES.md) contrasta
 el control de Qt con AppKit y UI Automation al cambiar de pestaña y
 volver al documento anterior. En `6d7d626` pasaron los diez trabajos,
