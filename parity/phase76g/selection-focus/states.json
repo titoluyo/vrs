@@ -1,0 +1,27 @@
+[
+  {
+    "step": "select",
+    "focus": true,
+    "clipboard": "a b  c   d\r\n\tuno\tfin  \r\nabc\tx\tZ\r\ncafé é   🌍\r\n"
+  },
+  {
+    "step": "extensions",
+    "focus": true,
+    "clipboard": "BASE"
+  },
+  {
+    "step": "return",
+    "focus": true,
+    "clipboard": "a b  c   d\r\n\tuno\tfin  \r\nabc\tx\tZ\r\ncafé é   🌍\r\n"
+  },
+  {
+    "step": "explorer",
+    "focus": true,
+    "clipboard": "BASE"
+  },
+  {
+    "step": "back",
+    "focus": true,
+    "clipboard": "a b  c   d\r\n\tuno\tfin  \r\nabc\tx\tZ\r\ncafé é   🌍\r\n"
+  }
+]

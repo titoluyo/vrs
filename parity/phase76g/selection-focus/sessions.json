@@ -1,0 +1,217 @@
+{
+  "binaries": {
+    "code": "1211cf04b2b83bd76856e971817272d6a2da79458b8eb6702261762e656b2bae",
+    "before": "e35245ed521ab83799e9edfee2c2c15db9262c0f0456bf5d1a52b396eadf8679",
+    "after": "2714760a6f4718f08d1da01d165c1752605ab12785f0a4b4a031ec2ba4e7d8c0"
+  },
+  "profiles": {
+    "x11": {
+      "ref1": {
+        "trace": "1f4ccea114f5645625cb8a5491018e5cedae577026448f9416dae71b2fb08600",
+        "background": {
+          "select": "#264f78",
+          "extensions": "#3a3d41",
+          "return": "#264f78",
+          "explorer": "#3a3d41",
+          "back": "#264f78"
+        },
+        "pixels": {
+          "select": 0,
+          "extensions": 0,
+          "return": 0,
+          "explorer": 0,
+          "back": 0
+        }
+      },
+      "ref2": {
+        "trace": "1f4ccea114f5645625cb8a5491018e5cedae577026448f9416dae71b2fb08600",
+        "background": {
+          "select": "#264f78",
+          "extensions": "#3a3d41",
+          "return": "#264f78",
+          "explorer": "#3a3d41",
+          "back": "#264f78"
+        },
+        "pixels": {
+          "select": 0,
+          "extensions": 66,
+          "return": 0,
+          "explorer": 0,
+          "back": 0
+        }
+      },
+      "ref3": {
+        "trace": "1f4ccea114f5645625cb8a5491018e5cedae577026448f9416dae71b2fb08600",
+        "background": {
+          "select": "#264f78",
+          "extensions": "#3a3d41",
+          "return": "#264f78",
+          "explorer": "#3a3d41",
+          "back": "#264f78"
+        },
+        "pixels": {
+          "select": 0,
+          "extensions": 0,
+          "return": 66,
+          "explorer": 66,
+          "back": 66
+        }
+      },
+      "old": {
+        "trace": "1f4ccea114f5645625cb8a5491018e5cedae577026448f9416dae71b2fb08600",
+        "background": {
+          "select": "#264f78",
+          "extensions": "#264f78",
+          "return": "#264f78",
+          "explorer": "#264f78",
+          "back": "#264f78"
+        },
+        "pixels": {
+          "select": 1594,
+          "extensions": 7525,
+          "return": 1594,
+          "explorer": 7525,
+          "back": 1594
+        }
+      },
+      "qt": {
+        "trace": "1f4ccea114f5645625cb8a5491018e5cedae577026448f9416dae71b2fb08600",
+        "background": {
+          "select": "#264f78",
+          "extensions": "#3a3d41",
+          "return": "#264f78",
+          "explorer": "#3a3d41",
+          "back": "#264f78"
+        },
+        "pixels": {
+          "select": 1594,
+          "extensions": 1591,
+          "return": 1594,
+          "explorer": 1591,
+          "back": 1594
+        }
+      },
+      "checked": {
+        "trace": "1f4ccea114f5645625cb8a5491018e5cedae577026448f9416dae71b2fb08600",
+        "background": {
+          "select": "#264f78",
+          "extensions": "#3a3d41",
+          "return": "#264f78",
+          "explorer": "#3a3d41",
+          "back": "#264f78"
+        },
+        "pixels": {
+          "select": 1594,
+          "extensions": 1591,
+          "return": 1594,
+          "explorer": 1591,
+          "back": 1594
+        }
+      }
+    },
+    "wayland": {
+      "ref1": {
+        "trace": "1f4ccea114f5645625cb8a5491018e5cedae577026448f9416dae71b2fb08600",
+        "background": {
+          "select": "#264f78",
+          "extensions": "#3a3d41",
+          "return": "#264f78",
+          "explorer": "#3a3d41",
+          "back": "#264f78"
+        },
+        "pixels": {
+          "select": 0,
+          "extensions": 0,
+          "return": 0,
+          "explorer": 0,
+          "back": 0
+        }
+      },
+      "ref2": {
+        "trace": "1f4ccea114f5645625cb8a5491018e5cedae577026448f9416dae71b2fb08600",
+        "background": {
+          "select": "#264f78",
+          "extensions": "#3a3d41",
+          "return": "#264f78",
+          "explorer": "#3a3d41",
+          "back": "#264f78"
+        },
+        "pixels": {
+          "select": 2,
+          "extensions": 0,
+          "return": 66,
+          "explorer": 66,
+          "back": 66
+        }
+      },
+      "ref3": {
+        "trace": "1f4ccea114f5645625cb8a5491018e5cedae577026448f9416dae71b2fb08600",
+        "background": {
+          "select": "#264f78",
+          "extensions": "#3a3d41",
+          "return": "#264f78",
+          "explorer": "#3a3d41",
+          "back": "#264f78"
+        },
+        "pixels": {
+          "select": 0,
+          "extensions": 0,
+          "return": 0,
+          "explorer": 0,
+          "back": 0
+        }
+      },
+      "old": {
+        "trace": "1f4ccea114f5645625cb8a5491018e5cedae577026448f9416dae71b2fb08600",
+        "background": {
+          "select": "#264f78",
+          "extensions": "#264f78",
+          "return": "#264f78",
+          "explorer": "#264f78",
+          "back": "#264f78"
+        },
+        "pixels": {
+          "select": 1594,
+          "extensions": 7525,
+          "return": 1594,
+          "explorer": 7525,
+          "back": 1594
+        }
+      },
+      "qt": {
+        "trace": "1f4ccea114f5645625cb8a5491018e5cedae577026448f9416dae71b2fb08600",
+        "background": {
+          "select": "#264f78",
+          "extensions": "#3a3d41",
+          "return": "#264f78",
+          "explorer": "#3a3d41",
+          "back": "#264f78"
+        },
+        "pixels": {
+          "select": 1594,
+          "extensions": 1591,
+          "return": 1594,
+          "explorer": 1591,
+          "back": 1594
+        }
+      },
+      "checked": {
+        "trace": "1f4ccea114f5645625cb8a5491018e5cedae577026448f9416dae71b2fb08600",
+        "background": {
+          "select": "#264f78",
+          "extensions": "#3a3d41",
+          "return": "#264f78",
+          "explorer": "#3a3d41",
+          "back": "#264f78"
+        },
+        "pixels": {
+          "select": 1594,
+          "extensions": 1591,
+          "return": 1594,
+          "explorer": 1591,
+          "back": 1594
+        }
+      }
+    }
+  }
+}

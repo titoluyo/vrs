@@ -1266,6 +1266,12 @@ En Xvfb y Sway anidado, el porcentaje de píxeles distintos de la referencia
 en esas cuatro filas bajó de 23,87 % a 17,77 %. Sigue pendiente la paridad
 visual. Las filas de espacios se miden progresivamente por tramos.
 
+El [color de la selección en P06](parity/phase76g/selection-focus/README.md)
+sigue el foco del teclado también al pasar a Extensiones y al Explorador.
+En las cuatro líneas seleccionadas la diferencia RGB con el foco en la
+barra lateral bajó de 83,20 % a 17,59 % en Xvfb y Sway anidado. Sigue
+abierta la diferencia de color para la palabra `001` de P06.
+
 El [guardado entre pestañas](parity/phase76g/conflicts/README.md#ruta-reservada-tras-el-borrado-externo)
 reserva la ruta del documento abierto tras un borrado externo. Se probó
 el reintento en otra ruta con Qt en Xvfb y Sway anidado y la conservación

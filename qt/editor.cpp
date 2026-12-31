@@ -489,6 +489,8 @@ void Editor::paintEvent(QPaintEvent *) {
     const int margin = gutter();
     const QFontMetricsF metrics(fontMetrics());
     const int left = margin - horizontalScrollBar()->value();
+    // El grupo puede seguir activo mientras el teclado está en otra vista.
+    const bool focused = active && hasFocus();
     auto start = anchor, end = head;
     if (location(start) > location(end))
         std::swap(start, end);
@@ -526,7 +528,7 @@ void Editor::paintEvent(QPaintEvent *) {
             const int from = size_t(row) == start.row ? bounded(start.column) : 0;
             const int to = size_t(row) == end.row ? bounded(end.column) : int(layout->text().size());
             QTextCharFormat format;
-            format.setBackground(QColor::fromRgb(active ? colors.selection : colors.inactive_selection));
+            format.setBackground(QColor::fromRgb(focused ? colors.selection : colors.inactive_selection));
             if (colors.override_selection_foreground)
                 format.setForeground(QColor::fromRgb(colors.selection_foreground));
             selection.append({from, to - from, format});
@@ -542,7 +544,7 @@ void Editor::paintEvent(QPaintEvent *) {
             marks.setAlpha(colors.override_selection_foreground ? 160 : 45);
         }
         layout->draw(&painter, QPointF(left, y), selection, marks, step());
-        if (caret && hasFocus()) {
+        if (current && focused) {
             painter.setPen(QColor::fromRgb(colors.cursor));
             layout->drawCursor(&painter, QPointF(left, y), bounded(head.column), cursorWidth);
         }

@@ -116,6 +116,7 @@ def main():
     mode.add_argument("--words", action="store_true", help="Seleccionar y borrar por palabra")
     mode.add_argument("--drag-scroll", action="store_true", help="Arrastrar fuera del editor")
     mode.add_argument("--selected-spaces", action="store_true", help="Ver espacios y tabuladores seleccionados")
+    mode.add_argument("--selection-focus", action="store_true", help="Conservar la selección al enfocar la barra lateral")
     mode.add_argument("--line-numbers", action="store_true", help="Seleccionar desde los números de línea")
     mode.add_argument("--mouse-words", action="store_true", help="Seleccionar palabras con el ratón")
     mode.add_argument("--split-scroll", action="store_true", help="Dividir con el cursor fuera de pantalla")
@@ -149,6 +150,15 @@ def main():
         import drag_scroll
         capture(args, drag_scroll.setup, drag_scroll.exercise)
         check = drag_scroll.validate
+    elif args.selection_focus:
+        import selection_focus
+        import selected_spaces
+        capture(args, selected_spaces.setup, selection_focus.exercise)
+        selection_focus.validate_backgrounds({
+            step: selection_focus.backgrounds(args.output / f"{step}.png")
+            for step, _ in selection_focus.STEPS
+        })
+        check = selection_focus.validate
     elif args.selected_spaces:
         import selected_spaces
         capture(args, selected_spaces.setup, selected_spaces.exercise)

@@ -179,6 +179,8 @@ no inicia sesiones ni establece conexiones externas.
   usar ⌘ para la secuencia y el cierre.
 - Ctrl+Mayús+X abre Extensiones y enfoca su filtro. Ctrl+1 vuelve al
   primer grupo sin alterar la selección. El botón + permite importar una carpeta.
+  Al dejar el editor, la [selección](../parity/phase76g/selection-focus/README.md)
+  usa el color inactivo del tema aunque el mismo grupo permanezca activo.
 - Tab aplica [sangría](../parity/phase76g/indent/README.md) a un bloque
   o una línea completa. Omite las líneas vacías. Mayús+Tab quita un nivel
   de sangría. Con un cursor, Tab conserva la expansión de fragmentos y,
