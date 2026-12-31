@@ -10,6 +10,7 @@ class QStackedWidget;
 class Extensions;
 class Window;
 class QSplitter;
+class QSettings;
 class QHBoxLayout;
 class QLabel;
 class QToolButton;
@@ -17,13 +18,13 @@ class QListWidget;
 
 class Shell final : public QWidget {
 public:
-    Shell(Window &window, vrs::Session &session);
+    Shell(Window &window, vrs::Session &session, QSettings *preferences);
     QSplitter *groups() const { return editors; }
     void toggleSide();
     bool primaryVisible() const;
     void focusSide();
     void closeSide();
-    void moveSide();
+    bool moveSide();
     void toggleSecondary();
     void showExplorer();
     void showExtensions();
@@ -46,6 +47,8 @@ private:
     QToolButton *activeButton() const;
     void syncActivity();
     void sideMargins();
+    void positionSide(bool toRight);
+    QPointer<QSettings> preferences;
     QToolButton *filesButton;
     QToolButton *searchButton;
     QToolButton *extensionsButton;

@@ -10,7 +10,7 @@ los filtros de búsqueda o de extensiones.
 |---|---|
 | `workbench.action.focusSideBar` | Ctrl+0 o ⌘+0 muestra la barra principal y enfoca su última vista. En el Explorador contraído se enfoca la cabecera |
 | `workbench.action.closeSidebar` | Cierra la barra visible. La paleta omite la acción cuando la barra está oculta |
-| `workbench.action.toggleSidebarPosition` | Intercambia los lados de ambas barras y mueve los iconos de actividad y de distribución. La elección pertenece a la ventana actual |
+| `workbench.action.toggleSidebarPosition` | Intercambia los lados de ambas barras y mueve los iconos de actividad y de distribución. La elección se restaura en la siguiente ventana del mismo perfil |
 
 La [prueba de navegación](../../../qt/navigation_test.cpp) deja una edición
 sin guardar y una selección antes del cambio de lado. Comprueba la
@@ -120,3 +120,53 @@ MinGW x64 compiló el puente y Qt. Se verificó la estructura del paquete
 y las mismas cinco pruebas pasaron en Wine con FreeType. Hubo avisos de
 `winebth` y `winemenubuilder`. Estas ejecuciones no acreditan una sesión
 de Windows 11 ni un escritorio físico de macOS o Linux.
+
+## Posición entre proyectos
+
+La [prueba de reinicio](../../primary_restart.py) abre tres carpetas
+nuevas con el mismo perfil de usuario. Inicia tres procesos sucesivos
+y exige un cierre normal con Ctrl+Mayús+W antes de abrir el siguiente.
+Usa los tres puntos de color de la prueba anterior y comprueba que los
+archivos de cada proyecto mantengan sus huellas.
+
+| Proceso | Al abrir | Acción en la paleta | Antes de salir |
+|---|---|---|---|
+| 1 | Izquierda | Toggle Primary Side Bar Position | Derecha |
+| 2 | Derecha | Toggle Primary Side Bar Position | Izquierda |
+| 3 | Izquierda | Ninguna | Izquierda |
+
+En el control anterior de Qt en Xvfb, el segundo proyecto volvió a
+la izquierda. El adaptador ahora lee el INI de usuario al crear la
+ventana y solo escribe cuando se ejecuta la acción de cambio de lado.
+El modelo de edición y los proyectos quedan al margen. La prueba
+`navigation` comprueba el ancho de la barra al abrir a la derecha, la
+disposición de los iconos, el aislamiento entre perfiles, una preferencia
+desconocida y el aviso ante un fallo de escritura.
+
+Para repetir, usar el entorno y las variables de la sección anterior.
+En cada ejecución elegir una carpeta de salida nueva.
+
+```bash
+set -eu
+out=$(mktemp -d)
+for profile in x11 wayland; do
+  args=()
+  if [[ $profile == wayland ]]; then args+=(--wayland); fi
+  for sample in ref1 ref2 ref3 qt; do
+    app=(code "$CODE")
+    if [[ $sample == qt ]]; then app=(qt target/qt/vrs-qt); fi
+    VRS_PRIVATE_XVFB=1 xvfb-run -a -s '-screen 0 1440x960x24 -dpi 96 -noreset' \
+      python3 parity/primary_restart.py "${app[@]}" "$out/$profile-$sample" "${args[@]}"
+  done
+done
+```
+
+En [las mediciones](restart.json) coincidieron los cinco estados con
+los tres controles de VS Code 1.151.1 en Xvfb y los tres en Sway
+anidado sin XWayland. El registro conserva los colores y las huellas
+de las capturas. Pasaron los 16 CTest y las cinco pruebas de ventana,
+entrada, navegación, edición y disposición en xcb, Weston anidado y
+MinGW bajo Wine. Los 46 pasos en Xvfb y Sway mantuvieron las tablas de
+diferencias y de regiones del control anterior. Quedan pendientes el
+escritorio físico, los cambios en vivo entre ventanas abiertas y la
+paridad visual completa.

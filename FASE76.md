@@ -232,7 +232,8 @@ añade la compilación release de egui y el
 Windows. Cada uno crea dos pares desde los mismos binarios, verifica los
 archivos extraídos, compara los índices y comprueba el arranque de Qt desde
 una copia reubicada. El trabajo anota la huella del índice y elimina los
-archivos temporales. Los [textos de Qt Base](packaging/qtbase/README.md)
+archivos temporales. Consultar los [resultados por sistema](parity/phase76g/diagnostic/packages.md).
+Los [textos de Qt Base](packaging/qtbase/README.md)
 corresponden al SDK 6.8.2. El ensayo mide la repetibilidad del empaquetado
 con entradas idénticas. Quedan por comprobar las compilaciones independientes,
 la recuperación interactiva con egui y las instalaciones en equipos sin SDK.
@@ -826,8 +827,9 @@ el engranaje permite consultar una asignación sin ejecutar el comando.
 El [recorrido con Orca](parity/phase76g/command-reader/README.md)
 comprueba el anuncio de los comandos y sus atajos, el retorno del foco
 y la selección al cambiar de lado sin salir del teclado.
-Quedan pendientes la persistencia de la posición al cerrar la ventana
-y las pruebas en los escritorios físicos.
+La [prueba entre proyectos](parity/phase76g/primary/README.md#posición-entre-proyectos)
+comprueba que otro proceso del mismo perfil restaure el lado elegido
+antes de cerrar. Quedan pendientes las pruebas en escritorios físicos.
 
 La [sonda de Orca y AT-SPI](parity/phase76g/orca/README.md) comprueba
 desde otro proceso el foco, las selecciones y las coordenadas de los dos

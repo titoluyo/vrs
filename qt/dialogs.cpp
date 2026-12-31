@@ -99,7 +99,10 @@ bool Window::resolveDialogs(vrs::Directive directive) {
         case Task::Secondary: shell->toggleSecondary(); return false;
         case Task::FocusSide: shell->focusSide(); return false;
         case Task::CloseSide: shell->closeSide(); return false;
-        case Task::MoveSide: shell->moveSide(); return false;
+        case Task::MoveSide:
+            if (!shell->moveSide())
+                statusBar()->showMessage(tr("No se pudo guardar la posición de la barra lateral"), 5000);
+            return false;
         case Task::Sidebar: shell->toggleSide(); return false;
         case Task::Panel: shell->togglePanel(); return false;
         case Task::MaximizePanel: shell->toggleMaximizedPanel(); return false;

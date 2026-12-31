@@ -40,10 +40,12 @@ def document(width, kib):
     return b"".join(f"{i:06} ".encode() + suffix for i in range(count)) + b"." * tail
 
 
-def configure(base, app, binary, theme, container):
+def configure(base, app, binary, theme, container, *, reuse=None):
     root = prepare(base)
-    home = base / "home"
-    home.mkdir()
+    profile = reuse if reuse is not None else base
+    home = profile / "home"
+    if reuse is None:
+        home.mkdir()
     env = dict(
         os.environ,
         HOME=str(home),
@@ -62,12 +64,12 @@ def configure(base, app, binary, theme, container):
             "--locale=en",
             "--skip-welcome",
             "--skip-release-notes",
-            "--user-data-dir=" + str(base / "profile"),
-            "--extensions-dir=" + str(base / "addons"),
+            "--user-data-dir=" + str(profile / "profile"),
+            "--extensions-dir=" + str(profile / "addons"),
         ]
         if container:
             cmd.append("--no-sandbox")
-        if theme == "aurora":
+        if theme == "aurora" and reuse is None:
             shutil.copytree(AURORA, base / "addons/vrs.aurora-1.0.0")
             (base / "profile/User/settings.json").write_text(
                 json.dumps({**LOCK["settings"], "workbench.colorTheme": "Aurora"}),

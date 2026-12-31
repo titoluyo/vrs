@@ -15,8 +15,10 @@
 #include <QTimer>
 #include <algorithm>
 
-Window::Window() : session(vrs::session()), shell(new Shell(*this, *session)), picker(new Picker(*this, *session, *shell)),
-                   search(new SearchPanel(*this, *session, shell)), retired(new QWidget(this)), timer(new QTimer(this)), status(new EditorStatus(*this)) {
+Window::Window(QSettings *preferences)
+    : session(vrs::session()), shell(new Shell(*this, *session, preferences)),
+      picker(new Picker(*this, *session, *shell)), search(new SearchPanel(*this, *session, shell)),
+      retired(new QWidget(this)), timer(new QTimer(this)), status(new EditorStatus(*this)) {
     Editor::installAccessibility();
     Tabs::installAccessibility();
     setAcceptDrops(true);

@@ -19,6 +19,8 @@
 #include <QPushButton>
 #include <QToolButton>
 #include <QScrollBar>
+#include <QSettings>
+#include <QStatusBar>
 #include <QTabBar>
 #include <QTemporaryDir>
 #include <cstdio>
@@ -773,6 +775,59 @@ int panelButtons(const QTemporaryDir &dir) {
     return 0;
 }
 
+int restoredSide(const QTemporaryDir &dir) {
+    QTemporaryDir profile;
+    CHECK(profile.isValid());
+    const auto file = profile.filePath("vista 東京.ini");
+    int width = 0;
+    for (int start = 0; start < 3; ++start) {
+        QSettings preferences(file, QSettings::IniFormat);
+        Window window(&preferences);
+        CHECK(window.openProject(dir.path()) && window.openFile(dir.filePath("a.txt")));
+        window.show();
+        QApplication::processEvents();
+        auto *tree = window.findChild<QListView *>("files");
+        auto *activity = window.findChild<QToolButton *>("activityFiles");
+        auto *primary = window.findChild<QToolButton *>("togglePrimary");
+        auto *secondary = window.findChild<QToolButton *>("toggleSecondary");
+        CHECK(tree && tree->isVisible() && activity && primary && secondary);
+        const auto x = [&window](QWidget *widget) { return widget->mapTo(&window, QPoint()).x(); };
+        const bool right = start == 1;
+        CHECK((x(tree) > x(window.editorAt(0))) == right);
+        CHECK((x(activity) > x(tree)) == right);
+        CHECK((x(primary) > x(secondary)) == right);
+        if (start == 0) {
+            CHECK(!QFile::exists(file));
+            width = tree->width();
+        }
+        CHECK(width == tree->width());
+        if (start != 2)
+            window.command("workbench.action.toggleSidebarPosition");
+        CHECK(window.close());
+    }
+    QSettings other(profile.filePath("otro.ini"), QSettings::IniFormat);
+    other.setValue("workbench/sideBarLocation", "unknown");
+    Window isolated(&other);
+    CHECK(isolated.openProject(dir.path()));
+    isolated.show();
+    QApplication::processEvents();
+    auto *bar = isolated.findChild<QToolButton *>("activityFiles");
+    CHECK(bar && bar->mapTo(&isolated, QPoint()).x() < isolated.width() / 2);
+    CHECK(isolated.close());
+    CHECK(other.value("workbench/sideBarLocation").toString() == "unknown");
+
+    // El padre es un archivo. El cambio local debe funcionar sin sobrescribirlo.
+    QSettings blocked(file + "/vista.ini", QSettings::IniFormat);
+    Window temporary(&blocked);
+    temporary.show();
+    temporary.command("workbench.action.toggleSidebarPosition");
+    QApplication::processEvents();
+    CHECK(blocked.status() == QSettings::AccessError);
+    CHECK(temporary.statusBar()->currentMessage().contains("barra lateral"));
+    CHECK(temporary.close() && QFileInfo(file).isFile());
+    return 0;
+}
+
 int primarySide(const QTemporaryDir &dir) {
     Window window;
     CHECK(window.openProject(dir.path()) && window.openFile(dir.filePath("a.txt")));
@@ -1012,6 +1067,7 @@ int main(int argc, char **argv) {
     CHECK(panelButtons(dir) == 0);
     CHECK(activityViews(dir) == 0);
     CHECK(primarySide(dir) == 0);
+    CHECK(restoredSide(dir) == 0);
     CHECK(explorerKeys(dir) == 0);
     CHECK(commandHistory(dir) == 0);
     CHECK(quickPrefixes(dir) == 0);

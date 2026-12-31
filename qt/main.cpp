@@ -2,13 +2,16 @@
 #include "window.h"
 #include <QApplication>
 #include <QFileInfo>
+#include <QSettings>
 
 int main(int argc, char **argv) {
     QApplication app(argc, argv);
     const auto paths = app.arguments();
     if (paths.size() == 2 && paths.at(1) == "--check-install")
         return checkInstallation();
-    Window window;
+    QSettings preferences(QSettings::IniFormat, QSettings::UserScope, "vrs", "vrs-qt");
+    preferences.setFallbacksEnabled(false);
+    Window window(&preferences);
     bool options = true;
     for (qsizetype i = 1; i < paths.size(); ++i) {
         const auto &path = paths[i];

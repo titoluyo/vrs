@@ -1,0 +1,462 @@
+{
+  "x11": {
+    "ref1": [
+      {
+        "project": "first",
+        "step": "initial",
+        "side": "left",
+        "colors": [
+          [24, 24, 24],
+          [31, 31, 31],
+          [24, 24, 24]
+        ],
+        "png": "c67b0195f9fd24d7fe0636ca8075695883a863d4ead4d00e7ea8b939b85b348e"
+      },
+      {
+        "project": "first",
+        "step": "changed",
+        "side": "right",
+        "colors": [
+          [31, 31, 31],
+          [24, 24, 24],
+          [24, 24, 24]
+        ],
+        "png": "d4e91570f8b0a2757040ac7bd838093a5cef5f15850e14a9a81f717e379e8e1a"
+      },
+      {
+        "project": "second",
+        "step": "initial",
+        "side": "right",
+        "colors": [
+          [31, 31, 31],
+          [24, 24, 24],
+          [24, 24, 24]
+        ],
+        "png": "f740380ace9182166b9b13809d0b6b763c0498c2e6bccba45ec4f134d13bc0b1"
+      },
+      {
+        "project": "second",
+        "step": "changed",
+        "side": "left",
+        "colors": [
+          [24, 24, 24],
+          [31, 31, 31],
+          [24, 24, 24]
+        ],
+        "png": "5d415afd6794e6df674644a16e29634b29a2045059887b85a4cbd8df31ed4fc1"
+      },
+      {
+        "project": "third",
+        "step": "initial",
+        "side": "left",
+        "colors": [
+          [24, 24, 24],
+          [31, 31, 31],
+          [24, 24, 24]
+        ],
+        "png": "0d9e3e9b1914bd7b3bb939736bbbd2e7e661b24ff2c81c2f73b2443afe2b0188"
+      }
+    ],
+    "ref2": [
+      {
+        "project": "first",
+        "step": "initial",
+        "side": "left",
+        "colors": [
+          [24, 24, 24],
+          [31, 31, 31],
+          [24, 24, 24]
+        ],
+        "png": "1b7aa0d1b27b31aa14f6939d4ffaa354b111b5c9ef405d9c1e503da5ec50deb4"
+      },
+      {
+        "project": "first",
+        "step": "changed",
+        "side": "right",
+        "colors": [
+          [31, 31, 31],
+          [24, 24, 24],
+          [24, 24, 24]
+        ],
+        "png": "0f4c37d77002519154caf7c14d8af91c06a673f7dcd6d2813910f392077e6e07"
+      },
+      {
+        "project": "second",
+        "step": "initial",
+        "side": "right",
+        "colors": [
+          [31, 31, 31],
+          [24, 24, 24],
+          [24, 24, 24]
+        ],
+        "png": "8661076c0eb8c0f7cc4261d043d68d1c13c004d5dd452a0150d9eaf11ce7f134"
+      },
+      {
+        "project": "second",
+        "step": "changed",
+        "side": "left",
+        "colors": [
+          [24, 24, 24],
+          [31, 31, 31],
+          [24, 24, 24]
+        ],
+        "png": "c252007ee6ed3edfc75e2eabdff633b67d46d3fd8ecbdf8e02911aa1b8348c7a"
+      },
+      {
+        "project": "third",
+        "step": "initial",
+        "side": "left",
+        "colors": [
+          [24, 24, 24],
+          [31, 31, 31],
+          [24, 24, 24]
+        ],
+        "png": "e171494db57f8e2bd88377db125a11d8c8f1902bbc7c9e5ee8d27734328f592d"
+      }
+    ],
+    "ref3": [
+      {
+        "project": "first",
+        "step": "initial",
+        "side": "left",
+        "colors": [
+          [24, 24, 24],
+          [31, 31, 31],
+          [24, 24, 24]
+        ],
+        "png": "d676b80bb38d81f988aedab74f06c50506d72adf0313c117bc33c25e93246d31"
+      },
+      {
+        "project": "first",
+        "step": "changed",
+        "side": "right",
+        "colors": [
+          [31, 31, 31],
+          [24, 24, 24],
+          [24, 24, 24]
+        ],
+        "png": "ce722731004badf725be52aec053b9cc8a96ffa4b7098776f8bfb8db129cadd9"
+      },
+      {
+        "project": "second",
+        "step": "initial",
+        "side": "right",
+        "colors": [
+          [31, 31, 31],
+          [24, 24, 24],
+          [24, 24, 24]
+        ],
+        "png": "fa375a6073eb63f17c508920549398a49d74d9cf145a2a2f32a2385e6c6dc687"
+      },
+      {
+        "project": "second",
+        "step": "changed",
+        "side": "left",
+        "colors": [
+          [24, 24, 24],
+          [31, 31, 31],
+          [24, 24, 24]
+        ],
+        "png": "df99072d854d743293b805929fcebb81dfac81f6440cf82a842bf224038fba94"
+      },
+      {
+        "project": "third",
+        "step": "initial",
+        "side": "left",
+        "colors": [
+          [24, 24, 24],
+          [31, 31, 31],
+          [24, 24, 24]
+        ],
+        "png": "f1f2356b64845f0a81ac9fed31f3eaad931fa7b2aa5d7e059c1d260d585dba69"
+      }
+    ],
+    "qt": [
+      {
+        "project": "first",
+        "step": "initial",
+        "side": "left",
+        "colors": [
+          [24, 24, 24],
+          [31, 31, 31],
+          [24, 24, 24]
+        ],
+        "png": "f7090de7ac5379c76ee33436418b8f79dca06e0c253d8b9d02c25b74686aa8f7"
+      },
+      {
+        "project": "first",
+        "step": "changed",
+        "side": "right",
+        "colors": [
+          [31, 31, 31],
+          [24, 24, 24],
+          [24, 24, 24]
+        ],
+        "png": "23289acf219e0a90d82094cc6898baf564b2f78498167bf93cae066efff694b2"
+      },
+      {
+        "project": "second",
+        "step": "initial",
+        "side": "right",
+        "colors": [
+          [31, 31, 31],
+          [24, 24, 24],
+          [24, 24, 24]
+        ],
+        "png": "23289acf219e0a90d82094cc6898baf564b2f78498167bf93cae066efff694b2"
+      },
+      {
+        "project": "second",
+        "step": "changed",
+        "side": "left",
+        "colors": [
+          [24, 24, 24],
+          [31, 31, 31],
+          [24, 24, 24]
+        ],
+        "png": "f7090de7ac5379c76ee33436418b8f79dca06e0c253d8b9d02c25b74686aa8f7"
+      },
+      {
+        "project": "third",
+        "step": "initial",
+        "side": "left",
+        "colors": [
+          [24, 24, 24],
+          [31, 31, 31],
+          [24, 24, 24]
+        ],
+        "png": "f7090de7ac5379c76ee33436418b8f79dca06e0c253d8b9d02c25b74686aa8f7"
+      }
+    ]
+  },
+  "wayland": {
+    "ref1": [
+      {
+        "project": "first",
+        "step": "initial",
+        "side": "left",
+        "colors": [
+          [24, 24, 24],
+          [31, 31, 31],
+          [24, 24, 24]
+        ],
+        "png": "335ab8f19635ecf83414f8faf219b4a6f46246293c712a8d77de93f6e96b4c85"
+      },
+      {
+        "project": "first",
+        "step": "changed",
+        "side": "right",
+        "colors": [
+          [31, 31, 31],
+          [24, 24, 24],
+          [24, 24, 24]
+        ],
+        "png": "2028750740271cdeba90a3b736e54ed495ddba3b808bb06183c3d815fa59a297"
+      },
+      {
+        "project": "second",
+        "step": "initial",
+        "side": "right",
+        "colors": [
+          [31, 31, 31],
+          [24, 24, 24],
+          [24, 24, 24]
+        ],
+        "png": "668fe4925165529ed09ae3c56d308aa93e7c1112251021470a1ccc1197016945"
+      },
+      {
+        "project": "second",
+        "step": "changed",
+        "side": "left",
+        "colors": [
+          [24, 24, 24],
+          [31, 31, 31],
+          [24, 24, 24]
+        ],
+        "png": "413c06dd296a2413bf5c265754f9aa1d239d0718decc341c104d1473f412b273"
+      },
+      {
+        "project": "third",
+        "step": "initial",
+        "side": "left",
+        "colors": [
+          [24, 24, 24],
+          [31, 31, 31],
+          [24, 24, 24]
+        ],
+        "png": "84d1e6c76ef3b89c46e27968e966e2fa473af02c5e9b1c9242d4029b168787d2"
+      }
+    ],
+    "ref2": [
+      {
+        "project": "first",
+        "step": "initial",
+        "side": "left",
+        "colors": [
+          [24, 24, 24],
+          [31, 31, 31],
+          [24, 24, 24]
+        ],
+        "png": "969d30933e45eba51eb89e5a9a2054cb986cc6e62af7aae90327c3eb65695928"
+      },
+      {
+        "project": "first",
+        "step": "changed",
+        "side": "right",
+        "colors": [
+          [31, 31, 31],
+          [24, 24, 24],
+          [24, 24, 24]
+        ],
+        "png": "7ebfabdc74019a50853566003eb290d1c287207f76ae8c269e739be8696177c1"
+      },
+      {
+        "project": "second",
+        "step": "initial",
+        "side": "right",
+        "colors": [
+          [31, 31, 31],
+          [24, 24, 24],
+          [24, 24, 24]
+        ],
+        "png": "79c7319d4b20808b366f723a2955b77529c030c6c9b968b659db9bf538efbe3e"
+      },
+      {
+        "project": "second",
+        "step": "changed",
+        "side": "left",
+        "colors": [
+          [24, 24, 24],
+          [31, 31, 31],
+          [24, 24, 24]
+        ],
+        "png": "31742efe31bd8a2d9bc3009f1f1dbd02c90def3bbe03fa2d0094eb773772e97f"
+      },
+      {
+        "project": "third",
+        "step": "initial",
+        "side": "left",
+        "colors": [
+          [24, 24, 24],
+          [31, 31, 31],
+          [24, 24, 24]
+        ],
+        "png": "e068cdb20855494ab637f7cb3fdde0b2b6bec74464284ef49505e45aff7fede8"
+      }
+    ],
+    "ref3": [
+      {
+        "project": "first",
+        "step": "initial",
+        "side": "left",
+        "colors": [
+          [24, 24, 24],
+          [31, 31, 31],
+          [24, 24, 24]
+        ],
+        "png": "de6909e6b495dd844ffe8abf3325b0c0ce0a178c059db81ae9f3961edb535c32"
+      },
+      {
+        "project": "first",
+        "step": "changed",
+        "side": "right",
+        "colors": [
+          [31, 31, 31],
+          [24, 24, 24],
+          [24, 24, 24]
+        ],
+        "png": "640d4fb32558b3d5ceb688928458daf09e817de267d66957016702896bb75606"
+      },
+      {
+        "project": "second",
+        "step": "initial",
+        "side": "right",
+        "colors": [
+          [31, 31, 31],
+          [24, 24, 24],
+          [24, 24, 24]
+        ],
+        "png": "196b1d96ea8d789035989a668b2c60abd54987d9e56df5ef30ca97833673acc5"
+      },
+      {
+        "project": "second",
+        "step": "changed",
+        "side": "left",
+        "colors": [
+          [24, 24, 24],
+          [31, 31, 31],
+          [24, 24, 24]
+        ],
+        "png": "f07434aac71c0ecbffd3708bf1074e57d87ba3f061a144cacf987aef91a28061"
+      },
+      {
+        "project": "third",
+        "step": "initial",
+        "side": "left",
+        "colors": [
+          [24, 24, 24],
+          [31, 31, 31],
+          [24, 24, 24]
+        ],
+        "png": "83d6489a5091aa083efaa03b23b6b86fcd5095528dfa3f4abf6680319e2c04d4"
+      }
+    ],
+    "qt": [
+      {
+        "project": "first",
+        "step": "initial",
+        "side": "left",
+        "colors": [
+          [24, 24, 24],
+          [31, 31, 31],
+          [24, 24, 24]
+        ],
+        "png": "a822cf40a66d99d72a47f84545129a176f1317e02131f1874e8205ce980f7e8c"
+      },
+      {
+        "project": "first",
+        "step": "changed",
+        "side": "right",
+        "colors": [
+          [31, 31, 31],
+          [24, 24, 24],
+          [24, 24, 24]
+        ],
+        "png": "72ba86ef17b5239af19b0bdc05784178eae18641f3fbc941645f539ff34bc5cb"
+      },
+      {
+        "project": "second",
+        "step": "initial",
+        "side": "right",
+        "colors": [
+          [31, 31, 31],
+          [24, 24, 24],
+          [24, 24, 24]
+        ],
+        "png": "72ba86ef17b5239af19b0bdc05784178eae18641f3fbc941645f539ff34bc5cb"
+      },
+      {
+        "project": "second",
+        "step": "changed",
+        "side": "left",
+        "colors": [
+          [24, 24, 24],
+          [31, 31, 31],
+          [24, 24, 24]
+        ],
+        "png": "a822cf40a66d99d72a47f84545129a176f1317e02131f1874e8205ce980f7e8c"
+      },
+      {
+        "project": "third",
+        "step": "initial",
+        "side": "left",
+        "colors": [
+          [24, 24, 24],
+          [31, 31, 31],
+          [24, 24, 24]
+        ],
+        "png": "a822cf40a66d99d72a47f84545129a176f1317e02131f1874e8205ce980f7e8c"
+      }
+    ]
+  }
+}

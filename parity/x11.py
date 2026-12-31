@@ -246,15 +246,17 @@ def qt_window(title):
     raise TimeoutError(title)
 
 
-def capture(args, setup=None, measure=None, *, arguments=()):
+def capture(args, setup=None, measure=None, *, arguments=(), reuse=None, close=False):
     out = args.output.resolve()
     root = prepare(out)
     if setup:
         setup(root)
     code = args.app == "code"
     qt = args.app == "qt"
-    home = out / "home"
-    home.mkdir()
+    profile = reuse if reuse is not None else out
+    home = profile / "home"
+    if reuse is None:
+        home.mkdir()
     env = dict(
         os.environ,
         HOME=str(home),
@@ -274,8 +276,8 @@ def capture(args, setup=None, measure=None, *, arguments=()):
             "--locale=en",
             "--skip-welcome",
             "--skip-release-notes",
-            "--user-data-dir=" + str(out / "profile"),
-            "--extensions-dir=" + str(out / "addons"),
+            "--user-data-dir=" + str(profile / "profile"),
+            "--extensions-dir=" + str(profile / "addons"),
         ]
         if args.container:
             cmd.append("--no-sandbox")
@@ -310,6 +312,14 @@ def capture(args, setup=None, measure=None, *, arguments=()):
             measure(code, w, proc.pid, out)
         else:
             scenario(args.case, code, X11(w), root, out, qt=qt)
+        if close:
+            close_window(proc)
+
+
+def close_window(proc):
+    xd("key", "ctrl+shift+w")
+    if proc.wait(timeout=20):
+        raise RuntimeError("Salida anómala al cerrar la ventana")
 
 
 def run_cases(entry, capture_case, **profile):

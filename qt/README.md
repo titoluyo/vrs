@@ -46,8 +46,12 @@ no está implementado.
 Ctrl+0 (⌘+0 en macOS) muestra la barra principal y enfoca la última
 vista elegida. Con F1, `View: Close Primary Side Bar` la cierra si está
 visible. `View: Toggle Primary Side Bar Position` intercambia las dos
-barras y mueve los iconos de actividad junto a la principal. El cambio
-dura hasta cerrar la ventana. La paleta agrupa las sugerencias bajo
+barras y mueve los iconos de actividad junto a la principal. Qt recuerda
+el lado elegido al abrir otro proyecto con el mismo perfil. La clave
+`workbench/sideBarLocation` se guarda en el archivo INI de usuario de
+`vrs/vrs-qt`, separado del proyecto y de VS Code. Si falla la escritura,
+la barra cambia de lado en la ventana actual y aparece un aviso en la
+barra de estado. La paleta agrupa las sugerencias bajo
 `similar commands` después de las coincidencias directas.
 
 Cuando dos pestañas del mismo grupo tienen el mismo nombre se muestra

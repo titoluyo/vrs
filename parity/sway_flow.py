@@ -7,15 +7,15 @@ from time import sleep
 
 from sway_session import CONFIG, nested
 from transition import configure, wait
-from x11 import process, run, run_cases, scenario, xd
+from x11 import close_window, process, run, run_cases, scenario, xd
 
 
-def exercise(args, runtime, setup=None, measure=None):
+def exercise(args, runtime, setup=None, measure=None, *, reuse=None, close=False):
     out = args.output.resolve()
     code = args.app == "code"
     qt = args.app == "qt"
     path, cmd, env = configure(
-        out, args.app, args.binary.resolve(), "base", args.container
+        out, args.app, args.binary.resolve(), "base", args.container, reuse=reuse
     )
     if setup:
         setup(path.parent)
@@ -34,7 +34,10 @@ def exercise(args, runtime, setup=None, measure=None):
             if not screen.focused():
                 raise ValueError("Sin foco inicial")
             if measure:
-                return measure(code, screen, app.pid, out)
+                result = measure(code, screen, app.pid, out)
+                if close:
+                    close_window(app)
+                return result
             scenario(args.case, code, screen, path.parent, out, qt=qt)
             if args.case == "P06":
                 # Comprobación posterior a la última captura del escenario.
@@ -57,9 +60,9 @@ def exercise(args, runtime, setup=None, measure=None):
                 )
 
 
-def capture(args, setup=None, measure=None):
+def capture(args, setup=None, measure=None, *, reuse=None, close=False):
     with TemporaryDirectory() as temp:
-        exercise(args, Path(temp), setup, measure)
+        exercise(args, Path(temp), setup, measure, reuse=reuse, close=close)
 
 
 if __name__ == "__main__":

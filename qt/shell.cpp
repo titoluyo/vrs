@@ -8,11 +8,14 @@
 #include <QListWidget>
 #include "title_bar.h"
 #include <QSplitter>
+#include <QSettings>
 #include <QStackedWidget>
 #include "extensions.h"
 #include <algorithm>
 
 namespace {
+constexpr auto sideKey = "workbench/sideBarLocation";
+
 QWidget *section(QWidget *parent, const QString &title, QVBoxLayout *&body, QHBoxLayout *&row) {
     auto *view = new QWidget(parent);
     body = arrange<QVBoxLayout>(view);
@@ -35,8 +38,8 @@ QToolButton *closeButton(QHBoxLayout *row) {
 }
 }
 
-Shell::Shell(Window &window, vrs::Session &session)
-    : explorer(new Explorer(window)), columns(new QSplitter(this)),
+Shell::Shell(Window &window, vrs::Session &session, QSettings *settings)
+    : preferences(settings), explorer(new Explorer(window)), columns(new QSplitter(this)),
       editors(new QSplitter(this)), recent(new RecentEditors(window, this)), title(new TitleBar(window, *this)) {
     setObjectName("shell");
     auto uiFont = font();
@@ -123,6 +126,8 @@ Shell::Shell(Window &window, vrs::Session &session)
     }
     columns->setStretchFactor(1, 1);
     center->setStretchFactor(0, 1);
+    if (preferences && preferences->value(sideKey).toString() == "right")
+        positionSide(true);
 }
 
 void Shell::toggleSecondary() {
@@ -141,7 +146,10 @@ void Shell::toggleSecondary() {
 void Shell::resizeEvent(QResizeEvent *event) {
     QWidget::resizeEvent(event);
     if (!initialized) {
-        columns->setSizes({300, std::max(1, width() - 652), 292});
+        QList<int> sizes{300, std::max(1, width() - 652), 292};
+        if (columns->indexOf(sideViews) != 0)
+            std::swap(sizes.first(), sizes.last());
+        columns->setSizes(sizes);
         initialized = true;
     } else if (width() < 868 && !sideViews->isHidden() && !secondary->isHidden()) {
         const int primary = std::max(120, width() - 568);
@@ -255,10 +263,22 @@ void Shell::closeSide() {
         toggleSide();
 }
 
-void Shell::moveSide() {
+bool Shell::moveSide() {
+    const bool toRight = columns->indexOf(sideViews) == 0;
+    positionSide(toRight);
+    // Solo una acción explícita escribe. Cerrar otra ventana no revierte la preferencia.
+    if (!preferences)
+        return true;
+    if (preferences->status() != QSettings::NoError)
+        return false;
+    preferences->setValue(sideKey, toRight ? QStringLiteral("right") : QStringLiteral("left"));
+    preferences->sync();
+    return preferences->status() == QSettings::NoError;
+}
+
+void Shell::positionSide(bool toRight) {
     // Reordenar las vistas existentes conserva las consultas, las pestañas y
     // el ancho elegido por el usuario. No invertir la dirección del texto.
-    const bool toRight = columns->indexOf(sideViews) == 0;
     columns->insertWidget(0, toRight ? secondary : sideViews);
     columns->insertWidget(1, center);
     mainRow->setDirection(toRight ? QBoxLayout::RightToLeft : QBoxLayout::LeftToRight);

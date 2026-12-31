@@ -10,11 +10,12 @@ class Picker;
 class SearchPanel;
 class Shell;
 class QTimer;
+class QSettings;
 class EditorStatus;
 
 class Window final : public QMainWindow {
 public:
-    Window();
+    explicit Window(QSettings *preferences = nullptr);
     ~Window() override;
     bool openFile(const QString &path);
     bool importExtension(const QString &path);
