@@ -1,5 +1,6 @@
 // Sonda de indexación de documentos sintéticos. Solo se enlaza en el laboratorio.
 #include "editor.h"
+#include "index_latency.h"
 #include "window.h"
 #include <QApplication>
 #include <QElapsedTimer>
@@ -40,21 +41,26 @@ public:
     }
 };
 
-bool edit(Editor &pane, bool undo) {
+bool edit(Editor &pane, bool undo, IndexProbe *probe = nullptr, qint64 indexed = 0) {
     QKeyEvent key(QEvent::KeyPress, undo ? Qt::Key_Z : Qt::Key_X,
                   undo ? Qt::ControlModifier : Qt::NoModifier, undo ? QString() : QStringLiteral("x"));
-    QApplication::sendEvent(&pane, &key);
+    if (probe)
+        probe->send(pane.viewport(), &pane, &key, indexed);
+    else
+        QApplication::sendEvent(&pane, &key);
     const auto at = pane.cursor();
     return at.row == 0 && at.column == (undo ? 0u : 1u);
 }
 }
 
 int main(int argc, char **argv) {
-    QApplication app(argc, argv);
+    IndexProbe app(argc, argv);
     const auto args = app.arguments();
     const int width = args.value(1).toInt();
     const bool typing = args.value(2) == "edit";
-    if (args.size() != 3 || (width != 128 && width != 65536) || (!typing && args.at(2) != "idle"))
+    const bool latency = args.value(2) == "latency";
+    if (args.size() != 3 || (width != 128 && width != 65536) ||
+        (!typing && !latency && args.at(2) != "idle"))
         return 2;
     QTemporaryDir dir;
     const auto path = dir.filePath("index.txt");
@@ -78,6 +84,7 @@ int main(int argc, char **argv) {
     int keys = 0;
     qint64 scrolled = 0;
     qint64 finished = 0;
+    constexpr int perPhase = 20;
     QTimer poll;
     poll.setTimerType(Qt::PreciseTimer);
     QObject::connect(&poll, &QTimer::timeout, &app, [&] {
@@ -85,6 +92,28 @@ int main(int argc, char **argv) {
         const auto elapsed = clock.elapsed();
         if (elapsed > 30000 || state.bytes != size_t(bytes + keys % 2)) {
             app.exit(1);
+            return;
+        }
+        if (latency) {
+            const bool complete = state.indexed == state.bytes;
+            if (!app.valid() || (complete && keys < perPhase)) {
+                app.exit(1);
+                return;
+            }
+            if (complete && !finished)
+                finished = elapsed;
+            if (!paints.count || app.pending() || (keys >= perPhase && !complete))
+                return;
+            if (keys == 2 * perPhase) {
+                app.exit(state.lines == bytes / width + 1u && app.samples().size() == keys ? 0 : 1);
+                return;
+            }
+            if (elapsed >= next) {
+                if (!edit(*pane, keys % 2 != 0, &app, qint64(state.indexed)))
+                    app.exit(1);
+                ++keys;
+                next = elapsed + 40;
+            }
             return;
         }
         if (state.indexed == state.bytes) {
@@ -121,8 +150,14 @@ int main(int argc, char **argv) {
         return 1;
     if (window.progress().bytes != bytes || !window.close())
         return 1;
-    const QJsonObject result{{"qpa", app.platformName()}, {"width", width}, {"mode", args.at(2)},
-                             {"open_ms", opened}, {"scroll_ms", scrolled}, {"complete_ms", finished},
-                             {"keys", keys}, {"paints", paints.count}};
+    QJsonObject result{{"qpa", app.platformName()}, {"width", width}, {"mode", args.at(2)},
+                       {"open_ms", opened}, {"complete_ms", finished},
+                       {"keys", keys}, {"paints", paints.count}};
+    if (latency) {
+        result.insert("samples", app.samples());
+        result.insert("qt", qVersion());
+    } else {
+        result.insert("scroll_ms", scrolled);
+    }
     return std::puts(QJsonDocument(result).toJson(QJsonDocument::Compact).constData()) < 0 ? 1 : 0;
 }

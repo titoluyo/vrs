@@ -489,7 +489,9 @@ La lectura inicial del archivo sigue siendo síncrona.
 Cuando el temporizador descubre filas fuera del área visible se actualizan
 el progreso y las barras. Se vuelve a pintar el editor si cambia el margen
 o si aparecen filas visibles. Para medirlo durante la escritura en un equipo
-real, usar [index-bench](../parity/phase76g/rows/paint/README.md#prueba-en-un-escritorio-real). Las
+real, usar [index-bench](../parity/phase76g/rows/paint/README.md#prueba-en-un-escritorio-real). Para
+medir el tiempo desde la tecla hasta el final del dibujo en Qt, usar
+[el modo latency](../parity/phase76g/rows/latency/README.md). Las
 [pruebas del puente](../crates/qt-bridge/src/lib.rs) cubren además UTF-8
 inválido, texto combinado y emoji con ZWJ, líneas parciales y límites
 del rango solicitado.

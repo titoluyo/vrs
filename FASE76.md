@@ -861,6 +861,8 @@ posiciones en grafemas del índice para Inicio y Fin.
 El [ensayo de repintado durante la indexación](parity/phase76g/rows/paint/README.md)
 mide el tiempo hasta descubrir todas las filas, la CPU y el desplazamiento
 antes de terminar, con y sin escritura.
+La [prueba con 40 teclas](parity/phase76g/rows/latency/README.md) compara
+la entrega de la tecla, la espera y la pintura con una carga fija.
 
 La [actualización de una sola fila](parity/phase76g/single-row/README.md)
 limita las copias entre Rust y Qt al editar texto sin resaltado. Compara

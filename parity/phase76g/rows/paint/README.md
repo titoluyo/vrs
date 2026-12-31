@@ -89,6 +89,8 @@ requieren más repintados al principio, mientras se llena la ventana.
 En Wayland con líneas largas y edición se enviaron 49 teclas de mediana
 en el control y 37,5 en la versión nueva. La diferencia de CPU refleja
 también esa menor duración del ejercicio.
+El [ensayo con carga fija](../latency/README.md) iguala el número de
+pulsaciones y mide su latencia en ambas fases.
 
 La mediana de apertura inicial aumentó entre 2,5 y 9,5 ms en siete
 condiciones. En Wayland con filas cortas y escritura bajó de 70 a 63,5 ms.

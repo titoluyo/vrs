@@ -397,6 +397,8 @@ La [medición del índice completo](rows/paint/README.md) abarca el coste
 de repintar al descubrir filas que quedan fuera del área visible.
 La [comparación visual](rows/paint/README.md#regresión-visual-del-repintado)
 conserva los resultados por paso y región de X11 y Wayland.
+La [medición con carga fija](rows/latency/README.md) registra el p50 y
+el p95 de tecla a pintura durante la indexación y después de completarla.
 
 La [actualización de una sola fila](single-row/README.md)
 limita las copias entre Rust y Qt al editar texto sin resaltado. Compara
