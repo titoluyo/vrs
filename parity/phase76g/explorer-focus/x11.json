@@ -1,0 +1,477 @@
+{
+  "project": {
+    "a.txt": "e3673c35632eec8195fe8511912ce4bd977ca4b671da4ca89d71cedf4ed7780c",
+    "b.txt": "144d2cc24a124270fdeecd2cd679b16c198e89ba779fd45967a93513869c0d25",
+    "src/c.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "runs": {
+    "ref1": {
+      "settle_ms": 650,
+      "binary": "1211cf04b2b83bd76856e971817272d6a2da79458b8eb6702261762e656b2bae",
+      "states": {
+        "open": {
+          "active": [
+            "files"
+          ],
+          "visible": true,
+          "tree_focus": true
+        },
+        "editor": {
+          "active": [
+            "files"
+          ],
+          "visible": true,
+          "tree_focus": false
+        },
+        "files": {
+          "active": [
+            "files"
+          ],
+          "visible": true,
+          "tree_focus": true
+        },
+        "repeat": {
+          "active": [
+            "files"
+          ],
+          "visible": true,
+          "tree_focus": false
+        },
+        "hidden": {
+          "active": [],
+          "visible": false,
+          "tree_focus": false
+        },
+        "reveal": {
+          "active": [
+            "files"
+          ],
+          "visible": true,
+          "tree_focus": true
+        },
+        "search": {
+          "active": [
+            "search"
+          ],
+          "visible": true,
+          "tree_focus": false
+        },
+        "from-search": {
+          "active": [
+            "files"
+          ],
+          "visible": true,
+          "tree_focus": true
+        },
+        "extensions": {
+          "active": [
+            "extensions"
+          ],
+          "visible": true,
+          "tree_focus": false
+        },
+        "from-extensions": {
+          "active": [
+            "files"
+          ],
+          "visible": true,
+          "tree_focus": true
+        },
+        "back": {
+          "active": [
+            "files"
+          ],
+          "visible": true,
+          "tree_focus": false
+        }
+      },
+      "captures": {
+        "open": "46ef60723a81aa03b9742537826957a2eac805d9da000ebe4c2a6cd7cbd11dcc",
+        "editor": "ea45a9be6e91820e7f0729988978b42bd4ae52248de5abf88a87a44e37433fb7",
+        "files": "f0baeb0a273cc7c350c890f1e4b60a829c3cd6adf39a5b99a5434cbe59ed90db",
+        "repeat": "ada3906c554383b851dfad2665ba15a51e071d020d380f1d96d2b9397906a15a",
+        "hidden": "6fbfb1c8c2cfaabe9ce6f690c0d9085882241ddce77131276531e11e0665ff48",
+        "reveal": "eeae78f85029c113a1b37b15d646b361534b5573a3dfbf91ebb84ff2bdc49407",
+        "search": "94e28f1742dadb2f71d77f9b7d45c50e2f198006bf8a60e0c51180e22e790906",
+        "from-search": "45bca6ff05860c1832d939c2ab1f85da7cce6693df657fb83c75ccfcffaf1752",
+        "extensions": "e4f779fe4629c16e720ed7787021bb3411ec0790e3ab0648ba8dc3ed71615349",
+        "from-extensions": "a0ef4642c2a1c3791d43def0c8fc0049abc954d1c873a3ad49a65843138e67e4",
+        "back": "7c5d0f0d0560fca430a2c5f5e02d2b4aac8298d69db8b43fc203fa9210c34ee7"
+      }
+    },
+    "ref2": {
+      "settle_ms": 650,
+      "binary": "1211cf04b2b83bd76856e971817272d6a2da79458b8eb6702261762e656b2bae",
+      "states": {
+        "open": {
+          "active": [
+            "files"
+          ],
+          "visible": true,
+          "tree_focus": true
+        },
+        "editor": {
+          "active": [
+            "files"
+          ],
+          "visible": true,
+          "tree_focus": false
+        },
+        "files": {
+          "active": [
+            "files"
+          ],
+          "visible": true,
+          "tree_focus": true
+        },
+        "repeat": {
+          "active": [
+            "files"
+          ],
+          "visible": true,
+          "tree_focus": false
+        },
+        "hidden": {
+          "active": [],
+          "visible": false,
+          "tree_focus": false
+        },
+        "reveal": {
+          "active": [
+            "files"
+          ],
+          "visible": true,
+          "tree_focus": true
+        },
+        "search": {
+          "active": [
+            "search"
+          ],
+          "visible": true,
+          "tree_focus": false
+        },
+        "from-search": {
+          "active": [
+            "files"
+          ],
+          "visible": true,
+          "tree_focus": true
+        },
+        "extensions": {
+          "active": [
+            "extensions"
+          ],
+          "visible": true,
+          "tree_focus": false
+        },
+        "from-extensions": {
+          "active": [
+            "files"
+          ],
+          "visible": true,
+          "tree_focus": true
+        },
+        "back": {
+          "active": [
+            "files"
+          ],
+          "visible": true,
+          "tree_focus": false
+        }
+      },
+      "captures": {
+        "open": "78c9f38093cd033cd8330ef2187b87bcba443a352f6f238a99da706d931ee66c",
+        "editor": "335963738bd3449f8f772fc71bb6dc480319716f7a787db1a1c4ae53cd3c63a4",
+        "files": "aecfa76519289ed87d12e8b4f3eb202d332c0e1a8eb6fccf48b62ff8e7188894",
+        "repeat": "67a57c16f729ca55f5dfb70a504f57d125eb5d5fc1a7d5b6bc06bdf0c3d4a48b",
+        "hidden": "3e73d3089735e59fb91876f072648f5ebf240573459adce0c2b1556498def53e",
+        "reveal": "278eff519ca9c8bc03dd6f18a399cfcb8c104f7fd708e62b73dc2b61a8d5f66c",
+        "search": "cd22892a381fdc5289c1002d670e9a73bc402d12b6ae63d118f9e2c9fd364231",
+        "from-search": "b3692913b1ff549d771e2daebdd285415ab76a04af09995e1292c282964fe217",
+        "extensions": "291440292e106d97dfb538538135d49793d194240521a3744363e6cc289f593b",
+        "from-extensions": "f302949a74a39053c0a18f7638119e16727dc36fc68253e349c90a84fe0c615a",
+        "back": "192d289838d7b80fd37e97f9c85f43db420b4d330b98245df7af579ba1047690"
+      }
+    },
+    "ref3": {
+      "settle_ms": 650,
+      "binary": "1211cf04b2b83bd76856e971817272d6a2da79458b8eb6702261762e656b2bae",
+      "states": {
+        "open": {
+          "active": [
+            "files"
+          ],
+          "visible": true,
+          "tree_focus": true
+        },
+        "editor": {
+          "active": [
+            "files"
+          ],
+          "visible": true,
+          "tree_focus": false
+        },
+        "files": {
+          "active": [
+            "files"
+          ],
+          "visible": true,
+          "tree_focus": true
+        },
+        "repeat": {
+          "active": [
+            "files"
+          ],
+          "visible": true,
+          "tree_focus": false
+        },
+        "hidden": {
+          "active": [],
+          "visible": false,
+          "tree_focus": false
+        },
+        "reveal": {
+          "active": [
+            "files"
+          ],
+          "visible": true,
+          "tree_focus": true
+        },
+        "search": {
+          "active": [
+            "search"
+          ],
+          "visible": true,
+          "tree_focus": false
+        },
+        "from-search": {
+          "active": [
+            "files"
+          ],
+          "visible": true,
+          "tree_focus": true
+        },
+        "extensions": {
+          "active": [
+            "extensions"
+          ],
+          "visible": true,
+          "tree_focus": false
+        },
+        "from-extensions": {
+          "active": [
+            "files"
+          ],
+          "visible": true,
+          "tree_focus": true
+        },
+        "back": {
+          "active": [
+            "files"
+          ],
+          "visible": true,
+          "tree_focus": false
+        }
+      },
+      "captures": {
+        "open": "618c7290479142dd17cb328c95943557a956b2aff5e515ba3320102fa59c6938",
+        "editor": "6bb7a512c728d49b9ee4b0658bcb40ec753dfa378041877fe53e802b8c1b20de",
+        "files": "2846474ca6e8f72420b1178bdbdd9d9f23e4e07225ceb07c76ddbb418b2174aa",
+        "repeat": "3c4d7b8012b6521bb78b2934278df95cdb9efa0108f51e8ddea22c0c017cc1b1",
+        "hidden": "09c9a60750d7a6a991c40011f7b1baeb5dec9136fec53341f819e1b7c8a63aba",
+        "reveal": "e7381bd5f656c9829046f5994811e39eee2f15476177288ec2c61b15d75d019d",
+        "search": "5c8556ece5ff754adb971e6d34b3349898ddad2e829c4032d24bf228883456e1",
+        "from-search": "ff183289355995ce0280793157ed309b8340223f526f982a27b6f61feb39286d",
+        "extensions": "45cbbd5a4da5aa90089b7d1ca1567eed635922cba61cbb758353ace62878c6d7",
+        "from-extensions": "69deada637db07348288e23bb77855fdc30c8d36594b8efe49f66e4bdb11773b",
+        "back": "88c79f80a10f242fb2174db4120aacd47dc752b0a25a6b187e4d0c16d70e1456"
+      }
+    },
+    "before": {
+      "settle_ms": 650,
+      "binary": "20cd9349c87a4ed1460db93f273b9ed6fe5aca4a5382debd24bde870008cf6cb",
+      "states": {
+        "open": {
+          "active": [
+            "files"
+          ],
+          "visible": true,
+          "tree_focus": true
+        },
+        "editor": {
+          "active": [
+            "files"
+          ],
+          "visible": true,
+          "tree_focus": false
+        },
+        "files": {
+          "active": [
+            "files"
+          ],
+          "visible": true,
+          "tree_focus": false
+        },
+        "repeat": {
+          "active": [
+            "files"
+          ],
+          "visible": true,
+          "tree_focus": false
+        },
+        "hidden": {
+          "active": [],
+          "visible": false,
+          "tree_focus": false
+        },
+        "reveal": {
+          "active": [],
+          "visible": false,
+          "tree_focus": false
+        },
+        "search": {
+          "active": [
+            "search"
+          ],
+          "visible": true,
+          "tree_focus": false
+        },
+        "from-search": {
+          "active": [
+            "search"
+          ],
+          "visible": true,
+          "tree_focus": false
+        },
+        "extensions": {
+          "active": [
+            "search"
+          ],
+          "visible": true,
+          "tree_focus": false
+        },
+        "from-extensions": {
+          "active": [
+            "search"
+          ],
+          "visible": true,
+          "tree_focus": false
+        },
+        "back": {
+          "active": [
+            "search"
+          ],
+          "visible": true,
+          "tree_focus": false
+        }
+      },
+      "captures": {
+        "open": "2bc2411f09f366a2901aa444014e5c8ec1717836cb42a2e9bdc7db0a4d304623",
+        "editor": "3b87d44804d3022bfd466c42a585ba605c0a4d5065b6a61d0370301e5f3669df",
+        "files": "3b87d44804d3022bfd466c42a585ba605c0a4d5065b6a61d0370301e5f3669df",
+        "repeat": "3b87d44804d3022bfd466c42a585ba605c0a4d5065b6a61d0370301e5f3669df",
+        "hidden": "0830f7de76016ae4e81a033f73f0b942791196e407dcc4409b3c631db04213be",
+        "reveal": "0830f7de76016ae4e81a033f73f0b942791196e407dcc4409b3c631db04213be",
+        "search": "ab33a11ec6ef9dedab6626faa35ed5136487f762b347ef83cc44f6b2cae566f7",
+        "from-search": "ab33a11ec6ef9dedab6626faa35ed5136487f762b347ef83cc44f6b2cae566f7",
+        "extensions": "ab33a11ec6ef9dedab6626faa35ed5136487f762b347ef83cc44f6b2cae566f7",
+        "from-extensions": "ab33a11ec6ef9dedab6626faa35ed5136487f762b347ef83cc44f6b2cae566f7",
+        "back": "ab33a11ec6ef9dedab6626faa35ed5136487f762b347ef83cc44f6b2cae566f7"
+      }
+    },
+    "after": {
+      "settle_ms": 650,
+      "binary": "54f6b5e6e47c3a88745bf17a7d76db8a4b8b3f9f4c22349d04a0726368f07727",
+      "states": {
+        "open": {
+          "active": [
+            "files"
+          ],
+          "visible": true,
+          "tree_focus": true
+        },
+        "editor": {
+          "active": [
+            "files"
+          ],
+          "visible": true,
+          "tree_focus": false
+        },
+        "files": {
+          "active": [
+            "files"
+          ],
+          "visible": true,
+          "tree_focus": true
+        },
+        "repeat": {
+          "active": [
+            "files"
+          ],
+          "visible": true,
+          "tree_focus": false
+        },
+        "hidden": {
+          "active": [],
+          "visible": false,
+          "tree_focus": false
+        },
+        "reveal": {
+          "active": [
+            "files"
+          ],
+          "visible": true,
+          "tree_focus": true
+        },
+        "search": {
+          "active": [
+            "search"
+          ],
+          "visible": true,
+          "tree_focus": false
+        },
+        "from-search": {
+          "active": [
+            "files"
+          ],
+          "visible": true,
+          "tree_focus": true
+        },
+        "extensions": {
+          "active": [
+            "extensions"
+          ],
+          "visible": true,
+          "tree_focus": false
+        },
+        "from-extensions": {
+          "active": [
+            "files"
+          ],
+          "visible": true,
+          "tree_focus": true
+        },
+        "back": {
+          "active": [
+            "files"
+          ],
+          "visible": true,
+          "tree_focus": false
+        }
+      },
+      "captures": {
+        "open": "2bc2411f09f366a2901aa444014e5c8ec1717836cb42a2e9bdc7db0a4d304623",
+        "editor": "3b87d44804d3022bfd466c42a585ba605c0a4d5065b6a61d0370301e5f3669df",
+        "files": "773174d59ddc2524a3880f53510b51e0ef80ed987a6bd93fd893b7c2890857b4",
+        "repeat": "3b87d44804d3022bfd466c42a585ba605c0a4d5065b6a61d0370301e5f3669df",
+        "hidden": "0830f7de76016ae4e81a033f73f0b942791196e407dcc4409b3c631db04213be",
+        "reveal": "773174d59ddc2524a3880f53510b51e0ef80ed987a6bd93fd893b7c2890857b4",
+        "search": "ab33a11ec6ef9dedab6626faa35ed5136487f762b347ef83cc44f6b2cae566f7",
+        "from-search": "773174d59ddc2524a3880f53510b51e0ef80ed987a6bd93fd893b7c2890857b4",
+        "extensions": "2fdce39dac361c8a1b6533d837fc064995e19a046eee11131d346080bcef4092",
+        "from-extensions": "773174d59ddc2524a3880f53510b51e0ef80ed987a6bd93fd893b7c2890857b4",
+        "back": "3b87d44804d3022bfd466c42a585ba605c0a4d5065b6a61d0370301e5f3669df"
+      }
+    }
+  }
+}

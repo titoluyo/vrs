@@ -1,0 +1,62 @@
+[
+  {
+    "step": "start",
+    "title": "a.txt - project - Visual Studio Code",
+    "focus": true,
+    "color": [
+      24,
+      24,
+      24
+    ],
+    "visible": true,
+    "clipboard": "001"
+  },
+  {
+    "step": "hide",
+    "title": "a.txt - project - Visual Studio Code",
+    "focus": true,
+    "color": [
+      31,
+      31,
+      31
+    ],
+    "visible": false,
+    "clipboard": "001"
+  },
+  {
+    "step": "show",
+    "title": "a.txt - project - Visual Studio Code",
+    "focus": true,
+    "color": [
+      24,
+      24,
+      24
+    ],
+    "visible": true,
+    "clipboard": "001"
+  },
+  {
+    "step": "palette-hide",
+    "title": "a.txt - project - Visual Studio Code",
+    "focus": true,
+    "color": [
+      31,
+      31,
+      31
+    ],
+    "visible": false,
+    "clipboard": "BASE"
+  },
+  {
+    "step": "palette-show",
+    "title": "a.txt - project - Visual Studio Code",
+    "focus": true,
+    "color": [
+      31,
+      31,
+      31
+    ],
+    "visible": false,
+    "clipboard": "BASE"
+  }
+]

@@ -1,0 +1,138 @@
+[
+  {
+    "step": "fresh",
+    "title": "project \u2014 VRS",
+    "focus": true,
+    "visible": true,
+    "rows": 4,
+    "selected": [
+      0
+    ]
+  },
+  {
+    "step": "oak",
+    "title": "zz-oak.txt \u2014 VRS",
+    "focus": true
+  },
+  {
+    "step": "pine",
+    "title": "zz-pine.txt \u2014 VRS",
+    "focus": true
+  },
+  {
+    "step": "ash",
+    "title": "zz-ash.txt \u2014 VRS",
+    "focus": true
+  },
+  {
+    "step": "initial",
+    "title": "\u25cf zz-ash.txt \u2014 VRS",
+    "focus": true,
+    "visible": true,
+    "rows": 3,
+    "selected": [
+      0
+    ]
+  },
+  {
+    "step": "inactive",
+    "title": "zz-pine.txt \u2014 VRS",
+    "focus": true,
+    "visible": false,
+    "rows": 0,
+    "selected": []
+  },
+  {
+    "step": "tabs",
+    "title": "zz-pine.txt \u2014 VRS",
+    "focus": true
+  },
+  {
+    "step": "reopened",
+    "title": "zz-pine.txt \u2014 VRS",
+    "focus": true,
+    "visible": true,
+    "rows": 3,
+    "selected": [
+      0
+    ]
+  },
+  {
+    "step": "current",
+    "title": "zz-pine.txt \u2014 VRS",
+    "focus": true,
+    "visible": false,
+    "rows": 0,
+    "selected": []
+  },
+  {
+    "step": "after",
+    "title": "zz-pine.txt \u2014 VRS",
+    "focus": true
+  },
+  {
+    "step": "last",
+    "title": "zz-pine.txt \u2014 VRS",
+    "focus": true,
+    "visible": true,
+    "rows": 3,
+    "selected": [
+      0
+    ]
+  },
+  {
+    "step": "empty",
+    "title": "zz-pine.txt \u2014 VRS",
+    "focus": true,
+    "visible": false,
+    "rows": 0,
+    "selected": []
+  },
+  {
+    "step": "restored",
+    "title": "zz-pine.txt \u2014 VRS",
+    "focus": true
+  },
+  {
+    "step": "end",
+    "title": "zz-pine.txt \u2014 VRS",
+    "focus": true,
+    "clipboard": "pine"
+  },
+  {
+    "step": "still-empty",
+    "title": "zz-pine.txt \u2014 VRS",
+    "focus": true,
+    "visible": true,
+    "rows": 3,
+    "selected": [
+      0
+    ]
+  },
+  {
+    "step": "filter",
+    "title": "zz-pine.txt \u2014 VRS",
+    "focus": true,
+    "visible": true,
+    "rows": 1,
+    "selected": [
+      0
+    ]
+  },
+  {
+    "step": "pine-again",
+    "title": "zz-pine.txt \u2014 VRS",
+    "focus": true,
+    "clipboard": "pine"
+  },
+  {
+    "step": "again",
+    "title": "zz-pine.txt \u2014 VRS",
+    "focus": true,
+    "visible": true,
+    "rows": 3,
+    "selected": [
+      0
+    ]
+  }
+]

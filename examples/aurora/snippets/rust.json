@@ -1,0 +1,12 @@
+{
+  // Formato JSONC de VS Code
+  "Prueba unitaria": {
+    "prefix": ["prueba", "testfn"],
+    "body": ["#[test]", "fn ${1:nombre}() {", "\t$0", "}"],
+    "description": "Crear una prueba de Rust"
+  },
+  "Saludo": {
+    "prefix": "hola",
+    "body": "println!(\"Hola 🌍\");$0",
+  }
+}

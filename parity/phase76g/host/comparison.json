@@ -1,0 +1,12 @@
+{
+  "binary": "a1a3b3318468aec27481751051a7c453be4d7b90473dbddaaad4b562e1657941",
+  "installed_files": 124,
+  "metadata_changed": [
+    ".BUILDINFO",
+    ".MTREE"
+  ],
+  "archives": [
+    "92fac07fd10d53024b730714f91a43d7e66e1bca20d63e9825eba9c78aa4bb5e",
+    "d5093e9b057b379574fe2db2669c52de3378d55089cbc1bde7eda019f4a076a6"
+  ]
+}

@@ -1,0 +1,20 @@
+[workspace]
+
+[package]
+name = "lab-qt"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[profile.release]
+opt-level = 1
+
+[dependencies]
+lab-common = { path = "../common" }
+cxx = "1"
+
+[lib]
+crate-type = ["staticlib"]
+
+[build-dependencies]
+cxx-build = "1"

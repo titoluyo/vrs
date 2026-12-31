@@ -1,0 +1,172 @@
+[
+  {
+    "step": "A",
+    "inputs": [
+      [
+        "mousemove",
+        94,
+        129,
+        "click",
+        "--repeat",
+        1,
+        "--delay",
+        85,
+        1
+      ],
+      [
+        "mousemove",
+        510,
+        145,
+        "click",
+        "--repeat",
+        1,
+        "--delay",
+        85,
+        1
+      ],
+      [
+        "key",
+        "--delay",
+        85,
+        "ctrl+Home"
+      ]
+    ],
+    "title": "a.txt — VRS",
+    "focus": true,
+    "files": {
+      "a.txt": "e3673c35632eec8195fe8511912ce4bd977ca4b671da4ca89d71cedf4ed7780c",
+      "b.txt": "144d2cc24a124270fdeecd2cd679b16c198e89ba779fd45967a93513869c0d25",
+      "src/c.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "clipboard": null
+  },
+  {
+    "step": "split",
+    "inputs": [
+      [
+        "key",
+        "--delay",
+        85,
+        "ctrl+backslash"
+      ]
+    ],
+    "title": "a.txt — VRS",
+    "focus": true,
+    "files": {
+      "a.txt": "e3673c35632eec8195fe8511912ce4bd977ca4b671da4ca89d71cedf4ed7780c",
+      "b.txt": "144d2cc24a124270fdeecd2cd679b16c198e89ba779fd45967a93513869c0d25",
+      "src/c.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "clipboard": null
+  },
+  {
+    "step": "jump",
+    "inputs": [
+      [
+        "key",
+        "--delay",
+        85,
+        "ctrl+g"
+      ],
+      [
+        "key",
+        "--delay",
+        85,
+        "1",
+        "5",
+        "0",
+        "Return"
+      ]
+    ],
+    "title": "a.txt — VRS",
+    "focus": true,
+    "files": {
+      "a.txt": "e3673c35632eec8195fe8511912ce4bd977ca4b671da4ca89d71cedf4ed7780c",
+      "b.txt": "144d2cc24a124270fdeecd2cd679b16c198e89ba779fd45967a93513869c0d25",
+      "src/c.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "clipboard": null
+  },
+  {
+    "step": "edited",
+    "inputs": [
+      [
+        "key",
+        "--delay",
+        85,
+        "ctrl+1",
+        "ctrl+Home",
+        "z"
+      ]
+    ],
+    "title": "● a.txt — VRS",
+    "focus": true,
+    "files": {
+      "a.txt": "e3673c35632eec8195fe8511912ce4bd977ca4b671da4ca89d71cedf4ed7780c",
+      "b.txt": "144d2cc24a124270fdeecd2cd679b16c198e89ba779fd45967a93513869c0d25",
+      "src/c.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "clipboard": null
+  },
+  {
+    "step": "undo",
+    "inputs": [
+      [
+        "key",
+        "--delay",
+        85,
+        "ctrl+2",
+        "ctrl+z"
+      ]
+    ],
+    "title": "a.txt — VRS",
+    "focus": true,
+    "files": {
+      "a.txt": "e3673c35632eec8195fe8511912ce4bd977ca4b671da4ca89d71cedf4ed7780c",
+      "b.txt": "144d2cc24a124270fdeecd2cd679b16c198e89ba779fd45967a93513869c0d25",
+      "src/c.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "clipboard": null
+  },
+  {
+    "step": "closed",
+    "inputs": [
+      [
+        "key",
+        "--delay",
+        85,
+        "ctrl+1",
+        "ctrl+Home",
+        "y",
+        "ctrl+w"
+      ]
+    ],
+    "title": "● a.txt — VRS",
+    "focus": true,
+    "files": {
+      "a.txt": "e3673c35632eec8195fe8511912ce4bd977ca4b671da4ca89d71cedf4ed7780c",
+      "b.txt": "144d2cc24a124270fdeecd2cd679b16c198e89ba779fd45967a93513869c0d25",
+      "src/c.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "clipboard": null
+  },
+  {
+    "step": "save",
+    "inputs": [
+      [
+        "key",
+        "--delay",
+        85,
+        "ctrl+s"
+      ]
+    ],
+    "title": "a.txt — VRS",
+    "focus": true,
+    "files": {
+      "a.txt": "c8de9083115cc51a0a1e7c87a9620d907515140743d82dabae463533e6478119",
+      "b.txt": "144d2cc24a124270fdeecd2cd679b16c198e89ba779fd45967a93513869c0d25",
+      "src/c.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "clipboard": null
+  }
+]

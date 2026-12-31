@@ -1,0 +1,23 @@
+{
+  "version": "1.151.1",
+  "commit": "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d",
+  "linux_x64": {
+    "url": "https://packages.microsoft.com/repos/code/pool/main/c/code/code_1.151.1-1797643246_amd64.deb",
+    "sha256": "a640c30d7111d6d0bddf9e8aa3ebec9a9a541a43d2299453eb75ad77123f7d93"
+  },
+  "settings": {
+    "workbench.startupEditor": "none",
+    "workbench.colorTheme": "Dark Modern",
+    "workbench.iconTheme": "vs-seti",
+    "editor.fontFamily": "DejaVu Sans Mono",
+    "editor.cursorBlinking": "solid",
+    "workbench.editor.enablePreview": true,
+    "update.mode": "none",
+    "telemetry.telemetryLevel": "off",
+    "extensions.autoCheckUpdates": false,
+    "extensions.autoUpdate": false,
+    "window.zoomLevel": 0,
+    "window.restoreWindows": "none",
+    "workbench.tips.enabled": false
+  }
+}

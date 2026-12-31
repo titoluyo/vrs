@@ -1,0 +1,44 @@
+[
+  {
+    "app": "code",
+    "binary": "1211cf04b2b83bd76856e971817272d6a2da79458b8eb6702261762e656b2bae",
+    "trial": 1,
+    "exit_code": 0,
+    "document": "5ff69429b9f1ea49bf838d99ec9e8e1626fa580f379752561b7e4bfb8dd5a288"
+  },
+  {
+    "app": "code",
+    "binary": "1211cf04b2b83bd76856e971817272d6a2da79458b8eb6702261762e656b2bae",
+    "trial": 2,
+    "exit_code": 0,
+    "document": "5ff69429b9f1ea49bf838d99ec9e8e1626fa580f379752561b7e4bfb8dd5a288"
+  },
+  {
+    "app": "code",
+    "binary": "1211cf04b2b83bd76856e971817272d6a2da79458b8eb6702261762e656b2bae",
+    "trial": 3,
+    "exit_code": 0,
+    "document": "5ff69429b9f1ea49bf838d99ec9e8e1626fa580f379752561b7e4bfb8dd5a288"
+  },
+  {
+    "app": "qt",
+    "binary": "b5a0e70d759543de17554bd41600dac186b766f6a22c72492642d81bf32a8e8e",
+    "trial": 1,
+    "exit_code": 0,
+    "document": "5ff69429b9f1ea49bf838d99ec9e8e1626fa580f379752561b7e4bfb8dd5a288"
+  },
+  {
+    "app": "qt",
+    "binary": "b5a0e70d759543de17554bd41600dac186b766f6a22c72492642d81bf32a8e8e",
+    "trial": 2,
+    "exit_code": 0,
+    "document": "5ff69429b9f1ea49bf838d99ec9e8e1626fa580f379752561b7e4bfb8dd5a288"
+  },
+  {
+    "app": "qt",
+    "binary": "b5a0e70d759543de17554bd41600dac186b766f6a22c72492642d81bf32a8e8e",
+    "trial": 3,
+    "exit_code": 0,
+    "document": "5ff69429b9f1ea49bf838d99ec9e8e1626fa580f379752561b7e4bfb8dd5a288"
+  }
+]

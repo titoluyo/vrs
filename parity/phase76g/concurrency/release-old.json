@@ -1,0 +1,245 @@
+{
+  "binary": "e00738e10630f4932e09893bad48f22c6dce6406de151ae71146a798ad03cf73",
+  "samples": [
+    {
+      "mib": 1,
+      "first": "甲",
+      "accepted": [
+        "甲",
+        "乙"
+      ],
+      "rejected": {},
+      "on_disk": "甲"
+    },
+    {
+      "mib": 1,
+      "first": "乙",
+      "accepted": [
+        "甲",
+        "乙"
+      ],
+      "rejected": {},
+      "on_disk": "甲"
+    },
+    {
+      "mib": 1,
+      "first": "甲",
+      "accepted": [
+        "甲",
+        "乙"
+      ],
+      "rejected": {},
+      "on_disk": "甲"
+    },
+    {
+      "mib": 1,
+      "first": "乙",
+      "accepted": [
+        "甲",
+        "乙"
+      ],
+      "rejected": {},
+      "on_disk": "乙"
+    },
+    {
+      "mib": 1,
+      "first": "甲",
+      "accepted": [
+        "甲",
+        "乙"
+      ],
+      "rejected": {},
+      "on_disk": "甲"
+    },
+    {
+      "mib": 1,
+      "first": "乙",
+      "accepted": [
+        "甲",
+        "乙"
+      ],
+      "rejected": {},
+      "on_disk": "甲"
+    },
+    {
+      "mib": 1,
+      "first": "甲",
+      "accepted": [
+        "甲",
+        "乙"
+      ],
+      "rejected": {},
+      "on_disk": "甲"
+    },
+    {
+      "mib": 1,
+      "first": "乙",
+      "accepted": [
+        "甲",
+        "乙"
+      ],
+      "rejected": {},
+      "on_disk": "乙"
+    },
+    {
+      "mib": 1,
+      "first": "甲",
+      "accepted": [
+        "甲",
+        "乙"
+      ],
+      "rejected": {},
+      "on_disk": "乙"
+    },
+    {
+      "mib": 1,
+      "first": "乙",
+      "accepted": [
+        "甲",
+        "乙"
+      ],
+      "rejected": {},
+      "on_disk": "甲"
+    },
+    {
+      "mib": 1,
+      "first": "甲",
+      "accepted": [
+        "甲",
+        "乙"
+      ],
+      "rejected": {},
+      "on_disk": "甲"
+    },
+    {
+      "mib": 1,
+      "first": "乙",
+      "accepted": [
+        "甲",
+        "乙"
+      ],
+      "rejected": {},
+      "on_disk": "乙"
+    },
+    {
+      "mib": 10,
+      "first": "甲",
+      "accepted": [
+        "甲",
+        "乙"
+      ],
+      "rejected": {},
+      "on_disk": "乙"
+    },
+    {
+      "mib": 10,
+      "first": "乙",
+      "accepted": [
+        "甲",
+        "乙"
+      ],
+      "rejected": {},
+      "on_disk": "乙"
+    },
+    {
+      "mib": 10,
+      "first": "甲",
+      "accepted": [
+        "甲",
+        "乙"
+      ],
+      "rejected": {},
+      "on_disk": "乙"
+    },
+    {
+      "mib": 10,
+      "first": "乙",
+      "accepted": [
+        "甲",
+        "乙"
+      ],
+      "rejected": {},
+      "on_disk": "甲"
+    },
+    {
+      "mib": 10,
+      "first": "甲",
+      "accepted": [
+        "甲",
+        "乙"
+      ],
+      "rejected": {},
+      "on_disk": "乙"
+    },
+    {
+      "mib": 10,
+      "first": "乙",
+      "accepted": [
+        "甲",
+        "乙"
+      ],
+      "rejected": {},
+      "on_disk": "乙"
+    },
+    {
+      "mib": 10,
+      "first": "甲",
+      "accepted": [
+        "甲",
+        "乙"
+      ],
+      "rejected": {},
+      "on_disk": "甲"
+    },
+    {
+      "mib": 10,
+      "first": "乙",
+      "accepted": [
+        "甲",
+        "乙"
+      ],
+      "rejected": {},
+      "on_disk": "乙"
+    },
+    {
+      "mib": 10,
+      "first": "甲",
+      "accepted": [
+        "甲",
+        "乙"
+      ],
+      "rejected": {},
+      "on_disk": "乙"
+    },
+    {
+      "mib": 10,
+      "first": "乙",
+      "accepted": [
+        "甲",
+        "乙"
+      ],
+      "rejected": {},
+      "on_disk": "乙"
+    },
+    {
+      "mib": 10,
+      "first": "甲",
+      "accepted": [
+        "甲",
+        "乙"
+      ],
+      "rejected": {},
+      "on_disk": "甲"
+    },
+    {
+      "mib": 10,
+      "first": "乙",
+      "accepted": [
+        "甲",
+        "乙"
+      ],
+      "rejected": {},
+      "on_disk": "乙"
+    }
+  ]
+}

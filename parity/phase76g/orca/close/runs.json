@@ -1,0 +1,54 @@
+{
+  "control": "9e24c2badcfc5e5df484641a4978f1c87000c1a3bda501d246d0ec9b3526b7c3",
+  "candidate": "0e8fead52860c73224b1b5ba6848529582c0906d25aa2c404862e296d4816f74",
+  "runs": [
+    {
+      "closed": 1,
+      "attempt": 0,
+      "button_focus": 0,
+      "desktop_warnings": 2
+    },
+    {
+      "closed": 1,
+      "attempt": 1,
+      "button_focus": 0,
+      "desktop_warnings": 2
+    },
+    {
+      "closed": 1,
+      "attempt": 2,
+      "button_focus": 0,
+      "desktop_warnings": 2
+    },
+    {
+      "closed": 1,
+      "attempt": 3,
+      "button_focus": 0,
+      "desktop_warnings": 2
+    },
+    {
+      "closed": 2,
+      "attempt": 0,
+      "button_focus": 0,
+      "desktop_warnings": 2
+    },
+    {
+      "closed": 2,
+      "attempt": 1,
+      "button_focus": 0,
+      "desktop_warnings": 2
+    },
+    {
+      "closed": 2,
+      "attempt": 2,
+      "button_focus": 0,
+      "desktop_warnings": 2
+    },
+    {
+      "closed": 2,
+      "attempt": 3,
+      "button_focus": 0,
+      "desktop_warnings": 2
+    }
+  ]
+}

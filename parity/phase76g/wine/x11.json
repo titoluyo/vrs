@@ -1,0 +1,76 @@
+[
+  {
+    "after": "16833858976892892291e0bf4df1a5443e421e89534f9928105cba9b3868d5f2",
+    "before": "1c6db160dc55de11f1976c85ddc1c7df7e72c84c6cfdec127978def9f9f97988",
+    "binary": "5de087a8be6fec829eab0b0252932fa089df4ffbd6b7c4a0babae5c92ebf7ac6",
+    "bytes": 6786,
+    "exit_code": 0,
+    "libraries": [
+      "libQt6Core.so.6.8.2",
+      "libQt6DBus.so.6.8.2",
+      "libQt6Gui.so.6.8.2",
+      "libQt6Widgets.so.6.8.2",
+      "libQt6XcbQpa.so.6.8.2",
+      "libcomposeplatforminputcontextplugin.so",
+      "libqgif.so",
+      "libqico.so",
+      "libqjpeg.so",
+      "libqxcb.so"
+    ],
+    "library_sha256": {
+      "libQt6Core.so.6.8.2": "4b54b2e9d67a5fcf670b28e32144fd8c84d86d48f5f18e28e60bd91368d7a54a",
+      "libQt6DBus.so.6.8.2": "af87527067ad4b421c511b8e588e2a13952970e43ec895942e76312de72b1cf0",
+      "libQt6Gui.so.6.8.2": "0c608f37f3eee52c8903fe0112f858c9f90df79058a1cef04489c9d7a954e960",
+      "libQt6Widgets.so.6.8.2": "68c7784c828bb18892713b766e8caeee9976e7e6f046094090ee0aae24e64632",
+      "libQt6XcbQpa.so.6.8.2": "41a987e598872c69e22f75149d78b210c773e92430d5af0d7015e1eae8f40cfd",
+      "libcomposeplatforminputcontextplugin.so": "b2f00234515c8905a65e5960c0e351f937fe80787563d82f9e0b93ab5e1f11c8",
+      "libqgif.so": "8285e9fe12efcd85c2c44e6017b6eb3deaac6b6a6ee5b54df93aa10bf935d849",
+      "libqico.so": "48376c8b3b5cfe820864be2bfcbc6bb1e0134d59a4127a53331ba2213a032ade",
+      "libqjpeg.so": "053f2a0d46240b720fb4f278bc9feab6672d0d45894b7c4548f8e775aec12609",
+      "libqxcb.so": "fbdf6e4e1b7c11f70c0019066ccef290eb9bf9aa306b8b67d2a8e91bade22962"
+    },
+    "product": "vrs-qt"
+  },
+  {
+    "after": "7598cd74248bd9311ff2c2fc341d9cec1a5914c40c6dcf8768e2958e4881f8ac",
+    "before": "16833858976892892291e0bf4df1a5443e421e89534f9928105cba9b3868d5f2",
+    "binary": "926ba1ebfb611128cbe8f6c718cd324b4abd47a9d1794a86db9b36a90b4432c7",
+    "bytes": 6787,
+    "exit_code": 0,
+    "libraries": [],
+    "library_sha256": {},
+    "product": "vrs-desktop"
+  },
+  {
+    "after": "16833858976892892291e0bf4df1a5443e421e89534f9928105cba9b3868d5f2",
+    "before": "7598cd74248bd9311ff2c2fc341d9cec1a5914c40c6dcf8768e2958e4881f8ac",
+    "binary": "5de087a8be6fec829eab0b0252932fa089df4ffbd6b7c4a0babae5c92ebf7ac6",
+    "bytes": 6786,
+    "exit_code": 0,
+    "libraries": [
+      "libQt6Core.so.6.8.2",
+      "libQt6DBus.so.6.8.2",
+      "libQt6Gui.so.6.8.2",
+      "libQt6Widgets.so.6.8.2",
+      "libQt6XcbQpa.so.6.8.2",
+      "libcomposeplatforminputcontextplugin.so",
+      "libqgif.so",
+      "libqico.so",
+      "libqjpeg.so",
+      "libqxcb.so"
+    ],
+    "library_sha256": {
+      "libQt6Core.so.6.8.2": "4b54b2e9d67a5fcf670b28e32144fd8c84d86d48f5f18e28e60bd91368d7a54a",
+      "libQt6DBus.so.6.8.2": "af87527067ad4b421c511b8e588e2a13952970e43ec895942e76312de72b1cf0",
+      "libQt6Gui.so.6.8.2": "0c608f37f3eee52c8903fe0112f858c9f90df79058a1cef04489c9d7a954e960",
+      "libQt6Widgets.so.6.8.2": "68c7784c828bb18892713b766e8caeee9976e7e6f046094090ee0aae24e64632",
+      "libQt6XcbQpa.so.6.8.2": "41a987e598872c69e22f75149d78b210c773e92430d5af0d7015e1eae8f40cfd",
+      "libcomposeplatforminputcontextplugin.so": "b2f00234515c8905a65e5960c0e351f937fe80787563d82f9e0b93ab5e1f11c8",
+      "libqgif.so": "8285e9fe12efcd85c2c44e6017b6eb3deaac6b6a6ee5b54df93aa10bf935d849",
+      "libqico.so": "48376c8b3b5cfe820864be2bfcbc6bb1e0134d59a4127a53331ba2213a032ade",
+      "libqjpeg.so": "053f2a0d46240b720fb4f278bc9feab6672d0d45894b7c4548f8e775aec12609",
+      "libqxcb.so": "fbdf6e4e1b7c11f70c0019066ccef290eb9bf9aa306b8b67d2a8e91bade22962"
+    },
+    "product": "vrs-qt"
+  }
+]

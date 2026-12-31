@@ -1,0 +1,110 @@
+{
+  "paste": {
+    "text": "aé🌍\r\naé🌍\r\n0123\r\nfin",
+    "clipboard": "aé🌍\r\n"
+  },
+  "cursor": {
+    "text": "aé🌍\r\naé🌍\r\n01x23\r\nfin",
+    "clipboard": "aé🌍\r\n"
+  },
+  "undo": {
+    "text": "aé🌍\r\n0123\r\nfin",
+    "clipboard": "aé🌍\r\n"
+  },
+  "after_undo": {
+    "text": "aé🌍\r\n01x23\r\nfin",
+    "clipboard": "aé🌍\r\n"
+  },
+  "restore": {
+    "text": "aé🌍\r\n0123\r\nfin",
+    "clipboard": "aé🌍\r\n"
+  },
+  "replace": {
+    "text": "aé🌍\r\n0aé🌍\r\n23\r\nfin",
+    "clipboard": "aé🌍\r\n"
+  },
+  "back": {
+    "text": "aé🌍\r\n0123\r\nfin",
+    "clipboard": "aé🌍\r\n"
+  },
+  "external_same": {
+    "text": "aé🌍\r\naé🌍\r\n0123\r\nfin",
+    "clipboard": "aé🌍\r\n"
+  },
+  "undo_same": {
+    "text": "aé🌍\r\n0123\r\nfin",
+    "clipboard": "aé🌍\r\n"
+  },
+  "external_diff": {
+    "text": "aé🌍\r\n01otro\r\n23\r\nfin",
+    "clipboard": "otro\n"
+  },
+  "undo_diff": {
+    "text": "aé🌍\r\n0123\r\nfin",
+    "clipboard": "otro\n"
+  },
+  "external_after_diff": {
+    "text": "aé🌍\r\n01aé🌍\r\n23\r\nfin",
+    "clipboard": "aé🌍\r\n"
+  },
+  "undo_external": {
+    "text": "aé🌍\r\n0123\r\nfin",
+    "clipboard": "aé🌍\r\n"
+  },
+  "selected_whole": {
+    "text": "aé🌍\r\n01aé🌍\r\n23\r\nfin",
+    "clipboard": "aé🌍\r\n"
+  },
+  "undo_selection": {
+    "text": "aé🌍\r\n0123\r\nfin",
+    "clipboard": "aé🌍\r\n"
+  },
+  "cut": {
+    "text": "aé🌍\r\nfin",
+    "clipboard": "0123\r\n"
+  },
+  "cut_cursor": {
+    "text": "aé🌍\r\nxfin",
+    "clipboard": "0123\r\n"
+  },
+  "cut_undo": {
+    "text": "aé🌍\r\n0123\r\nfin",
+    "clipboard": "0123\r\n"
+  },
+  "cut_undo_cursor": {
+    "text": "aé🌍\r\n01x23\r\nfin",
+    "clipboard": "0123\r\n"
+  },
+  "restore_middle": {
+    "text": "aé🌍\r\n0123\r\nfin",
+    "clipboard": "0123\r\n"
+  },
+  "cut_end": {
+    "text": "aé🌍\r\n0123",
+    "clipboard": "fin\r\n"
+  },
+  "last_cursor": {
+    "text": "aé🌍\r\n0123x",
+    "clipboard": "fin\r\n"
+  },
+  "back_end": {
+    "text": "aé🌍\r\n0123\r\nfin",
+    "clipboard": "fin\r\n"
+  },
+  "last_undo_cursor": {
+    "text": "aé🌍\r\n0123\r\nfixn",
+    "clipboard": "fin\r\n"
+  },
+  "restore_end": {
+    "text": "aé🌍\r\n0123\r\nfin",
+    "clipboard": "fin\r\n"
+  },
+  "paste_final": {
+    "text": "fin\r\naé🌍\r\n0123\r\nfin",
+    "clipboard": "fin\r\n"
+  },
+  "back_paste": {
+    "text": "aé🌍\r\n0123\r\nfin",
+    "clipboard": "fin\r\n"
+  }
+}

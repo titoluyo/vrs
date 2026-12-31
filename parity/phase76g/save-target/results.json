@@ -1,0 +1,65 @@
+{
+  "before": {
+    "binary": "28a70bdcebf6883e0d8bc1e4c04a06a0c46f397d3d74df78342c025f3c290a6a",
+    "label": "¿Guardar los cambios de «same & name.txt»?",
+    "alert": "Cambios sin guardar",
+    "speech": "alert Cambios sin guardar"
+  },
+  "visible_only": {
+    "binary": "8c017afafb917f103bd4f2621155f522ef9bfb15e0d6e6b57e55a86d5b997519",
+    "label": "¿Guardar los cambios de «$HOME/one/same & name.txt»?",
+    "alert": "Cambios sin guardar",
+    "speech": "alert Cambios sin guardar"
+  },
+  "after": {
+    "binary": "d5da895b03ff34eeea66b179d446af4f12037e0300004e62942f9d7557a0b49f",
+    "label": "¿Guardar los cambios de «$HOME/one/same & name.txt»?",
+    "alert": "Cambios sin guardar · $HOME/one/same & name.txt",
+    "speech": "alert Cambios sin guardar · $HOME/one/same & name.txt"
+  },
+  "trials": [
+    {
+      "report": "ea50a5b365553f4ea2f794126d411c2a46cbb483d2090aae93e809189ae20870",
+      "disk": {
+        "one": "base\r\n",
+        "two": "base\r\n"
+      }
+    },
+    {
+      "report": "ea50a5b365553f4ea2f794126d411c2a46cbb483d2090aae93e809189ae20870",
+      "disk": {
+        "one": "base\r\n",
+        "two": "base\r\n"
+      }
+    },
+    {
+      "report": "ea50a5b365553f4ea2f794126d411c2a46cbb483d2090aae93e809189ae20870",
+      "disk": {
+        "one": "base\r\n",
+        "two": "base\r\n"
+      }
+    }
+  ],
+  "session": {
+    "confirmations": [
+      {
+        "label": "¿Guardar los cambios de «$HOME/one/same & name.txt»?",
+        "alert": "Cambios sin guardar · $HOME/one/same & name.txt",
+        "speech": "alert Cambios sin guardar · $HOME/one/same & name.txt",
+        "focus": "Save",
+        "choice": "Discard"
+      },
+      {
+        "label": "¿Guardar los cambios de «$HOME/two/same & name.txt»?",
+        "alert": "Cambios sin guardar · $HOME/two/same & name.txt",
+        "speech": "alert Cambios sin guardar · $HOME/two/same & name.txt",
+        "focus": "Save",
+        "choice": "Cancel"
+      }
+    ],
+    "after_cancel": {
+      "one": "xbase\r\n",
+      "two": "ybase\r\n"
+    }
+  }
+}

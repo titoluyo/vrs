@@ -1,0 +1,14 @@
+[workspace]
+
+[package]
+name = "lab-slint"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[profile.release]
+opt-level = 1
+
+[dependencies]
+lab-common = { path = "../common" }
+slint = { version = "=1.19.1", default-features = false, features = ["std","backend-winit","renderer-software","compat-1-2"] }

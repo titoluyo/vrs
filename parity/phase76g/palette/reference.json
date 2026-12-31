@@ -1,0 +1,22 @@
+[
+  {
+    "title": "alpha.txt - project - Visual Studio Code",
+    "focus": true,
+    "clipboard": "{\n  \"key\": \"ctrl+b\",\n  \"command\": \"workbench.action.toggleSidebarVisibility\",\n  \"when\": \"!layoutMode\"\n}"
+  },
+  {
+    "title": "alpha.txt - project - Visual Studio Code",
+    "focus": true,
+    "clipboard": "inicio"
+  },
+  {
+    "title": "alpha.txt - project - Visual Studio Code",
+    "focus": true,
+    "clipboard": "{\n  \"key\": \"\",\n  \"command\": \"workbench.action.toggleMaximizedPanel\",\n  \"when\": \"panelAlignment == 'center' || panelPosition != 'bottom' && panelPosition != 'top'\"\n}"
+  },
+  {
+    "title": "alpha.txt - project - Visual Studio Code",
+    "focus": true,
+    "clipboard": "inicio"
+  }
+]

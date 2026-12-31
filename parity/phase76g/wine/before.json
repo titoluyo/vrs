@@ -1,0 +1,54 @@
+[
+  {
+    "bottomClick": true,
+    "imageWidth": 914,
+    "logicalWidth": 914,
+    "manualScroll": true,
+    "mixedErrors": 5,
+    "offsetErrors": 0,
+    "platform": "windows",
+    "rtlCaret": true,
+    "scale": 1,
+    "scrollToSubstring": true,
+    "visibleAfterFontChange": true
+  },
+  {
+    "bottomClick": true,
+    "imageWidth": 1143,
+    "logicalWidth": 914,
+    "manualScroll": true,
+    "mixedErrors": 0,
+    "offsetErrors": 0,
+    "platform": "windows",
+    "rtlCaret": true,
+    "scale": 1.25,
+    "scrollToSubstring": true,
+    "visibleAfterFontChange": true
+  },
+  {
+    "bottomClick": true,
+    "imageWidth": 1055,
+    "logicalWidth": 703,
+    "manualScroll": true,
+    "mixedErrors": 0,
+    "offsetErrors": 0,
+    "platform": "windows",
+    "rtlCaret": true,
+    "scale": 1.5,
+    "scrollToSubstring": true,
+    "visibleAfterFontChange": true
+  },
+  {
+    "bottomClick": true,
+    "imageWidth": 872,
+    "logicalWidth": 436,
+    "manualScroll": true,
+    "mixedErrors": 0,
+    "offsetErrors": 0,
+    "platform": "windows",
+    "rtlCaret": true,
+    "scale": 2,
+    "scrollToSubstring": true,
+    "visibleAfterFontChange": true
+  }
+]

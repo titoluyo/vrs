@@ -1,0 +1,25 @@
+{
+  "before": [
+    "Cerrar nota.txt a",
+    "Cerrar nota.txt b"
+  ],
+  "after": [
+    "Cerrar nota.txt"
+  ],
+  "action": "Press",
+  "same_survivor": true,
+  "reused_removed": false,
+  "initial": [
+    "Editor de texto nota.txt b, grupo 0",
+    "xdos"
+  ],
+  "remaining": [
+    "Editor de texto nota.txt, grupo 0",
+    "xdos"
+  ],
+  "saved": [
+    "uno",
+    "dos"
+  ],
+  "missing_during_close": 0
+}

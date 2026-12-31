@@ -1,0 +1,6862 @@
+{
+  "binaries": {
+    "before": "cfb3b76791c8ce674fcefd6540fca3bcac7d7e4a0200d2ab4a860f2c007f8ab9",
+    "after": "e0d3d7544a7faa6b6224bbfdb36d2f447d2384449a2909de64a7deab00c383e6"
+  },
+  "documents": {
+    "128-100": "743dcea12b188357f8b1c96cc285a677aa68d26b69aa2bfb8d1940df24e5d250",
+    "128-1024": "05f8de2d2139b6ec4185e24f27db03de815f0b09b16abf9f57b7483d9f2fbc4a",
+    "128-10240": "275f1627b0153f74c313cb23b66426a5322c63248431dbf3d8cb7e32855fa06d",
+    "65536-10240": "6a16d29dcaa76c4f16f2d946f94a0ef65151e47518f9101803a6278049aa4689",
+    "varied": "67a88a2b258961d83e94dbc077db6e899aaff9b53399c1834dcc9e21b5cf57d3"
+  },
+  "probe": "343a8e9ee28f799f6f8a0aa83c9b3a8a30b2cfd38d751222ca38bde0da7ed0a6",
+  "monitor": "8062ea4750b1164dd4891f25568e518de1d7f3a3bb6342d86ef6b2fa5e227b1e",
+  "display": "wayland",
+  "rows": [
+    {
+      "round": 1,
+      "case": "128-100",
+      "build": "before",
+      "samples_ms": [
+        22.19,
+        23.83,
+        21.91,
+        23.84,
+        23.83,
+        21.46,
+        71.65,
+        56.6,
+        21.97,
+        22.83,
+        19.5,
+        17.53,
+        21.87,
+        21.43,
+        22.33,
+        23.18,
+        21.99,
+        24.3,
+        22.53,
+        22.29
+      ],
+      "rss_kib": 43964,
+      "frames": "7f27cc51d3a98c8b5690351b8a65e77cb7903b652a38f947238198363339b72b",
+      "stages": [
+        {
+          "clipped": 0,
+          "paint_ns": 2416889,
+          "row": 3,
+          "wait_ns": 794940,
+          "wheel_ns": 104127
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2327305,
+          "row": 6,
+          "wait_ns": 444231,
+          "wheel_ns": 40000
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2392643,
+          "row": 9,
+          "wait_ns": 556451,
+          "wheel_ns": 59600
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2710533,
+          "row": 12,
+          "wait_ns": 624423,
+          "wheel_ns": 75734
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2501918,
+          "row": 15,
+          "wait_ns": 597202,
+          "wheel_ns": 90386
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2346643,
+          "row": 18,
+          "wait_ns": 490370,
+          "wheel_ns": 44297
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 3330780,
+          "row": 21,
+          "wait_ns": 11564822,
+          "wheel_ns": 355036
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 5022965,
+          "row": 24,
+          "wait_ns": 19680807,
+          "wheel_ns": 568779
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2739857,
+          "row": 27,
+          "wait_ns": 1078509,
+          "wheel_ns": 94653
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2503400,
+          "row": 30,
+          "wait_ns": 654158,
+          "wheel_ns": 46460
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2417841,
+          "row": 27,
+          "wait_ns": 700177,
+          "wheel_ns": 53741
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2359212,
+          "row": 24,
+          "wait_ns": 719817,
+          "wheel_ns": 38448
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2397060,
+          "row": 21,
+          "wait_ns": 653957,
+          "wheel_ns": 42424
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2324981,
+          "row": 18,
+          "wait_ns": 531052,
+          "wheel_ns": 50306
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2391771,
+          "row": 15,
+          "wait_ns": 659396,
+          "wheel_ns": 56916
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2311099,
+          "row": 12,
+          "wait_ns": 843083,
+          "wheel_ns": 59631
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2530701,
+          "row": 9,
+          "wait_ns": 906229,
+          "wheel_ns": 82735
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2548969,
+          "row": 6,
+          "wait_ns": 850043,
+          "wheel_ns": 91919
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2718705,
+          "row": 3,
+          "wait_ns": 1085800,
+          "wheel_ns": 78569
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2917615,
+          "row": 0,
+          "wait_ns": 698966,
+          "wheel_ns": 80592
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "case": "128-100",
+      "build": "after",
+      "samples_ms": [
+        44.24,
+        21.7,
+        23.3,
+        21.49,
+        24.12,
+        18.45,
+        23.44,
+        23.28,
+        23.7,
+        23.21,
+        21.78,
+        23.64,
+        23.8,
+        21.83,
+        23.35,
+        20.02,
+        20.26,
+        19.68,
+        23.87,
+        22.09
+      ],
+      "rss_kib": 43884,
+      "frames": "7f27cc51d3a98c8b5690351b8a65e77cb7903b652a38f947238198363339b72b",
+      "stages": [
+        {
+          "clipped": 0,
+          "paint_ns": 4368246,
+          "row": 3,
+          "wait_ns": 7559805,
+          "wheel_ns": 155504
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2841390,
+          "row": 6,
+          "wait_ns": 2309257,
+          "wheel_ns": 103997
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2398221,
+          "row": 9,
+          "wait_ns": 622991,
+          "wheel_ns": 68624
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2341135,
+          "row": 12,
+          "wait_ns": 654638,
+          "wheel_ns": 58068
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2523480,
+          "row": 15,
+          "wait_ns": 633717,
+          "wheel_ns": 76325
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2361175,
+          "row": 18,
+          "wait_ns": 583441,
+          "wheel_ns": 72470
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2361876,
+          "row": 21,
+          "wait_ns": 601238,
+          "wheel_ns": 51748
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2410029,
+          "row": 24,
+          "wait_ns": 618514,
+          "wheel_ns": 70937
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2318722,
+          "row": 27,
+          "wait_ns": 787178,
+          "wheel_ns": 69155
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2430119,
+          "row": 30,
+          "wait_ns": 602700,
+          "wheel_ns": 70907
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2455007,
+          "row": 27,
+          "wait_ns": 625785,
+          "wheel_ns": 70336
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2366213,
+          "row": 24,
+          "wait_ns": 631945,
+          "wheel_ns": 72209
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2377950,
+          "row": 21,
+          "wait_ns": 633387,
+          "wheel_ns": 74031
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2427806,
+          "row": 18,
+          "wait_ns": 619916,
+          "wheel_ns": 78579
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2345741,
+          "row": 15,
+          "wait_ns": 1305031,
+          "wheel_ns": 80552
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2545934,
+          "row": 12,
+          "wait_ns": 783564,
+          "wheel_ns": 81853
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2380945,
+          "row": 9,
+          "wait_ns": 829403,
+          "wheel_ns": 74472
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 3565924,
+          "row": 6,
+          "wait_ns": 868020,
+          "wheel_ns": 90747
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 3551363,
+          "row": 3,
+          "wait_ns": 814169,
+          "wheel_ns": 80111
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 3422127,
+          "row": 0,
+          "wait_ns": 853098,
+          "wheel_ns": 83767
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "case": "128-1024",
+      "build": "before",
+      "samples_ms": [
+        19.8,
+        25.91,
+        19.37,
+        23.08,
+        23.14,
+        23.16,
+        21.8,
+        23.69,
+        22.02,
+        24.06,
+        23.29,
+        21.83,
+        25.32,
+        21.86,
+        21.07,
+        23.96,
+        24.07,
+        21.95,
+        23.45,
+        21.67
+      ],
+      "rss_kib": 44896,
+      "frames": "8b480587ef644cf47f32c12be0caa0e927b44c312593845a85685b18cc6ca0bd",
+      "stages": [
+        {
+          "clipped": 0,
+          "paint_ns": 2419634,
+          "row": 3,
+          "wait_ns": 638985,
+          "wheel_ns": 86921
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2636811,
+          "row": 6,
+          "wait_ns": 4033210,
+          "wheel_ns": 180763
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2436720,
+          "row": 9,
+          "wait_ns": 763382,
+          "wheel_ns": 66841
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2441547,
+          "row": 12,
+          "wait_ns": 644082,
+          "wheel_ns": 92720
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2499114,
+          "row": 15,
+          "wait_ns": 574177,
+          "wheel_ns": 73641
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2504972,
+          "row": 18,
+          "wait_ns": 617943,
+          "wheel_ns": 100232
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2486615,
+          "row": 21,
+          "wait_ns": 593316,
+          "wheel_ns": 74903
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2421085,
+          "row": 24,
+          "wait_ns": 572505,
+          "wheel_ns": 90827
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 3703943,
+          "row": 27,
+          "wait_ns": 1358511,
+          "wheel_ns": 82385
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2440255,
+          "row": 30,
+          "wait_ns": 610913,
+          "wheel_ns": 74232
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2549560,
+          "row": 27,
+          "wait_ns": 818355,
+          "wheel_ns": 72930
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2324440,
+          "row": 24,
+          "wait_ns": 943024,
+          "wheel_ns": 79901
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2471621,
+          "row": 21,
+          "wait_ns": 895883,
+          "wheel_ns": 74653
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2409328,
+          "row": 18,
+          "wait_ns": 830674,
+          "wheel_ns": 73291
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2740338,
+          "row": 15,
+          "wait_ns": 1179210,
+          "wheel_ns": 77367
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2512714,
+          "row": 12,
+          "wait_ns": 602910,
+          "wheel_ns": 88494
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2397610,
+          "row": 9,
+          "wait_ns": 554728,
+          "wheel_ns": 60992
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2489920,
+          "row": 6,
+          "wait_ns": 646646,
+          "wheel_ns": 83917
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2433825,
+          "row": 3,
+          "wait_ns": 591163,
+          "wheel_ns": 73601
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2414776,
+          "row": 0,
+          "wait_ns": 606746,
+          "wheel_ns": 72119
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "case": "128-1024",
+      "build": "after",
+      "samples_ms": [
+        28.56,
+        21.83,
+        49.79,
+        37.7,
+        21.62,
+        24.08,
+        22.66,
+        21.98,
+        23.74,
+        23.72,
+        23.35,
+        23.34,
+        23.24,
+        21.41,
+        23.26,
+        23.87,
+        21.6,
+        23.74,
+        24.09,
+        21.76
+      ],
+      "rss_kib": 44836,
+      "frames": "8b480587ef644cf47f32c12be0caa0e927b44c312593845a85685b18cc6ca0bd",
+      "stages": [
+        {
+          "clipped": 0,
+          "paint_ns": 2609280,
+          "row": 3,
+          "wait_ns": 687769,
+          "wheel_ns": 89856
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2327565,
+          "row": 6,
+          "wait_ns": 551733,
+          "wheel_ns": 46320
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 4810553,
+          "row": 9,
+          "wait_ns": 10747669,
+          "wheel_ns": 286863
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 3289898,
+          "row": 12,
+          "wait_ns": 8015903,
+          "wheel_ns": 204619
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2658214,
+          "row": 15,
+          "wait_ns": 706997,
+          "wheel_ns": 51338
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2999309,
+          "row": 18,
+          "wait_ns": 664994,
+          "wheel_ns": 44367
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2498152,
+          "row": 21,
+          "wait_ns": 713337,
+          "wheel_ns": 80091
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2248315,
+          "row": 24,
+          "wait_ns": 441126,
+          "wheel_ns": 37106
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2087402,
+          "row": 27,
+          "wait_ns": 445983,
+          "wheel_ns": 34212
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2557701,
+          "row": 30,
+          "wait_ns": 757524,
+          "wheel_ns": 48423
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2376228,
+          "row": 27,
+          "wait_ns": 500726,
+          "wheel_ns": 40351
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2391542,
+          "row": 24,
+          "wait_ns": 703482,
+          "wheel_ns": 72589
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2383418,
+          "row": 21,
+          "wait_ns": 406885,
+          "wheel_ns": 34642
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2315706,
+          "row": 18,
+          "wait_ns": 416719,
+          "wheel_ns": 36676
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2581828,
+          "row": 15,
+          "wait_ns": 694659,
+          "wheel_ns": 75444
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2319182,
+          "row": 12,
+          "wait_ns": 521367,
+          "wheel_ns": 48092
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2470540,
+          "row": 9,
+          "wait_ns": 637343,
+          "wheel_ns": 69925
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2221744,
+          "row": 6,
+          "wait_ns": 580206,
+          "wheel_ns": 56626
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2444861,
+          "row": 3,
+          "wait_ns": 656031,
+          "wheel_ns": 62655
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2417020,
+          "row": 0,
+          "wait_ns": 521467,
+          "wheel_ns": 37226
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "case": "128-10240",
+      "build": "before",
+      "samples_ms": [
+        23.96,
+        22.38,
+        22.32,
+        24.55,
+        22.09,
+        23.92,
+        22.9,
+        22.24,
+        23.86,
+        21.79,
+        41.24,
+        22.96,
+        21.74,
+        23.65,
+        23.47,
+        23.53,
+        22.46,
+        23.76,
+        21.45,
+        23.54
+      ],
+      "rss_kib": 54128,
+      "frames": "1665865974fa0bce955f2c7480cf5076eb48109c130dc37bbe3ed2211ace6fff",
+      "stages": [
+        {
+          "clipped": 0,
+          "paint_ns": 2260574,
+          "row": 3,
+          "wait_ns": 526965,
+          "wheel_ns": 31949
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2251299,
+          "row": 6,
+          "wait_ns": 284630,
+          "wheel_ns": 24767
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2213913,
+          "row": 9,
+          "wait_ns": 360334,
+          "wheel_ns": 23055
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2301014,
+          "row": 12,
+          "wait_ns": 366934,
+          "wheel_ns": 31738
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2230869,
+          "row": 15,
+          "wait_ns": 397149,
+          "wheel_ns": 35294
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2258310,
+          "row": 18,
+          "wait_ns": 247784,
+          "wheel_ns": 22844
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2689121,
+          "row": 21,
+          "wait_ns": 665655,
+          "wheel_ns": 29514
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2446464,
+          "row": 24,
+          "wait_ns": 390900,
+          "wheel_ns": 25959
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2512594,
+          "row": 27,
+          "wait_ns": 525714,
+          "wheel_ns": 74723
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2575890,
+          "row": 30,
+          "wait_ns": 596120,
+          "wheel_ns": 70727
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 6898472,
+          "row": 27,
+          "wait_ns": 1887841,
+          "wheel_ns": 117618
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2755441,
+          "row": 24,
+          "wait_ns": 855772,
+          "wheel_ns": 69084
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2435567,
+          "row": 21,
+          "wait_ns": 778806,
+          "wheel_ns": 119791
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2372512,
+          "row": 18,
+          "wait_ns": 656030,
+          "wheel_ns": 56215
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2670973,
+          "row": 15,
+          "wait_ns": 492203,
+          "wheel_ns": 96436
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2541007,
+          "row": 12,
+          "wait_ns": 513675,
+          "wheel_ns": 79190
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 3349718,
+          "row": 9,
+          "wait_ns": 658404,
+          "wheel_ns": 76135
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2713868,
+          "row": 6,
+          "wait_ns": 653757,
+          "wheel_ns": 81273
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2467446,
+          "row": 3,
+          "wait_ns": 692195,
+          "wheel_ns": 74082
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2560967,
+          "row": 0,
+          "wait_ns": 569129,
+          "wheel_ns": 75414
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "case": "128-10240",
+      "build": "after",
+      "samples_ms": [
+        35.2,
+        23.4,
+        23.53,
+        21.82,
+        22.23,
+        23.98,
+        22.8,
+        22.32,
+        24.03,
+        23.5,
+        23.41,
+        21.75,
+        23.67,
+        22.26,
+        23.94,
+        19.57,
+        17.76,
+        22.1,
+        22.01,
+        22.03
+      ],
+      "rss_kib": 57956,
+      "frames": "1665865974fa0bce955f2c7480cf5076eb48109c130dc37bbe3ed2211ace6fff",
+      "stages": [
+        {
+          "clipped": 0,
+          "paint_ns": 2314104,
+          "row": 3,
+          "wait_ns": 335777,
+          "wheel_ns": 32659
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2139080,
+          "row": 6,
+          "wait_ns": 310218,
+          "wheel_ns": 23025
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2188645,
+          "row": 9,
+          "wait_ns": 291921,
+          "wheel_ns": 20881
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2204829,
+          "row": 12,
+          "wait_ns": 310449,
+          "wheel_ns": 24938
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2210087,
+          "row": 15,
+          "wait_ns": 291380,
+          "wheel_ns": 21322
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2272131,
+          "row": 18,
+          "wait_ns": 255826,
+          "wheel_ns": 23025
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2231710,
+          "row": 21,
+          "wait_ns": 536840,
+          "wheel_ns": 23025
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2244990,
+          "row": 24,
+          "wait_ns": 295557,
+          "wheel_ns": 26019
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2485102,
+          "row": 27,
+          "wait_ns": 727168,
+          "wheel_ns": 80372
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2475798,
+          "row": 30,
+          "wait_ns": 845827,
+          "wheel_ns": 77186
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2670002,
+          "row": 27,
+          "wait_ns": 762101,
+          "wheel_ns": 58498
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2453925,
+          "row": 24,
+          "wait_ns": 1293253,
+          "wheel_ns": 106481
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2426373,
+          "row": 21,
+          "wait_ns": 817004,
+          "wheel_ns": 69104
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 3075284,
+          "row": 18,
+          "wait_ns": 830344,
+          "wheel_ns": 67983
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2436899,
+          "row": 15,
+          "wait_ns": 763944,
+          "wheel_ns": 69294
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2607017,
+          "row": 12,
+          "wait_ns": 542829,
+          "wheel_ns": 72690
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2362216,
+          "row": 9,
+          "wait_ns": 499064,
+          "wheel_ns": 75794
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2375176,
+          "row": 6,
+          "wait_ns": 507587,
+          "wheel_ns": 55674
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2502098,
+          "row": 3,
+          "wait_ns": 584342,
+          "wheel_ns": 79220
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2409318,
+          "row": 0,
+          "wait_ns": 525654,
+          "wheel_ns": 51698
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "case": "65536-10240",
+      "build": "before",
+      "samples_ms": [
+        49.75,
+        38.13,
+        40.57,
+        39.93,
+        39.36,
+        39.73,
+        40.99,
+        37.95,
+        40.97,
+        37.49,
+        24.36,
+        23.4,
+        23.42,
+        23.95,
+        21.42,
+        23.64,
+        23.88,
+        21.81,
+        23.57,
+        21.77
+      ],
+      "rss_kib": 61584,
+      "frames": "7f27cc51d3a98c8b5690351b8a65e77cb7903b652a38f947238198363339b72b",
+      "stages": [
+        {
+          "clipped": 0,
+          "paint_ns": 16158819,
+          "row": 3,
+          "wait_ns": 326803,
+          "wheel_ns": 43456
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 16757913,
+          "row": 6,
+          "wait_ns": 354835,
+          "wheel_ns": 31268
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 15896953,
+          "row": 9,
+          "wait_ns": 458973,
+          "wheel_ns": 24687
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 15697061,
+          "row": 12,
+          "wait_ns": 689822,
+          "wheel_ns": 26610
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 15977965,
+          "row": 15,
+          "wait_ns": 362758,
+          "wheel_ns": 27812
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 15654317,
+          "row": 18,
+          "wait_ns": 273843,
+          "wheel_ns": 24718
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 15304278,
+          "row": 21,
+          "wait_ns": 628849,
+          "wheel_ns": 31618
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 19008682,
+          "row": 24,
+          "wait_ns": 499173,
+          "wheel_ns": 28884
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 15935482,
+          "row": 27,
+          "wait_ns": 361035,
+          "wheel_ns": 36104
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 15800958,
+          "row": 30,
+          "wait_ns": 2183126,
+          "wheel_ns": 238961
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 11589931,
+          "row": 27,
+          "wait_ns": 852878,
+          "wheel_ns": 68192
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 10937315,
+          "row": 24,
+          "wait_ns": 539875,
+          "wheel_ns": 60622
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 10870474,
+          "row": 21,
+          "wait_ns": 541097,
+          "wheel_ns": 54262
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 11352572,
+          "row": 18,
+          "wait_ns": 524692,
+          "wheel_ns": 47572
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 11144118,
+          "row": 15,
+          "wait_ns": 522559,
+          "wheel_ns": 50025
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 10975112,
+          "row": 12,
+          "wait_ns": 485883,
+          "wheel_ns": 44287
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 11503860,
+          "row": 9,
+          "wait_ns": 541848,
+          "wheel_ns": 45970
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 11599454,
+          "row": 6,
+          "wait_ns": 761991,
+          "wheel_ns": 68854
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 12117366,
+          "row": 3,
+          "wait_ns": 803463,
+          "wheel_ns": 53211
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 11892006,
+          "row": 0,
+          "wait_ns": 1014352,
+          "wheel_ns": 86781
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "case": "65536-10240",
+      "build": "after",
+      "samples_ms": [
+        26.53,
+        39.96,
+        40.18,
+        39.12,
+        38.86,
+        65.47,
+        31.03,
+        21.88,
+        24.34,
+        23.79,
+        22.08,
+        22.13,
+        24.19,
+        23.92,
+        21.33,
+        23.77,
+        23.62,
+        21.63,
+        23.46,
+        22.03
+      ],
+      "rss_kib": 66472,
+      "frames": "7f27cc51d3a98c8b5690351b8a65e77cb7903b652a38f947238198363339b72b",
+      "stages": [
+        {
+          "clipped": 0,
+          "paint_ns": 7462397,
+          "row": 3,
+          "wait_ns": 277108,
+          "wheel_ns": 39270
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 7421487,
+          "row": 6,
+          "wait_ns": 279892,
+          "wheel_ns": 32639
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 7065219,
+          "row": 9,
+          "wait_ns": 272421,
+          "wheel_ns": 31317
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 6997024,
+          "row": 12,
+          "wait_ns": 315317,
+          "wheel_ns": 23225
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 7097267,
+          "row": 15,
+          "wait_ns": 648218,
+          "wheel_ns": 26771
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 7935953,
+          "row": 18,
+          "wait_ns": 365722,
+          "wheel_ns": 30155
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 7756843,
+          "row": 21,
+          "wait_ns": 261024,
+          "wheel_ns": 103536
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 7429458,
+          "row": 24,
+          "wait_ns": 583821,
+          "wheel_ns": 72389
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 9578623,
+          "row": 27,
+          "wait_ns": 652555,
+          "wheel_ns": 84879
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 11851846,
+          "row": 30,
+          "wait_ns": 800729,
+          "wheel_ns": 118188
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 3147463,
+          "row": 27,
+          "wait_ns": 571843,
+          "wheel_ns": 59039
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 3598112,
+          "row": 24,
+          "wait_ns": 652606,
+          "wheel_ns": 71327
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 3521196,
+          "row": 21,
+          "wait_ns": 610312,
+          "wheel_ns": 63746
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 3464772,
+          "row": 18,
+          "wait_ns": 889233,
+          "wheel_ns": 146491
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 3340424,
+          "row": 15,
+          "wait_ns": 678134,
+          "wheel_ns": 81603
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 4340434,
+          "row": 12,
+          "wait_ns": 694648,
+          "wheel_ns": 75044
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 3935843,
+          "row": 9,
+          "wait_ns": 869893,
+          "wheel_ns": 79711
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 3827500,
+          "row": 6,
+          "wait_ns": 832116,
+          "wheel_ns": 80131
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 3740408,
+          "row": 3,
+          "wait_ns": 890104,
+          "wheel_ns": 80201
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 3821240,
+          "row": 0,
+          "wait_ns": 854390,
+          "wheel_ns": 84167
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "case": "varied",
+      "build": "before",
+      "samples_ms": [
+        43.37,
+        38.37,
+        39.65,
+        53.02,
+        39.53,
+        40.67,
+        55.0,
+        39.27,
+        40.34,
+        39.47,
+        39.18,
+        39.04,
+        41.66,
+        39.17,
+        37.42,
+        41.78,
+        39.78,
+        40.16,
+        37.51,
+        41.24
+      ],
+      "rss_kib": 65128,
+      "frames": "fa931b103ef1c5977b744421a01487a170cdbd5f1afc34594de1debab08d4f34",
+      "stages": [
+        {
+          "clipped": 0,
+          "paint_ns": 21436678,
+          "row": 3,
+          "wait_ns": 442719,
+          "wheel_ns": 30756
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 15026439,
+          "row": 6,
+          "wait_ns": 292702,
+          "wheel_ns": 23365
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 14850503,
+          "row": 9,
+          "wait_ns": 295326,
+          "wheel_ns": 26179
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 15469258,
+          "row": 12,
+          "wait_ns": 470841,
+          "wheel_ns": 23466
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 16133311,
+          "row": 15,
+          "wait_ns": 382697,
+          "wheel_ns": 26040
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 22418911,
+          "row": 18,
+          "wait_ns": 635730,
+          "wheel_ns": 34973
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 22739595,
+          "row": 21,
+          "wait_ns": 623261,
+          "wheel_ns": 25228
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 19412070,
+          "row": 24,
+          "wait_ns": 629361,
+          "wheel_ns": 23986
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 15983494,
+          "row": 27,
+          "wait_ns": 577272,
+          "wheel_ns": 22283
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 15120441,
+          "row": 30,
+          "wait_ns": 876093,
+          "wheel_ns": 76045
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 14824404,
+          "row": 27,
+          "wait_ns": 656341,
+          "wheel_ns": 70026
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 14923403,
+          "row": 24,
+          "wait_ns": 584673,
+          "wheel_ns": 69815
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 14849281,
+          "row": 21,
+          "wait_ns": 616882,
+          "wheel_ns": 69815
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 14644472,
+          "row": 18,
+          "wait_ns": 643922,
+          "wheel_ns": 73231
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 14841139,
+          "row": 15,
+          "wait_ns": 630332,
+          "wheel_ns": 90056
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 14495387,
+          "row": 12,
+          "wait_ns": 849873,
+          "wheel_ns": 74012
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 16710571,
+          "row": 9,
+          "wait_ns": 705816,
+          "wheel_ns": 74653
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 15302946,
+          "row": 6,
+          "wait_ns": 608349,
+          "wheel_ns": 72479
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 15221263,
+          "row": 3,
+          "wait_ns": 611173,
+          "wheel_ns": 65529
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 16283687,
+          "row": 0,
+          "wait_ns": 588358,
+          "wheel_ns": 61733
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "case": "varied",
+      "build": "after",
+      "samples_ms": [
+        57.92,
+        39.76,
+        40.18,
+        39.0,
+        39.35,
+        39.47,
+        39.59,
+        23.84,
+        23.99,
+        21.86,
+        23.92,
+        21.73,
+        23.78,
+        23.78,
+        21.68,
+        23.82,
+        22.08,
+        23.89,
+        23.87,
+        22.07
+      ],
+      "rss_kib": 70552,
+      "frames": "fa931b103ef1c5977b744421a01487a170cdbd5f1afc34594de1debab08d4f34",
+      "stages": [
+        {
+          "clipped": 0,
+          "paint_ns": 7938436,
+          "row": 3,
+          "wait_ns": 1105680,
+          "wheel_ns": 43356
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 7438001,
+          "row": 6,
+          "wait_ns": 377510,
+          "wheel_ns": 22424
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 7795711,
+          "row": 9,
+          "wait_ns": 480746,
+          "wheel_ns": 21182
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 7406433,
+          "row": 12,
+          "wait_ns": 314555,
+          "wheel_ns": 52309
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 6716351,
+          "row": 15,
+          "wait_ns": 276227,
+          "wheel_ns": 23396
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 6862893,
+          "row": 18,
+          "wait_ns": 341776,
+          "wheel_ns": 20381
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 7111929,
+          "row": 21,
+          "wait_ns": 484862,
+          "wheel_ns": 42664
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 7736382,
+          "row": 24,
+          "wait_ns": 559144,
+          "wheel_ns": 63165
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 7294104,
+          "row": 27,
+          "wait_ns": 605273,
+          "wheel_ns": 62435
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 7227353,
+          "row": 30,
+          "wait_ns": 591523,
+          "wheel_ns": 59870
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 7187453,
+          "row": 27,
+          "wait_ns": 543420,
+          "wheel_ns": 52469
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 7820969,
+          "row": 24,
+          "wait_ns": 545113,
+          "wheel_ns": 54312
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 7120451,
+          "row": 21,
+          "wait_ns": 975884,
+          "wheel_ns": 48033
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 7987010,
+          "row": 18,
+          "wait_ns": 718755,
+          "wheel_ns": 62505
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 7767087,
+          "row": 15,
+          "wait_ns": 621558,
+          "wheel_ns": 59080
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 7014722,
+          "row": 12,
+          "wait_ns": 1077807,
+          "wheel_ns": 73651
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 8072279,
+          "row": 9,
+          "wait_ns": 820178,
+          "wheel_ns": 73631
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 7155074,
+          "row": 6,
+          "wait_ns": 682741,
+          "wheel_ns": 56766
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 7604182,
+          "row": 3,
+          "wait_ns": 712355,
+          "wheel_ns": 59129
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 7960149,
+          "row": 0,
+          "wait_ns": 819167,
+          "wheel_ns": 68864
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "case": "128-100",
+      "build": "after",
+      "samples_ms": [
+        47.9,
+        19.95,
+        24.0,
+        23.88,
+        21.95,
+        23.98,
+        24.07,
+        21.67,
+        24.0,
+        22.07,
+        24.02,
+        21.83,
+        23.81,
+        21.79,
+        49.62,
+        46.19,
+        22.46,
+        21.87,
+        22.63,
+        24.19
+      ],
+      "rss_kib": 43884,
+      "frames": "7f27cc51d3a98c8b5690351b8a65e77cb7903b652a38f947238198363339b72b",
+      "stages": [
+        {
+          "clipped": 0,
+          "paint_ns": 3740438,
+          "row": 3,
+          "wait_ns": 18246080,
+          "wheel_ns": 522468
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2581468,
+          "row": 6,
+          "wait_ns": 606536,
+          "wheel_ns": 75474
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2360494,
+          "row": 9,
+          "wait_ns": 596270,
+          "wheel_ns": 59711
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2336288,
+          "row": 12,
+          "wait_ns": 591824,
+          "wheel_ns": 66961
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2431552,
+          "row": 15,
+          "wait_ns": 623752,
+          "wheel_ns": 90437
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2503390,
+          "row": 18,
+          "wait_ns": 751134,
+          "wheel_ns": 61894
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2294915,
+          "row": 21,
+          "wait_ns": 535879,
+          "wheel_ns": 68133
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2490751,
+          "row": 24,
+          "wait_ns": 642330,
+          "wheel_ns": 80792
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2483640,
+          "row": 27,
+          "wait_ns": 607468,
+          "wheel_ns": 81022
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2647878,
+          "row": 30,
+          "wait_ns": 624143,
+          "wheel_ns": 80591
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2392783,
+          "row": 27,
+          "wait_ns": 606155,
+          "wheel_ns": 72409
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2528158,
+          "row": 24,
+          "wait_ns": 607237,
+          "wheel_ns": 77126
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2376318,
+          "row": 21,
+          "wait_ns": 577973,
+          "wheel_ns": 63897
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2455407,
+          "row": 18,
+          "wait_ns": 628719,
+          "wheel_ns": 74843
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 4849602,
+          "row": 15,
+          "wait_ns": 5825156,
+          "wheel_ns": 348826
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 3195455,
+          "row": 12,
+          "wait_ns": 10904826,
+          "wheel_ns": 450981
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2654277,
+          "row": 9,
+          "wait_ns": 1168074,
+          "wheel_ns": 85519
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2366714,
+          "row": 6,
+          "wait_ns": 623962,
+          "wheel_ns": 76025
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2330459,
+          "row": 3,
+          "wait_ns": 562790,
+          "wheel_ns": 71578
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2600687,
+          "row": 0,
+          "wait_ns": 671454,
+          "wheel_ns": 73821
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "case": "128-100",
+      "build": "before",
+      "samples_ms": [
+        17.41,
+        23.64,
+        21.98,
+        23.7,
+        23.57,
+        23.95,
+        21.83,
+        23.6,
+        23.57,
+        21.53,
+        24.33,
+        17.38,
+        24.55,
+        22.66,
+        22.63,
+        22.08,
+        24.01,
+        22.06,
+        23.87,
+        21.92
+      ],
+      "rss_kib": 43912,
+      "frames": "7f27cc51d3a98c8b5690351b8a65e77cb7903b652a38f947238198363339b72b",
+      "stages": [
+        {
+          "clipped": 0,
+          "paint_ns": 3522128,
+          "row": 3,
+          "wait_ns": 1092189,
+          "wheel_ns": 96365
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 3620877,
+          "row": 6,
+          "wait_ns": 787529,
+          "wheel_ns": 67903
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 3604783,
+          "row": 9,
+          "wait_ns": 845126,
+          "wheel_ns": 74232
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 3319522,
+          "row": 12,
+          "wait_ns": 561879,
+          "wheel_ns": 69625
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2433354,
+          "row": 15,
+          "wait_ns": 577352,
+          "wheel_ns": 68283
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2472123,
+          "row": 18,
+          "wait_ns": 621989,
+          "wheel_ns": 86852
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2431041,
+          "row": 21,
+          "wait_ns": 580416,
+          "wheel_ns": 77097
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2455958,
+          "row": 24,
+          "wait_ns": 555539,
+          "wheel_ns": 64808
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2485063,
+          "row": 27,
+          "wait_ns": 595499,
+          "wheel_ns": 75163
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2468947,
+          "row": 30,
+          "wait_ns": 574638,
+          "wheel_ns": 89415
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2654919,
+          "row": 27,
+          "wait_ns": 816302,
+          "wheel_ns": 75214
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 4189606,
+          "row": 24,
+          "wait_ns": 2033160,
+          "wheel_ns": 104878
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 3582079,
+          "row": 21,
+          "wait_ns": 725175,
+          "wheel_ns": 84898
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 3637202,
+          "row": 18,
+          "wait_ns": 810804,
+          "wheel_ns": 70486
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 3710012,
+          "row": 15,
+          "wait_ns": 789172,
+          "wheel_ns": 110947
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2450150,
+          "row": 12,
+          "wait_ns": 587156,
+          "wheel_ns": 68253
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2422608,
+          "row": 9,
+          "wait_ns": 586335,
+          "wheel_ns": 84748
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2256608,
+          "row": 6,
+          "wait_ns": 631603,
+          "wheel_ns": 83206
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2439153,
+          "row": 3,
+          "wait_ns": 583071,
+          "wheel_ns": 81663
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2424020,
+          "row": 0,
+          "wait_ns": 576411,
+          "wheel_ns": 66300
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "case": "128-1024",
+      "build": "after",
+      "samples_ms": [
+        17.68,
+        21.82,
+        24.13,
+        23.79,
+        21.92,
+        23.97,
+        21.98,
+        23.75,
+        23.65,
+        21.8,
+        23.96,
+        21.59,
+        23.89,
+        23.78,
+        21.73,
+        25.78,
+        21.5,
+        23.81,
+        22.02,
+        23.39
+      ],
+      "rss_kib": 44884,
+      "frames": "8b480587ef644cf47f32c12be0caa0e927b44c312593845a85685b18cc6ca0bd",
+      "stages": [
+        {
+          "clipped": 0,
+          "paint_ns": 2819888,
+          "row": 3,
+          "wait_ns": 802071,
+          "wheel_ns": 88343
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2452483,
+          "row": 6,
+          "wait_ns": 688840,
+          "wheel_ns": 61573
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2379463,
+          "row": 9,
+          "wait_ns": 694729,
+          "wheel_ns": 59850
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2270768,
+          "row": 12,
+          "wait_ns": 877575,
+          "wheel_ns": 62675
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2526885,
+          "row": 15,
+          "wait_ns": 774610,
+          "wheel_ns": 104368
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2478281,
+          "row": 18,
+          "wait_ns": 618323,
+          "wheel_ns": 70557
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2728599,
+          "row": 21,
+          "wait_ns": 603912,
+          "wheel_ns": 57777
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2392832,
+          "row": 24,
+          "wait_ns": 650011,
+          "wheel_ns": 78418
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2353142,
+          "row": 27,
+          "wait_ns": 583891,
+          "wheel_ns": 63746
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2141642,
+          "row": 30,
+          "wait_ns": 657263,
+          "wheel_ns": 84567
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2447856,
+          "row": 27,
+          "wait_ns": 741639,
+          "wheel_ns": 72730
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2422787,
+          "row": 24,
+          "wait_ns": 664113,
+          "wheel_ns": 126170
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2388916,
+          "row": 21,
+          "wait_ns": 575259,
+          "wheel_ns": 62274
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2503128,
+          "row": 18,
+          "wait_ns": 624914,
+          "wheel_ns": 62594
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 3343837,
+          "row": 15,
+          "wait_ns": 734619,
+          "wheel_ns": 75785
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2507736,
+          "row": 12,
+          "wait_ns": 591423,
+          "wheel_ns": 67171
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2180973,
+          "row": 9,
+          "wait_ns": 598243,
+          "wheel_ns": 71578
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2441957,
+          "row": 6,
+          "wait_ns": 625724,
+          "wheel_ns": 67893
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2311619,
+          "row": 3,
+          "wait_ns": 635049,
+          "wheel_ns": 79730
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2398641,
+          "row": 0,
+          "wait_ns": 612735,
+          "wheel_ns": 83977
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "case": "128-1024",
+      "build": "before",
+      "samples_ms": [
+        23.94,
+        21.8,
+        24.0,
+        22.13,
+        24.21,
+        23.91,
+        21.74,
+        21.94,
+        23.87,
+        21.78,
+        26.07,
+        21.04,
+        22.97,
+        22.93,
+        23.03,
+        24.46,
+        23.05,
+        22.35,
+        23.28,
+        23.41
+      ],
+      "rss_kib": 48636,
+      "frames": "8b480587ef644cf47f32c12be0caa0e927b44c312593845a85685b18cc6ca0bd",
+      "stages": [
+        {
+          "clipped": 0,
+          "paint_ns": 2425723,
+          "row": 3,
+          "wait_ns": 540656,
+          "wheel_ns": 88694
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2467787,
+          "row": 6,
+          "wait_ns": 614438,
+          "wheel_ns": 55463
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2269006,
+          "row": 9,
+          "wait_ns": 544532,
+          "wheel_ns": 67011
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2455417,
+          "row": 12,
+          "wait_ns": 547948,
+          "wheel_ns": 57927
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2451141,
+          "row": 15,
+          "wait_ns": 598073,
+          "wheel_ns": 62364
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2286312,
+          "row": 18,
+          "wait_ns": 647898,
+          "wheel_ns": 58308
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2429628,
+          "row": 21,
+          "wait_ns": 646206,
+          "wheel_ns": 82194
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2256447,
+          "row": 24,
+          "wait_ns": 591273,
+          "wheel_ns": 64397
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2489819,
+          "row": 27,
+          "wait_ns": 592925,
+          "wheel_ns": 66901
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2439754,
+          "row": 30,
+          "wait_ns": 623241,
+          "wheel_ns": 69825
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2506765,
+          "row": 27,
+          "wait_ns": 583050,
+          "wheel_ns": 62234
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2833709,
+          "row": 24,
+          "wait_ns": 1825416,
+          "wheel_ns": 141083
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2483409,
+          "row": 21,
+          "wait_ns": 686597,
+          "wheel_ns": 78849
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2608118,
+          "row": 18,
+          "wait_ns": 645184,
+          "wheel_ns": 75735
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2479043,
+          "row": 15,
+          "wait_ns": 594508,
+          "wheel_ns": 78999
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2553306,
+          "row": 12,
+          "wait_ns": 597182,
+          "wheel_ns": 73250
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2347945,
+          "row": 9,
+          "wait_ns": 587007,
+          "wheel_ns": 64227
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2525043,
+          "row": 6,
+          "wait_ns": 586866,
+          "wheel_ns": 69695
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2443349,
+          "row": 3,
+          "wait_ns": 617943,
+          "wheel_ns": 70927
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2390228,
+          "row": 0,
+          "wait_ns": 815932,
+          "wheel_ns": 64017
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "case": "128-10240",
+      "build": "after",
+      "samples_ms": [
+        26.9,
+        22.28,
+        22.84,
+        22.79,
+        40.03,
+        24.34,
+        24.17,
+        19.92,
+        23.67,
+        21.84,
+        25.88,
+        21.92,
+        22.1,
+        24.23,
+        22.3,
+        22.1,
+        24.31,
+        24.01,
+        21.89,
+        22.54
+      ],
+      "rss_kib": 58212,
+      "frames": "1665865974fa0bce955f2c7480cf5076eb48109c130dc37bbe3ed2211ace6fff",
+      "stages": [
+        {
+          "clipped": 0,
+          "paint_ns": 2279322,
+          "row": 3,
+          "wait_ns": 363428,
+          "wheel_ns": 30717
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2268275,
+          "row": 6,
+          "wait_ns": 480115,
+          "wheel_ns": 24266
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2394666,
+          "row": 9,
+          "wait_ns": 320574,
+          "wheel_ns": 31638
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2194533,
+          "row": 12,
+          "wait_ns": 355237,
+          "wheel_ns": 23185
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2276808,
+          "row": 15,
+          "wait_ns": 442238,
+          "wheel_ns": 29745
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2255826,
+          "row": 18,
+          "wait_ns": 287094,
+          "wheel_ns": 23034
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2072159,
+          "row": 21,
+          "wait_ns": 251430,
+          "wheel_ns": 24246
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2218710,
+          "row": 24,
+          "wait_ns": 304510,
+          "wheel_ns": 23095
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2530671,
+          "row": 27,
+          "wait_ns": 762582,
+          "wheel_ns": 71818
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2462218,
+          "row": 30,
+          "wait_ns": 808500,
+          "wheel_ns": 79450
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2453655,
+          "row": 27,
+          "wait_ns": 740468,
+          "wheel_ns": 61192
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2425973,
+          "row": 24,
+          "wait_ns": 725465,
+          "wheel_ns": 55294
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2328486,
+          "row": 21,
+          "wait_ns": 786077,
+          "wheel_ns": 62664
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2438783,
+          "row": 18,
+          "wait_ns": 845196,
+          "wheel_ns": 63766
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2429428,
+          "row": 15,
+          "wait_ns": 753898,
+          "wheel_ns": 61603
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2439263,
+          "row": 12,
+          "wait_ns": 755261,
+          "wheel_ns": 59590
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2439314,
+          "row": 9,
+          "wait_ns": 798035,
+          "wheel_ns": 76275
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2247664,
+          "row": 6,
+          "wait_ns": 772526,
+          "wheel_ns": 57267
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2249657,
+          "row": 3,
+          "wait_ns": 824816,
+          "wheel_ns": 66059
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2581177,
+          "row": 0,
+          "wait_ns": 788140,
+          "wheel_ns": 83656
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "case": "128-10240",
+      "build": "before",
+      "samples_ms": [
+        35.39,
+        22.14,
+        24.2,
+        24.01,
+        21.89,
+        21.95,
+        24.03,
+        22.06,
+        24.02,
+        23.99,
+        20.67,
+        22.0,
+        24.07,
+        23.13,
+        23.08,
+        23.14,
+        22.94,
+        22.58,
+        22.64,
+        22.93
+      ],
+      "rss_kib": 54160,
+      "frames": "1665865974fa0bce955f2c7480cf5076eb48109c130dc37bbe3ed2211ace6fff",
+      "stages": [
+        {
+          "clipped": 0,
+          "paint_ns": 2420235,
+          "row": 3,
+          "wait_ns": 382427,
+          "wheel_ns": 33731
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2255496,
+          "row": 6,
+          "wait_ns": 400915,
+          "wheel_ns": 24928
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2289708,
+          "row": 9,
+          "wait_ns": 503980,
+          "wheel_ns": 25769
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2232451,
+          "row": 12,
+          "wait_ns": 339522,
+          "wheel_ns": 24227
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2332481,
+          "row": 15,
+          "wait_ns": 335547,
+          "wheel_ns": 24737
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2339623,
+          "row": 18,
+          "wait_ns": 460526,
+          "wheel_ns": 24086
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2276767,
+          "row": 21,
+          "wait_ns": 300284,
+          "wheel_ns": 27471
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2334314,
+          "row": 24,
+          "wait_ns": 425152,
+          "wheel_ns": 38218
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2508027,
+          "row": 27,
+          "wait_ns": 842963,
+          "wheel_ns": 66791
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2559644,
+          "row": 30,
+          "wait_ns": 808872,
+          "wheel_ns": 104668
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2675300,
+          "row": 27,
+          "wait_ns": 1074663,
+          "wheel_ns": 67402
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2487196,
+          "row": 24,
+          "wait_ns": 637172,
+          "wheel_ns": 49344
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2486074,
+          "row": 21,
+          "wait_ns": 460626,
+          "wheel_ns": 44347
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2279852,
+          "row": 18,
+          "wait_ns": 471282,
+          "wheel_ns": 33751
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2279201,
+          "row": 15,
+          "wait_ns": 395207,
+          "wheel_ns": 29394
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2481837,
+          "row": 12,
+          "wait_ns": 646126,
+          "wheel_ns": 43526
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2545153,
+          "row": 9,
+          "wait_ns": 552474,
+          "wheel_ns": 36465
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2263507,
+          "row": 6,
+          "wait_ns": 557622,
+          "wheel_ns": 37096
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2542729,
+          "row": 3,
+          "wait_ns": 580727,
+          "wheel_ns": 33130
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2299753,
+          "row": 0,
+          "wait_ns": 669240,
+          "wheel_ns": 33361
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "case": "65536-10240",
+      "build": "after",
+      "samples_ms": [
+        36.61,
+        41.11,
+        39.33,
+        41.12,
+        38.85,
+        39.57,
+        39.09,
+        23.51,
+        21.97,
+        33.47,
+        22.61,
+        24.19,
+        21.95,
+        24.0,
+        21.73,
+        23.74,
+        23.61,
+        23.63,
+        21.63,
+        23.77
+      ],
+      "rss_kib": 62728,
+      "frames": "7f27cc51d3a98c8b5690351b8a65e77cb7903b652a38f947238198363339b72b",
+      "stages": [
+        {
+          "clipped": 0,
+          "paint_ns": 8762912,
+          "row": 3,
+          "wait_ns": 310869,
+          "wheel_ns": 32629
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 6724154,
+          "row": 6,
+          "wait_ns": 357329,
+          "wheel_ns": 19760
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 7597781,
+          "row": 9,
+          "wait_ns": 317750,
+          "wheel_ns": 22504
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 6927460,
+          "row": 12,
+          "wait_ns": 300133,
+          "wheel_ns": 22214
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 6522768,
+          "row": 15,
+          "wait_ns": 302557,
+          "wheel_ns": 23676
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 7934952,
+          "row": 18,
+          "wait_ns": 638454,
+          "wheel_ns": 146141
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 6870073,
+          "row": 21,
+          "wait_ns": 449889,
+          "wheel_ns": 21533
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 7008592,
+          "row": 24,
+          "wait_ns": 740137,
+          "wheel_ns": 73271
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 7519924,
+          "row": 27,
+          "wait_ns": 813748,
+          "wheel_ns": 69586
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 7807590,
+          "row": 30,
+          "wait_ns": 1067351,
+          "wheel_ns": 71248
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2692785,
+          "row": 27,
+          "wait_ns": 1137318,
+          "wheel_ns": 119220
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2726777,
+          "row": 24,
+          "wait_ns": 907150,
+          "wheel_ns": 79019
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2779957,
+          "row": 21,
+          "wait_ns": 851175,
+          "wheel_ns": 53191
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2719817,
+          "row": 18,
+          "wait_ns": 894110,
+          "wheel_ns": 90487
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2771064,
+          "row": 15,
+          "wait_ns": 841200,
+          "wheel_ns": 65419
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2643362,
+          "row": 12,
+          "wait_ns": 814350,
+          "wheel_ns": 64257
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2685125,
+          "row": 9,
+          "wait_ns": 887129,
+          "wheel_ns": 66631
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 3803434,
+          "row": 6,
+          "wait_ns": 849602,
+          "wheel_ns": 65720
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2764865,
+          "row": 3,
+          "wait_ns": 802121,
+          "wheel_ns": 69445
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2678114,
+          "row": 0,
+          "wait_ns": 601708,
+          "wheel_ns": 73612
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "case": "65536-10240",
+      "build": "before",
+      "samples_ms": [
+        36.57,
+        39.84,
+        39.23,
+        39.29,
+        39.38,
+        41.68,
+        54.66,
+        35.85,
+        40.8,
+        39.42,
+        39.16,
+        24.29,
+        39.4,
+        22.07,
+        40.16,
+        21.69,
+        24.2,
+        22.11,
+        23.79,
+        23.73
+      ],
+      "rss_kib": 61504,
+      "frames": "7f27cc51d3a98c8b5690351b8a65e77cb7903b652a38f947238198363339b72b",
+      "stages": [
+        {
+          "clipped": 0,
+          "paint_ns": 16173781,
+          "row": 3,
+          "wait_ns": 355877,
+          "wheel_ns": 63646
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 24948229,
+          "row": 6,
+          "wait_ns": 425683,
+          "wheel_ns": 26930
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 15694248,
+          "row": 9,
+          "wait_ns": 410920,
+          "wheel_ns": 31628
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 15717963,
+          "row": 12,
+          "wait_ns": 292131,
+          "wheel_ns": 23426
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 15726766,
+          "row": 15,
+          "wait_ns": 271200,
+          "wheel_ns": 22854
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 15610570,
+          "row": 18,
+          "wait_ns": 376869,
+          "wheel_ns": 27171
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 20838665,
+          "row": 21,
+          "wait_ns": 1732926,
+          "wheel_ns": 30636
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 17187923,
+          "row": 24,
+          "wait_ns": 387635,
+          "wheel_ns": 32670
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 15562979,
+          "row": 27,
+          "wait_ns": 253373,
+          "wheel_ns": 23355
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 15828170,
+          "row": 30,
+          "wait_ns": 838136,
+          "wheel_ns": 66070
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 11804303,
+          "row": 27,
+          "wait_ns": 891647,
+          "wheel_ns": 82124
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 11015403,
+          "row": 24,
+          "wait_ns": 809492,
+          "wheel_ns": 79170
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 11118269,
+          "row": 21,
+          "wait_ns": 768290,
+          "wheel_ns": 79610
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 11154844,
+          "row": 18,
+          "wait_ns": 667297,
+          "wheel_ns": 68554
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 11555739,
+          "row": 15,
+          "wait_ns": 504441,
+          "wheel_ns": 46741
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 11434647,
+          "row": 12,
+          "wait_ns": 663712,
+          "wheel_ns": 77817
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 11719796,
+          "row": 9,
+          "wait_ns": 525764,
+          "wheel_ns": 52439
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 11478130,
+          "row": 6,
+          "wait_ns": 549310,
+          "wheel_ns": 47892
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 11164337,
+          "row": 3,
+          "wait_ns": 576820,
+          "wheel_ns": 61353
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 11516849,
+          "row": 0,
+          "wait_ns": 574398,
+          "wheel_ns": 68603
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "case": "varied",
+      "build": "after",
+      "samples_ms": [
+        48.26,
+        37.54,
+        39.32,
+        40.86,
+        36.67,
+        39.1,
+        41.9,
+        39.14,
+        39.6,
+        22.28,
+        24.12,
+        22.24,
+        23.92,
+        22.1,
+        39.69,
+        23.94,
+        23.9,
+        36.97,
+        24.33,
+        21.88
+      ],
+      "rss_kib": 70528,
+      "frames": "fa931b103ef1c5977b744421a01487a170cdbd5f1afc34594de1debab08d4f34",
+      "stages": [
+        {
+          "clipped": 0,
+          "paint_ns": 8704303,
+          "row": 3,
+          "wait_ns": 480185,
+          "wheel_ns": 45499
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 7617512,
+          "row": 6,
+          "wait_ns": 422628,
+          "wheel_ns": 30576
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 7778134,
+          "row": 9,
+          "wait_ns": 516410,
+          "wheel_ns": 27221
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 7581859,
+          "row": 12,
+          "wait_ns": 315106,
+          "wheel_ns": 58678
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 7497541,
+          "row": 15,
+          "wait_ns": 343108,
+          "wheel_ns": 28763
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 7397871,
+          "row": 18,
+          "wait_ns": 528428,
+          "wheel_ns": 21993
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 7720718,
+          "row": 21,
+          "wait_ns": 485423,
+          "wheel_ns": 19450
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 7692626,
+          "row": 24,
+          "wait_ns": 597402,
+          "wheel_ns": 70426
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 7523771,
+          "row": 27,
+          "wait_ns": 694038,
+          "wheel_ns": 70206
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 8047291,
+          "row": 30,
+          "wait_ns": 525623,
+          "wheel_ns": 73081
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 7244559,
+          "row": 27,
+          "wait_ns": 544532,
+          "wheel_ns": 71458
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 8278289,
+          "row": 24,
+          "wait_ns": 572765,
+          "wheel_ns": 46180
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 8147793,
+          "row": 21,
+          "wait_ns": 635970,
+          "wheel_ns": 56936
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 7723772,
+          "row": 18,
+          "wait_ns": 818997,
+          "wheel_ns": 65929
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 7376178,
+          "row": 15,
+          "wait_ns": 880659,
+          "wheel_ns": 69505
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 7958347,
+          "row": 12,
+          "wait_ns": 882542,
+          "wheel_ns": 59450
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 7732265,
+          "row": 9,
+          "wait_ns": 812728,
+          "wheel_ns": 52629
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 8048733,
+          "row": 6,
+          "wait_ns": 854320,
+          "wheel_ns": 58398
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 9012719,
+          "row": 3,
+          "wait_ns": 748991,
+          "wheel_ns": 46540
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 8150647,
+          "row": 0,
+          "wait_ns": 870835,
+          "wheel_ns": 91839
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "case": "varied",
+      "build": "before",
+      "samples_ms": [
+        41.4,
+        38.94,
+        38.2,
+        41.44,
+        40.59,
+        37.81,
+        40.11,
+        38.39,
+        40.69,
+        39.69,
+        39.95,
+        39.87,
+        39.64,
+        39.92,
+        39.07,
+        39.15,
+        39.27,
+        41.87,
+        38.55,
+        41.01
+      ],
+      "rss_kib": 65532,
+      "frames": "fa931b103ef1c5977b744421a01487a170cdbd5f1afc34594de1debab08d4f34",
+      "stages": [
+        {
+          "clipped": 0,
+          "paint_ns": 15311660,
+          "row": 3,
+          "wait_ns": 518593,
+          "wheel_ns": 34532
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 14847970,
+          "row": 6,
+          "wait_ns": 496540,
+          "wheel_ns": 24196
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 14529138,
+          "row": 9,
+          "wait_ns": 556320,
+          "wheel_ns": 22193
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 14915021,
+          "row": 12,
+          "wait_ns": 265842,
+          "wheel_ns": 26249
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 15718774,
+          "row": 15,
+          "wait_ns": 463801,
+          "wheel_ns": 27071
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 15119689,
+          "row": 18,
+          "wait_ns": 599976,
+          "wheel_ns": 19780
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 14887509,
+          "row": 21,
+          "wait_ns": 317579,
+          "wheel_ns": 27341
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 15327814,
+          "row": 24,
+          "wait_ns": 523531,
+          "wheel_ns": 24267
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 15718784,
+          "row": 27,
+          "wait_ns": 313253,
+          "wheel_ns": 28674
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 15372261,
+          "row": 30,
+          "wait_ns": 614658,
+          "wheel_ns": 53311
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 15700727,
+          "row": 27,
+          "wait_ns": 780768,
+          "wheel_ns": 58939
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 15624222,
+          "row": 24,
+          "wait_ns": 809793,
+          "wheel_ns": 72980
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 15541927,
+          "row": 21,
+          "wait_ns": 814160,
+          "wheel_ns": 62033
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 16083465,
+          "row": 18,
+          "wait_ns": 913409,
+          "wheel_ns": 75654
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 15555878,
+          "row": 15,
+          "wait_ns": 810945,
+          "wheel_ns": 94592
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 15351169,
+          "row": 12,
+          "wait_ns": 887931,
+          "wheel_ns": 64568
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 15853087,
+          "row": 9,
+          "wait_ns": 892948,
+          "wheel_ns": 74052
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 14674177,
+          "row": 6,
+          "wait_ns": 749812,
+          "wheel_ns": 71598
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 15369767,
+          "row": 3,
+          "wait_ns": 619095,
+          "wheel_ns": 75785
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 14832888,
+          "row": 0,
+          "wait_ns": 604382,
+          "wheel_ns": 76706
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "case": "128-100",
+      "build": "before",
+      "samples_ms": [
+        25.97,
+        23.28,
+        50.5,
+        39.54,
+        19.75,
+        23.78,
+        21.93,
+        23.97,
+        21.95,
+        24.14,
+        22.09,
+        24.0,
+        23.99,
+        21.81,
+        21.65,
+        23.8,
+        23.65,
+        21.66,
+        23.92,
+        22.36
+      ],
+      "rss_kib": 43872,
+      "frames": "7f27cc51d3a98c8b5690351b8a65e77cb7903b652a38f947238198363339b72b",
+      "stages": [
+        {
+          "clipped": 0,
+          "paint_ns": 2654919,
+          "row": 3,
+          "wait_ns": 646376,
+          "wheel_ns": 89355
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2607477,
+          "row": 6,
+          "wait_ns": 587386,
+          "wheel_ns": 83537
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 6108894,
+          "row": 9,
+          "wait_ns": 7161509,
+          "wheel_ns": 160282
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 3689391,
+          "row": 12,
+          "wait_ns": 11234243,
+          "wheel_ns": 455297
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2654588,
+          "row": 15,
+          "wait_ns": 474206,
+          "wheel_ns": 57186
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2393594,
+          "row": 18,
+          "wait_ns": 478683,
+          "wheel_ns": 47682
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2473394,
+          "row": 21,
+          "wait_ns": 657964,
+          "wheel_ns": 74082
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2315065,
+          "row": 24,
+          "wait_ns": 484953,
+          "wheel_ns": 41152
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2333463,
+          "row": 27,
+          "wait_ns": 474907,
+          "wheel_ns": 43706
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2530411,
+          "row": 30,
+          "wait_ns": 759617,
+          "wheel_ns": 63165
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2441937,
+          "row": 27,
+          "wait_ns": 821060,
+          "wheel_ns": 43415
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2476309,
+          "row": 24,
+          "wait_ns": 933460,
+          "wheel_ns": 96035
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2439554,
+          "row": 21,
+          "wait_ns": 624232,
+          "wheel_ns": 73511
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2269287,
+          "row": 18,
+          "wait_ns": 644433,
+          "wheel_ns": 58879
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2428187,
+          "row": 15,
+          "wait_ns": 579024,
+          "wheel_ns": 66080
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2374115,
+          "row": 12,
+          "wait_ns": 630812,
+          "wheel_ns": 64658
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2434727,
+          "row": 9,
+          "wait_ns": 655019,
+          "wheel_ns": 72329
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2477470,
+          "row": 6,
+          "wait_ns": 857325,
+          "wheel_ns": 71538
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2399624,
+          "row": 3,
+          "wait_ns": 643231,
+          "wheel_ns": 76766
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2501387,
+          "row": 0,
+          "wait_ns": 626015,
+          "wheel_ns": 78358
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "case": "128-100",
+      "build": "after",
+      "samples_ms": [
+        60.22,
+        19.15,
+        23.67,
+        23.31,
+        22.08,
+        23.6,
+        24.02,
+        23.62,
+        21.97,
+        22.08,
+        24.49,
+        21.9,
+        23.53,
+        23.69,
+        21.42,
+        24.33,
+        22.96,
+        24.15,
+        22.05,
+        24.15
+      ],
+      "rss_kib": 43980,
+      "frames": "7f27cc51d3a98c8b5690351b8a65e77cb7903b652a38f947238198363339b72b",
+      "stages": [
+        {
+          "clipped": 0,
+          "paint_ns": 5830314,
+          "row": 3,
+          "wait_ns": 21388625,
+          "wheel_ns": 769833
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2513034,
+          "row": 6,
+          "wait_ns": 746908,
+          "wheel_ns": 84307
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2443360,
+          "row": 9,
+          "wait_ns": 741169,
+          "wheel_ns": 68834
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2329778,
+          "row": 12,
+          "wait_ns": 579185,
+          "wheel_ns": 55854
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2535268,
+          "row": 15,
+          "wait_ns": 613737,
+          "wheel_ns": 60651
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2297329,
+          "row": 18,
+          "wait_ns": 656101,
+          "wheel_ns": 59009
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2339924,
+          "row": 21,
+          "wait_ns": 747629,
+          "wheel_ns": 115734
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2665685,
+          "row": 24,
+          "wait_ns": 877315,
+          "wheel_ns": 94492
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2520496,
+          "row": 27,
+          "wait_ns": 560637,
+          "wheel_ns": 58979
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2320554,
+          "row": 30,
+          "wait_ns": 578012,
+          "wheel_ns": 43135
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2574697,
+          "row": 27,
+          "wait_ns": 612996,
+          "wheel_ns": 41813
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2490470,
+          "row": 24,
+          "wait_ns": 623612,
+          "wheel_ns": 44397
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2327905,
+          "row": 21,
+          "wait_ns": 616711,
+          "wheel_ns": 43786
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2348015,
+          "row": 18,
+          "wait_ns": 572945,
+          "wheel_ns": 49565
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2530261,
+          "row": 15,
+          "wait_ns": 938547,
+          "wheel_ns": 81954
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2234645,
+          "row": 12,
+          "wait_ns": 535218,
+          "wheel_ns": 53611
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2522268,
+          "row": 9,
+          "wait_ns": 925408,
+          "wheel_ns": 60681
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2398893,
+          "row": 6,
+          "wait_ns": 573125,
+          "wheel_ns": 62104
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2272971,
+          "row": 3,
+          "wait_ns": 466855,
+          "wheel_ns": 40191
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2603631,
+          "row": 0,
+          "wait_ns": 729892,
+          "wheel_ns": 83546
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "case": "128-1024",
+      "build": "before",
+      "samples_ms": [
+        30.45,
+        21.75,
+        23.76,
+        23.66,
+        21.42,
+        23.54,
+        23.71,
+        21.75,
+        23.67,
+        21.89,
+        24.03,
+        23.85,
+        23.83,
+        22.11,
+        22.04,
+        23.88,
+        22.01,
+        24.2,
+        23.77,
+        21.87
+      ],
+      "rss_kib": 44884,
+      "frames": "8b480587ef644cf47f32c12be0caa0e927b44c312593845a85685b18cc6ca0bd",
+      "stages": [
+        {
+          "clipped": 0,
+          "paint_ns": 2466434,
+          "row": 3,
+          "wait_ns": 1150186,
+          "wheel_ns": 122275
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2276198,
+          "row": 6,
+          "wait_ns": 1058258,
+          "wheel_ns": 59299
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2369257,
+          "row": 9,
+          "wait_ns": 562319,
+          "wheel_ns": 52469
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2434236,
+          "row": 12,
+          "wait_ns": 565504,
+          "wheel_ns": 56154
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2285991,
+          "row": 15,
+          "wait_ns": 553236,
+          "wheel_ns": 70907
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2345862,
+          "row": 18,
+          "wait_ns": 583061,
+          "wheel_ns": 48633
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2229347,
+          "row": 21,
+          "wait_ns": 604332,
+          "wheel_ns": 64378
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2419663,
+          "row": 24,
+          "wait_ns": 591754,
+          "wheel_ns": 57677
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2495027,
+          "row": 27,
+          "wait_ns": 636982,
+          "wheel_ns": 79861
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2419073,
+          "row": 30,
+          "wait_ns": 627027,
+          "wheel_ns": 65088
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2419884,
+          "row": 27,
+          "wait_ns": 574678,
+          "wheel_ns": 55103
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2419823,
+          "row": 24,
+          "wait_ns": 599636,
+          "wheel_ns": 96946
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2404621,
+          "row": 21,
+          "wait_ns": 564963,
+          "wheel_ns": 43505
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2383098,
+          "row": 18,
+          "wait_ns": 618214,
+          "wheel_ns": 63535
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2391411,
+          "row": 15,
+          "wait_ns": 549330,
+          "wheel_ns": 49294
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2347174,
+          "row": 12,
+          "wait_ns": 557131,
+          "wheel_ns": 78188
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2386083,
+          "row": 9,
+          "wait_ns": 542098,
+          "wheel_ns": 56996
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2213162,
+          "row": 6,
+          "wait_ns": 559875,
+          "wheel_ns": 57797
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2632045,
+          "row": 3,
+          "wait_ns": 979839,
+          "wheel_ns": 95925
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2429989,
+          "row": 0,
+          "wait_ns": 566466,
+          "wheel_ns": 60972
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "case": "128-1024",
+      "build": "after",
+      "samples_ms": [
+        21.92,
+        21.83,
+        23.82,
+        23.69,
+        22.15,
+        24.15,
+        22.35,
+        21.85,
+        23.94,
+        24.43,
+        22.25,
+        21.9,
+        23.0,
+        21.92,
+        23.73,
+        23.64,
+        21.67,
+        23.8,
+        23.6,
+        21.88
+      ],
+      "rss_kib": 44900,
+      "frames": "8b480587ef644cf47f32c12be0caa0e927b44c312593845a85685b18cc6ca0bd",
+      "stages": [
+        {
+          "clipped": 0,
+          "paint_ns": 2394135,
+          "row": 3,
+          "wait_ns": 609390,
+          "wheel_ns": 91028
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2255285,
+          "row": 6,
+          "wait_ns": 458763,
+          "wheel_ns": 26560
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2345852,
+          "row": 9,
+          "wait_ns": 597462,
+          "wheel_ns": 64438
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2400516,
+          "row": 12,
+          "wait_ns": 656060,
+          "wheel_ns": 70677
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2462048,
+          "row": 15,
+          "wait_ns": 577733,
+          "wheel_ns": 63565
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2434426,
+          "row": 18,
+          "wait_ns": 614237,
+          "wheel_ns": 79781
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2333914,
+          "row": 21,
+          "wait_ns": 628499,
+          "wheel_ns": 85209
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2577302,
+          "row": 24,
+          "wait_ns": 665215,
+          "wheel_ns": 82274
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2506645,
+          "row": 27,
+          "wait_ns": 604913,
+          "wheel_ns": 64398
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2537932,
+          "row": 30,
+          "wait_ns": 708600,
+          "wheel_ns": 72490
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2291811,
+          "row": 27,
+          "wait_ns": 651854,
+          "wheel_ns": 86741
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 3645725,
+          "row": 24,
+          "wait_ns": 868913,
+          "wheel_ns": 77256
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2502018,
+          "row": 21,
+          "wait_ns": 529159,
+          "wheel_ns": 61523
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2481367,
+          "row": 18,
+          "wait_ns": 603872,
+          "wheel_ns": 73310
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2377180,
+          "row": 15,
+          "wait_ns": 603802,
+          "wheel_ns": 101133
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2371992,
+          "row": 12,
+          "wait_ns": 651995,
+          "wheel_ns": 101593
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2483640,
+          "row": 9,
+          "wait_ns": 612635,
+          "wheel_ns": 70597
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2445703,
+          "row": 6,
+          "wait_ns": 626005,
+          "wheel_ns": 67472
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 3515248,
+          "row": 3,
+          "wait_ns": 827980,
+          "wheel_ns": 78299
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 3594137,
+          "row": 0,
+          "wait_ns": 834741,
+          "wheel_ns": 78598
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "case": "128-10240",
+      "build": "before",
+      "samples_ms": [
+        23.8,
+        23.78,
+        24.01,
+        21.99,
+        23.68,
+        21.83,
+        23.81,
+        21.99,
+        23.69,
+        23.73,
+        21.51,
+        21.72,
+        21.96,
+        21.55,
+        22.39,
+        23.4,
+        23.17,
+        23.38,
+        23.85,
+        23.64
+      ],
+      "rss_kib": 54144,
+      "frames": "1665865974fa0bce955f2c7480cf5076eb48109c130dc37bbe3ed2211ace6fff",
+      "stages": [
+        {
+          "clipped": 0,
+          "paint_ns": 2227794,
+          "row": 3,
+          "wait_ns": 319903,
+          "wheel_ns": 31507
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2239992,
+          "row": 6,
+          "wait_ns": 470811,
+          "wheel_ns": 22544
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 3352272,
+          "row": 9,
+          "wait_ns": 364470,
+          "wheel_ns": 30045
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 3315837,
+          "row": 12,
+          "wait_ns": 481838,
+          "wheel_ns": 29043
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2236798,
+          "row": 15,
+          "wait_ns": 307344,
+          "wheel_ns": 23415
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 3366594,
+          "row": 18,
+          "wait_ns": 424211,
+          "wheel_ns": 27341
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2242556,
+          "row": 21,
+          "wait_ns": 248195,
+          "wheel_ns": 20571
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2264260,
+          "row": 24,
+          "wait_ns": 264229,
+          "wheel_ns": 24236
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2507246,
+          "row": 27,
+          "wait_ns": 661538,
+          "wheel_ns": 84188
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2452734,
+          "row": 30,
+          "wait_ns": 708119,
+          "wheel_ns": 116907
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 3247955,
+          "row": 27,
+          "wait_ns": 1199952,
+          "wheel_ns": 77336
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2522129,
+          "row": 24,
+          "wait_ns": 1219181,
+          "wheel_ns": 77948
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2365542,
+          "row": 21,
+          "wait_ns": 922894,
+          "wheel_ns": 64567
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2485463,
+          "row": 18,
+          "wait_ns": 955062,
+          "wheel_ns": 73602
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2451712,
+          "row": 15,
+          "wait_ns": 841951,
+          "wheel_ns": 67112
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2521947,
+          "row": 12,
+          "wait_ns": 628690,
+          "wheel_ns": 72279
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2281695,
+          "row": 9,
+          "wait_ns": 646807,
+          "wheel_ns": 77116
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2470511,
+          "row": 6,
+          "wait_ns": 718615,
+          "wheel_ns": 75975
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2471191,
+          "row": 3,
+          "wait_ns": 629230,
+          "wheel_ns": 72409
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2446545,
+          "row": 0,
+          "wait_ns": 574267,
+          "wheel_ns": 68904
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "case": "128-10240",
+      "build": "after",
+      "samples_ms": [
+        34.42,
+        21.92,
+        23.62,
+        23.6,
+        21.73,
+        23.4,
+        23.5,
+        23.2,
+        23.5,
+        23.68,
+        19.86,
+        23.98,
+        21.61,
+        22.5,
+        23.74,
+        24.07,
+        21.91,
+        23.92,
+        21.48,
+        23.64
+      ],
+      "rss_kib": 54280,
+      "frames": "1665865974fa0bce955f2c7480cf5076eb48109c130dc37bbe3ed2211ace6fff",
+      "stages": [
+        {
+          "clipped": 0,
+          "paint_ns": 2253423,
+          "row": 3,
+          "wait_ns": 488848,
+          "wheel_ns": 31418
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2258260,
+          "row": 6,
+          "wait_ns": 486014,
+          "wheel_ns": 23275
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2246371,
+          "row": 9,
+          "wait_ns": 255416,
+          "wheel_ns": 27301
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2320594,
+          "row": 12,
+          "wait_ns": 321565,
+          "wheel_ns": 25198
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2271109,
+          "row": 15,
+          "wait_ns": 317489,
+          "wheel_ns": 29916
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2259111,
+          "row": 18,
+          "wait_ns": 317510,
+          "wheel_ns": 28943
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2279752,
+          "row": 21,
+          "wait_ns": 306453,
+          "wheel_ns": 29775
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2582579,
+          "row": 24,
+          "wait_ns": 406784,
+          "wheel_ns": 34352
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2588318,
+          "row": 27,
+          "wait_ns": 1221364,
+          "wheel_ns": 71408
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2467566,
+          "row": 30,
+          "wait_ns": 619225,
+          "wheel_ns": 70507
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2521497,
+          "row": 27,
+          "wait_ns": 978888,
+          "wheel_ns": 94954
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2380594,
+          "row": 24,
+          "wait_ns": 765656,
+          "wheel_ns": 70516
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2292151,
+          "row": 21,
+          "wait_ns": 733407,
+          "wheel_ns": 81563
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2458362,
+          "row": 18,
+          "wait_ns": 681770,
+          "wheel_ns": 81523
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2288175,
+          "row": 15,
+          "wait_ns": 512635,
+          "wheel_ns": 50716
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2402658,
+          "row": 12,
+          "wait_ns": 552023,
+          "wheel_ns": 57347
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2491011,
+          "row": 9,
+          "wait_ns": 639065,
+          "wheel_ns": 76004
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2428737,
+          "row": 6,
+          "wait_ns": 707028,
+          "wheel_ns": 73531
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2387004,
+          "row": 3,
+          "wait_ns": 591343,
+          "wheel_ns": 67973
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2417471,
+          "row": 0,
+          "wait_ns": 654348,
+          "wheel_ns": 60822
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "case": "65536-10240",
+      "build": "before",
+      "samples_ms": [
+        32.63,
+        40.16,
+        39.32,
+        41.43,
+        39.06,
+        39.3,
+        39.37,
+        39.08,
+        42.06,
+        38.69,
+        24.29,
+        37.74,
+        23.92,
+        22.35,
+        22.72,
+        22.83,
+        24.62,
+        37.58,
+        22.93,
+        24.45
+      ],
+      "rss_kib": 61316,
+      "frames": "7f27cc51d3a98c8b5690351b8a65e77cb7903b652a38f947238198363339b72b",
+      "stages": [
+        {
+          "clipped": 0,
+          "paint_ns": 15297773,
+          "row": 3,
+          "wait_ns": 430340,
+          "wheel_ns": 39921
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 15145082,
+          "row": 6,
+          "wait_ns": 303489,
+          "wheel_ns": 22233
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 17027495,
+          "row": 9,
+          "wait_ns": 557522,
+          "wheel_ns": 28783
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 15778940,
+          "row": 12,
+          "wait_ns": 519084,
+          "wheel_ns": 32599
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 15891490,
+          "row": 15,
+          "wait_ns": 412022,
+          "wheel_ns": 23115
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 15292284,
+          "row": 18,
+          "wait_ns": 260965,
+          "wheel_ns": 21061
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 15445045,
+          "row": 21,
+          "wait_ns": 341887,
+          "wheel_ns": 23766
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 15703475,
+          "row": 24,
+          "wait_ns": 290819,
+          "wheel_ns": 24407
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 15562533,
+          "row": 27,
+          "wait_ns": 267964,
+          "wheel_ns": 23085
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 16030869,
+          "row": 30,
+          "wait_ns": 971037,
+          "wheel_ns": 83946
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 11846039,
+          "row": 27,
+          "wait_ns": 622130,
+          "wheel_ns": 71698
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 11751517,
+          "row": 24,
+          "wait_ns": 634158,
+          "wheel_ns": 75644
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 12138792,
+          "row": 21,
+          "wait_ns": 1089966,
+          "wheel_ns": 160923
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 11713330,
+          "row": 18,
+          "wait_ns": 629340,
+          "wheel_ns": 101513
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 11826460,
+          "row": 15,
+          "wait_ns": 750714,
+          "wheel_ns": 80982
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 11483953,
+          "row": 12,
+          "wait_ns": 769111,
+          "wheel_ns": 119250
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 11703455,
+          "row": 9,
+          "wait_ns": 674128,
+          "wheel_ns": 68384
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 11927893,
+          "row": 6,
+          "wait_ns": 827089,
+          "wheel_ns": 70827
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 12126213,
+          "row": 3,
+          "wait_ns": 741089,
+          "wheel_ns": 74553
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 11941905,
+          "row": 0,
+          "wait_ns": 608580,
+          "wheel_ns": 61883
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "case": "65536-10240",
+      "build": "after",
+      "samples_ms": [
+        30.58,
+        39.48,
+        39.54,
+        39.24,
+        39.82,
+        39.26,
+        39.34,
+        23.75,
+        21.92,
+        23.82,
+        22.42,
+        98.37,
+        120.42,
+        29.16,
+        24.07,
+        23.11,
+        21.78,
+        21.94,
+        22.14,
+        22.75
+      ],
+      "rss_kib": 62800,
+      "frames": "7f27cc51d3a98c8b5690351b8a65e77cb7903b652a38f947238198363339b72b",
+      "stages": [
+        {
+          "clipped": 0,
+          "paint_ns": 7958887,
+          "row": 3,
+          "wait_ns": 559815,
+          "wheel_ns": 34042
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 7202285,
+          "row": 6,
+          "wait_ns": 342056,
+          "wheel_ns": 22254
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 7724754,
+          "row": 9,
+          "wait_ns": 521568,
+          "wheel_ns": 22244
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 7161513,
+          "row": 12,
+          "wait_ns": 792577,
+          "wheel_ns": 24697
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 6665465,
+          "row": 15,
+          "wait_ns": 368356,
+          "wheel_ns": 33270
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 7094382,
+          "row": 18,
+          "wait_ns": 501687,
+          "wheel_ns": 29275
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 7320273,
+          "row": 21,
+          "wait_ns": 502519,
+          "wheel_ns": 26360
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 7051727,
+          "row": 24,
+          "wait_ns": 561478,
+          "wheel_ns": 96195
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 7051978,
+          "row": 27,
+          "wait_ns": 649831,
+          "wheel_ns": 70687
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 10719276,
+          "row": 30,
+          "wait_ns": 946589,
+          "wheel_ns": 85159
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 4390269,
+          "row": 27,
+          "wait_ns": 3310829,
+          "wheel_ns": 315637
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 12373373,
+          "row": 24,
+          "wait_ns": 46878419,
+          "wheel_ns": 196917
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 10682911,
+          "row": 21,
+          "wait_ns": 57535695,
+          "wheel_ns": 1547397
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 6198789,
+          "row": 18,
+          "wait_ns": 6789803,
+          "wheel_ns": 296688
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 4382117,
+          "row": 15,
+          "wait_ns": 1135765,
+          "wheel_ns": 103557
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 4015934,
+          "row": 12,
+          "wait_ns": 810554,
+          "wheel_ns": 84157
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 4098068,
+          "row": 9,
+          "wait_ns": 818626,
+          "wheel_ns": 83717
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 4664653,
+          "row": 6,
+          "wait_ns": 682000,
+          "wheel_ns": 83216
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 4261714,
+          "row": 3,
+          "wait_ns": 759667,
+          "wheel_ns": 106311
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 4434016,
+          "row": 0,
+          "wait_ns": 724334,
+          "wheel_ns": 81062
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "case": "varied",
+      "build": "before",
+      "samples_ms": [
+        45.25,
+        57.5,
+        52.42,
+        40.79,
+        38.58,
+        40.55,
+        39.0,
+        41.01,
+        39.37,
+        40.7,
+        38.89,
+        38.61,
+        40.73,
+        39.99,
+        39.37,
+        39.41,
+        39.45,
+        41.61,
+        38.88,
+        38.64
+      ],
+      "rss_kib": 69336,
+      "frames": "fa931b103ef1c5977b744421a01487a170cdbd5f1afc34594de1debab08d4f34",
+      "stages": [
+        {
+          "clipped": 0,
+          "paint_ns": 16170667,
+          "row": 3,
+          "wait_ns": 563501,
+          "wheel_ns": 33470
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 24022242,
+          "row": 6,
+          "wait_ns": 1391731,
+          "wheel_ns": 28834
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 23180070,
+          "row": 9,
+          "wait_ns": 380405,
+          "wheel_ns": 67361
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 16085838,
+          "row": 12,
+          "wait_ns": 605144,
+          "wheel_ns": 21993
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 15482798,
+          "row": 15,
+          "wait_ns": 312482,
+          "wheel_ns": 27061
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 15970855,
+          "row": 18,
+          "wait_ns": 434676,
+          "wheel_ns": 26550
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 16483299,
+          "row": 21,
+          "wait_ns": 402998,
+          "wheel_ns": 25318
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 15693260,
+          "row": 24,
+          "wait_ns": 311280,
+          "wheel_ns": 26430
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 16792791,
+          "row": 27,
+          "wait_ns": 317349,
+          "wheel_ns": 27011
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 15248509,
+          "row": 30,
+          "wait_ns": 487977,
+          "wheel_ns": 32759
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 13995596,
+          "row": 27,
+          "wait_ns": 961142,
+          "wheel_ns": 62344
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 17343133,
+          "row": 24,
+          "wait_ns": 837495,
+          "wheel_ns": 71027
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 20171694,
+          "row": 21,
+          "wait_ns": 583661,
+          "wheel_ns": 63126
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 14371945,
+          "row": 18,
+          "wait_ns": 610321,
+          "wheel_ns": 66961
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 14616344,
+          "row": 15,
+          "wait_ns": 570321,
+          "wheel_ns": 63657
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 14315399,
+          "row": 12,
+          "wait_ns": 556972,
+          "wheel_ns": 63886
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 15007555,
+          "row": 9,
+          "wait_ns": 550641,
+          "wheel_ns": 58939
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 15072313,
+          "row": 6,
+          "wait_ns": 572164,
+          "wheel_ns": 61102
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 15324463,
+          "row": 3,
+          "wait_ns": 616291,
+          "wheel_ns": 74462
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 16015778,
+          "row": 0,
+          "wait_ns": 876213,
+          "wheel_ns": 75654
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "case": "varied",
+      "build": "after",
+      "samples_ms": [
+        41.71,
+        40.72,
+        37.4,
+        41.01,
+        40.42,
+        39.68,
+        37.46,
+        40.66,
+        38.87,
+        23.78,
+        23.51,
+        22.3,
+        24.58,
+        21.66,
+        24.43,
+        23.43,
+        39.01,
+        23.51,
+        23.53,
+        23.71
+      ],
+      "rss_kib": 66616,
+      "frames": "fa931b103ef1c5977b744421a01487a170cdbd5f1afc34594de1debab08d4f34",
+      "stages": [
+        {
+          "clipped": 0,
+          "paint_ns": 8354707,
+          "row": 3,
+          "wait_ns": 349799,
+          "wheel_ns": 91007
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 7943917,
+          "row": 6,
+          "wait_ns": 353504,
+          "wheel_ns": 24847
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 11262669,
+          "row": 9,
+          "wait_ns": 274775,
+          "wheel_ns": 21753
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 7363721,
+          "row": 12,
+          "wait_ns": 487126,
+          "wheel_ns": 21001
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 7082977,
+          "row": 15,
+          "wait_ns": 508638,
+          "wheel_ns": 22344
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 7451133,
+          "row": 18,
+          "wait_ns": 304170,
+          "wheel_ns": 27281
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 7074985,
+          "row": 21,
+          "wait_ns": 436830,
+          "wheel_ns": 24937
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 7540468,
+          "row": 24,
+          "wait_ns": 323368,
+          "wheel_ns": 25339
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 11325414,
+          "row": 27,
+          "wait_ns": 695971,
+          "wheel_ns": 76005
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 7751567,
+          "row": 30,
+          "wait_ns": 863003,
+          "wheel_ns": 69214
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 7016085,
+          "row": 27,
+          "wait_ns": 746557,
+          "wheel_ns": 54723
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 7289347,
+          "row": 24,
+          "wait_ns": 1038297,
+          "wheel_ns": 59290
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 7968111,
+          "row": 21,
+          "wait_ns": 804725,
+          "wheel_ns": 55444
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 7522208,
+          "row": 18,
+          "wait_ns": 900600,
+          "wheel_ns": 63887
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 8599215,
+          "row": 15,
+          "wait_ns": 777353,
+          "wheel_ns": 64608
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 7684814,
+          "row": 12,
+          "wait_ns": 849993,
+          "wheel_ns": 68654
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 9193702,
+          "row": 9,
+          "wait_ns": 975313,
+          "wheel_ns": 79961
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 8442968,
+          "row": 6,
+          "wait_ns": 812077,
+          "wheel_ns": 76745
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 8604081,
+          "row": 3,
+          "wait_ns": 721760,
+          "wheel_ns": 68283
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 7976665,
+          "row": 0,
+          "wait_ns": 697032,
+          "wheel_ns": 70607
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "case": "128-100",
+      "build": "after",
+      "samples_ms": [
+        21.91,
+        22.92,
+        23.23,
+        23.1,
+        22.89,
+        23.29,
+        22.22,
+        23.92,
+        23.94,
+        22.06,
+        21.99,
+        23.74,
+        24.01,
+        22.32,
+        22.03,
+        22.97,
+        24.02,
+        22.21,
+        22.59,
+        23.23
+      ],
+      "rss_kib": 43896,
+      "frames": "7f27cc51d3a98c8b5690351b8a65e77cb7903b652a38f947238198363339b72b",
+      "stages": [
+        {
+          "clipped": 0,
+          "paint_ns": 2653607,
+          "row": 3,
+          "wait_ns": 1248035,
+          "wheel_ns": 89775
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2447827,
+          "row": 6,
+          "wait_ns": 814459,
+          "wheel_ns": 79480
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2413644,
+          "row": 9,
+          "wait_ns": 619005,
+          "wheel_ns": 78699
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2405492,
+          "row": 12,
+          "wait_ns": 678094,
+          "wheel_ns": 81933
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2297790,
+          "row": 15,
+          "wait_ns": 592475,
+          "wheel_ns": 77927
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2487486,
+          "row": 18,
+          "wait_ns": 597402,
+          "wheel_ns": 74022
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2544402,
+          "row": 21,
+          "wait_ns": 624243,
+          "wheel_ns": 79580
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2366863,
+          "row": 24,
+          "wait_ns": 565725,
+          "wheel_ns": 132199
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2563291,
+          "row": 27,
+          "wait_ns": 577532,
+          "wheel_ns": 85639
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2483360,
+          "row": 30,
+          "wait_ns": 602079,
+          "wheel_ns": 68123
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2329909,
+          "row": 27,
+          "wait_ns": 631683,
+          "wheel_ns": 72350
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2514257,
+          "row": 24,
+          "wait_ns": 633186,
+          "wheel_ns": 66961
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2514627,
+          "row": 21,
+          "wait_ns": 643783,
+          "wheel_ns": 65338
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2569951,
+          "row": 18,
+          "wait_ns": 641759,
+          "wheel_ns": 74713
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2382868,
+          "row": 15,
+          "wait_ns": 646366,
+          "wheel_ns": 70526
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2448517,
+          "row": 12,
+          "wait_ns": 567156,
+          "wheel_ns": 95414
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2499053,
+          "row": 9,
+          "wait_ns": 909133,
+          "wheel_ns": 73631
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2473625,
+          "row": 6,
+          "wait_ns": 800920,
+          "wheel_ns": 74993
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2494656,
+          "row": 3,
+          "wait_ns": 925748,
+          "wheel_ns": 82054
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2663302,
+          "row": 0,
+          "wait_ns": 902142,
+          "wheel_ns": 82935
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "case": "128-100",
+      "build": "before",
+      "samples_ms": [
+        39.15,
+        21.69,
+        22.07,
+        23.98,
+        24.32,
+        22.03,
+        23.97,
+        21.66,
+        23.81,
+        23.63,
+        23.55,
+        21.93,
+        22.08,
+        24.02,
+        23.99,
+        22.01,
+        24.21,
+        22.04,
+        21.99,
+        23.99
+      ],
+      "rss_kib": 43968,
+      "frames": "7f27cc51d3a98c8b5690351b8a65e77cb7903b652a38f947238198363339b72b",
+      "stages": [
+        {
+          "clipped": 0,
+          "paint_ns": 2799518,
+          "row": 3,
+          "wait_ns": 8013884,
+          "wheel_ns": 164979
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2511744,
+          "row": 6,
+          "wait_ns": 849793,
+          "wheel_ns": 68434
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 3622692,
+          "row": 9,
+          "wait_ns": 816803,
+          "wheel_ns": 78018
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 3665616,
+          "row": 12,
+          "wait_ns": 806098,
+          "wheel_ns": 78318
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 3593878,
+          "row": 15,
+          "wait_ns": 684825,
+          "wheel_ns": 68323
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2405974,
+          "row": 18,
+          "wait_ns": 847780,
+          "wheel_ns": 74222
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2356950,
+          "row": 21,
+          "wait_ns": 687769,
+          "wheel_ns": 86841
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2500737,
+          "row": 24,
+          "wait_ns": 776893,
+          "wheel_ns": 77627
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2452855,
+          "row": 27,
+          "wait_ns": 688810,
+          "wheel_ns": 77938
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2304251,
+          "row": 30,
+          "wait_ns": 573225,
+          "wheel_ns": 71038
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2564624,
+          "row": 27,
+          "wait_ns": 584072,
+          "wheel_ns": 74242
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2438122,
+          "row": 24,
+          "wait_ns": 629321,
+          "wheel_ns": 81543
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2312954,
+          "row": 21,
+          "wait_ns": 693888,
+          "wheel_ns": 77547
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2439865,
+          "row": 18,
+          "wait_ns": 607697,
+          "wheel_ns": 61854
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2402789,
+          "row": 15,
+          "wait_ns": 833980,
+          "wheel_ns": 77947
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2409779,
+          "row": 12,
+          "wait_ns": 841501,
+          "wheel_ns": 72330
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2499105,
+          "row": 9,
+          "wait_ns": 763923,
+          "wheel_ns": 69836
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2527247,
+          "row": 6,
+          "wait_ns": 710964,
+          "wheel_ns": 67212
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2298652,
+          "row": 3,
+          "wait_ns": 628269,
+          "wheel_ns": 78819
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2500196,
+          "row": 0,
+          "wait_ns": 714119,
+          "wheel_ns": 79320
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "case": "128-1024",
+      "build": "after",
+      "samples_ms": [
+        24.4,
+        23.78,
+        23.62,
+        23.58,
+        21.69,
+        23.78,
+        21.7,
+        23.89,
+        22.35,
+        23.71,
+        23.74,
+        21.83,
+        23.54,
+        21.96,
+        23.87,
+        22.09,
+        37.51,
+        24.3,
+        22.22,
+        24.02
+      ],
+      "rss_kib": 48888,
+      "frames": "8b480587ef644cf47f32c12be0caa0e927b44c312593845a85685b18cc6ca0bd",
+      "stages": [
+        {
+          "clipped": 0,
+          "paint_ns": 2492183,
+          "row": 3,
+          "wait_ns": 1063346,
+          "wheel_ns": 113101
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2431231,
+          "row": 6,
+          "wait_ns": 892288,
+          "wheel_ns": 68934
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2350609,
+          "row": 9,
+          "wait_ns": 835362,
+          "wheel_ns": 63616
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2380795,
+          "row": 12,
+          "wait_ns": 662841,
+          "wheel_ns": 68984
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2383970,
+          "row": 15,
+          "wait_ns": 726868,
+          "wheel_ns": 71728
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2424061,
+          "row": 18,
+          "wait_ns": 592434,
+          "wheel_ns": 69816
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2497261,
+          "row": 21,
+          "wait_ns": 631454,
+          "wheel_ns": 75564
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2399834,
+          "row": 24,
+          "wait_ns": 659977,
+          "wheel_ns": 75684
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2372432,
+          "row": 27,
+          "wait_ns": 675981,
+          "wheel_ns": 80442
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2534337,
+          "row": 30,
+          "wait_ns": 689512,
+          "wheel_ns": 81132
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2446184,
+          "row": 27,
+          "wait_ns": 1088754,
+          "wheel_ns": 76045
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2452864,
+          "row": 24,
+          "wait_ns": 737623,
+          "wheel_ns": 82615
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2493545,
+          "row": 21,
+          "wait_ns": 733648,
+          "wheel_ns": 72169
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2511663,
+          "row": 18,
+          "wait_ns": 1207283,
+          "wheel_ns": 70917
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2386623,
+          "row": 15,
+          "wait_ns": 696612,
+          "wheel_ns": 70757
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2487296,
+          "row": 12,
+          "wait_ns": 658003,
+          "wheel_ns": 71748
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2557632,
+          "row": 9,
+          "wait_ns": 739567,
+          "wheel_ns": 78899
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2632155,
+          "row": 6,
+          "wait_ns": 700447,
+          "wheel_ns": 74192
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2406164,
+          "row": 3,
+          "wait_ns": 641428,
+          "wheel_ns": 71618
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2349417,
+          "row": 0,
+          "wait_ns": 688120,
+          "wheel_ns": 64036
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "case": "128-1024",
+      "build": "before",
+      "samples_ms": [
+        17.72,
+        22.0,
+        23.89,
+        21.95,
+        23.75,
+        22.09,
+        23.91,
+        23.95,
+        21.89,
+        22.01,
+        24.18,
+        22.68,
+        21.92,
+        23.82,
+        21.87,
+        23.9,
+        21.83,
+        24.0,
+        23.93,
+        21.81
+      ],
+      "rss_kib": 44908,
+      "frames": "8b480587ef644cf47f32c12be0caa0e927b44c312593845a85685b18cc6ca0bd",
+      "stages": [
+        {
+          "clipped": 0,
+          "paint_ns": 2490951,
+          "row": 3,
+          "wait_ns": 509820,
+          "wheel_ns": 85589
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2492314,
+          "row": 6,
+          "wait_ns": 638213,
+          "wheel_ns": 74313
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2367235,
+          "row": 9,
+          "wait_ns": 534978,
+          "wheel_ns": 59359
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2289076,
+          "row": 12,
+          "wait_ns": 575459,
+          "wheel_ns": 70476
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2423309,
+          "row": 15,
+          "wait_ns": 546295,
+          "wheel_ns": 58498
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2370139,
+          "row": 18,
+          "wait_ns": 589220,
+          "wheel_ns": 61843
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2486174,
+          "row": 21,
+          "wait_ns": 546495,
+          "wheel_ns": 69976
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2374425,
+          "row": 24,
+          "wait_ns": 556380,
+          "wheel_ns": 57116
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2373684,
+          "row": 27,
+          "wait_ns": 563541,
+          "wheel_ns": 55414
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2495568,
+          "row": 30,
+          "wait_ns": 621208,
+          "wheel_ns": 80752
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 3598004,
+          "row": 27,
+          "wait_ns": 857905,
+          "wheel_ns": 84858
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 3364210,
+          "row": 24,
+          "wait_ns": 6832938,
+          "wheel_ns": 216998
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2441247,
+          "row": 21,
+          "wait_ns": 794700,
+          "wheel_ns": 71908
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2422938,
+          "row": 18,
+          "wait_ns": 747960,
+          "wheel_ns": 67081
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2447746,
+          "row": 15,
+          "wait_ns": 644593,
+          "wheel_ns": 67282
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2513716,
+          "row": 12,
+          "wait_ns": 686476,
+          "wheel_ns": 78188
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2395678,
+          "row": 9,
+          "wait_ns": 600296,
+          "wheel_ns": 69716
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 3028228,
+          "row": 6,
+          "wait_ns": 612235,
+          "wheel_ns": 76275
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2439534,
+          "row": 3,
+          "wait_ns": 767699,
+          "wheel_ns": 76356
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2570151,
+          "row": 0,
+          "wait_ns": 576190,
+          "wheel_ns": 71468
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "case": "128-10240",
+      "build": "after",
+      "samples_ms": [
+        32.13,
+        23.38,
+        21.61,
+        23.82,
+        23.7,
+        21.8,
+        23.64,
+        25.54,
+        19.84,
+        23.98,
+        23.95,
+        21.56,
+        24.01,
+        23.54,
+        24.22,
+        21.63,
+        24.0,
+        24.23,
+        21.62,
+        21.73
+      ],
+      "rss_kib": 54212,
+      "frames": "1665865974fa0bce955f2c7480cf5076eb48109c130dc37bbe3ed2211ace6fff",
+      "stages": [
+        {
+          "clipped": 0,
+          "paint_ns": 2274044,
+          "row": 3,
+          "wait_ns": 333363,
+          "wheel_ns": 34262
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2227954,
+          "row": 6,
+          "wait_ns": 263889,
+          "wheel_ns": 22784
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2218009,
+          "row": 9,
+          "wait_ns": 347545,
+          "wheel_ns": 25509
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 3259483,
+          "row": 12,
+          "wait_ns": 409218,
+          "wheel_ns": 28172
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 3289568,
+          "row": 15,
+          "wait_ns": 589010,
+          "wheel_ns": 46721
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 3262137,
+          "row": 18,
+          "wait_ns": 311560,
+          "wheel_ns": 25769
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2226182,
+          "row": 21,
+          "wait_ns": 310800,
+          "wheel_ns": 22003
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2201204,
+          "row": 24,
+          "wait_ns": 320895,
+          "wheel_ns": 22584
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 3222327,
+          "row": 27,
+          "wait_ns": 589910,
+          "wheel_ns": 82145
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2531943,
+          "row": 30,
+          "wait_ns": 624654,
+          "wheel_ns": 80942
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 3618504,
+          "row": 27,
+          "wait_ns": 897356,
+          "wheel_ns": 90186
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2604964,
+          "row": 24,
+          "wait_ns": 1824335,
+          "wheel_ns": 103246
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 3176617,
+          "row": 21,
+          "wait_ns": 767670,
+          "wheel_ns": 65769
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2431462,
+          "row": 18,
+          "wait_ns": 747449,
+          "wheel_ns": 73351
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2443129,
+          "row": 15,
+          "wait_ns": 561989,
+          "wheel_ns": 122736
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2879449,
+          "row": 12,
+          "wait_ns": 748270,
+          "wheel_ns": 58328
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2350019,
+          "row": 9,
+          "wait_ns": 592985,
+          "wheel_ns": 64598
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2307626,
+          "row": 6,
+          "wait_ns": 587837,
+          "wheel_ns": 66170
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2391862,
+          "row": 3,
+          "wait_ns": 570993,
+          "wheel_ns": 76625
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2382668,
+          "row": 0,
+          "wait_ns": 538213,
+          "wheel_ns": 61703
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "case": "128-10240",
+      "build": "before",
+      "samples_ms": [
+        35.73,
+        24.02,
+        23.73,
+        22.31,
+        23.66,
+        23.84,
+        21.87,
+        14.26,
+        23.77,
+        21.87,
+        24.03,
+        24.0,
+        22.6,
+        22.08,
+        24.05,
+        24.17,
+        21.78,
+        23.64,
+        23.59,
+        21.46
+      ],
+      "rss_kib": 58292,
+      "frames": "1665865974fa0bce955f2c7480cf5076eb48109c130dc37bbe3ed2211ace6fff",
+      "stages": [
+        {
+          "clipped": 0,
+          "paint_ns": 2302387,
+          "row": 3,
+          "wait_ns": 547717,
+          "wheel_ns": 38698
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2214334,
+          "row": 6,
+          "wait_ns": 304680,
+          "wheel_ns": 23035
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2306503,
+          "row": 9,
+          "wait_ns": 381466,
+          "wheel_ns": 33481
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2189095,
+          "row": 12,
+          "wait_ns": 289027,
+          "wheel_ns": 27121
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2266903,
+          "row": 15,
+          "wait_ns": 259161,
+          "wheel_ns": 22234
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2328596,
+          "row": 18,
+          "wait_ns": 349728,
+          "wheel_ns": 24958
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2246081,
+          "row": 21,
+          "wait_ns": 374516,
+          "wheel_ns": 25949
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2463500,
+          "row": 24,
+          "wait_ns": 631033,
+          "wheel_ns": 57958
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2794280,
+          "row": 27,
+          "wait_ns": 678805,
+          "wheel_ns": 78408
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2446534,
+          "row": 30,
+          "wait_ns": 561839,
+          "wheel_ns": 71297
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2619475,
+          "row": 27,
+          "wait_ns": 1073586,
+          "wheel_ns": 73171
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2606606,
+          "row": 24,
+          "wait_ns": 654769,
+          "wheel_ns": 82515
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2573997,
+          "row": 21,
+          "wait_ns": 607337,
+          "wheel_ns": 105780
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2423009,
+          "row": 18,
+          "wait_ns": 618904,
+          "wheel_ns": 66461
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2662341,
+          "row": 15,
+          "wait_ns": 694338,
+          "wheel_ns": 56445
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2498533,
+          "row": 12,
+          "wait_ns": 823663,
+          "wheel_ns": 73061
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2471993,
+          "row": 9,
+          "wait_ns": 849312,
+          "wheel_ns": 71859
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2405202,
+          "row": 6,
+          "wait_ns": 990345,
+          "wheel_ns": 64528
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2474126,
+          "row": 3,
+          "wait_ns": 593837,
+          "wheel_ns": 77807
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2263999,
+          "row": 0,
+          "wait_ns": 573016,
+          "wheel_ns": 81202
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "case": "65536-10240",
+      "build": "after",
+      "samples_ms": [
+        39.57,
+        39.63,
+        41.16,
+        39.15,
+        39.18,
+        38.89,
+        43.29,
+        33.72,
+        21.48,
+        21.63,
+        24.14,
+        23.76,
+        21.89,
+        23.75,
+        24.13,
+        21.8,
+        21.97,
+        24.38,
+        23.85,
+        22.04
+      ],
+      "rss_kib": 62572,
+      "frames": "7f27cc51d3a98c8b5690351b8a65e77cb7903b652a38f947238198363339b72b",
+      "stages": [
+        {
+          "clipped": 0,
+          "paint_ns": 6779056,
+          "row": 3,
+          "wait_ns": 264550,
+          "wheel_ns": 30345
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 7433885,
+          "row": 6,
+          "wait_ns": 341395,
+          "wheel_ns": 20782
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 7540076,
+          "row": 9,
+          "wait_ns": 346504,
+          "wheel_ns": 49805
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 7450951,
+          "row": 12,
+          "wait_ns": 513866,
+          "wheel_ns": 22614
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 7025939,
+          "row": 15,
+          "wait_ns": 486364,
+          "wheel_ns": 23746
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 6817375,
+          "row": 18,
+          "wait_ns": 268736,
+          "wheel_ns": 26159
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 6955583,
+          "row": 21,
+          "wait_ns": 507016,
+          "wheel_ns": 22724
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 9243228,
+          "row": 24,
+          "wait_ns": 6196046,
+          "wheel_ns": 359343
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 7502299,
+          "row": 27,
+          "wait_ns": 662480,
+          "wheel_ns": 76796
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 7219883,
+          "row": 30,
+          "wait_ns": 550812,
+          "wheel_ns": 67863
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2721380,
+          "row": 27,
+          "wait_ns": 584402,
+          "wheel_ns": 68774
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2810294,
+          "row": 24,
+          "wait_ns": 629009,
+          "wheel_ns": 79791
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2925218,
+          "row": 21,
+          "wait_ns": 655099,
+          "wheel_ns": 78429
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2966921,
+          "row": 18,
+          "wait_ns": 688970,
+          "wheel_ns": 75805
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2802152,
+          "row": 15,
+          "wait_ns": 578573,
+          "wheel_ns": 74823
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 3356749,
+          "row": 12,
+          "wait_ns": 646506,
+          "wheel_ns": 105990
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2857886,
+          "row": 9,
+          "wait_ns": 589791,
+          "wheel_ns": 70296
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 3027402,
+          "row": 6,
+          "wait_ns": 556480,
+          "wheel_ns": 55925
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 3043656,
+          "row": 3,
+          "wait_ns": 598684,
+          "wheel_ns": 62595
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 2931597,
+          "row": 0,
+          "wait_ns": 652004,
+          "wheel_ns": 90227
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "case": "65536-10240",
+      "build": "before",
+      "samples_ms": [
+        37.72,
+        39.86,
+        40.19,
+        39.26,
+        39.19,
+        39.53,
+        39.41,
+        41.02,
+        39.25,
+        39.41,
+        39.76,
+        22.39,
+        22.51,
+        24.34,
+        23.04,
+        21.98,
+        23.84,
+        21.95,
+        22.48,
+        24.05
+      ],
+      "rss_kib": 69560,
+      "frames": "7f27cc51d3a98c8b5690351b8a65e77cb7903b652a38f947238198363339b72b",
+      "stages": [
+        {
+          "clipped": 0,
+          "paint_ns": 17686198,
+          "row": 3,
+          "wait_ns": 266723,
+          "wheel_ns": 34562
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 16251412,
+          "row": 6,
+          "wait_ns": 264138,
+          "wheel_ns": 26561
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 16144510,
+          "row": 9,
+          "wait_ns": 386433,
+          "wheel_ns": 24657
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 17421719,
+          "row": 12,
+          "wait_ns": 318090,
+          "wheel_ns": 26530
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 15852269,
+          "row": 15,
+          "wait_ns": 726076,
+          "wheel_ns": 22825
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 17208968,
+          "row": 18,
+          "wait_ns": 357080,
+          "wheel_ns": 38628
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 16431994,
+          "row": 21,
+          "wait_ns": 293173,
+          "wheel_ns": 26049
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 16489441,
+          "row": 24,
+          "wait_ns": 449008,
+          "wheel_ns": 21282
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 16265432,
+          "row": 27,
+          "wait_ns": 529490,
+          "wheel_ns": 24848
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 27350804,
+          "row": 30,
+          "wait_ns": 604112,
+          "wheel_ns": 25108
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 20616744,
+          "row": 27,
+          "wait_ns": 750944,
+          "wheel_ns": 83366
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 11343119,
+          "row": 24,
+          "wait_ns": 634789,
+          "wheel_ns": 77036
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 11547860,
+          "row": 21,
+          "wait_ns": 572314,
+          "wheel_ns": 67352
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 11421969,
+          "row": 18,
+          "wait_ns": 884526,
+          "wheel_ns": 81323
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 11744425,
+          "row": 15,
+          "wait_ns": 598294,
+          "wheel_ns": 73030
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 11229579,
+          "row": 12,
+          "wait_ns": 631544,
+          "wheel_ns": 79310
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 11130379,
+          "row": 9,
+          "wait_ns": 697944,
+          "wheel_ns": 66881
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 11395358,
+          "row": 6,
+          "wait_ns": 620727,
+          "wheel_ns": 76215
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 11878197,
+          "row": 3,
+          "wait_ns": 578374,
+          "wheel_ns": 72399
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 11441689,
+          "row": 0,
+          "wait_ns": 626937,
+          "wheel_ns": 80652
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "case": "varied",
+      "build": "after",
+      "samples_ms": [
+        42.86,
+        39.33,
+        41.77,
+        37.3,
+        38.8,
+        40.64,
+        38.72,
+        40.44,
+        40.13,
+        40.11,
+        38.82,
+        22.24,
+        24.12,
+        23.81,
+        23.43,
+        21.73,
+        23.62,
+        21.44,
+        25.79,
+        21.33
+      ],
+      "rss_kib": 70732,
+      "frames": "fa931b103ef1c5977b744421a01487a170cdbd5f1afc34594de1debab08d4f34",
+      "stages": [
+        {
+          "clipped": 0,
+          "paint_ns": 6960932,
+          "row": 3,
+          "wait_ns": 589840,
+          "wheel_ns": 35083
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 7833018,
+          "row": 6,
+          "wait_ns": 361436,
+          "wheel_ns": 23175
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 9783994,
+          "row": 9,
+          "wait_ns": 2055314,
+          "wheel_ns": 46400
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 7862783,
+          "row": 12,
+          "wait_ns": 761570,
+          "wheel_ns": 20381
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 7400775,
+          "row": 15,
+          "wait_ns": 334095,
+          "wheel_ns": 25058
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 7784295,
+          "row": 18,
+          "wait_ns": 346734,
+          "wheel_ns": 22714
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 7738596,
+          "row": 21,
+          "wait_ns": 413595,
+          "wheel_ns": 20741
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 7962615,
+          "row": 24,
+          "wait_ns": 732867,
+          "wheel_ns": 56425
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 9118979,
+          "row": 27,
+          "wait_ns": 1048073,
+          "wheel_ns": 69455
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 8108804,
+          "row": 30,
+          "wait_ns": 881321,
+          "wheel_ns": 288436
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 7715631,
+          "row": 27,
+          "wait_ns": 787329,
+          "wheel_ns": 71969
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 7543361,
+          "row": 24,
+          "wait_ns": 809473,
+          "wheel_ns": 69895
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 7595219,
+          "row": 21,
+          "wait_ns": 875773,
+          "wheel_ns": 68333
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 7077637,
+          "row": 18,
+          "wait_ns": 625344,
+          "wheel_ns": 116136
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 7012610,
+          "row": 15,
+          "wait_ns": 599625,
+          "wheel_ns": 93431
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 7711525,
+          "row": 12,
+          "wait_ns": 597222,
+          "wheel_ns": 61102
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 8230468,
+          "row": 9,
+          "wait_ns": 613487,
+          "wheel_ns": 72289
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 8261045,
+          "row": 6,
+          "wait_ns": 623892,
+          "wheel_ns": 61312
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 8158730,
+          "row": 3,
+          "wait_ns": 663012,
+          "wheel_ns": 72870
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 7499885,
+          "row": 0,
+          "wait_ns": 618824,
+          "wheel_ns": 64087
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "case": "varied",
+      "build": "before",
+      "samples_ms": [
+        43.63,
+        39.02,
+        38.74,
+        40.8,
+        36.77,
+        37.23,
+        39.69,
+        40.57,
+        56.03,
+        42.24,
+        39.67,
+        38.31,
+        41.42,
+        37.52,
+        39.28,
+        36.1,
+        39.55,
+        39.38,
+        41.3,
+        38.66
+      ],
+      "rss_kib": 73276,
+      "frames": "fa931b103ef1c5977b744421a01487a170cdbd5f1afc34594de1debab08d4f34",
+      "stages": [
+        {
+          "clipped": 0,
+          "paint_ns": 15163117,
+          "row": 3,
+          "wait_ns": 335917,
+          "wheel_ns": 42845
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 14607628,
+          "row": 6,
+          "wait_ns": 385693,
+          "wheel_ns": 21953
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 15002505,
+          "row": 9,
+          "wait_ns": 401326,
+          "wheel_ns": 20260
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 15717845,
+          "row": 12,
+          "wait_ns": 266352,
+          "wheel_ns": 24307
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 14992490,
+          "row": 15,
+          "wait_ns": 307514,
+          "wheel_ns": 23616
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 15306152,
+          "row": 18,
+          "wait_ns": 481688,
+          "wheel_ns": 22824
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 16674049,
+          "row": 21,
+          "wait_ns": 376859,
+          "wheel_ns": 37867
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 15716793,
+          "row": 24,
+          "wait_ns": 488047,
+          "wheel_ns": 22824
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 14930966,
+          "row": 27,
+          "wait_ns": 529359,
+          "wheel_ns": 21152
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 14058819,
+          "row": 30,
+          "wait_ns": 513315,
+          "wheel_ns": 94483
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 15132321,
+          "row": 27,
+          "wait_ns": 573416,
+          "wheel_ns": 69655
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 14710904,
+          "row": 24,
+          "wait_ns": 577362,
+          "wheel_ns": 70256
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 14027012,
+          "row": 21,
+          "wait_ns": 576821,
+          "wheel_ns": 69865
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 15103627,
+          "row": 18,
+          "wait_ns": 587227,
+          "wheel_ns": 69104
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 16801362,
+          "row": 15,
+          "wait_ns": 1553686,
+          "wheel_ns": 69906
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 16151670,
+          "row": 12,
+          "wait_ns": 3461487,
+          "wheel_ns": 266222
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 14803966,
+          "row": 9,
+          "wait_ns": 642630,
+          "wheel_ns": 67382
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 14814951,
+          "row": 6,
+          "wait_ns": 606105,
+          "wheel_ns": 71318
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 14396920,
+          "row": 3,
+          "wait_ns": 699386,
+          "wheel_ns": 71868
+        },
+        {
+          "clipped": 0,
+          "paint_ns": 14760921,
+          "row": 0,
+          "wait_ns": 646116,
+          "wheel_ns": 69284
+        }
+      ]
+    }
+  ],
+  "instrumented": true,
+  "source": "c5579a59d355a8aabe3b43ea750ba0b41a8aab7c56323623cae3688aa3f3f528",
+  "compositor": "sway version 1.10.1",
+  "config": "xwayland disable\ndefault_border none\nfocus_follows_mouse no\ninput type:keyboard xkb_layout us\ninput type:keyboard xkb_options compose:ralt\noutput * mode 1280x800\n"
+}

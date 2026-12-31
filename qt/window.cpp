@@ -1,0 +1,235 @@
+#include "window.h"
+#include "editor.h"
+#include "tabs.h"
+#include "editor_status.h"
+#include "shell.h"
+#include "picker.h"
+#include "search.h"
+#include "language.h"
+#include "group.h"
+#include "controls.h"
+#include <QKeyEvent>
+#include <QLabel>
+#include <QSplitter>
+#include <QStatusBar>
+#include <QTimer>
+#include <algorithm>
+
+Window::Window() : session(vrs::session()), shell(new Shell(*this, *session)), picker(new Picker(*this, *session, *shell)),
+                   search(new SearchPanel(*this, *session, shell)), retired(new QWidget(this)), timer(new QTimer(this)), status(new EditorStatus(*this)) {
+    Editor::installAccessibility();
+    Tabs::installAccessibility();
+    setAcceptDrops(true);
+    retired->hide();
+    statusBar()->addPermanentWidget(status);
+    statusBar()->setFixedHeight(32);
+    auto *space = new QWidget(this);
+    space->setFixedWidth(70);
+    statusBar()->addPermanentWidget(space);
+    statusBar()->setSizeGripEnabled(false);
+    setCentralWidget(shell);
+    language = new LanguageTools(*this, *session, *shell);
+    resize(1280, 800);
+    statusBar()->setStyleSheet("QStatusBar, QStatusBar QWidget {background:#181818; color:#ccc;} QStatusBar::item {border:none;}");
+    connect(timer, &QTimer::timeout, this, [this] {
+        try {
+            refresh(false, true);
+        } catch (const std::exception &error) {
+            timer->stop();
+            report(error);
+        }
+    });
+}
+
+Window::~Window() {
+    timer->stop();
+    // Las vistas toman prestada la sesión. Liberarlas antes que el Box.
+    delete picker;
+    delete language;
+    delete retired;
+    delete takeCentralWidget();
+}
+
+vrs::Progress Window::progress() const {
+    return session->progress(false);
+}
+
+void Window::beginComposition() {
+    session->cancel_input();
+    statusBar()->clearMessage();
+}
+
+void Window::report(const std::exception &error) {
+    statusBar()->showMessage(QString::fromUtf8(error.what()));
+}
+
+bool Window::openFile(const QString &path) {
+    const auto bytes = path.toUtf8();
+    try {
+        session->open_file(rust::Str(bytes.constData(), size_t(bytes.size())));
+        statusBar()->clearMessage();
+        refresh(true);
+        return true;
+    } catch (const std::exception &error) {
+        report(error);
+        return false;
+    }
+}
+
+void Window::refresh(bool reveal, bool tick) {
+    if (reveal)
+        shell->restorePanel();
+    auto panes = session->panes(true);
+    if (session->finish_location()) {
+        panes = session->panes(false);
+        reveal = true;
+    }
+    bool pending = false;
+    auto *groups = shell->groups();
+    for (int i = groups->count() - 1; i >= 0; --i) {
+        auto *group = groupAt(i);
+        if (std::none_of(panes.begin(), panes.end(),
+                         [group](const auto &pane) { return pane.group == group->id(); })) {
+            group->retire(retired);
+        }
+    }
+    int index = 0;
+    for (const auto &pane : panes) {
+        auto *group = groupAt(index);
+        if (!group || group->id() != pane.group) {
+            group = new Group(*this, *session, pane.group);
+            groups->insertWidget(index, group);
+            group->show();
+            groups->setSizes(QList<int>(groups->count(), width()));
+        }
+        ++index;
+        group->sync(pane, reveal, tick);
+        const auto &state = pane.state;
+        pending |= state.indexed < state.bytes;
+        if (!pane.active)
+            continue;
+        if (!tick) {
+            shell->focusActive(*group->editor());
+            search->sync(group->editor(), pane.state.revision);
+            shell->syncExtensions(labelOf(pane.language), session->colors().version);
+            try {
+                shell->showCurrent(*session, group->path());
+            } catch (const std::exception &error) {
+                // El documento sigue abierto aunque no se pueda leer un directorio.
+                report(error);
+            }
+            shell->cycle(session->recent());
+            const auto currentTitle = pane.blank ? shell->root() : labelOf(pane.title);
+            setWindowTitle(currentTitle.isEmpty() ? QStringLiteral("VRS") : (pane.dirty ? QStringLiteral("● ") : QString()) + currentTitle + " — VRS");
+        }
+        status->sync(pane);
+    }
+    if (!pending)
+        timer->stop();
+    else if (!timer->isActive())
+        timer->start(5);
+}
+
+Group *Window::groupAt(int index) const {
+    return static_cast<Group *>(shell->groups()->widget(index));
+}
+
+int Window::groupCount() const { return shell->groups()->count(); }
+
+Editor *Window::editorAt(int index) const {
+    auto *group = groupAt(index);
+    return group ? group->editor() : nullptr;
+}
+
+bool Window::openProject(const QString &path) {
+    const auto bytes = path.toUtf8();
+    try {
+        session->open_project(rust::Str(bytes.constData(), size_t(bytes.size())));
+        language->poll();
+        shell->project(session->tree());
+        statusBar()->clearMessage();
+        refresh(false);
+        return true;
+    } catch (const std::exception &error) {
+        report(error);
+        return false;
+    }
+}
+
+void Window::reload() {
+    try {
+        session->reload();
+        shell->project(session->tree());
+        statusBar()->clearMessage();
+        refresh(false);
+    } catch (const std::exception &error) {
+        report(error);
+    }
+}
+
+void Window::explore(uint64_t generation, size_t row, bool permanent) {
+    try {
+        perform(session->explore(generation, row, permanent));
+    } catch (const std::exception &error) {
+        report(error);
+    }
+}
+
+void Window::tab(size_t token, vrs::TabAction action) {
+    try {
+        perform(session->tab(token, action));
+    } catch (const std::exception &error) {
+        report(error);
+    }
+}
+
+void Window::setIndentation(size_t token, bool spaces, size_t width) {
+    try {
+        session->set_indentation(token, spaces, width);
+        refresh(true);
+    } catch (const std::exception &error) {
+        report(error);
+    }
+}
+
+void Window::command(const char *id) {
+    try {
+        perform(session->command(id));
+    } catch (const std::exception &error) {
+        report(error);
+    }
+}
+
+bool Window::event(QEvent *event) {
+    // Las rutas de arranque pueden haber creado ya la primera vista.
+    // Preparar la vista vacía solo si no se abrió nada antes de mostrar.
+    if (event->type() == QEvent::Show && groupCount() == 0) {
+        try {
+            refresh(false);
+        } catch (const std::exception &error) {
+            report(error);
+        }
+    }
+#ifdef Q_OS_MACOS
+    constexpr auto ctrl = Qt::Key_Meta;
+#else
+    constexpr auto ctrl = Qt::Key_Control;
+#endif
+    const bool release = event->type() == QEvent::KeyRelease
+        && static_cast<QKeyEvent *>(event)->key() == ctrl
+        && !static_cast<QKeyEvent *>(event)->isAutoRepeat();
+    if (release || event->type() == QEvent::WindowDeactivate) {
+        try {
+            if (!release) {
+                if (picker->isVisible())
+                    picker->dismiss();
+                session->cancel_input();
+            }
+            if (session->finish_cycle(release))
+                refresh(false);
+        } catch (const std::exception &error) {
+            report(error);
+        }
+    }
+    return QMainWindow::event(event);
+}

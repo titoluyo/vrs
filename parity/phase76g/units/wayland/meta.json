@@ -1,0 +1,8 @@
+{
+  "compositor": "sway version 1.10.1",
+  "config": "xwayland disable\ndefault_border none\nfocus_follows_mouse no\ninput type:keyboard xkb_layout us\ninput type:keyboard xkb_options compose:ralt\noutput * mode 1280x800\n",
+  "binary": "5e9a314307bd623fb81884b698f2269d05ffefbae4356e1a0a289f84da36ac12",
+  "revision": "e4eb6ba04875dac72961a67f323d65c4cef45416",
+  "platform": "Linux 6.18.64 x86_64",
+  "font": "DejaVuSansMono.ttf: \"DejaVu Sans Mono\" \"Book\""
+}

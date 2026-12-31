@@ -1,0 +1,22 @@
+[
+  {
+    "title": "alpha.txt \u2014 VRS",
+    "focus": true,
+    "clipboard": "{\n    \"command\": \"editor.action.insertLineBefore\",\n    \"key\": \"ctrl+shift+enter\",\n    \"when\": \"editorTextFocus\"\n}\n"
+  },
+  {
+    "title": "alpha.txt \u2014 VRS",
+    "focus": true,
+    "clipboard": "inicio"
+  },
+  {
+    "title": "alpha.txt \u2014 VRS",
+    "focus": true,
+    "clipboard": "{\n    \"command\": \"editor.action.insertLineAfter\",\n    \"key\": \"ctrl+enter\",\n    \"when\": \"editorTextFocus\"\n}\n"
+  },
+  {
+    "title": "alpha.txt \u2014 VRS",
+    "focus": true,
+    "clipboard": "inicio"
+  }
+]

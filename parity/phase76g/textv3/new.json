@@ -1,0 +1,106 @@
+{
+  "contexts": [
+    "(\"foo café 🌍\", 0, 0)",
+    "(\"foo café 🌍\", 3, 0)",
+    "(\"曰 café 🌍\", 3, 3)",
+    "(\"foo café 🌍\", 3, 0)",
+    "(\"foo café 🌍\", 14, 14)",
+    "(\"foo café 月\", 13, 13)",
+    "(\"foo café 🌍\", 14, 10)",
+    "(\"foo café 🌍\", 0, 0)"
+  ],
+  "editor": "a4e93f2750ca5b236438f02dbe84b7c4b20ee93c6d7abbf4ef25415eb1e4a757",
+  "ime": "8d497c141043fb66e235d991c567274ba196e4f61b7998013f1e28dca600a8bb",
+  "library": "libQt6WaylandClient.so.6.8.2",
+  "library_hash": "1cc1357bf6c2fa36880373e0cad0206b689930edd27fc1475fcce96aae54fbce",
+  "sway": "sway version 1.10.1",
+  "records": {
+    "initial": [
+      "foo café 🌍",
+      0,
+      0
+    ],
+    "selected": [
+      "foo café 🌍",
+      3,
+      0
+    ],
+    "preview": [
+      "foo café 🌍",
+      3,
+      0
+    ],
+    "cancelled": [
+      "foo café 🌍",
+      3,
+      0
+    ],
+    "cancel-file": "b64380f039a5953f1ddcc7d947ed07c6f6ae5be7ebf90aa37c302bec08638c14",
+    "committed": [
+      "foo café 🌍",
+      3,
+      0
+    ],
+    "commit-file": "eb1dc2302a3af5d3537b7accb4d4bf67b6f1309df24d549212076461bdf8468f",
+    "restored": [
+      "foo café 🌍",
+      3,
+      0
+    ],
+    "undo-file": "b64380f039a5953f1ddcc7d947ed07c6f6ae5be7ebf90aa37c302bec08638c14",
+    "end": [
+      "foo café 🌍",
+      14,
+      14
+    ],
+    "amended": [
+      "foo café 🌍",
+      14,
+      14
+    ],
+    "amend-file": "71714b6ed591578bb94011eddc9da0932791f6f0d16c465feffd5bd5ccda1a93",
+    "undone": [
+      "foo café 🌍",
+      14,
+      10
+    ],
+    "final-file": "b64380f039a5953f1ddcc7d947ed07c6f6ae5be7ebf90aa37c302bec08638c14",
+    "long-start": [
+      {
+        "bytes": 3997,
+        "sha256": "557f4ce051dc03f49a885283f3a095675632209a32fc21a0cd3bc46f97bf156b"
+      },
+      0,
+      0
+    ],
+    "long-forward": [
+      {
+        "bytes": 4000,
+        "sha256": "55df2cc4dd7bb4672716f4feef7bc99c1f59bc453388989ae3d365d32c17e77b"
+      },
+      4000,
+      0
+    ],
+    "long-backward": [
+      {
+        "bytes": 3997,
+        "sha256": "557f4ce051dc03f49a885283f3a095675632209a32fc21a0cd3bc46f97bf156b"
+      },
+      0,
+      3997
+    ],
+    "back": [
+      "foo café 🌍",
+      0,
+      0
+    ]
+  },
+  "protocol": [
+    "preedit_string(\"日\", 3, 3)",
+    "preedit_string(\"\", 0, 0)",
+    "preedit_string(\"日\", 3, 3)",
+    "commit_string(\"曰\")",
+    "commit_string(\"月\")",
+    "delete_surrounding_text(4, 0)"
+  ]
+}

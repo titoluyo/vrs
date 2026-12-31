@@ -1,0 +1,10 @@
+{
+  "button": "Configure Keybinding for File: Save",
+  "action": "Press",
+  "cells": [
+    "File: Save",
+    "Ctrl+S",
+    "editorTextFocus",
+    "System"
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "control": {
+    "sha256": [
+      "0e85f58696e1b41270aac493ae2e585ba2cab0099f82576fd611a620b6f8cf2f",
+      "0e85f58696e1b41270aac493ae2e585ba2cab0099f82576fd611a620b6f8cf2f",
+      "0e85f58696e1b41270aac493ae2e585ba2cab0099f82576fd611a620b6f8cf2f"
+    ],
+    "editor": "8062e5dbf438cefaf98a99d2b37dcadd3cb38721208fc151be46c9fa77c72822",
+    "library": "libQt6WaylandClient.so.6.8.2",
+    "library_hash": "1cc1357bf6c2fa36880373e0cad0206b689930edd27fc1475fcce96aae54fbce",
+    "published": false,
+    "moved": false
+  },
+  "new": {
+    "sha256": [
+      "ef4339f11cf718514b96af04f212d84b5c72887eef9d7ca4ff3396f1c2e78302",
+      "ef4339f11cf718514b96af04f212d84b5c72887eef9d7ca4ff3396f1c2e78302",
+      "ef4339f11cf718514b96af04f212d84b5c72887eef9d7ca4ff3396f1c2e78302"
+    ],
+    "editor": "cf2b4354bf8d040c5b56703ee7dbc5118e02175c5fbc23dff8fe6cce4751505b",
+    "library": "libQt6WaylandClient.so.6.8.2",
+    "library_hash": "1cc1357bf6c2fa36880373e0cad0206b689930edd27fc1475fcce96aae54fbce",
+    "published": true,
+    "moved": false
+  },
+  "other": {
+    "sha256": [
+      "725b240bdd7698019007d1e60c7563239da821834c1274d299ca30db6f05e7c7",
+      "725b240bdd7698019007d1e60c7563239da821834c1274d299ca30db6f05e7c7",
+      "725b240bdd7698019007d1e60c7563239da821834c1274d299ca30db6f05e7c7"
+    ],
+    "editor": "cf2b4354bf8d040c5b56703ee7dbc5118e02175c5fbc23dff8fe6cce4751505b",
+    "library": "libQt6WaylandClient.so.6",
+    "library_hash": "adbe66ad7ea5a0520a52f6211d485a2fd2087b16a6faa898fb34952c63408052",
+    "published": true,
+    "moved": false
+  },
+  "standard": {
+    "sha256": [
+      "d04b818aa8b91088af7213215466da12b150b1f2d26975cba90390623e3b4e96",
+      "d04b818aa8b91088af7213215466da12b150b1f2d26975cba90390623e3b4e96",
+      "d04b818aa8b91088af7213215466da12b150b1f2d26975cba90390623e3b4e96"
+    ],
+    "editor": "cf2b4354bf8d040c5b56703ee7dbc5118e02175c5fbc23dff8fe6cce4751505b",
+    "library": "libQt6WaylandClient.so.6.8.2",
+    "library_hash": "1cc1357bf6c2fa36880373e0cad0206b689930edd27fc1475fcce96aae54fbce"
+  },
+  "ibus/qt": {
+    "sha256": [
+      "fcb73cd5c40b526b714bdf8dda1414fda408d6e8074d1e18550ca36039f5091d",
+      "fcb73cd5c40b526b714bdf8dda1414fda408d6e8074d1e18550ca36039f5091d",
+      "fcb73cd5c40b526b714bdf8dda1414fda408d6e8074d1e18550ca36039f5091d"
+    ],
+    "editor": "cf2b4354bf8d040c5b56703ee7dbc5118e02175c5fbc23dff8fe6cce4751505b"
+  },
+  "ibus/wayland": {
+    "sha256": [
+      "d2e4a05d34a480c3bea2412475b89734b07b093d53705d4cfe6c856ae002803d",
+      "d2e4a05d34a480c3bea2412475b89734b07b093d53705d4cfe6c856ae002803d",
+      "d2e4a05d34a480c3bea2412475b89734b07b093d53705d4cfe6c856ae002803d"
+    ],
+    "editor": "cf2b4354bf8d040c5b56703ee7dbc5118e02175c5fbc23dff8fe6cce4751505b"
+  }
+}

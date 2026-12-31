@@ -1,0 +1,188 @@
+[
+  {
+    "step": "start",
+    "inputs": [],
+    "title": "project — VRS",
+    "focus": true,
+    "files": {
+      "a.txt": "e3673c35632eec8195fe8511912ce4bd977ca4b671da4ca89d71cedf4ed7780c",
+      "b.txt": "144d2cc24a124270fdeecd2cd679b16c198e89ba779fd45967a93513869c0d25",
+      "src/c.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "clipboard": null
+  },
+  {
+    "step": "A",
+    "inputs": [
+      [
+        "mousemove",
+        94,
+        129,
+        "click",
+        "--repeat",
+        1,
+        "--delay",
+        85,
+        1
+      ],
+      [
+        "mousemove",
+        510,
+        145,
+        "click",
+        "--repeat",
+        1,
+        "--delay",
+        85,
+        1
+      ],
+      [
+        "key",
+        "--delay",
+        85,
+        "ctrl+Home"
+      ]
+    ],
+    "title": "a.txt — VRS",
+    "focus": true,
+    "files": {
+      "a.txt": "e3673c35632eec8195fe8511912ce4bd977ca4b671da4ca89d71cedf4ed7780c",
+      "b.txt": "144d2cc24a124270fdeecd2cd679b16c198e89ba779fd45967a93513869c0d25",
+      "src/c.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "clipboard": null
+  },
+  {
+    "step": "hidden",
+    "inputs": [
+      [
+        "key",
+        "--delay",
+        85,
+        "ctrl+b"
+      ]
+    ],
+    "title": "a.txt — VRS",
+    "focus": true,
+    "files": {
+      "a.txt": "e3673c35632eec8195fe8511912ce4bd977ca4b671da4ca89d71cedf4ed7780c",
+      "b.txt": "144d2cc24a124270fdeecd2cd679b16c198e89ba779fd45967a93513869c0d25",
+      "src/c.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "clipboard": null
+  },
+  {
+    "step": "visible",
+    "inputs": [
+      [
+        "key",
+        "--delay",
+        85,
+        "ctrl+b"
+      ]
+    ],
+    "title": "a.txt — VRS",
+    "focus": true,
+    "files": {
+      "a.txt": "e3673c35632eec8195fe8511912ce4bd977ca4b671da4ca89d71cedf4ed7780c",
+      "b.txt": "144d2cc24a124270fdeecd2cd679b16c198e89ba779fd45967a93513869c0d25",
+      "src/c.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "clipboard": null
+  },
+  {
+    "step": "panel",
+    "inputs": [
+      [
+        "key",
+        "--delay",
+        85,
+        "ctrl+j"
+      ]
+    ],
+    "title": "a.txt — VRS",
+    "focus": true,
+    "files": {
+      "a.txt": "e3673c35632eec8195fe8511912ce4bd977ca4b671da4ca89d71cedf4ed7780c",
+      "b.txt": "144d2cc24a124270fdeecd2cd679b16c198e89ba779fd45967a93513869c0d25",
+      "src/c.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "clipboard": null
+  },
+  {
+    "step": "restore",
+    "inputs": [
+      [
+        "key",
+        "--delay",
+        85,
+        "ctrl+j"
+      ]
+    ],
+    "title": "a.txt — VRS",
+    "focus": true,
+    "files": {
+      "a.txt": "e3673c35632eec8195fe8511912ce4bd977ca4b671da4ca89d71cedf4ed7780c",
+      "b.txt": "144d2cc24a124270fdeecd2cd679b16c198e89ba779fd45967a93513869c0d25",
+      "src/c.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "clipboard": null
+  },
+  {
+    "step": "820",
+    "inputs": [
+      [
+        "windowsize",
+        "6291463",
+        820,
+        600
+      ]
+    ],
+    "title": "a.txt — VRS",
+    "focus": true,
+    "files": {
+      "a.txt": "e3673c35632eec8195fe8511912ce4bd977ca4b671da4ca89d71cedf4ed7780c",
+      "b.txt": "144d2cc24a124270fdeecd2cd679b16c198e89ba779fd45967a93513869c0d25",
+      "src/c.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "clipboard": null
+  },
+  {
+    "step": "1440",
+    "inputs": [
+      [
+        "windowsize",
+        "6291463",
+        1440,
+        960
+      ]
+    ],
+    "title": "a.txt — VRS",
+    "focus": true,
+    "files": {
+      "a.txt": "e3673c35632eec8195fe8511912ce4bd977ca4b671da4ca89d71cedf4ed7780c",
+      "b.txt": "144d2cc24a124270fdeecd2cd679b16c198e89ba779fd45967a93513869c0d25",
+      "src/c.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "clipboard": null
+  },
+  {
+    "step": "1280",
+    "inputs": [
+      [
+        "windowsize",
+        "6291463",
+        1280,
+        800
+      ]
+    ],
+    "title": "a.txt — VRS",
+    "focus": true,
+    "files": {
+      "a.txt": "e3673c35632eec8195fe8511912ce4bd977ca4b671da4ca89d71cedf4ed7780c",
+      "b.txt": "144d2cc24a124270fdeecd2cd679b16c198e89ba779fd45967a93513869c0d25",
+      "src/c.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "clipboard": null
+  }
+]

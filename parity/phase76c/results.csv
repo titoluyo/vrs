@@ -1,0 +1,8 @@
+case,step,different_pct,noise_max_pct,changed,unstable
+P05,A,56.70215,4.15811,inputs,
+P05,split,60.47187,4.96572,,
+P05,jump,60.82705,3.08545,inputs,
+P05,edited,60.67217,2.90771,,
+P05,undo,60.43672,0.25977,,
+P05,closed,56.72861,0.01406,,
+P05,save,56.74834,0.0,,

@@ -1,0 +1,28 @@
+{
+  "app": "qt",
+  "binary": "2bbc939e728aee43581219714fc6605c951af0d5d3b41f3764a2149218e64a07",
+  "profile": "x11",
+  "engine": "table:cangjie5",
+  "steps": [
+    {
+      "step": "selected",
+      "file": "foo café 🌍\r\nsegunda\r\n"
+    },
+    {
+      "step": "candidates",
+      "file": "foo café 🌍\r\nsegunda\r\n"
+    },
+    {
+      "step": "cancel",
+      "file": "foo café 🌍\r\nsegunda\r\n"
+    },
+    {
+      "step": "commit",
+      "file": "曰 café 🌍\r\nsegunda\r\n"
+    },
+    {
+      "step": "undo",
+      "file": "foo café 🌍\r\nsegunda\r\n"
+    }
+  ]
+}

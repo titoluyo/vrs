@@ -1,0 +1,32 @@
+[
+  {
+    "query": "scope.rs",
+    "title": "quick_open.rs - project - Visual Studio Code",
+    "focus": true,
+    "clipboard": "quick"
+  },
+  {
+    "query": "tqbp",
+    "title": "QueryBitmapParser.rs - project - Visual Studio Code",
+    "focus": true,
+    "clipboard": "parser"
+  },
+  {
+    "query": "dlvt",
+    "title": "log-view.ts - project - Visual Studio Code",
+    "focus": true,
+    "clipboard": "log"
+  },
+  {
+    "query": "scldr",
+    "title": "cafe\u0301-loader.rs - project - Visual Studio Code",
+    "focus": true,
+    "clipboard": "loader"
+  },
+  {
+    "query": "sqop",
+    "title": "quick_open.rs - project - Visual Studio Code",
+    "focus": true,
+    "clipboard": "quick"
+  }
+]

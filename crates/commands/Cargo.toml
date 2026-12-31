@@ -1,0 +1,7 @@
+[package]
+name = "vrs-commands"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+vrs-editor = { path = "../editor" }

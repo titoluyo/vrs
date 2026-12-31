@@ -1,0 +1,169 @@
+[
+  {
+    "step": "A",
+    "inputs": [
+      [
+        "mousemove",
+        94,
+        129,
+        "click",
+        "--repeat",
+        1,
+        "--delay",
+        85,
+        1
+      ]
+    ],
+    "title": "a.txt - project - Visual Studio Code",
+    "focus": true,
+    "files": {
+      "a.txt": "e3673c35632eec8195fe8511912ce4bd977ca4b671da4ca89d71cedf4ed7780c",
+      "b.txt": "144d2cc24a124270fdeecd2cd679b16c198e89ba779fd45967a93513869c0d25",
+      "src/c.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "clipboard": null
+  },
+  {
+    "step": "B",
+    "inputs": [
+      [
+        "mousemove",
+        94,
+        151,
+        "click",
+        "--repeat",
+        1,
+        "--delay",
+        85,
+        1
+      ]
+    ],
+    "title": "b.txt - project - Visual Studio Code",
+    "focus": true,
+    "files": {
+      "a.txt": "e3673c35632eec8195fe8511912ce4bd977ca4b671da4ca89d71cedf4ed7780c",
+      "b.txt": "144d2cc24a124270fdeecd2cd679b16c198e89ba779fd45967a93513869c0d25",
+      "src/c.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "clipboard": null
+  },
+  {
+    "step": "folder",
+    "inputs": [
+      [
+        "mousemove",
+        92,
+        107,
+        "click",
+        "--repeat",
+        1,
+        "--delay",
+        85,
+        1
+      ]
+    ],
+    "title": "b.txt - project - Visual Studio Code",
+    "focus": true,
+    "files": {
+      "a.txt": "e3673c35632eec8195fe8511912ce4bd977ca4b671da4ca89d71cedf4ed7780c",
+      "b.txt": "144d2cc24a124270fdeecd2cd679b16c198e89ba779fd45967a93513869c0d25",
+      "src/c.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "clipboard": null
+  },
+  {
+    "step": "C",
+    "inputs": [
+      [
+        "mousemove",
+        120,
+        129,
+        "click",
+        "--repeat",
+        1,
+        "--delay",
+        85,
+        1
+      ]
+    ],
+    "title": "c.txt - project - Visual Studio Code",
+    "focus": true,
+    "files": {
+      "a.txt": "e3673c35632eec8195fe8511912ce4bd977ca4b671da4ca89d71cedf4ed7780c",
+      "b.txt": "144d2cc24a124270fdeecd2cd679b16c198e89ba779fd45967a93513869c0d25",
+      "src/c.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "clipboard": null
+  },
+  {
+    "step": "pinned",
+    "inputs": [
+      [
+        "mousemove",
+        403,
+        53,
+        "click",
+        "--repeat",
+        2,
+        "--delay",
+        85,
+        1
+      ]
+    ],
+    "title": "c.txt - project - Visual Studio Code",
+    "focus": true,
+    "files": {
+      "a.txt": "e3673c35632eec8195fe8511912ce4bd977ca4b671da4ca89d71cedf4ed7780c",
+      "b.txt": "144d2cc24a124270fdeecd2cd679b16c198e89ba779fd45967a93513869c0d25",
+      "src/c.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "clipboard": null
+  },
+  {
+    "step": "edited",
+    "inputs": [
+      [
+        "mousemove",
+        94,
+        151,
+        "click",
+        "--repeat",
+        1,
+        "--delay",
+        85,
+        1
+      ],
+      [
+        "mousemove",
+        510,
+        145,
+        "click",
+        "--repeat",
+        1,
+        "--delay",
+        85,
+        1
+      ],
+      [
+        "key",
+        "--delay",
+        85,
+        "ctrl+Home"
+      ],
+      [
+        "key",
+        "--delay",
+        85,
+        "z"
+      ]
+    ],
+    "title": "● a.txt - project - Visual Studio Code",
+    "focus": true,
+    "files": {
+      "a.txt": "e3673c35632eec8195fe8511912ce4bd977ca4b671da4ca89d71cedf4ed7780c",
+      "b.txt": "144d2cc24a124270fdeecd2cd679b16c198e89ba779fd45967a93513869c0d25",
+      "src/c.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "clipboard": null
+  }
+]

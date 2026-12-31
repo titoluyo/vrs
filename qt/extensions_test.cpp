@@ -1,0 +1,99 @@
+#include "window.h"
+#include "editor.h"
+#include <QAccessible>
+#include <QApplication>
+#include <QFile>
+#include <QKeyEvent>
+#include <QListWidget>
+#include <QTemporaryDir>
+#include <cstdio>
+
+#define CHECK(test) do { if (!(test)) { std::fprintf(stderr, "Fallo en %d: %s\n", __LINE__, #test); return 1; } } while (false)
+
+// El resaltado de las filas que entran por cada extremo depende del
+// contexto anterior. Comparar la vista conservada con una carga disjunta.
+static int scrollSyntax(const QString &path) {
+    QFile source(path);
+    CHECK(source.open(QIODevice::WriteOnly));
+    for (int row = 0; row < 220; ++row) {
+        auto line = QByteArray("let v") + QByteArray::number(row) + " = 17;";
+        if (row % 7 == 1)
+            line += " /* comentario";
+        if (row % 7 == 4)
+            line.prepend(" */ ");
+        line += "\r\n";
+        CHECK(source.write(line) == line.size());
+    }
+    source.close();
+    Window window;
+    CHECK(window.openFile(path));
+    window.show();
+    QApplication::processEvents();
+    auto *editor = window.editorAt(0);
+    CHECK(editor && editor->pageSize() > 4 && editor->pageSize() < 120);
+    const auto at = [editor](int row) {
+        editor->restoreScroll({0, row, 3});
+        return editor->viewport()->grab().toImage();
+    };
+    const auto original = at(17);
+    CHECK(!original.isNull() && at(20) != original);
+    CHECK(at(17) == original);
+    CHECK(at(14) != original && at(17) == original);
+    CHECK(at(160) != original && at(17) == original);
+    CHECK(editor->cursor().row == 0 && window.close());
+    return 0;
+}
+
+int main(int argc, char **argv) {
+    QApplication app(argc, argv);
+    QTemporaryDir dir;
+    CHECK(dir.isValid() && app.arguments().size() == 2);
+    CHECK(scrollSyntax(dir.filePath("scroll.rs")) == 0);
+    QFile source(dir.filePath("demo.rs"));
+    CHECK(source.open(QIODevice::WriteOnly));
+    const QByteArray initial("fn main() {}\r\n");
+    CHECK(source.write(initial) == initial.size());
+    source.close();
+    Window window;
+    CHECK(window.openFile(source.fileName()));
+    window.show();
+    CHECK(window.importExtension(app.arguments().at(1)));
+    app.processEvents();
+    auto *editor = window.editorAt(0);
+    const auto background = [editor] {
+        const auto image = editor->viewport()->grab().toImage();
+        return image.pixelColor(image.width() / 2, image.height() / 2);
+    };
+    CHECK(background() == QColor("#10152c"));
+    CHECK(!window.importExtension(dir.path()));
+    CHECK(background() == QColor("#10152c"));
+    window.command("workbench.view.extensions");
+    auto *resources = window.findChild<QListWidget *>("resources");
+    CHECK(resources && resources->isVisible());
+    auto activate = [resources](const QString &label) {
+        const auto matches = resources->findItems(label, Qt::MatchContains);
+        if (matches.size() != 1)
+            return false;
+        resources->setCurrentItem(matches.first());
+        QKeyEvent event(QEvent::KeyPress, Qt::Key_Return, Qt::NoModifier);
+        QApplication::sendEvent(resources, &event);
+        QApplication::processEvents();
+        return true;
+    };
+    CHECK(activate("Prueba unitaria"));
+    auto *text = QAccessible::queryAccessibleInterface(editor)->textInterface();
+    CHECK(text && text->selectionCount() == 1);
+    int begin = 0, end = 0;
+    text->selection(0, &begin, &end);
+    CHECK(text->text(begin, end) == "nombre");
+    window.command("undo");
+    CHECK(text->text(0, -1) == QString::fromUtf8(initial));
+    window.commit(editor->token(), "hola");
+    QKeyEvent tab(QEvent::KeyPress, Qt::Key_Tab, Qt::NoModifier, "\t");
+    QApplication::sendEvent(editor, &tab);
+    CHECK(text->text(0, -1).startsWith("println!(\"Hola 🌍\");"));
+    CHECK(activate("Restaurar tema"));
+    CHECK(background() == QColor("#1f1f1f"));
+    CHECK(source.open(QIODevice::ReadOnly) && source.readAll() == initial);
+    return 0;
+}

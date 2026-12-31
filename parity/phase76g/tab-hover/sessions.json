@@ -1,0 +1,316 @@
+{
+  "base": "8f09bd91b697ffa9e00e81b418aae9f61057262b",
+  "binaries": {
+    "code": "1211cf04b2b83bd76856e971817272d6a2da79458b8eb6702261762e656b2bae",
+    "old": "322561920a01a0dbe337b2347e90a1ec6f9812e585aa79e96543666560833fe3",
+    "qt": "dae758a3fe2a20d87a52bb4053cf7b81a59438cd36e92b57c141669a8a4e8f89"
+  },
+  "x11": {
+    "ref1": {
+      "trace": "760333bce7b21c1fc886f557f6f841083c9a5aed2f3bb4eec28773129d852591"
+    },
+    "ref2": {
+      "trace": "760333bce7b21c1fc886f557f6f841083c9a5aed2f3bb4eec28773129d852591"
+    },
+    "ref3": {
+      "trace": "760333bce7b21c1fc886f557f6f841083c9a5aed2f3bb4eec28773129d852591"
+    },
+    "old": {
+      "trace": "55f49abb11185913ab82522b4c7dfea3b836585bcc5417638cd4abb4808038fe"
+    },
+    "qt": {
+      "trace": "55f49abb11185913ab82522b4c7dfea3b836585bcc5417638cd4abb4808038fe"
+    },
+    "png": "b918f83550306c96fe3c00560ffd1968fa2fadfbd4d0f067075e15390782be93",
+    "csv": "05f7410d1d606b153709ccfc7fa879ee4516007cb7e2015cd885158cf19392b3",
+    "diff/results.csv": "5fb4fb6211e25b8750e0854bf0c8a3222fe182cecc22cbb8ac5996bd09c9f8e9",
+    "regions.csv": "2107778065cf9f53b5d16e06e32e7bc86585e0807c2a8d52b89d8bbecb045d33"
+  },
+  "files": {
+    "a.txt": "ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb",
+    "b.txt": "3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d",
+    "d.txt": "18ac3e7343f016890c510e93f935261169d9e3f565436429830faf0934f4f8e4",
+    "e.txt": "3f79bb7b435b05321651daefd374cdc681dc06faa65e374e38337b88ca046dea",
+    "f.txt": "252f10c83610ebca1a059c0bae8255eba2f95be4d1d7bcfa89d7248a82d9f111",
+    "g.txt": "cd0aa9856147b6c5b4ff2b7dfee5da20aa38253099ef1b4a64aced233c9afe29",
+    "src/c.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "states": {
+    "code": [
+      {
+        "step": "rest",
+        "title": "d.txt - project - Visual Studio Code",
+        "focus": true
+      },
+      {
+        "step": "label",
+        "title": "d.txt - project - Visual Studio Code",
+        "focus": true
+      },
+      {
+        "step": "button",
+        "title": "d.txt - project - Visual Studio Code",
+        "focus": true
+      },
+      {
+        "step": "back",
+        "title": "d.txt - project - Visual Studio Code",
+        "focus": true
+      },
+      {
+        "step": "neighbor",
+        "title": "d.txt - project - Visual Studio Code",
+        "focus": true
+      },
+      {
+        "step": "active",
+        "title": "d.txt - project - Visual Studio Code",
+        "focus": true
+      },
+      {
+        "step": "away",
+        "title": "d.txt - project - Visual Studio Code",
+        "focus": true
+      },
+      {
+        "step": "modified",
+        "title": "● a.txt - project - Visual Studio Code",
+        "focus": true
+      },
+      {
+        "step": "dirty",
+        "title": "d.txt - project - Visual Studio Code",
+        "focus": true
+      },
+      {
+        "step": "dirty-label",
+        "title": "d.txt - project - Visual Studio Code",
+        "focus": true
+      },
+      {
+        "step": "dirty-button",
+        "title": "d.txt - project - Visual Studio Code",
+        "focus": true
+      },
+      {
+        "step": "dirty-back",
+        "title": "d.txt - project - Visual Studio Code",
+        "focus": true
+      },
+      {
+        "step": "close",
+        "title": "d.txt - project - Visual Studio Code",
+        "focus": true
+      },
+      {
+        "step": "after",
+        "title": "d.txt - project - Visual Studio Code",
+        "focus": true,
+        "clipboard": "d"
+      },
+      {
+        "step": "return",
+        "title": "● a.txt - project - Visual Studio Code",
+        "focus": true,
+        "clipboard": "xa"
+      },
+      {
+        "step": "undo",
+        "title": "a.txt - project - Visual Studio Code",
+        "focus": true,
+        "clipboard": "a"
+      }
+    ],
+    "old": [
+      {
+        "step": "rest",
+        "title": "d.txt — VRS",
+        "focus": true
+      },
+      {
+        "step": "label",
+        "title": "d.txt — VRS",
+        "focus": true
+      },
+      {
+        "step": "button",
+        "title": "d.txt — VRS",
+        "focus": true
+      },
+      {
+        "step": "back",
+        "title": "d.txt — VRS",
+        "focus": true
+      },
+      {
+        "step": "neighbor",
+        "title": "d.txt — VRS",
+        "focus": true
+      },
+      {
+        "step": "active",
+        "title": "d.txt — VRS",
+        "focus": true
+      },
+      {
+        "step": "away",
+        "title": "d.txt — VRS",
+        "focus": true
+      },
+      {
+        "step": "modified",
+        "title": "● a.txt — VRS",
+        "focus": true
+      },
+      {
+        "step": "dirty",
+        "title": "d.txt — VRS",
+        "focus": true
+      },
+      {
+        "step": "dirty-label",
+        "title": "d.txt — VRS",
+        "focus": true
+      },
+      {
+        "step": "dirty-button",
+        "title": "d.txt — VRS",
+        "focus": true
+      },
+      {
+        "step": "dirty-back",
+        "title": "d.txt — VRS",
+        "focus": true
+      },
+      {
+        "step": "close",
+        "title": "d.txt — VRS",
+        "focus": true
+      },
+      {
+        "step": "after",
+        "title": "d.txt — VRS",
+        "focus": true,
+        "clipboard": "d"
+      },
+      {
+        "step": "return",
+        "title": "● a.txt — VRS",
+        "focus": true,
+        "clipboard": "xa"
+      },
+      {
+        "step": "undo",
+        "title": "a.txt — VRS",
+        "focus": true,
+        "clipboard": "a"
+      }
+    ],
+    "qt": [
+      {
+        "step": "rest",
+        "title": "d.txt — VRS",
+        "focus": true
+      },
+      {
+        "step": "label",
+        "title": "d.txt — VRS",
+        "focus": true
+      },
+      {
+        "step": "button",
+        "title": "d.txt — VRS",
+        "focus": true
+      },
+      {
+        "step": "back",
+        "title": "d.txt — VRS",
+        "focus": true
+      },
+      {
+        "step": "neighbor",
+        "title": "d.txt — VRS",
+        "focus": true
+      },
+      {
+        "step": "active",
+        "title": "d.txt — VRS",
+        "focus": true
+      },
+      {
+        "step": "away",
+        "title": "d.txt — VRS",
+        "focus": true
+      },
+      {
+        "step": "modified",
+        "title": "● a.txt — VRS",
+        "focus": true
+      },
+      {
+        "step": "dirty",
+        "title": "d.txt — VRS",
+        "focus": true
+      },
+      {
+        "step": "dirty-label",
+        "title": "d.txt — VRS",
+        "focus": true
+      },
+      {
+        "step": "dirty-button",
+        "title": "d.txt — VRS",
+        "focus": true
+      },
+      {
+        "step": "dirty-back",
+        "title": "d.txt — VRS",
+        "focus": true
+      },
+      {
+        "step": "close",
+        "title": "d.txt — VRS",
+        "focus": true
+      },
+      {
+        "step": "after",
+        "title": "d.txt — VRS",
+        "focus": true,
+        "clipboard": "d"
+      },
+      {
+        "step": "return",
+        "title": "● a.txt — VRS",
+        "focus": true,
+        "clipboard": "xa"
+      },
+      {
+        "step": "undo",
+        "title": "a.txt — VRS",
+        "focus": true,
+        "clipboard": "a"
+      }
+    ]
+  },
+  "wayland": {
+    "ref1": {
+      "trace": "760333bce7b21c1fc886f557f6f841083c9a5aed2f3bb4eec28773129d852591"
+    },
+    "ref2": {
+      "trace": "760333bce7b21c1fc886f557f6f841083c9a5aed2f3bb4eec28773129d852591"
+    },
+    "ref3": {
+      "trace": "760333bce7b21c1fc886f557f6f841083c9a5aed2f3bb4eec28773129d852591"
+    },
+    "old": {
+      "trace": "55f49abb11185913ab82522b4c7dfea3b836585bcc5417638cd4abb4808038fe"
+    },
+    "qt": {
+      "trace": "55f49abb11185913ab82522b4c7dfea3b836585bcc5417638cd4abb4808038fe"
+    },
+    "png": "47b847830f55af54eccff05af74050bef8c50579381672683feaf70dbb81c49c",
+    "csv": "6e8a76bf2260c7e80b73e209d8c700614357739e48857edb0089938b1ffcf2ba",
+    "diff/results.csv": "b5a66db7562060070e2033a042fedd3e6c4a39690e2f7984bda38192b1e45869",
+    "regions.csv": "c0d699a4fe3f56df38b98d7954953374e51b43ccfd1fab5c09df2251a7edc9e4"
+  }
+}

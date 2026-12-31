@@ -1,0 +1,245 @@
+{
+  "project": {
+    "a.txt": "e3673c35632eec8195fe8511912ce4bd977ca4b671da4ca89d71cedf4ed7780c",
+    "b.txt": "144d2cc24a124270fdeecd2cd679b16c198e89ba779fd45967a93513869c0d25",
+    "src/c.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "settle_ms": 1500,
+  "runs": {
+    "ref1": {
+      "binary": "1211cf04b2b83bd76856e971817272d6a2da79458b8eb6702261762e656b2bae",
+      "states": {
+        "open": {
+          "visible": true,
+          "palette": false
+        },
+        "editor": {
+          "visible": true,
+          "palette": false
+        },
+        "palette": {
+          "visible": true,
+          "palette": true
+        },
+        "initials": {
+          "visible": true,
+          "palette": true
+        },
+        "hide": {
+          "visible": false,
+          "palette": false
+        },
+        "escape": {
+          "visible": false,
+          "palette": false
+        },
+        "recent": {
+          "visible": false,
+          "palette": true
+        },
+        "restore": {
+          "visible": true,
+          "palette": false
+        }
+      },
+      "captures": {
+        "open": "15fdaddec65d4cb91f9099d3af7b05ef720b6b18838d88aec9723041053d3c33",
+        "editor": "9ea2abbcd323fa937fbba5193b4e026fee3dba2fd65d90cb8c00334832941252",
+        "palette": "9ac6930844597e4570fc52ccbb1168eb86ac6578ee02991bb0398cd3ab59c7a8",
+        "initials": "536b85e1914357c254ae9dd30a28e1e811d6f39bd461d3309c8bc5dcd092486d",
+        "hide": "c0b282f2b5f19b3f2df28b9c16cd565804c562cff06936fda4e6c7ed00a1f046",
+        "escape": "170958231a99522f561f7332826c5b28dc5aaf3659674238f93067b52631fc2d",
+        "recent": "f272920eced7ce61d291aa554c666f71bbe7f0afa00710bd9c41c91189fd883d",
+        "restore": "decb24457fa3d323151004cb0972584d7220cb4144f24a2f1f55ce881d9a469b"
+      }
+    },
+    "ref2": {
+      "binary": "1211cf04b2b83bd76856e971817272d6a2da79458b8eb6702261762e656b2bae",
+      "states": {
+        "open": {
+          "visible": true,
+          "palette": false
+        },
+        "editor": {
+          "visible": true,
+          "palette": false
+        },
+        "palette": {
+          "visible": true,
+          "palette": true
+        },
+        "initials": {
+          "visible": true,
+          "palette": true
+        },
+        "hide": {
+          "visible": false,
+          "palette": false
+        },
+        "escape": {
+          "visible": false,
+          "palette": false
+        },
+        "recent": {
+          "visible": false,
+          "palette": true
+        },
+        "restore": {
+          "visible": true,
+          "palette": false
+        }
+      },
+      "captures": {
+        "open": "5c6e37567ae4788c4b84a86eeed144b9becc1b5869a04ef1125e0e00c99d523d",
+        "editor": "3d25e78856044c19794cd117d51db7c58dd408acb158b7ee950baf7e2f6ceedd",
+        "palette": "8ec8cee10d80811550ef3c6ed0695201998b30aac2e125ea47232e06f0ad9311",
+        "initials": "46429d3265ad42b7485caf1299b11a8bf71168f8fcb1b0d97eb78169305f1641",
+        "hide": "0a121e37c86e1bffe9604febbe40e8d5bb17448dc7b37b6df3810723edbd4dfa",
+        "escape": "53668eb0b854583f65d374f078b380b623fddacc87e3bc405a1a3d9c6483738e",
+        "recent": "a759d313289b7e8f2eac4f21050ac477dd063d844dcba89e0ea85f7872fcdef7",
+        "restore": "1152abca7d985a739f94f951b7bfdfea90d260c0fb06a7aaa9ede7459baa7c52"
+      }
+    },
+    "ref3": {
+      "binary": "1211cf04b2b83bd76856e971817272d6a2da79458b8eb6702261762e656b2bae",
+      "states": {
+        "open": {
+          "visible": true,
+          "palette": false
+        },
+        "editor": {
+          "visible": true,
+          "palette": false
+        },
+        "palette": {
+          "visible": true,
+          "palette": true
+        },
+        "initials": {
+          "visible": true,
+          "palette": true
+        },
+        "hide": {
+          "visible": false,
+          "palette": false
+        },
+        "escape": {
+          "visible": false,
+          "palette": false
+        },
+        "recent": {
+          "visible": false,
+          "palette": true
+        },
+        "restore": {
+          "visible": true,
+          "palette": false
+        }
+      },
+      "captures": {
+        "open": "47f879892c742d1868fff41c8793cc04d1c63a1600c6ae9099b7320a785ae1e1",
+        "editor": "88e2b0fa7c88768a514af76ed9216022db2fedfc60590030ecc87e3718ac7eff",
+        "palette": "2a2b6ca2670643926ff56ee3e14808cbc2313409ead7e2c5cb7224d2f994380b",
+        "initials": "1d650818fce9e388866cfa94b0ab1cad438e137daabe58ea025024383213cc93",
+        "hide": "3c0dacfa8029763162769edb585fcc3db4109de3a6530f4b989ea3c564683044",
+        "escape": "e560c65d7d6a81a03de16a1fc93403dea44e7fedc784037c271d13ad2ddc74ca",
+        "recent": "30d98e3bae88cee04539c17c3172cc82c45016bad4d625245bf5a9612ba59fa8",
+        "restore": "2f193d5e2c1bdfd59c6ca1711e9fcf953f11e487fd6e6b53203a7e0516a8e763"
+      }
+    },
+    "before": {
+      "binary": "54f6b5e6e47c3a88745bf17a7d76db8a4b8b3f9f4c22349d04a0726368f07727",
+      "states": {
+        "open": {
+          "visible": true,
+          "palette": false
+        },
+        "editor": {
+          "visible": true,
+          "palette": false
+        },
+        "palette": {
+          "visible": true,
+          "palette": true
+        },
+        "initials": {
+          "visible": true,
+          "palette": true
+        },
+        "hide": {
+          "visible": true,
+          "palette": true
+        },
+        "escape": {
+          "visible": true,
+          "palette": false
+        },
+        "recent": {
+          "visible": true,
+          "palette": true
+        },
+        "restore": {
+          "visible": false,
+          "palette": false
+        }
+      },
+      "captures": {
+        "open": "ab72c31215f501da9992cccfbf0f45f1e805b3ef271fbd293c23972cd799606b",
+        "editor": "6ef2442eee163d59be8e079a02f07adc947767b5a3208e0dd92862c7f855a5bd",
+        "palette": "88b628456d2fee302c42ffbfcd0a1fe3b29537e405632dc97119fe597fc810da",
+        "initials": "0a085c6141db9a6194a0ef6ebe105a867e3b770332f7fa5b1520877c1f3c469f",
+        "hide": "0a085c6141db9a6194a0ef6ebe105a867e3b770332f7fa5b1520877c1f3c469f",
+        "escape": "6ef2442eee163d59be8e079a02f07adc947767b5a3208e0dd92862c7f855a5bd",
+        "recent": "88b628456d2fee302c42ffbfcd0a1fe3b29537e405632dc97119fe597fc810da",
+        "restore": "add80e4beb5db458a0a28d91a7c858cdb85b79557f43dde00507d77487a9a934"
+      }
+    },
+    "after": {
+      "binary": "8b0da79d4f1c5c8a7132eaaa8168003d4151f9c78f354355fbbd0959ef82c2c4",
+      "states": {
+        "open": {
+          "visible": true,
+          "palette": false
+        },
+        "editor": {
+          "visible": true,
+          "palette": false
+        },
+        "palette": {
+          "visible": true,
+          "palette": true
+        },
+        "initials": {
+          "visible": true,
+          "palette": true
+        },
+        "hide": {
+          "visible": false,
+          "palette": false
+        },
+        "escape": {
+          "visible": false,
+          "palette": false
+        },
+        "recent": {
+          "visible": false,
+          "palette": true
+        },
+        "restore": {
+          "visible": true,
+          "palette": false
+        }
+      },
+      "captures": {
+        "open": "ab72c31215f501da9992cccfbf0f45f1e805b3ef271fbd293c23972cd799606b",
+        "editor": "6ef2442eee163d59be8e079a02f07adc947767b5a3208e0dd92862c7f855a5bd",
+        "palette": "d7101c9693dca9632a1fdb4bccb304ac1c49e2cbe44376e54ae450ff38474d27",
+        "initials": "e622d5f12a1ec319089bdad76457b29c27542e2989c07db88a669e6d3274ee6d",
+        "hide": "ab1998ecd45f85147250e2cdc9d1b91752447386489c5944e3c1c4e49d94c7fe",
+        "escape": "ab1998ecd45f85147250e2cdc9d1b91752447386489c5944e3c1c4e49d94c7fe",
+        "recent": "117fbe600599c34e1822cebbf298fc04692877708d6b9014af574e9d919ce6b6",
+        "restore": "6ef2442eee163d59be8e079a02f07adc947767b5a3208e0dd92862c7f855a5bd"
+      }
+    }
+  }
+}

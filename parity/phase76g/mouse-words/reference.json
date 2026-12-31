@@ -1,0 +1,62 @@
+[
+  {
+    "name": "start",
+    "focus": true,
+    "clipboard": "uno"
+  },
+  {
+    "name": "space",
+    "focus": true,
+    "clipboard": "  "
+  },
+  {
+    "name": "accent",
+    "focus": true,
+    "clipboard": "café"
+  },
+  {
+    "name": "dot",
+    "focus": true,
+    "clipboard": "foo_bar"
+  },
+  {
+    "name": "identifier",
+    "focus": true,
+    "clipboard": "foo_bar"
+  },
+  {
+    "name": "sign",
+    "focus": true,
+    "clipboard": "++"
+  },
+  {
+    "name": "combining",
+    "focus": true,
+    "clipboard": "élan"
+  },
+  {
+    "name": "emoji",
+    "focus": true,
+    "clipboard": "👩🏽‍💻"
+  },
+  {
+    "name": "after",
+    "focus": true,
+    "clipboard": "tres"
+  },
+  {
+    "name": "line",
+    "focus": true,
+    "clipboard": "uno  café.foo_bar  ++  élan\r\n"
+  },
+  {
+    "name": "forward",
+    "focus": true,
+    "clipboard": "café.foo_bar"
+  },
+  {
+    "name": "backward",
+    "focus": true,
+    "clipboard": "uno  café.foo_bar"
+  }
+]

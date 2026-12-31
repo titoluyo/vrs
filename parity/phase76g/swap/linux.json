@@ -1,0 +1,170 @@
+{
+  "offscreen": [
+    {
+      "binary": "58a3a17ea89a7425c9ab23d1ff7bd7c4895193de4f6251aad59ce5195e8f8e8a",
+      "exit_code": 0,
+      "host": "x86_64",
+      "modules": {},
+      "qpa": "offscreen",
+      "runtime": {
+        "kernel": "6.18.64",
+        "product": "debian",
+        "qpa": "offscreen",
+        "qt": "6.8.2",
+        "qt_arch": "x86_64",
+        "qt_build": "6.8.2",
+        "system_arch": "x86_64",
+        "version": "13"
+      },
+      "system": "Linux"
+    },
+    {
+      "binary": "58a3a17ea89a7425c9ab23d1ff7bd7c4895193de4f6251aad59ce5195e8f8e8a",
+      "exit_code": 0,
+      "host": "x86_64",
+      "modules": {},
+      "qpa": "offscreen",
+      "runtime": {
+        "kernel": "6.18.64",
+        "product": "debian",
+        "qpa": "offscreen",
+        "qt": "6.8.2",
+        "qt_arch": "x86_64",
+        "qt_build": "6.8.2",
+        "system_arch": "x86_64",
+        "version": "13"
+      },
+      "system": "Linux"
+    },
+    {
+      "binary": "58a3a17ea89a7425c9ab23d1ff7bd7c4895193de4f6251aad59ce5195e8f8e8a",
+      "exit_code": 0,
+      "host": "x86_64",
+      "modules": {},
+      "qpa": "offscreen",
+      "runtime": {
+        "kernel": "6.18.64",
+        "product": "debian",
+        "qpa": "offscreen",
+        "qt": "6.8.2",
+        "qt_arch": "x86_64",
+        "qt_build": "6.8.2",
+        "system_arch": "x86_64",
+        "version": "13"
+      },
+      "system": "Linux"
+    }
+  ],
+  "wayland": [
+    {
+      "binary": "58a3a17ea89a7425c9ab23d1ff7bd7c4895193de4f6251aad59ce5195e8f8e8a",
+      "exit_code": 0,
+      "host": "x86_64",
+      "modules": {},
+      "qpa": "wayland",
+      "runtime": {
+        "kernel": "6.18.64",
+        "product": "debian",
+        "qpa": "wayland",
+        "qt": "6.8.2",
+        "qt_arch": "x86_64",
+        "qt_build": "6.8.2",
+        "system_arch": "x86_64",
+        "version": "13"
+      },
+      "system": "Linux"
+    },
+    {
+      "binary": "58a3a17ea89a7425c9ab23d1ff7bd7c4895193de4f6251aad59ce5195e8f8e8a",
+      "exit_code": 0,
+      "host": "x86_64",
+      "modules": {},
+      "qpa": "wayland",
+      "runtime": {
+        "kernel": "6.18.64",
+        "product": "debian",
+        "qpa": "wayland",
+        "qt": "6.8.2",
+        "qt_arch": "x86_64",
+        "qt_build": "6.8.2",
+        "system_arch": "x86_64",
+        "version": "13"
+      },
+      "system": "Linux"
+    },
+    {
+      "binary": "58a3a17ea89a7425c9ab23d1ff7bd7c4895193de4f6251aad59ce5195e8f8e8a",
+      "exit_code": 0,
+      "host": "x86_64",
+      "modules": {},
+      "qpa": "wayland",
+      "runtime": {
+        "kernel": "6.18.64",
+        "product": "debian",
+        "qpa": "wayland",
+        "qt": "6.8.2",
+        "qt_arch": "x86_64",
+        "qt_build": "6.8.2",
+        "system_arch": "x86_64",
+        "version": "13"
+      },
+      "system": "Linux"
+    }
+  ],
+  "xcb": [
+    {
+      "binary": "58a3a17ea89a7425c9ab23d1ff7bd7c4895193de4f6251aad59ce5195e8f8e8a",
+      "exit_code": 0,
+      "host": "x86_64",
+      "modules": {},
+      "qpa": "xcb",
+      "runtime": {
+        "kernel": "6.18.64",
+        "product": "debian",
+        "qpa": "xcb",
+        "qt": "6.8.2",
+        "qt_arch": "x86_64",
+        "qt_build": "6.8.2",
+        "system_arch": "x86_64",
+        "version": "13"
+      },
+      "system": "Linux"
+    },
+    {
+      "binary": "58a3a17ea89a7425c9ab23d1ff7bd7c4895193de4f6251aad59ce5195e8f8e8a",
+      "exit_code": 0,
+      "host": "x86_64",
+      "modules": {},
+      "qpa": "xcb",
+      "runtime": {
+        "kernel": "6.18.64",
+        "product": "debian",
+        "qpa": "xcb",
+        "qt": "6.8.2",
+        "qt_arch": "x86_64",
+        "qt_build": "6.8.2",
+        "system_arch": "x86_64",
+        "version": "13"
+      },
+      "system": "Linux"
+    },
+    {
+      "binary": "58a3a17ea89a7425c9ab23d1ff7bd7c4895193de4f6251aad59ce5195e8f8e8a",
+      "exit_code": 0,
+      "host": "x86_64",
+      "modules": {},
+      "qpa": "xcb",
+      "runtime": {
+        "kernel": "6.18.64",
+        "product": "debian",
+        "qpa": "xcb",
+        "qt": "6.8.2",
+        "qt_arch": "x86_64",
+        "qt_build": "6.8.2",
+        "system_arch": "x86_64",
+        "version": "13"
+      },
+      "system": "Linux"
+    }
+  ]
+}

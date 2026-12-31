@@ -1,0 +1,529 @@
+{
+  "base": "40e3b29bc27c17978a2b481ec528b8769fbe915f",
+  "binaries": {
+    "code": "1211cf04b2b83bd76856e971817272d6a2da79458b8eb6702261762e656b2bae",
+    "old": "6f87554f47158a83899871a03ba57e74e1dc2d0ce96ef7d73f407b3732de5d9a",
+    "qt": "d237d529bcf0bae970ab1ba0c2001300854c75ea2bf80248f44330ed66948c03",
+    "egui": "6169013db6a9084bc1287dd1a96546234b643bdda95828fd0655f652b4be7f48",
+    "rescue": "f5eb3f1007773252e9c77c46b97367a82644573b85b86602218a25664398ea64"
+  },
+  "x11": {
+    "ref1": {
+      "trace": "f9c6a33861893608d8ba8f5cb15b9af80e67c2be99f68a4f6cbb89d503708d2b",
+      "insert": "4bd0637b29c6f0248554d67eaccc22a4ffafb4266f1f6f310b8bbc404b3dd45a"
+    },
+    "ref2": {
+      "trace": "f9c6a33861893608d8ba8f5cb15b9af80e67c2be99f68a4f6cbb89d503708d2b",
+      "insert": "b260812b5277abb627df6400ac427a48b3b125b77303af377bf157469194e01c"
+    },
+    "ref3": {
+      "trace": "f9c6a33861893608d8ba8f5cb15b9af80e67c2be99f68a4f6cbb89d503708d2b",
+      "insert": "2ed0aee956836dbb04498c738650580fad69beb4b6e15d935f053f31b7a04735"
+    },
+    "old": {
+      "trace": "e4548e2ac4d33ad1031b5861ee793808685118fba32724a5c41c3a61e9a5fe17",
+      "insert": "0a32decbce3ab8a29737d6c4d7caaf1fae4777bf03931e7175fe1002a389749c"
+    },
+    "qt": {
+      "trace": "d73f4ec8225e2a564df0af60c290d4ed14a0e7b71e06914e737871ad526941d4",
+      "insert": "5dc4e0465feedb37d7f12453ae060a281f60df32db781cb7038a69360f258c71"
+    },
+    "egui": {
+      "trace": "6002cb865445f3615e9e6db4488541533d24ef8436a6a9708e7e897f10c93661",
+      "insert": "fd1038acbc901daba1946ecf06f5b632d528a9d5ac0c4e3f6ffbb3e5a129516f"
+    },
+    "rescue": {
+      "trace": "91e98b4049e8cb3b43384a9c3b57dd3145b73fc246479901091fece0edccb7ce",
+      "insert": "b5fa019df13fd13f4e98782eb6f92ead383af65a1903a08daba29c99a0011ceb"
+    },
+    "diff/results.csv": "c4dcd047b14ff16327d6f933616e30d2084bb26d0a7ae3e3e476e1337dd833e4",
+    "regions.csv": "2e2d2ab9814c801b8851f6b44b12c123753d3b697a1494182f68b578552a6a9c"
+  },
+  "files": {
+    "a.txt": "ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb",
+    "b.txt": "3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d",
+    "d.txt": "18ac3e7343f016890c510e93f935261169d9e3f565436429830faf0934f4f8e4",
+    "e.txt": "3f79bb7b435b05321651daefd374cdc681dc06faa65e374e38337b88ca046dea",
+    "f.txt": "252f10c83610ebca1a059c0bae8255eba2f95be4d1d7bcfa89d7248a82d9f111",
+    "g.txt": "cd0aa9856147b6c5b4ff2b7dfee5da20aa38253099ef1b4a64aced233c9afe29",
+    "src/c.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "states": {
+    "code": [
+      {
+        "step": "first",
+        "title": "a.txt - project - Visual Studio Code",
+        "focus": true
+      },
+      {
+        "step": "second",
+        "title": "b.txt - project - Visual Studio Code",
+        "focus": true
+      },
+      {
+        "step": "last",
+        "title": "d.txt - project - Visual Studio Code",
+        "focus": true
+      },
+      {
+        "step": "return",
+        "title": "a.txt - project - Visual Studio Code",
+        "focus": true
+      },
+      {
+        "step": "insert",
+        "title": "e.txt - project - Visual Studio Code",
+        "focus": true
+      },
+      {
+        "step": "right",
+        "title": "b.txt - project - Visual Studio Code",
+        "focus": true
+      },
+      {
+        "step": "replace-right",
+        "title": "f.txt - project - Visual Studio Code",
+        "focus": true
+      },
+      {
+        "step": "left",
+        "title": "a.txt - project - Visual Studio Code",
+        "focus": true
+      },
+      {
+        "step": "replace-left",
+        "title": "g.txt - project - Visual Studio Code",
+        "focus": true
+      },
+      {
+        "step": "third",
+        "title": "b.txt - project - Visual Studio Code",
+        "focus": true,
+        "clipboard": "b"
+      },
+      {
+        "step": "recent",
+        "title": "g.txt - project - Visual Studio Code",
+        "focus": true,
+        "clipboard": "g"
+      },
+      {
+        "step": "pin",
+        "title": "g.txt - project - Visual Studio Code",
+        "focus": true,
+        "clipboard": "g"
+      },
+      {
+        "step": "middle",
+        "title": "b.txt - project - Visual Studio Code",
+        "focus": true
+      },
+      {
+        "step": "new",
+        "title": "e.txt - project - Visual Studio Code",
+        "focus": true
+      },
+      {
+        "step": "fourth",
+        "title": "e.txt - project - Visual Studio Code",
+        "focus": true,
+        "clipboard": "e"
+      },
+      {
+        "step": "fifth",
+        "title": "d.txt - project - Visual Studio Code",
+        "focus": true,
+        "clipboard": "d"
+      }
+    ],
+    "old": [
+      {
+        "step": "first",
+        "title": "a.txt — VRS",
+        "focus": true
+      },
+      {
+        "step": "second",
+        "title": "b.txt — VRS",
+        "focus": true
+      },
+      {
+        "step": "last",
+        "title": "d.txt — VRS",
+        "focus": true
+      },
+      {
+        "step": "return",
+        "title": "a.txt — VRS",
+        "focus": true
+      },
+      {
+        "step": "insert",
+        "title": "e.txt — VRS",
+        "focus": true
+      },
+      {
+        "step": "right",
+        "title": "b.txt — VRS",
+        "focus": true
+      },
+      {
+        "step": "replace-right",
+        "title": "f.txt — VRS",
+        "focus": true
+      },
+      {
+        "step": "left",
+        "title": "a.txt — VRS",
+        "focus": true
+      },
+      {
+        "step": "replace-left",
+        "title": "g.txt — VRS",
+        "focus": true
+      },
+      {
+        "step": "third",
+        "title": "d.txt — VRS",
+        "focus": true,
+        "clipboard": "d"
+      },
+      {
+        "step": "recent",
+        "title": "g.txt — VRS",
+        "focus": true,
+        "clipboard": "g"
+      },
+      {
+        "step": "pin",
+        "title": "b.txt — VRS",
+        "focus": true,
+        "clipboard": "b"
+      },
+      {
+        "step": "middle",
+        "title": "b.txt — VRS",
+        "focus": true
+      },
+      {
+        "step": "new",
+        "title": "e.txt — VRS",
+        "focus": true
+      },
+      {
+        "step": "fourth",
+        "title": "e.txt — VRS",
+        "focus": true,
+        "clipboard": "e"
+      },
+      {
+        "step": "fifth",
+        "title": "e.txt — VRS",
+        "focus": true,
+        "clipboard": "e"
+      }
+    ],
+    "qt": [
+      {
+        "step": "first",
+        "title": "a.txt — VRS",
+        "focus": true
+      },
+      {
+        "step": "second",
+        "title": "b.txt — VRS",
+        "focus": true
+      },
+      {
+        "step": "last",
+        "title": "d.txt — VRS",
+        "focus": true
+      },
+      {
+        "step": "return",
+        "title": "a.txt — VRS",
+        "focus": true
+      },
+      {
+        "step": "insert",
+        "title": "e.txt — VRS",
+        "focus": true
+      },
+      {
+        "step": "right",
+        "title": "b.txt — VRS",
+        "focus": true
+      },
+      {
+        "step": "replace-right",
+        "title": "f.txt — VRS",
+        "focus": true
+      },
+      {
+        "step": "left",
+        "title": "a.txt — VRS",
+        "focus": true
+      },
+      {
+        "step": "replace-left",
+        "title": "g.txt — VRS",
+        "focus": true
+      },
+      {
+        "step": "third",
+        "title": "b.txt — VRS",
+        "focus": true,
+        "clipboard": "b"
+      },
+      {
+        "step": "recent",
+        "title": "g.txt — VRS",
+        "focus": true,
+        "clipboard": "g"
+      },
+      {
+        "step": "pin",
+        "title": "g.txt — VRS",
+        "focus": true,
+        "clipboard": "g"
+      },
+      {
+        "step": "middle",
+        "title": "b.txt — VRS",
+        "focus": true
+      },
+      {
+        "step": "new",
+        "title": "e.txt — VRS",
+        "focus": true
+      },
+      {
+        "step": "fourth",
+        "title": "e.txt — VRS",
+        "focus": true,
+        "clipboard": "e"
+      },
+      {
+        "step": "fifth",
+        "title": "d.txt — VRS",
+        "focus": true,
+        "clipboard": "d"
+      }
+    ],
+    "egui": [
+      {
+        "step": "first",
+        "title": "a.txt — vrs",
+        "focus": true
+      },
+      {
+        "step": "second",
+        "title": "b.txt — vrs",
+        "focus": true
+      },
+      {
+        "step": "last",
+        "title": "d.txt — vrs",
+        "focus": true
+      },
+      {
+        "step": "return",
+        "title": "a.txt — vrs",
+        "focus": true
+      },
+      {
+        "step": "insert",
+        "title": "e.txt — vrs",
+        "focus": true
+      },
+      {
+        "step": "right",
+        "title": "b.txt — vrs",
+        "focus": true
+      },
+      {
+        "step": "replace-right",
+        "title": "f.txt — vrs",
+        "focus": true
+      },
+      {
+        "step": "left",
+        "title": "a.txt — vrs",
+        "focus": true
+      },
+      {
+        "step": "replace-left",
+        "title": "g.txt — vrs",
+        "focus": true
+      },
+      {
+        "step": "third",
+        "title": "d.txt — vrs",
+        "focus": true,
+        "clipboard": "d"
+      },
+      {
+        "step": "recent",
+        "title": "g.txt — vrs",
+        "focus": true,
+        "clipboard": "g"
+      },
+      {
+        "step": "pin",
+        "title": "b.txt — vrs",
+        "focus": true,
+        "clipboard": "b"
+      },
+      {
+        "step": "middle",
+        "title": "b.txt — vrs",
+        "focus": true
+      },
+      {
+        "step": "new",
+        "title": "e.txt — vrs",
+        "focus": true
+      },
+      {
+        "step": "fourth",
+        "title": "e.txt — vrs",
+        "focus": true,
+        "clipboard": "e"
+      },
+      {
+        "step": "fifth",
+        "title": "e.txt — vrs",
+        "focus": true,
+        "clipboard": "e"
+      }
+    ],
+    "rescue": [
+      {
+        "step": "first",
+        "title": "a.txt — vrs",
+        "focus": true
+      },
+      {
+        "step": "second",
+        "title": "b.txt — vrs",
+        "focus": true
+      },
+      {
+        "step": "last",
+        "title": "d.txt — vrs",
+        "focus": true
+      },
+      {
+        "step": "return",
+        "title": "a.txt — vrs",
+        "focus": true
+      },
+      {
+        "step": "insert",
+        "title": "e.txt — vrs",
+        "focus": true
+      },
+      {
+        "step": "right",
+        "title": "b.txt — vrs",
+        "focus": true
+      },
+      {
+        "step": "replace-right",
+        "title": "f.txt — vrs",
+        "focus": true
+      },
+      {
+        "step": "left",
+        "title": "a.txt — vrs",
+        "focus": true
+      },
+      {
+        "step": "replace-left",
+        "title": "g.txt — vrs",
+        "focus": true
+      },
+      {
+        "step": "third",
+        "title": "b.txt — vrs",
+        "focus": true,
+        "clipboard": "b"
+      },
+      {
+        "step": "recent",
+        "title": "g.txt — vrs",
+        "focus": true,
+        "clipboard": "g"
+      },
+      {
+        "step": "pin",
+        "title": "g.txt — vrs",
+        "focus": true,
+        "clipboard": "g"
+      },
+      {
+        "step": "middle",
+        "title": "b.txt — vrs",
+        "focus": true
+      },
+      {
+        "step": "new",
+        "title": "e.txt — vrs",
+        "focus": true
+      },
+      {
+        "step": "fourth",
+        "title": "e.txt — vrs",
+        "focus": true,
+        "clipboard": "e"
+      },
+      {
+        "step": "fifth",
+        "title": "d.txt — vrs",
+        "focus": true,
+        "clipboard": "d"
+      }
+    ]
+  },
+  "wayland": {
+    "ref1": {
+      "trace": "f9c6a33861893608d8ba8f5cb15b9af80e67c2be99f68a4f6cbb89d503708d2b",
+      "insert": "18bc0683c0d57750345df25e82ef64045a8458d54d28c28557468c2fdbc58992"
+    },
+    "ref2": {
+      "trace": "f9c6a33861893608d8ba8f5cb15b9af80e67c2be99f68a4f6cbb89d503708d2b",
+      "insert": "dd5a6d15a4935ed76e6fedfbf7fda6fe3a3e6a92bbc04345e83e4b4f291c7180"
+    },
+    "ref3": {
+      "trace": "f9c6a33861893608d8ba8f5cb15b9af80e67c2be99f68a4f6cbb89d503708d2b",
+      "insert": "9ec9230e0abaf8b1ecf662161a4b90008f1eecd6ba658de661610045211025f7"
+    },
+    "old": {
+      "trace": "e4548e2ac4d33ad1031b5861ee793808685118fba32724a5c41c3a61e9a5fe17",
+      "insert": "aa5dfd4a6b3865061aff834cb5363115e09b02cf324c11ec0e991fc7c8aece9e"
+    },
+    "qt": {
+      "trace": "d73f4ec8225e2a564df0af60c290d4ed14a0e7b71e06914e737871ad526941d4",
+      "insert": "d139210dba78f1816e825d5a3500fe332a6f1f6165fdc03260f2cb72482c5a2a"
+    },
+    "egui": {
+      "trace": "6002cb865445f3615e9e6db4488541533d24ef8436a6a9708e7e897f10c93661",
+      "insert": "d7065f63ec6f21d423404b801d2a88891d6f19feded6ad61ee328785a167f64e"
+    },
+    "rescue": {
+      "trace": "91e98b4049e8cb3b43384a9c3b57dd3145b73fc246479901091fece0edccb7ce",
+      "insert": "369dacb55e7a1a626de9c0b953a3b8cc52637820e620e850ed051565c9fc534a"
+    },
+    "diff/results.csv": "9d22615a4fda315b765a5e8112d2595b5c6c23b6666c3b0071db3c62dc4d20ea",
+    "regions.csv": "5769232cfdda4b2c501e7f2b16eba7bafd2251cab60f8ba27e55bd3a48f1d022"
+  },
+  "first_egui_x11": {
+    "trace": "8f6a259ce83d9b061a110256a39cfec8284ab4b5ddee5451b8f2ecdda5786978",
+    "third": {
+      "step": "third",
+      "title": "g.txt — vrs",
+      "focus": true,
+      "clipboard": "g"
+    }
+  }
+}

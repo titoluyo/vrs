@@ -1,0 +1,270 @@
+{
+  "binary": "d30c2e1b31d74ae358ca083eab05bcdb94b27c85eb67881f43ebb5dfbea6f096",
+  "samples": [
+    {
+      "mib": 1,
+      "first": "甲",
+      "accepted": [
+        "甲"
+      ],
+      "rejected": {
+        "乙": "SaveBusy"
+      },
+      "on_disk": "甲"
+    },
+    {
+      "mib": 1,
+      "first": "乙",
+      "accepted": [
+        "乙"
+      ],
+      "rejected": {
+        "甲": "SaveBusy"
+      },
+      "on_disk": "乙"
+    },
+    {
+      "mib": 1,
+      "first": "甲",
+      "accepted": [
+        "甲"
+      ],
+      "rejected": {
+        "乙": "SaveBusy"
+      },
+      "on_disk": "甲"
+    },
+    {
+      "mib": 1,
+      "first": "乙",
+      "accepted": [
+        "甲"
+      ],
+      "rejected": {
+        "乙": "ExternalChange"
+      },
+      "on_disk": "甲"
+    },
+    {
+      "mib": 1,
+      "first": "甲",
+      "accepted": [
+        "乙"
+      ],
+      "rejected": {
+        "甲": "SaveBusy"
+      },
+      "on_disk": "乙"
+    },
+    {
+      "mib": 1,
+      "first": "乙",
+      "accepted": [
+        "甲"
+      ],
+      "rejected": {
+        "乙": "SaveBusy"
+      },
+      "on_disk": "甲"
+    },
+    {
+      "mib": 1,
+      "first": "甲",
+      "accepted": [
+        "乙"
+      ],
+      "rejected": {
+        "甲": "SaveBusy"
+      },
+      "on_disk": "乙"
+    },
+    {
+      "mib": 1,
+      "first": "乙",
+      "accepted": [
+        "甲"
+      ],
+      "rejected": {
+        "乙": "SaveBusy"
+      },
+      "on_disk": "甲"
+    },
+    {
+      "mib": 1,
+      "first": "甲",
+      "accepted": [
+        "乙"
+      ],
+      "rejected": {
+        "甲": "SaveBusy"
+      },
+      "on_disk": "乙"
+    },
+    {
+      "mib": 1,
+      "first": "乙",
+      "accepted": [
+        "甲"
+      ],
+      "rejected": {
+        "乙": "SaveBusy"
+      },
+      "on_disk": "甲"
+    },
+    {
+      "mib": 1,
+      "first": "甲",
+      "accepted": [
+        "乙"
+      ],
+      "rejected": {
+        "甲": "SaveBusy"
+      },
+      "on_disk": "乙"
+    },
+    {
+      "mib": 1,
+      "first": "乙",
+      "accepted": [
+        "甲"
+      ],
+      "rejected": {
+        "乙": "SaveBusy"
+      },
+      "on_disk": "甲"
+    },
+    {
+      "mib": 10,
+      "first": "甲",
+      "accepted": [
+        "乙"
+      ],
+      "rejected": {
+        "甲": "SaveBusy"
+      },
+      "on_disk": "乙"
+    },
+    {
+      "mib": 10,
+      "first": "乙",
+      "accepted": [
+        "甲"
+      ],
+      "rejected": {
+        "乙": "SaveBusy"
+      },
+      "on_disk": "甲"
+    },
+    {
+      "mib": 10,
+      "first": "甲",
+      "accepted": [
+        "甲"
+      ],
+      "rejected": {
+        "乙": "SaveBusy"
+      },
+      "on_disk": "甲"
+    },
+    {
+      "mib": 10,
+      "first": "乙",
+      "accepted": [
+        "甲"
+      ],
+      "rejected": {
+        "乙": "SaveBusy"
+      },
+      "on_disk": "甲"
+    },
+    {
+      "mib": 10,
+      "first": "甲",
+      "accepted": [
+        "甲"
+      ],
+      "rejected": {
+        "乙": "SaveBusy"
+      },
+      "on_disk": "甲"
+    },
+    {
+      "mib": 10,
+      "first": "乙",
+      "accepted": [
+        "乙"
+      ],
+      "rejected": {
+        "甲": "SaveBusy"
+      },
+      "on_disk": "乙"
+    },
+    {
+      "mib": 10,
+      "first": "甲",
+      "accepted": [
+        "甲"
+      ],
+      "rejected": {
+        "乙": "SaveBusy"
+      },
+      "on_disk": "甲"
+    },
+    {
+      "mib": 10,
+      "first": "乙",
+      "accepted": [
+        "乙"
+      ],
+      "rejected": {
+        "甲": "SaveBusy"
+      },
+      "on_disk": "乙"
+    },
+    {
+      "mib": 10,
+      "first": "甲",
+      "accepted": [
+        "乙"
+      ],
+      "rejected": {
+        "甲": "SaveBusy"
+      },
+      "on_disk": "乙"
+    },
+    {
+      "mib": 10,
+      "first": "乙",
+      "accepted": [
+        "甲"
+      ],
+      "rejected": {
+        "乙": "SaveBusy"
+      },
+      "on_disk": "甲"
+    },
+    {
+      "mib": 10,
+      "first": "甲",
+      "accepted": [
+        "甲"
+      ],
+      "rejected": {
+        "乙": "ExternalChange"
+      },
+      "on_disk": "甲"
+    },
+    {
+      "mib": 10,
+      "first": "乙",
+      "accepted": [
+        "甲"
+      ],
+      "rejected": {
+        "乙": "SaveBusy"
+      },
+      "on_disk": "甲"
+    }
+  ],
+  "wine": "wine-10.0 (Debian 10.0~repack-6)"
+}

@@ -1,0 +1,15 @@
+{
+  "app": "code",
+  "profile": "sway",
+  "sha256": "1211cf04b2b83bd76856e971817272d6a2da79458b8eb6702261762e656b2bae",
+  "saved": {
+    "ascii": "aoriginal é 🌍\r\nlinea 2\r\n",
+    "altgr": "a@€|#\\[]{}original é 🌍\r\nlinea 2\r\n",
+    "acute": "a@€|#\\[]{}ñáoriginal é 🌍\r\nlinea 2\r\n",
+    "replace": "@",
+    "undo": "a@€|#\\[]{}ñáoriginal é 🌍\r\nlinea 2\r\n",
+    "alt": "a@€|#\\[]{}ñáoriginal é 🌍\r\nlinea 2\r\na",
+    "ctrl_alt": "a@€|#\\[]{}ñáoriginal é 🌍\r\nlinea 2\r\naa"
+  },
+  "exit": 0
+}

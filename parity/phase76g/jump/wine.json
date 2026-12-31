@@ -1,0 +1,158 @@
+{
+  "binaries": {
+    "bridge": "c806295e482e559b4b845b007449e529df4a92b8d9c43d3356e431491377378e",
+    "vrs-desktop": "4d6d500d5e059db34985b8b4e67ebb9023c7c320882e3db4f1a7969f8573ad61",
+    "vrs-qt": "eac7196a066c93d91fb833b1d5893ce2556b5895b2c2b8cd11fe792a5f5eeb36"
+  },
+  "bridge": "test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.26s",
+  "geometry": [
+    {
+      "bottomClick": true,
+      "emojiAdvance": 14,
+      "imageWidth": 914,
+      "logicalWidth": 914,
+      "manualScroll": true,
+      "mixedErrors": 0,
+      "offsetErrors": 0,
+      "platform": "windows",
+      "rtlCaret": true,
+      "scale": 1,
+      "scrollToSubstring": true,
+      "visibleAfterFontChange": true
+    },
+    {
+      "bottomClick": true,
+      "emojiAdvance": 14,
+      "imageWidth": 1143,
+      "logicalWidth": 914,
+      "manualScroll": true,
+      "mixedErrors": 0,
+      "offsetErrors": 0,
+      "platform": "windows",
+      "rtlCaret": true,
+      "scale": 1.25,
+      "scrollToSubstring": true,
+      "visibleAfterFontChange": true
+    },
+    {
+      "bottomClick": true,
+      "emojiAdvance": 14,
+      "imageWidth": 1055,
+      "logicalWidth": 703,
+      "manualScroll": true,
+      "mixedErrors": 0,
+      "offsetErrors": 0,
+      "platform": "windows",
+      "rtlCaret": true,
+      "scale": 1.5,
+      "scrollToSubstring": true,
+      "visibleAfterFontChange": true
+    },
+    {
+      "bottomClick": true,
+      "emojiAdvance": 14,
+      "imageWidth": 872,
+      "logicalWidth": 436,
+      "manualScroll": true,
+      "mixedErrors": 0,
+      "offsetErrors": 0,
+      "platform": "windows",
+      "rtlCaret": true,
+      "scale": 2,
+      "scrollToSubstring": true,
+      "visibleAfterFontChange": true
+    }
+  ],
+  "installations": 3,
+  "platform": "windows:fontengine=freetype",
+  "recovery": [
+    [
+      {
+        "after": "16833858976892892291e0bf4df1a5443e421e89534f9928105cba9b3868d5f2",
+        "before": "1c6db160dc55de11f1976c85ddc1c7df7e72c84c6cfdec127978def9f9f97988",
+        "exit_code": 0,
+        "focus_ms": 1760,
+        "product": "vrs-qt"
+      },
+      {
+        "after": "7598cd74248bd9311ff2c2fc341d9cec1a5914c40c6dcf8768e2958e4881f8ac",
+        "before": "16833858976892892291e0bf4df1a5443e421e89534f9928105cba9b3868d5f2",
+        "exit_code": 0,
+        "focus_ms": 1252,
+        "product": "vrs-desktop"
+      },
+      {
+        "after": "16833858976892892291e0bf4df1a5443e421e89534f9928105cba9b3868d5f2",
+        "before": "7598cd74248bd9311ff2c2fc341d9cec1a5914c40c6dcf8768e2958e4881f8ac",
+        "exit_code": 0,
+        "focus_ms": 1922,
+        "product": "vrs-qt"
+      }
+    ],
+    [
+      {
+        "after": "16833858976892892291e0bf4df1a5443e421e89534f9928105cba9b3868d5f2",
+        "before": "1c6db160dc55de11f1976c85ddc1c7df7e72c84c6cfdec127978def9f9f97988",
+        "exit_code": 0,
+        "focus_ms": 2268,
+        "product": "vrs-qt"
+      },
+      {
+        "after": "7598cd74248bd9311ff2c2fc341d9cec1a5914c40c6dcf8768e2958e4881f8ac",
+        "before": "16833858976892892291e0bf4df1a5443e421e89534f9928105cba9b3868d5f2",
+        "exit_code": 0,
+        "focus_ms": 1350,
+        "product": "vrs-desktop"
+      },
+      {
+        "after": "16833858976892892291e0bf4df1a5443e421e89534f9928105cba9b3868d5f2",
+        "before": "7598cd74248bd9311ff2c2fc341d9cec1a5914c40c6dcf8768e2958e4881f8ac",
+        "exit_code": 0,
+        "focus_ms": 2277,
+        "product": "vrs-qt"
+      }
+    ],
+    [
+      {
+        "after": "16833858976892892291e0bf4df1a5443e421e89534f9928105cba9b3868d5f2",
+        "before": "1c6db160dc55de11f1976c85ddc1c7df7e72c84c6cfdec127978def9f9f97988",
+        "exit_code": 0,
+        "focus_ms": 2460,
+        "product": "vrs-qt"
+      },
+      {
+        "after": "7598cd74248bd9311ff2c2fc341d9cec1a5914c40c6dcf8768e2958e4881f8ac",
+        "before": "16833858976892892291e0bf4df1a5443e421e89534f9928105cba9b3868d5f2",
+        "exit_code": 0,
+        "focus_ms": 1345,
+        "product": "vrs-desktop"
+      },
+      {
+        "after": "16833858976892892291e0bf4df1a5443e421e89534f9928105cba9b3868d5f2",
+        "before": "7598cd74248bd9311ff2c2fc341d9cec1a5914c40c6dcf8768e2958e4881f8ac",
+        "exit_code": 0,
+        "focus_ms": 2341,
+        "product": "vrs-qt"
+      }
+    ]
+  ],
+  "rust": {
+    "cargo": "cargo 1.101.0 (6b5fa4792 2026-12-16)",
+    "rust-analyzer": "rust-analyzer 1.101.0 (4fe83d837 2026-12-22)",
+    "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)"
+  },
+  "tests": {
+    "contrast": "76ed05a9c2bc23c76ea18a91f97a328c1327efb2ca37e931c013f08b26eedfc3",
+    "drop": "9885ccd6754d70e31d62f2fc2532e17119b4f678de527e1f02072bf042e9bfef",
+    "editing": "abae6fad8fdf5ce4f6c79805c0688eba615c6ec40ad83d9fed6c80a80d5db7fd",
+    "extensions": "39855e1f06c4a087604cdb23fcd559646149ab1ab78a792bfc27360f272ca7ae",
+    "geometry": "7c8741dbca8a7bc14983d83265ad5e753e8bc54db272209f406d2487beca217f",
+    "input": "8a85d03df5909ea227255e11d62c576776f5e4e8428956aea3dcd8c6bf802b7f",
+    "language": "da2abb181b70d869670d316d52930f3fc12342165152e7b16f83b98ac907bbc6",
+    "layout": "8fb25627e4ddf58d1c3fed6317ba811757ded9da0da4cf81f83ba9a69c2cce81",
+    "navigation": "e3e1b936a213979dd5cf930f6ee2cf7c8e0d726c88dca182cc62da6d199ce47d",
+    "search": "b9604bec3cd003b24781522cba57a907a23c4862087f8027e5c5784459ef2560",
+    "window": "f3ca98c965455d2ff54ec695cd03cd29fb7a8ab6c038235aebe1dd3d8b9b7aa6"
+  },
+  "wine": "wine-10.0 (Debian 10.0~repack-6)"
+}

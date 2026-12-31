@@ -1,0 +1,75 @@
+{
+  "binary": "5e9a314307bd623fb81884b698f2269d05ffefbae4356e1a0a289f84da36ac12",
+  "runs": {
+    "normal-x11": {
+      "outputs": {
+        "keyboard.json": "7658cf3dbce928efe6dcba4c9158d7ce4686125b27d1c6ab93df1027007764bb",
+        "restored-geometry.json": "860478c3dd237f1b8802ec920d4b8e03672b58410b7727a6eeb4b10bac2ec4a0",
+        "restored.json": "cd03f924a54db7ac938b6ba9353a73c5d81bbc24bf2a7aa552f6435635f1112c",
+        "views-geometry.json": "c9c16b7231d770a34c65b1a25905392036ae77fe7d5d1df08c8d5ddc57ef2d9e",
+        "views.json": "cd03f924a54db7ac938b6ba9353a73c5d81bbc24bf2a7aa552f6435635f1112c"
+      },
+      "observed": [
+        "03:50:09.099245 - AXText: [text: 'Editor de texto reader.txt, grupo 3'] reports caret offset of 8.",
+        "03:50:15.203798 - FOCUS MANAGER: Locus of focus is [text: 'Keyboard Shortcuts']",
+        "03:50:18.272279 - AXText: Selected text of [text: 'Editor de texto reader.txt, grupo 0'] 'one' (0-3)",
+        "03:50:18.286849 - FOCUS MANAGER: Locus of focus is [text: 'Editor de texto reader.txt, grupo 0']"
+      ],
+      "warnings": [
+        "qt.accessibility.atspi: Subscription string not handled: \"Window:Destroy:\""
+      ]
+    },
+    "reader-x11": {
+      "outputs": {
+        "scroll.json": "bd1cf51e4368a91d3b0868f5522f1304310a298dd0dfc38b8a9816da6f44553e"
+      },
+      "observed": [
+        "03:50:40.881825 - AXText: Selected text of [text: 'Editor de texto reader.txt, grupo 0'] 'one' (0-3)"
+      ],
+      "warnings": [
+        "qt.accessibility.atspi: AtSpiAdaptor::ScrollSubstringTo doesn'take take scroll type into account.",
+        "qt.accessibility.atspi: Subscription string not handled: \"Window:Destroy:\""
+      ]
+    },
+    "normal-wayland": {
+      "outputs": {
+        "keyboard.json": "7658cf3dbce928efe6dcba4c9158d7ce4686125b27d1c6ab93df1027007764bb",
+        "restored-geometry.json": "860478c3dd237f1b8802ec920d4b8e03672b58410b7727a6eeb4b10bac2ec4a0",
+        "restored.json": "cd03f924a54db7ac938b6ba9353a73c5d81bbc24bf2a7aa552f6435635f1112c",
+        "views-geometry.json": "c9c16b7231d770a34c65b1a25905392036ae77fe7d5d1df08c8d5ddc57ef2d9e",
+        "views.json": "cd03f924a54db7ac938b6ba9353a73c5d81bbc24bf2a7aa552f6435635f1112c"
+      },
+      "observed": [
+        "03:50:25.588057 - AXText: [text: 'Editor de texto reader.txt, grupo 3'] reports caret offset of 8.",
+        "03:50:31.466429 - FOCUS MANAGER: Locus of focus is [text: 'Keyboard Shortcuts']",
+        "03:50:34.528877 - AXText: Selected text of [text: 'Editor de texto reader.txt, grupo 0'] 'one' (0-3)",
+        "03:50:34.534366 - FOCUS MANAGER: Locus of focus is [text: 'Editor de texto reader.txt, grupo 0']"
+      ],
+      "protocol": [
+        "[3463452.814] {Default Queue}  -> xdg_toplevel#18.set_title(\"reader.txt — VRS\")",
+        "[3463460.248] {Default Queue} wl_keyboard#14.enter(2, wl_surface#16, array[0])",
+        "[3464509.807] {Default Queue} wl_keyboard#14.key(11, 3306294357, 29, 1)"
+      ],
+      "warnings": [
+        "qt.accessibility.atspi: Subscription string not handled: \"Window:Destroy:\""
+      ]
+    },
+    "reader-wayland": {
+      "outputs": {
+        "scroll.json": "bd1cf51e4368a91d3b0868f5522f1304310a298dd0dfc38b8a9816da6f44553e"
+      },
+      "observed": [
+        "03:50:46.952146 - AXText: Selected text of [text: 'Editor de texto reader.txt, grupo 0'] 'one' (0-3)"
+      ],
+      "protocol": [
+        "[3486006.528] {Default Queue}  -> xdg_toplevel#18.set_title(\"reader.txt — VRS\")",
+        "[3486016.821] {Default Queue} wl_keyboard#14.enter(2, wl_surface#16, array[0])",
+        "[3487064.969] {Default Queue} wl_keyboard#14.key(11, 3306316915, 29, 1)"
+      ],
+      "warnings": [
+        "qt.accessibility.atspi: AtSpiAdaptor::ScrollSubstringTo doesn'take take scroll type into account.",
+        "qt.accessibility.atspi: Subscription string not handled: \"Window:Destroy:\""
+      ]
+    }
+  }
+}

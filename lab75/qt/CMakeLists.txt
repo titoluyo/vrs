@@ -1,0 +1,25 @@
+cmake_minimum_required(VERSION 3.21)
+project(vrs_lab LANGUAGES CXX)
+find_package(Qt6 6.5 REQUIRED COMPONENTS Widgets Quick)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_POSITION_INDEPENDENT_CODE ON)
+set(out "${CMAKE_BINARY_DIR}/cargo")
+set(lib "${out}/release/${CMAKE_STATIC_LIBRARY_PREFIX}lab_qt${CMAKE_STATIC_LIBRARY_SUFFIX}")
+add_custom_target(bridge
+    COMMAND ${CMAKE_COMMAND} -E env "CARGO_TARGET_DIR=${out}" cargo build --release --locked
+    WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
+    BYPRODUCTS "${lib}" "${out}/cxxbridge/lab-qt/src/lib.rs.h")
+foreach(app lab-widgets lab-quick)
+    add_executable(${app} main.cpp)
+    add_dependencies(${app} bridge)
+    target_include_directories(${app} PRIVATE "${out}/cxxbridge")
+    target_link_libraries(${app} PRIVATE "${lib}" ${CMAKE_DL_LIBS})
+    if(WIN32)
+        target_link_libraries(${app} PRIVATE ws2_32 userenv bcrypt ntdll advapi32 kernel32 synchronization)
+    endif()
+endforeach()
+target_link_libraries(lab-widgets PRIVATE Qt6::Widgets)
+target_link_libraries(lab-quick PRIVATE Qt6::Quick)
+target_compile_definitions(lab-quick PRIVATE QUICK)
+add_custom_command(TARGET lab-quick POST_BUILD COMMAND ${CMAKE_COMMAND} -E copy_if_different
+    "${CMAKE_CURRENT_SOURCE_DIR}/Scene.qml" "$<TARGET_FILE_DIR:lab-quick>")

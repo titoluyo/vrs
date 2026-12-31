@@ -1,0 +1,19 @@
+[workspace]
+
+[package]
+name = "lab-fast"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[profile.release]
+opt-level = 1
+
+[dependencies]
+lab-common = { path = "../common" }
+gpui = { package = "gpui-fast", version = "=0.1.25" }
+gpui_platform = { package = "gpui-fast-platform", version = "=0.1.25", features = ["x11","wayland"] }
+
+[[bin]]
+name = "lab-fast"
+path = "../gpui.rs"

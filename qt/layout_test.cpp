@@ -1,0 +1,230 @@
+#include "line_layout.h"
+#include "editor_font.h"
+#include "vertical_grid.h"
+#include <QApplication>
+#include <QFontDatabase>
+#include <QImage>
+#include <QPainter>
+#include <cstdio>
+
+#define CHECK(test) do { if (!(test)) { std::fprintf(stderr, "Fallo en %d: %s\n", __LINE__, #test); return 1; } } while (false)
+
+int main(int argc, char **argv) {
+    QApplication app(argc, argv);
+    const VerticalGrid grid(200, 19);
+    CHECK(grid.maximum() == 199 * 19 && grid.singleStep() == 19);
+    const int jump = grid.reveal(0, 149, 149, 677, true);
+    CHECK(grid.first(jump) == 131 && grid.clipped(jump) == 3);
+    CHECK(grid.reveal(jump, 149, 149, 677, false) == jump);
+    CHECK(grid.reveal(jump, 131, 131, 677, false) < jump);
+    CHECK(grid.position(199, 1) == grid.maximum());
+    CHECK(grid.reveal(0, 199, 199, 10, false) == grid.maximum());
+    const int limit = std::numeric_limits<int>::max();
+    const VerticalGrid huge(limit, 19);
+    CHECK(huge.first(huge.maximum()) == limit - 1);
+    CHECK(huge.pageStep(677) == 35 && huge.singleStep() == 1);
+    CHECK(huge.position(limit - 1, 18) == huge.maximum());
+    CHECK(huge.reveal(0, limit - 1, limit - 1, 677, true) == limit - 19);
+    CHECK(huge.reveal(huge.maximum(), 0, limit - 1, 677, false) == 0);
+    QImage canvas(680, 40, QImage::Format_ARGB32_Premultiplied);
+    auto font = QFontDatabase::systemFont(QFontDatabase::FixedFont);
+    font.setPixelSize(14);
+    const auto text = QStringLiteral("café é 東京 🌍 ").repeated(270);
+    SegmentCache cache(1024);
+    LineLayout row(text, font, &canvas, 32, {}, cache);
+    CHECK(!cache.isEmpty() && cache.totalCost() <= cache.maxCost());
+    cache.clear();
+    // Una fila visible puede sobrevivir a la expulsión de todos sus segmentos.
+    QTextLayout reference(text, font, &canvas);
+    QTextOption option;
+    option.setWrapMode(QTextOption::NoWrap);
+    option.setTabStopDistance(32);
+    reference.setTextOption(option);
+    reference.setCacheEnabled(true);
+    reference.beginLayout();
+    auto line = reference.createLine();
+    CHECK(line.isValid());
+    line.setLineWidth(1e7);
+    reference.endLayout();
+    CHECK(!row.complete() && row.width() < line.horizontalAdvance());
+    CHECK(row.xToCursor(0) == 0 && !row.complete());
+    const auto before = row.width();
+    row.extend();
+    CHECK(row.width() > before && !row.complete());
+    CHECK(row.cursorToX(int(text.size())) == line.cursorToX(int(text.size())));
+    CHECK(row.complete() && row.width() == line.horizontalAdvance());
+    cache.clear();
+    for (int i = 0; i < text.size(); i = reference.nextCursorPosition(i)) {
+        CHECK(row.cursorToX(i) == line.cursorToX(i));
+        CHECK(row.nextCursorPosition(i) == reference.nextCursorPosition(i));
+        const auto x = row.cursorToX(i);
+        CHECK(row.xToCursor(x) == line.xToCursor(x));
+    }
+    CHECK(row.cursorToX(int(text.size())) == line.cursorToX(int(text.size())));
+    QTextCharFormat format;
+    format.setBackground(Qt::blue);
+    const auto paintSelection = [&](auto &layout, qreal left, int start, int length, int cursor) {
+        canvas.fill(Qt::white);
+        QPainter painter(&canvas);
+        painter.setFont(font);
+        painter.setClipRect(canvas.rect());
+        const QPointF origin(left, 0);
+        layout.draw(&painter, origin, {{start, length, format}});
+        layout.drawCursor(&painter, origin, cursor, 2);
+        painter.end();
+        return canvas.copy();
+    };
+    const auto render = [&](auto &layout) {
+        const int anchor = int(text.size()) - 520;
+        return paintSelection(layout, 145 - row.cursorToX(anchor), anchor - 22, 80, anchor + 18);
+    };
+    CHECK(render(row) == render(reference));
+    // Una fila todavía visible no debe retener la composición de todas las columnas.
+    SegmentCache bounded(65536);
+    LineLayout longRow("START " + text + "END", font, &canvas, 32, {}, bounded);
+    while (!longRow.complete())
+        longRow.extend();
+    const auto fullWidth = longRow.width();
+    std::weak_ptr<const QTextLayout> last;
+    for (const auto &key : bounded.keys()) {
+        if (key.endsWith("END"))
+            last = *bounded.object(key);
+    }
+    CHECK(!last.expired());
+    bounded.clear();
+    CHECK(last.expired() && longRow.width() == fullWidth);
+    QPainter cropped(&canvas);
+    cropped.setFont(font);
+    cropped.setClipRect(canvas.rect());
+    longRow.draw(&cropped, QPointF(), {});
+    longRow.draw(&cropped, QPointF(-fullWidth - 2000, 0), {});
+    CHECK(bounded.isEmpty());
+    longRow.draw(&cropped, QPointF(canvas.width() - fullWidth, 0), {});
+    cropped.end();
+    CHECK(bounded.size() == 1 && bounded.keys().front().endsWith("END"));
+    bounded.clear();
+    CHECK(longRow.xToCursor(fullWidth) == longRow.text().size());
+    CHECK(longRow.cursorToX(int(longRow.text().size())) == fullWidth);
+    bounded.clear();
+    const auto edges = longRow.characterEdges(int(longRow.text().size()) - 1);
+    CHECK(edges.second == qRound(fullWidth) && edges.first < edges.second);
+    cache.clear();
+    CHECK(render(row) == render(reference));
+    LineLayout partial(text, font, &canvas, 32, {}, cache);
+    CHECK(render(partial) == render(reference));
+    CHECK(partial.xToCursor(row.width()) == int(text.size()));
+    cache.clear();
+
+    // Un tramo Unicode repetido entre identificadores distintos se compone
+    // una sola vez mientras permanezca en la caché de la vista.
+    const auto phrase = QStringLiteral("é 東京 🌍 ");
+    QString varied;
+    for (int i = 0; i < 200; ++i)
+        varied += QString::number(100000 + i) + " café " + phrase;
+    // La fuente que Qt llama FixedFont puede ser proporcional en Wine.
+    const auto general = QFontDatabase::systemFont(QFontDatabase::GeneralFont);
+    for (const auto &candidate : {font, general}) {
+        if (!QFontInfo(candidate).fixedPitch()) {
+            SegmentCache fallback(65536);
+            LineLayout proportional(varied, candidate, &canvas, 32, {}, fallback);
+            while (!proportional.complete())
+                proportional.extend();
+            CHECK(!fallback.isEmpty() && !fallback.contains(phrase));
+        }
+    }
+    bounded.clear();
+    // La referencia y la fila deben usar la misma cadena de fuentes del editor.
+    const auto production = editorFont();
+    LineLayout variedRow(varied, production, &canvas, 32, {}, bounded);
+    QTextLayout whole(varied, production, &canvas);
+    whole.setTextOption(option);
+    whole.setCacheEnabled(true);
+    whole.beginLayout();
+    auto wholeLine = whole.createLine();
+    CHECK(wholeLine.isValid());
+    wholeLine.setLineWidth(1e7);
+    whole.endLayout();
+    while (!variedRow.complete())
+        variedRow.extend();
+    CHECK(bounded.contains(phrase) == QFontInfo(production).fixedPitch());
+    CHECK(bounded.totalCost() >= 128 * bounded.size());
+    CHECK(variedRow.width() == wholeLine.horizontalAdvance());
+    bounded.clear();
+    for (int i = 0; i < varied.size(); i = whole.nextCursorPosition(i)) {
+        CHECK(variedRow.cursorToX(i) == wholeLine.cursorToX(i));
+        CHECK(variedRow.nextCursorPosition(i) == whole.nextCursorPosition(i));
+        const auto x = wholeLine.cursorToX(i);
+        CHECK(variedRow.xToCursor(x) == wholeLine.xToCursor(x));
+    }
+    const int center = int(varied.size() / 2);
+    const auto left = 190 - wholeLine.cursorToX(center);
+    CHECK(paintSelection(variedRow, left, center - 12, 38, center) ==
+          paintSelection(whole, left, center - 12, 38, center));
+
+    // Reutilizar medidas sin depender de que queden glifos en la caché.
+    const auto inserted = "x" + varied;
+    LineLayout reused(inserted, production, &canvas, 32, {}, bounded);
+    CHECK(!reused.complete());
+    bounded.clear();
+    reused.reuseWidths(variedRow);
+    CHECK(reused.complete() && bounded.isEmpty());
+    LineLayout fresh(inserted, production, &canvas, 32, {}, bounded);
+    while (!fresh.complete())
+        fresh.extend();
+    CHECK(reused.width() == fresh.width());
+    CHECK(reused.cursorToX(center) == fresh.cursorToX(center));
+    CHECK(reused.xToCursor(-left) == fresh.xToCursor(-left));
+    CHECK(paintSelection(reused, left, center - 12, 38, center) ==
+          paintSelection(fresh, left, center - 12, 38, center));
+
+    LineLayout partialRow(varied, production, &canvas, 32, {}, bounded);
+    partialRow.extend();
+    LineLayout limited(inserted, production, &canvas, 32, {}, bounded);
+    const auto initialWidth = limited.width();
+    limited.reuseWidths(partialRow);
+    CHECK(!limited.complete() && limited.width() > initialWidth);
+    limited.extend();
+    CHECK(limited.width() < fresh.width());
+
+    // Un cambio del mismo largo en el último fragmento exige volver a medirlo.
+    auto changed = inserted;
+    changed.replace("100199", "10東199");
+    LineLayout edited(changed, production, &canvas, 32, {}, bounded);
+    edited.reuseWidths(variedRow);
+    CHECK(!edited.complete() && edited.width() > initialWidth);
+    edited.extend();
+    LineLayout rebuilt(changed, production, &canvas, 32, {}, bounded);
+    while (!rebuilt.complete())
+        rebuilt.extend();
+    CHECK(edited.complete() && edited.width() == rebuilt.width());
+    SegmentCache otherCache(65536);
+    LineLayout isolated(inserted, production, &canvas, 32, {}, otherCache);
+    isolated.reuseWidths(variedRow);
+    CHECK(isolated.width() == initialWidth);
+
+    for (const auto &suffix : {QStringLiteral("\t"), QStringLiteral("עברית"),
+                               QStringLiteral("\u2066x\u2069"), QStringLiteral("👩🏽‍💻")}) {
+        LineLayout mixed(text + suffix, font, &canvas, 32, {}, cache);
+        CHECK(cache.isEmpty() && mixed.width() > 0);
+    }
+    LineLayout styled(text, font, &canvas, 32, {{0, 500, format}}, cache);
+    CHECK(cache.isEmpty() && styled.width() > 0);
+    const auto preview = row.replacing(0, 3, "日", 32);
+    CHECK(preview->text() == "日" + text.mid(3) && row.text() == text);
+    CHECK(!preview->complete());
+
+    const QString code = "abcdef";
+    LineLayout token(code, font, &canvas, 32, {{0, 6, format}}, cache);
+    const auto composed = token.replacing(1, 4, "字", 32);
+    LineLayout expected("a字ef", font, &canvas, 32, {{0, 1, format}, {2, 2, format}}, cache);
+    const auto painted = [&](LineLayout &layout) {
+        canvas.fill(Qt::white);
+        QPainter painter(&canvas);
+        layout.draw(&painter, QPointF(), {});
+        painter.end();
+        return canvas.copy();
+    };
+    CHECK(painted(*composed) == painted(expected));
+    CHECK(token.text() == code);
+    return 0;
+}

@@ -1,0 +1,94 @@
+{
+  "runs": [
+    {
+      "binary": "4bab061bb6c2664e9c799ec33a6654db38dca01b9c07c9be1d4e557c97b43888",
+      "exit_code": 0,
+      "host": "x86_64",
+      "qpa": "offscreen",
+      "system": "Linux"
+    },
+    {
+      "binary": "4bab061bb6c2664e9c799ec33a6654db38dca01b9c07c9be1d4e557c97b43888",
+      "exit_code": 0,
+      "host": "x86_64",
+      "qpa": "offscreen",
+      "system": "Linux"
+    },
+    {
+      "binary": "4bab061bb6c2664e9c799ec33a6654db38dca01b9c07c9be1d4e557c97b43888",
+      "exit_code": 0,
+      "host": "x86_64",
+      "qpa": "offscreen",
+      "system": "Linux"
+    },
+    {
+      "binary": "4bab061bb6c2664e9c799ec33a6654db38dca01b9c07c9be1d4e557c97b43888",
+      "exit_code": 0,
+      "host": "x86_64",
+      "qpa": "xcb",
+      "system": "Linux"
+    },
+    {
+      "binary": "4bab061bb6c2664e9c799ec33a6654db38dca01b9c07c9be1d4e557c97b43888",
+      "exit_code": 0,
+      "host": "x86_64",
+      "qpa": "xcb",
+      "system": "Linux"
+    },
+    {
+      "binary": "4bab061bb6c2664e9c799ec33a6654db38dca01b9c07c9be1d4e557c97b43888",
+      "exit_code": 0,
+      "host": "x86_64",
+      "qpa": "xcb",
+      "system": "Linux"
+    },
+    {
+      "binary": "4bab061bb6c2664e9c799ec33a6654db38dca01b9c07c9be1d4e557c97b43888",
+      "exit_code": 0,
+      "host": "x86_64",
+      "qpa": "wayland",
+      "system": "Linux"
+    },
+    {
+      "binary": "4bab061bb6c2664e9c799ec33a6654db38dca01b9c07c9be1d4e557c97b43888",
+      "exit_code": 0,
+      "host": "x86_64",
+      "qpa": "wayland",
+      "system": "Linux"
+    },
+    {
+      "binary": "4bab061bb6c2664e9c799ec33a6654db38dca01b9c07c9be1d4e557c97b43888",
+      "exit_code": 0,
+      "host": "x86_64",
+      "qpa": "wayland",
+      "system": "Linux"
+    }
+  ],
+  "control": {
+    "qpa": "minimal",
+    "exit_code": 2
+  },
+  "platform_logs": {
+    "offscreen": [
+      "VRS Qt 6.8.2 (offscreen)",
+      "This plugin does not support propagateSizeHints()",
+      "This plugin does not support propagateSizeHints()",
+      "VRS Qt 6.8.2 (offscreen)",
+      "This plugin does not support propagateSizeHints()",
+      "This plugin does not support propagateSizeHints()",
+      "VRS Qt 6.8.2 (offscreen)",
+      "This plugin does not support propagateSizeHints()",
+      "This plugin does not support propagateSizeHints()"
+    ],
+    "xcb": [
+      "VRS Qt 6.8.2 (xcb)",
+      "VRS Qt 6.8.2 (xcb)",
+      "VRS Qt 6.8.2 (xcb)"
+    ],
+    "wayland": [
+      "VRS Qt 6.8.2 (wayland)",
+      "VRS Qt 6.8.2 (wayland)",
+      "VRS Qt 6.8.2 (wayland)"
+    ]
+  }
+}

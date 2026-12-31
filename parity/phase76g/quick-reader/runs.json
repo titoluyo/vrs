@@ -1,0 +1,138 @@
+{
+  "before": {
+    "binary": "dad734495b534f56aadbf5c5b53bf3aef0c1a71e0b585490f0b957637dc92868",
+    "runs": {
+      "x11-1": {
+        "sha256": "180869bf9be4236f26218f2c6323c9fa1fb1f88695657d4322cf83dafa269017",
+        "missing_path": 432,
+        "index_of_child": 8,
+        "window_destroy": 1,
+        "speech_server_absent": true,
+        "messages": 0
+      },
+      "wayland-1": {
+        "sha256": "180869bf9be4236f26218f2c6323c9fa1fb1f88695657d4322cf83dafa269017",
+        "missing_path": 530,
+        "index_of_child": 10,
+        "window_destroy": 1,
+        "speech_server_absent": true,
+        "messages": 0,
+        "protocol": [
+          "[3054663.538] {Default Queue}  -> xdg_toplevel#18.set_title(\"project — VRS\")",
+          "[3054685.007] {Default Queue} wl_keyboard#14.enter(2, wl_surface#16, array[0])",
+          "[3055737.477] {Default Queue} wl_keyboard#14.key(11, 3344540293, 29, 1)"
+        ]
+      },
+      "x11-2": {
+        "sha256": "180869bf9be4236f26218f2c6323c9fa1fb1f88695657d4322cf83dafa269017",
+        "missing_path": 472,
+        "index_of_child": 10,
+        "window_destroy": 1,
+        "speech_server_absent": true,
+        "messages": 0
+      },
+      "wayland-2": {
+        "sha256": "180869bf9be4236f26218f2c6323c9fa1fb1f88695657d4322cf83dafa269017",
+        "missing_path": 392,
+        "index_of_child": 8,
+        "window_destroy": 1,
+        "speech_server_absent": true,
+        "messages": 0,
+        "protocol": [
+          "[3086753.210] {Default Queue}  -> xdg_toplevel#18.set_title(\"project — VRS\")",
+          "[3086786.824] {Default Queue} wl_keyboard#14.enter(2, wl_surface#16, array[0])",
+          "[3087922.380] {Default Queue} wl_keyboard#14.key(11, 3344572476, 29, 1)"
+        ]
+      },
+      "x11-3": {
+        "sha256": "180869bf9be4236f26218f2c6323c9fa1fb1f88695657d4322cf83dafa269017",
+        "missing_path": 432,
+        "index_of_child": 10,
+        "window_destroy": 1,
+        "speech_server_absent": true,
+        "messages": 0
+      },
+      "wayland-3": {
+        "sha256": "180869bf9be4236f26218f2c6323c9fa1fb1f88695657d4322cf83dafa269017",
+        "missing_path": 392,
+        "index_of_child": 10,
+        "window_destroy": 1,
+        "speech_server_absent": true,
+        "messages": 0,
+        "protocol": [
+          "[3118643.074] {Default Queue}  -> xdg_toplevel#18.set_title(\"project — VRS\")",
+          "[3118674.961] {Default Queue} wl_keyboard#14.enter(2, wl_surface#16, array[0])",
+          "[3119805.012] {Default Queue} wl_keyboard#14.key(11, 3344604361, 29, 1)"
+        ]
+      }
+    }
+  },
+  "qt": {
+    "binary": "d2bfe4badbba18c6ad6da9c94388ea2919440d1b087fec49033e0a39bf44d8bd",
+    "runs": {
+      "x11-1": {
+        "sha256": "8ff1e4f6955e0d433a56cc8d013ed3130bdd4dcb75a528342d7e0cffea59e42c",
+        "missing_path": 179,
+        "index_of_child": 10,
+        "window_destroy": 2,
+        "speech_server_absent": true,
+        "messages": 5
+      },
+      "wayland-1": {
+        "sha256": "8ff1e4f6955e0d433a56cc8d013ed3130bdd4dcb75a528342d7e0cffea59e42c",
+        "missing_path": 179,
+        "index_of_child": 10,
+        "window_destroy": 2,
+        "speech_server_absent": true,
+        "messages": 5,
+        "protocol": [
+          "[3153275.449] {Default Queue}  -> xdg_toplevel#18.set_title(\"project — VRS\")",
+          "[3153300.648] {Default Queue} wl_keyboard#14.enter(2, wl_surface#16, array[0])",
+          "[3154426.875] {Default Queue} wl_keyboard#14.key(11, 3344638982, 29, 1)"
+        ]
+      },
+      "x11-2": {
+        "sha256": "8ff1e4f6955e0d433a56cc8d013ed3130bdd4dcb75a528342d7e0cffea59e42c",
+        "missing_path": 179,
+        "index_of_child": 10,
+        "window_destroy": 2,
+        "speech_server_absent": true,
+        "messages": 5
+      },
+      "wayland-2": {
+        "sha256": "8ff1e4f6955e0d433a56cc8d013ed3130bdd4dcb75a528342d7e0cffea59e42c",
+        "missing_path": 179,
+        "index_of_child": 10,
+        "window_destroy": 2,
+        "speech_server_absent": true,
+        "messages": 5,
+        "protocol": [
+          "[3186658.155] {Default Queue}  -> xdg_toplevel#18.set_title(\"project — VRS\")",
+          "[3186684.856] {Default Queue} wl_keyboard#14.enter(2, wl_surface#16, array[0])",
+          "[3187448.195] {Default Queue} wl_keyboard#14.key(11, 3344672004, 29, 1)"
+        ]
+      },
+      "x11-3": {
+        "sha256": "8ff1e4f6955e0d433a56cc8d013ed3130bdd4dcb75a528342d7e0cffea59e42c",
+        "missing_path": 179,
+        "index_of_child": 10,
+        "window_destroy": 2,
+        "speech_server_absent": true,
+        "messages": 5
+      },
+      "wayland-3": {
+        "sha256": "8ff1e4f6955e0d433a56cc8d013ed3130bdd4dcb75a528342d7e0cffea59e42c",
+        "missing_path": 179,
+        "index_of_child": 10,
+        "window_destroy": 2,
+        "speech_server_absent": true,
+        "messages": 5,
+        "protocol": [
+          "[3219186.605] {Default Queue}  -> xdg_toplevel#18.set_title(\"project — VRS\")",
+          "[3219231.647] {Default Queue} wl_keyboard#14.enter(2, wl_surface#16, array[0])",
+          "[3220334.198] {Default Queue} wl_keyboard#14.key(11, 3344704888, 29, 1)"
+        ]
+      }
+    }
+  }
+}

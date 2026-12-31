@@ -1,0 +1,4263 @@
+{
+  "TypeScriptTeam.jsts-chat-features": {
+    "version": "0.0.9",
+    "areas": [
+      "chatSkills",
+      "configuration"
+    ],
+    "commands": [],
+    "settings": [
+      "jsts-chat-features.skills.enabled",
+      "jsts-chat-features.skills.typescriptBuildReferences.enabled",
+      "jsts-chat-features.skills.typescriptPublishTypes.enabled",
+      "jsts-chat-features.skills.typescriptStrict.enabled",
+      "jsts-chat-features.skills.typescriptUpdate.enabled"
+    ],
+    "views": {},
+    "menus": {},
+    "bindings": []
+  },
+  "bat": {
+    "version": "10.0.0",
+    "areas": [
+      "grammars",
+      "languages",
+      "snippets"
+    ],
+    "commands": [],
+    "settings": [],
+    "views": {},
+    "menus": {},
+    "bindings": []
+  },
+  "clojure": {
+    "version": "10.0.0",
+    "areas": [
+      "configurationDefaults",
+      "grammars",
+      "languages"
+    ],
+    "commands": [],
+    "settings": [],
+    "views": {},
+    "menus": {},
+    "bindings": []
+  },
+  "coffeescript": {
+    "version": "10.0.0",
+    "areas": [
+      "breakpoints",
+      "configurationDefaults",
+      "grammars",
+      "languages",
+      "snippets"
+    ],
+    "commands": [],
+    "settings": [],
+    "views": {},
+    "menus": {},
+    "bindings": []
+  },
+  "configuration-editing": {
+    "version": "10.0.0",
+    "areas": [
+      "jsonValidation",
+      "languages"
+    ],
+    "commands": [],
+    "settings": [],
+    "views": {},
+    "menus": {},
+    "bindings": []
+  },
+  "copilot": {
+    "version": "0.79.0",
+    "areas": [
+      "chatAgents",
+      "chatParticipants",
+      "chatPromptFiles",
+      "chatSessions",
+      "chatSkills",
+      "chatViewsWelcome",
+      "commands",
+      "configuration",
+      "configurationDefaults",
+      "iconFonts",
+      "icons",
+      "interactiveSession",
+      "jsonValidation",
+      "keybindings",
+      "languageModelChatProviders",
+      "languageModelToolSets",
+      "languageModelTools",
+      "languages",
+      "mcpServerDefinitionProviders",
+      "menus",
+      "submenus",
+      "terminal",
+      "terminalQuickFixes",
+      "typescriptServerPlugins",
+      "views",
+      "viewsContainers",
+      "viewsWelcome",
+      "walkthroughs"
+    ],
+    "commands": [
+      "github.copilot.chat.triggerPermissiveSignIn",
+      "github.copilot.cli.newSession",
+      "github.copilot.cli.newSessionToSide",
+      "github.copilot.cli.openInCopilotCLI",
+      "github.copilot.chat.compact",
+      "github.copilot.chat.explain",
+      "github.copilot.chat.explain.palette",
+      "github.copilot.chat.review",
+      "github.copilot.chat.review.apply",
+      "github.copilot.chat.review.applyAndNext",
+      "github.copilot.chat.review.discard",
+      "github.copilot.chat.review.discardAndNext",
+      "github.copilot.chat.review.discardAll",
+      "github.copilot.chat.review.stagedChanges",
+      "github.copilot.chat.review.unstagedChanges",
+      "github.copilot.chat.review.changes",
+      "github.copilot.chat.review.stagedFileChange",
+      "github.copilot.chat.review.unstagedFileChange",
+      "github.copilot.chat.codeReview.run",
+      "github.copilot.chat.review.previous",
+      "github.copilot.chat.review.next",
+      "github.copilot.chat.review.continueInInlineChat",
+      "github.copilot.chat.review.continueInChat",
+      "github.copilot.chat.review.markHelpful",
+      "github.copilot.chat.openUserPreferences",
+      "github.copilot.chat.review.markUnhelpful",
+      "github.copilot.chat.generate",
+      "github.copilot.chat.fix",
+      "github.copilot.interactiveSession.feedback",
+      "github.copilot.debug.togglePowerSaveBlocker",
+      "github.copilot.debug.showChatLogView",
+      "github.copilot.debug.showOutputChannel",
+      "github.copilot.debug.showContextInspectorView",
+      "github.copilot.debug.logTypeScriptContainers",
+      "github.copilot.debug.validateNesRename",
+      "github.copilot.debug.resetVirtualToolGroups",
+      "github.copilot.debug.extensionState",
+      "github.copilot.chat.tools.memory.showMemories",
+      "github.copilot.chat.tools.memory.clearMemories",
+      "github.copilot.terminal.explainTerminalLastCommand",
+      "github.copilot.git.generateCommitMessage",
+      "github.copilot.git.resolveMergeConflicts",
+      "github.copilot.devcontainer.generateDevContainerConfig",
+      "github.copilot.tests.fixTestFailure",
+      "github.copilot.tests.fixTestFailure.fromInline",
+      "github.copilot.chat.attachFile",
+      "github.copilot.chat.attachSelection",
+      "github.copilot.debug.collectDiagnostics",
+      "github.copilot.debug.inlineEdit.clearCache",
+      "github.copilot.debug.inlineEdit.reportNotebookNESIssue",
+      "github.copilot.debug.generateSTest",
+      "github.copilot.open.walkthrough",
+      "github.copilot.debug.generateInlineEditTests",
+      "github.copilot.buildRemoteWorkspaceIndex",
+      "github.copilot.deleteExternalIngestWorkspaceIndex",
+      "github.copilot.report",
+      "github.copilot.chat.rerunWithCopilotDebug",
+      "github.copilot.chat.startCopilotDebugCommand",
+      "github.copilot.chat.clearTemporalContext",
+      "github.copilot.search.markHelpful",
+      "github.copilot.search.markUnhelpful",
+      "github.copilot.search.feedback",
+      "github.copilot.chat.debug.showElements",
+      "github.copilot.chat.debug.hideElements",
+      "github.copilot.chat.debug.showTools",
+      "github.copilot.chat.debug.hideTools",
+      "github.copilot.chat.debug.showNesRequests",
+      "github.copilot.chat.debug.hideNesRequests",
+      "github.copilot.chat.debug.showGhostRequests",
+      "github.copilot.chat.debug.hideGhostRequests",
+      "github.copilot.chat.debug.showRawRequestBody",
+      "github.copilot.chat.debug.exportLogItem",
+      "github.copilot.chat.debug.exportPromptArchive",
+      "github.copilot.chat.debug.exportPromptLogsAsJson",
+      "github.copilot.chat.debug.exportAllPromptLogsAsJson",
+      "github.copilot.chat.otel.exportAgentTracesDB",
+      "github.copilot.chat.otel.statusActive",
+      "github.copilot.sessionSync.deleteSessions",
+      "github.copilot.chronicle.reindex",
+      "github.copilot.nes.captureExpected.start",
+      "github.copilot.nes.captureExpected.confirm",
+      "github.copilot.nes.captureExpected.abort",
+      "github.copilot.nes.captureExpected.submit",
+      "github.copilot.debug.collectWorkspaceIndexDiagnostics",
+      "github.copilot.chat.mcp.setup.check",
+      "github.copilot.chat.mcp.setup.validatePackage",
+      "github.copilot.chat.mcp.setup.flow",
+      "github.copilot.chat.generateAltText",
+      "github.copilot.chat.notebook.enableFollowCellExecution",
+      "github.copilot.chat.notebook.disableFollowCellExecution",
+      "github.copilot.cloud.resetWorkspaceConfirmations",
+      "github.copilot.cloud.sessions.openInBrowser",
+      "github.copilot.cloud.sessions.proxy.closeChatSessionPullRequest",
+      "github.copilot.cloud.sessions.installPRExtension",
+      "github.copilot.chat.openSuggestionsPanel",
+      "github.copilot.chat.toggleStatusMenu",
+      "github.copilot.chat.completions.disable",
+      "github.copilot.chat.completions.enable",
+      "github.copilot.chat.completions.toggle",
+      "github.copilot.chat.openModelPicker",
+      "github.copilot.chat.copilotCLI.addFileReference",
+      "github.copilot.chat.copilotCLI.addSelection",
+      "github.copilot.chat.copilotCLI.acceptDiff",
+      "github.copilot.chat.copilotCLI.rejectDiff",
+      "github.copilot.chat.checkoutPullRequestReroute",
+      "github.copilot.chat.cloudSessions.createPullRequestForTask",
+      "github.copilot.chat.cloudSessions.openPullRequestForTask",
+      "github.copilot.chat.cloudSessions.openRepository",
+      "github.copilot.chat.cloudSessions.clearCaches"
+    ],
+    "settings": [
+      "github.copilot.chat.additionalReadAccessPaths",
+      "github.copilot.chat.agent.autoFix",
+      "github.copilot.chat.agent.backgroundTodoAgent.enabled",
+      "github.copilot.chat.agent.currentEditorContext.enabled",
+      "github.copilot.chat.agent.largeToolResultsToDisk.enabled",
+      "github.copilot.chat.agent.largeToolResultsToDisk.thresholdBytes",
+      "github.copilot.chat.agent.longToolCallCachePreservation.enabled",
+      "github.copilot.chat.agent.longToolCallCachePreservation.maxProbes",
+      "github.copilot.chat.agent.omitFileAttachmentContents",
+      "github.copilot.chat.agent.temperature",
+      "github.copilot.chat.agentDebugLog.fileLogging.enabled",
+      "github.copilot.chat.agentDebugLog.fileLogging.flushIntervalMs",
+      "github.copilot.chat.agentDebugLog.fileLogging.maxRetainedSessionLogs",
+      "github.copilot.chat.agentDebugLog.fileLogging.maxSessionLogSizeMB",
+      "github.copilot.chat.agentHistorySummarizationMode",
+      "github.copilot.chat.alternateGeminiModelFPrompt.enabled",
+      "github.copilot.chat.alternateGptPrompt.enabled",
+      "github.copilot.chat.anthropic.contextEditing.mode",
+      "github.copilot.chat.anthropic.promptCaching.extendedTtl",
+      "github.copilot.chat.anthropic.promptCaching.extendedTtlMessages",
+      "github.copilot.chat.anthropic.tools.websearch.allowedDomains",
+      "github.copilot.chat.anthropic.tools.websearch.blockedDomains",
+      "github.copilot.chat.anthropic.tools.websearch.enabled",
+      "github.copilot.chat.anthropic.tools.websearch.maxUses",
+      "github.copilot.chat.anthropic.tools.websearch.userLocation",
+      "github.copilot.chat.anthropic.useMessagesApi",
+      "github.copilot.chat.askAgent.additionalTools",
+      "github.copilot.chat.askAgent.model",
+      "github.copilot.chat.backgroundAgent.enabled",
+      "github.copilot.chat.chatCompletionsTokenParameter",
+      "github.copilot.chat.claudeOpus5Prompt.enabled",
+      "github.copilot.chat.claudeSonnet5Prompt.enabled",
+      "github.copilot.chat.cli.terminalLinks.enabled",
+      "github.copilot.chat.cloudAgent.enabled",
+      "github.copilot.chat.codeGeneration.instructions",
+      "github.copilot.chat.codeGeneration.useInstructionFiles",
+      "github.copilot.chat.codesearch.agent.enabled",
+      "github.copilot.chat.codesearch.enabled",
+      "github.copilot.chat.commitMessageGeneration.instructions",
+      "github.copilot.chat.completionsFetcher",
+      "github.copilot.chat.copilotDebugCommand.enabled",
+      "github.copilot.chat.customInstructionsInSystemMessage",
+      "github.copilot.chat.debug.requestLogger.maxEntries",
+      "github.copilot.chat.debugTerminalCommandPatterns",
+      "github.copilot.chat.editRecording.enabled",
+      "github.copilot.chat.edits.batchReplaceStringDescriptions",
+      "github.copilot.chat.edits.gemini3MultiReplaceString",
+      "github.copilot.chat.enableUserPreferences",
+      "github.copilot.chat.executionSubagent.enabled",
+      "github.copilot.chat.executionSubagent.model",
+      "github.copilot.chat.executionSubagent.toolCallLimit",
+      "github.copilot.chat.executionSubagent.turnWisePrompting",
+      "github.copilot.chat.executionSubagent.useAgenticProxy",
+      "github.copilot.chat.exploreAgent.enabled",
+      "github.copilot.chat.exploreAgent.model",
+      "github.copilot.chat.feedback.onChange",
+      "github.copilot.chat.gemini35FlashReducedToolUsePrompt.enabled",
+      "github.copilot.chat.gemini3GetChangedFilesTool.enabled",
+      "github.copilot.chat.geminiFlashPromptAdditions.enabled",
+      "github.copilot.chat.getChangedFilesTool.enabled",
+      "github.copilot.chat.githubMcpServer.channel",
+      "github.copilot.chat.githubMcpServer.enabled",
+      "github.copilot.chat.githubMcpServer.lockdown",
+      "github.copilot.chat.githubMcpServer.readonly",
+      "github.copilot.chat.githubMcpServer.toolsets",
+      "github.copilot.chat.gpt55GetChangedFilesTool.enabled",
+      "github.copilot.chat.gpt55ReadFileTool.enabled",
+      "github.copilot.chat.gpt56Verbosity.enabled",
+      "github.copilot.chat.gpt5AlternativePatch",
+      "github.copilot.chat.imageUpload.enabled",
+      "github.copilot.chat.implementAgent.model",
+      "github.copilot.chat.inlineChat.enableThinking",
+      "github.copilot.chat.inlineEdits.chatSessionContextProvider.enabled",
+      "github.copilot.chat.inlineEdits.diagnosticsContextProvider.enabled",
+      "github.copilot.chat.inlineEdits.nextCursorPrediction.currentFileMaxTokens",
+      "github.copilot.chat.inlineEdits.renameSymbolSuggestions",
+      "github.copilot.chat.inlineEdits.triggerOnEditorChangeAfterSeconds",
+      "github.copilot.chat.inlineEdits.xtabProvider.modelConfiguration",
+      "github.copilot.chat.instantApply.shortContextLimit",
+      "github.copilot.chat.instantApply.shortContextModelName",
+      "github.copilot.chat.languageContext.fix.typescript.enabled",
+      "github.copilot.chat.languageContext.inline.typescript.enabled",
+      "github.copilot.chat.languageContext.typescript.cacheTimeout",
+      "github.copilot.chat.languageContext.typescript.enabled",
+      "github.copilot.chat.languageContext.typescript.includeDocumentation",
+      "github.copilot.chat.languageContext.typescript.items",
+      "github.copilot.chat.languageContext.typescript7.enabled",
+      "github.copilot.chat.localIndex.enabled",
+      "github.copilot.chat.localWorkspaceRecording.enabled",
+      "github.copilot.chat.localeOverride",
+      "github.copilot.chat.modelCapabilityOverrides",
+      "github.copilot.chat.nesFetcher",
+      "github.copilot.chat.notebook.alternativeFormat",
+      "github.copilot.chat.notebook.alternativeNESFormat.enabled",
+      "github.copilot.chat.notebook.enhancedNextEditSuggestions.enabled",
+      "github.copilot.chat.notebook.followCellExecution.enabled",
+      "github.copilot.chat.notebook.summaryExperimentEnabled",
+      "github.copilot.chat.notebook.variableFilteringEnabled",
+      "github.copilot.chat.omitBaseAgentInstructions",
+      "github.copilot.chat.organizationCustomAgents.enabled",
+      "github.copilot.chat.organizationInstructions.enabled",
+      "github.copilot.chat.otel.captureContent",
+      "github.copilot.chat.otel.captureIdentity",
+      "github.copilot.chat.otel.dbSpanExporter.enabled",
+      "github.copilot.chat.otel.enabled",
+      "github.copilot.chat.otel.exporterType",
+      "github.copilot.chat.otel.headers",
+      "github.copilot.chat.otel.maxAttributeSizeChars",
+      "github.copilot.chat.otel.otlpEndpoint",
+      "github.copilot.chat.otel.outfile",
+      "github.copilot.chat.otel.protocol",
+      "github.copilot.chat.otel.resourceAttributes",
+      "github.copilot.chat.otel.serviceName",
+      "github.copilot.chat.planAgent.additionalTools",
+      "github.copilot.chat.projectLabels.chat",
+      "github.copilot.chat.projectLabels.expanded",
+      "github.copilot.chat.projectLabels.inline",
+      "github.copilot.chat.promptFileContextProvider.enabled",
+      "github.copilot.chat.pullRequestDescriptionGeneration.instructions",
+      "github.copilot.chat.rateLimitAutoSwitchToAuto",
+      "github.copilot.chat.reasoningEffortOverride",
+      "github.copilot.chat.recordVideoSkill.enabled",
+      "github.copilot.chat.responsesApi.promptCacheBreakpoint.enabled",
+      "github.copilot.chat.responsesApi.promptCacheKey.enabled",
+      "github.copilot.chat.responsesApiContextManagement.enabled",
+      "github.copilot.chat.review.intent",
+      "github.copilot.chat.reviewAgent.enabled",
+      "github.copilot.chat.reviewSelection.enabled",
+      "github.copilot.chat.reviewSelection.instructions",
+      "github.copilot.chat.scopeSelection",
+      "github.copilot.chat.searchSubagent.enabled",
+      "github.copilot.chat.searchSubagent.model",
+      "github.copilot.chat.searchSubagent.subagentSemanticSearchEnabled",
+      "github.copilot.chat.searchSubagent.thoroughnessEnabled",
+      "github.copilot.chat.searchSubagent.toolCallLimit",
+      "github.copilot.chat.searchSubagent.useAgenticProxy",
+      "github.copilot.chat.setupTests.enabled",
+      "github.copilot.chat.skillTool.enabled",
+      "github.copilot.chat.summarizeAgentConversationHistory.enabled",
+      "github.copilot.chat.summarizeAgentConversationHistoryThreshold",
+      "github.copilot.chat.switchAgent.enabled",
+      "github.copilot.chat.terminalChatLocation",
+      "github.copilot.chat.testGeneration.instructions",
+      "github.copilot.chat.tools.defaultToolsGrouped",
+      "github.copilot.chat.tools.grepSearch.defaultMaxResults",
+      "github.copilot.chat.tools.grepSearch.maxResultsCap",
+      "github.copilot.chat.tools.grepSearch.outputFormat",
+      "github.copilot.chat.tools.readFile.allowLineAdjustments",
+      "github.copilot.chat.tools.viewImage.enabled",
+      "github.copilot.chat.updated53CodexPrompt.enabled",
+      "github.copilot.chat.useResponsesApiTruncation",
+      "github.copilot.chat.virtualTools.threshold",
+      "github.copilot.chat.workspace.codeSearchExternalIngest.enabled",
+      "github.copilot.chat.workspace.enableCodeSearch",
+      "github.copilot.chat.workspace.maxLocalIndexSize",
+      "github.copilot.chat.workspace.preferredEmbeddingsModel",
+      "github.copilot.completions.chat.enabled",
+      "github.copilot.editor.enableCodeActions",
+      "github.copilot.enable",
+      "github.copilot.nextEditSuggestions.allowWhitespaceOnlyChanges",
+      "github.copilot.nextEditSuggestions.eagerness",
+      "github.copilot.nextEditSuggestions.enabled",
+      "github.copilot.nextEditSuggestions.extendedRange",
+      "github.copilot.nextEditSuggestions.fixes",
+      "github.copilot.nextEditSuggestions.preferredModel",
+      "github.copilot.renameSuggestions.triggerAutomatically",
+      "github.copilot.selectedCompletionModel"
+    ],
+    "views": {
+      "copilot-chat": [
+        "copilot-chat"
+      ],
+      "context-inspector": [
+        "context-inspector"
+      ]
+    },
+    "menus": {
+      "editor/title": [
+        "github.copilot.debug.generateInlineEditTests",
+        "github.copilot.chat.notebook.enableFollowCellExecution",
+        "github.copilot.chat.notebook.disableFollowCellExecution",
+        "github.copilot.chat.copilotCLI.acceptDiff",
+        "github.copilot.chat.copilotCLI.rejectDiff"
+      ],
+      "editor/title/context": [
+        "github.copilot.chat.copilotCLI.addFileReference"
+      ],
+      "explorer/context": [
+        "github.copilot.chat.copilotCLI.addFileReference"
+      ],
+      "editor/context": [
+        "github.copilot.chat.fix",
+        "github.copilot.chat.explain",
+        "github.copilot.chat.review",
+        "github.copilot.chat.copilotCLI.addFileReference",
+        "github.copilot.chat.copilotCLI.addSelection"
+      ],
+      "chat/editor/inlineGutter": [
+        "github.copilot.chat.explain",
+        "github.copilot.chat.review"
+      ],
+      "chat/input/editing/sessionToolbar": [
+        "github.copilot.chat.checkoutPullRequestReroute",
+        "github.copilot.chat.cloudSessions.createPullRequestForTask",
+        "github.copilot.chat.cloudSessions.openPullRequestForTask"
+      ],
+      "chat/contextUsage/actions": [
+        "github.copilot.chat.compact"
+      ],
+      "chat/input/status": [
+        "github.copilot.chat.otel.statusActive"
+      ],
+      "chat/newSession": [
+        "github.copilot.cli.newSession"
+      ],
+      "commandPalette": [
+        "github.copilot.open.walkthrough",
+        "github.copilot.report",
+        "github.copilot.cli.openInCopilotCLI",
+        "github.copilot.debug.extensionState",
+        "github.copilot.chat.triggerPermissiveSignIn",
+        "github.copilot.chat.otel.statusActive",
+        "github.copilot.interactiveSession.feedback",
+        "github.copilot.chat.rerunWithCopilotDebug",
+        "github.copilot.chat.startCopilotDebugCommand",
+        "github.copilot.git.generateCommitMessage",
+        "github.copilot.git.resolveMergeConflicts",
+        "github.copilot.chat.explain",
+        "github.copilot.chat.attachFile",
+        "github.copilot.chat.review",
+        "github.copilot.chat.review.apply",
+        "github.copilot.chat.review.applyAndNext",
+        "github.copilot.chat.review.discard",
+        "github.copilot.chat.review.discardAndNext",
+        "github.copilot.chat.review.discardAll",
+        "github.copilot.chat.review.stagedChanges",
+        "github.copilot.chat.review.unstagedChanges",
+        "github.copilot.chat.review.changes",
+        "github.copilot.chat.review.stagedFileChange",
+        "github.copilot.chat.review.unstagedFileChange",
+        "github.copilot.chat.review.previous",
+        "github.copilot.chat.review.next",
+        "github.copilot.chat.review.continueInInlineChat",
+        "github.copilot.chat.review.continueInChat",
+        "github.copilot.chat.review.markHelpful",
+        "github.copilot.chat.review.markUnhelpful",
+        "github.copilot.devcontainer.generateDevContainerConfig",
+        "github.copilot.tests.fixTestFailure",
+        "github.copilot.tests.fixTestFailure.fromInline",
+        "github.copilot.search.markHelpful",
+        "github.copilot.search.markUnhelpful",
+        "github.copilot.search.feedback",
+        "github.copilot.chat.debug.showElements",
+        "github.copilot.chat.debug.hideElements",
+        "github.copilot.chat.debug.showTools",
+        "github.copilot.chat.debug.hideTools",
+        "github.copilot.chat.debug.showNesRequests",
+        "github.copilot.chat.debug.hideNesRequests",
+        "github.copilot.chat.debug.showGhostRequests",
+        "github.copilot.chat.debug.hideGhostRequests",
+        "github.copilot.chat.debug.exportLogItem",
+        "github.copilot.chat.debug.exportPromptArchive",
+        "github.copilot.chat.debug.exportPromptLogsAsJson",
+        "github.copilot.chat.debug.exportAllPromptLogsAsJson",
+        "github.copilot.chat.mcp.setup.check",
+        "github.copilot.chat.mcp.setup.validatePackage",
+        "github.copilot.chat.mcp.setup.flow",
+        "github.copilot.chat.debug.showRawRequestBody",
+        "github.copilot.debug.showOutputChannel",
+        "github.copilot.cloud.sessions.openInBrowser",
+        "github.copilot.cloud.sessions.proxy.closeChatSessionPullRequest",
+        "github.copilot.cloud.sessions.installPRExtension",
+        "github.copilot.chat.checkoutPullRequestReroute",
+        "github.copilot.chat.cloudSessions.openRepository",
+        "github.copilot.chat.cloudSessions.createPullRequestForTask",
+        "github.copilot.chat.cloudSessions.openPullRequestForTask",
+        "github.copilot.nes.captureExpected.start",
+        "github.copilot.nes.captureExpected.submit"
+      ],
+      "view/title": [
+        "github.copilot.chat.debug.filter",
+        "github.copilot.chat.debug.exportAllPromptLogsAsJson",
+        "workbench.action.chat.openAgentDebugPanel",
+        "github.copilot.debug.showOutputChannel",
+        "github.copilot.debug.showChatLogView"
+      ],
+      "view/item/context": [
+        "github.copilot.chat.debug.showRawRequestBody",
+        "github.copilot.chat.debug.exportLogItem",
+        "github.copilot.chat.debug.exportPromptArchive",
+        "github.copilot.chat.debug.exportPromptLogsAsJson"
+      ],
+      "searchPanel/aiResults/commands": [
+        "github.copilot.search.markHelpful",
+        "github.copilot.search.markUnhelpful",
+        "github.copilot.search.feedback"
+      ],
+      "comments/comment/title": [
+        "github.copilot.chat.review.markHelpful",
+        "github.copilot.chat.review.markUnhelpful"
+      ],
+      "commentsView/commentThread/context": [
+        "github.copilot.chat.review.apply",
+        "github.copilot.chat.review.discard",
+        "github.copilot.chat.review.discardAll"
+      ],
+      "comments/commentThread/additionalActions": [
+        "copilot/reviewComment/additionalActions/applyAndNext",
+        "github.copilot.chat.review.apply",
+        "copilot/reviewComment/additionalActions/discardAndNext",
+        "copilot/reviewComment/additionalActions/discard"
+      ],
+      "copilot/reviewComment/additionalActions/applyAndNext": [
+        "github.copilot.chat.review.applyAndNext",
+        "github.copilot.chat.review.apply"
+      ],
+      "copilot/reviewComment/additionalActions/discardAndNext": [
+        "github.copilot.chat.review.discardAndNext",
+        "github.copilot.chat.review.discard",
+        "github.copilot.chat.review.continueInInlineChat"
+      ],
+      "copilot/reviewComment/additionalActions/discard": [
+        "github.copilot.chat.review.discard",
+        "github.copilot.chat.review.continueInInlineChat"
+      ],
+      "comments/commentThread/title": [
+        "github.copilot.chat.review.previous",
+        "github.copilot.chat.review.next",
+        "github.copilot.chat.review.continueInChat",
+        "github.copilot.chat.review.discardAll"
+      ],
+      "scm/title": [
+        "github.copilot.chat.review.changes"
+      ],
+      "scm/sourceControl": [
+        "github.copilot.cli.openInCopilotCLI"
+      ],
+      "scm/resourceGroup/context": [
+        "github.copilot.chat.review.stagedChanges",
+        "github.copilot.chat.review.unstagedChanges"
+      ],
+      "scm/resourceState/context": [
+        "github.copilot.git.resolveMergeConflicts",
+        "github.copilot.chat.review.stagedFileChange",
+        "github.copilot.chat.review.unstagedFileChange"
+      ],
+      "scm/inputBox": [
+        "github.copilot.git.generateCommitMessage"
+      ],
+      "issue/reporter": [
+        "github.copilot.report"
+      ],
+      "github.copilot.chat.debug.filter": [
+        "github.copilot.chat.debug.showElements",
+        "github.copilot.chat.debug.hideElements",
+        "github.copilot.chat.debug.showTools",
+        "github.copilot.chat.debug.hideTools",
+        "github.copilot.chat.debug.showNesRequests",
+        "github.copilot.chat.debug.hideNesRequests",
+        "github.copilot.chat.debug.showGhostRequests",
+        "github.copilot.chat.debug.hideGhostRequests"
+      ],
+      "notebook/toolbar": [
+        "github.copilot.chat.notebook.enableFollowCellExecution",
+        "github.copilot.chat.notebook.disableFollowCellExecution"
+      ],
+      "editor/content": [
+        "github.copilot.git.resolveMergeConflicts"
+      ],
+      "chat/chatSessions": [
+        "github.copilot.cloud.sessions.openInBrowser",
+        "github.copilot.cloud.sessions.proxy.closeChatSessionPullRequest"
+      ],
+      "chat/multiDiff/context": [
+        "github.copilot.cloud.sessions.installPRExtension"
+      ]
+    },
+    "bindings": [
+      {
+        "command": "github.copilot.chat.copilotCLI.addFileReference",
+        "key": "ctrl+shift+.",
+        "mac": "cmd+shift+.",
+        "when": "github.copilot.chat.copilotCLI.hasSession && editorTextFocus"
+      },
+      {
+        "command": "github.copilot.chat.rerunWithCopilotDebug",
+        "key": "ctrl+alt+.",
+        "mac": "cmd+alt+.",
+        "when": "github.copilot-chat.activated && terminalShellIntegrationEnabled && terminalFocus && !terminalAltBufferActive"
+      },
+      {
+        "command": "github.copilot.nes.captureExpected.confirm",
+        "key": "ctrl+enter",
+        "mac": "cmd+enter",
+        "when": "copilotNesCaptureMode && editorTextFocus"
+      },
+      {
+        "command": "github.copilot.nes.captureExpected.abort",
+        "key": "escape",
+        "when": "copilotNesCaptureMode && editorTextFocus"
+      }
+    ]
+  },
+  "cpp": {
+    "version": "10.0.0",
+    "areas": [
+      "grammars",
+      "languages",
+      "problemMatchers",
+      "problemPatterns",
+      "snippets"
+    ],
+    "commands": [],
+    "settings": [],
+    "views": {},
+    "menus": {},
+    "bindings": []
+  },
+  "csharp": {
+    "version": "10.0.0",
+    "areas": [
+      "configurationDefaults",
+      "grammars",
+      "languages",
+      "snippets"
+    ],
+    "commands": [],
+    "settings": [],
+    "views": {},
+    "menus": {},
+    "bindings": []
+  },
+  "css": {
+    "version": "10.0.0",
+    "areas": [
+      "grammars",
+      "languages"
+    ],
+    "commands": [],
+    "settings": [],
+    "views": {},
+    "menus": {},
+    "bindings": []
+  },
+  "css-language-features": {
+    "version": "10.0.0",
+    "areas": [
+      "configuration",
+      "configurationDefaults",
+      "jsonValidation"
+    ],
+    "commands": [],
+    "settings": [
+      "css.completion.completePropertyWithSemicolon",
+      "css.completion.triggerPropertyValueCompletion",
+      "css.customData",
+      "css.format.braceStyle",
+      "css.format.enable",
+      "css.format.maxPreserveNewLines",
+      "css.format.newlineBetweenRules",
+      "css.format.newlineBetweenSelectors",
+      "css.format.preserveNewLines",
+      "css.format.spaceAroundSelectorSeparator",
+      "css.hover.documentation",
+      "css.hover.references",
+      "css.lint.argumentsInColorFunction",
+      "css.lint.boxModel",
+      "css.lint.compatibleVendorPrefixes",
+      "css.lint.duplicateProperties",
+      "css.lint.emptyRules",
+      "css.lint.float",
+      "css.lint.fontFaceProperties",
+      "css.lint.hexColorLength",
+      "css.lint.idSelector",
+      "css.lint.ieHack",
+      "css.lint.importStatement",
+      "css.lint.important",
+      "css.lint.propertyIgnoredDueToDisplay",
+      "css.lint.universalSelector",
+      "css.lint.unknownAtRules",
+      "css.lint.unknownProperties",
+      "css.lint.unknownVendorSpecificProperties",
+      "css.lint.validProperties",
+      "css.lint.vendorPrefix",
+      "css.lint.zeroUnits",
+      "css.trace.server",
+      "css.validate",
+      "less.completion.completePropertyWithSemicolon",
+      "less.completion.triggerPropertyValueCompletion",
+      "less.format.braceStyle",
+      "less.format.enable",
+      "less.format.maxPreserveNewLines",
+      "less.format.newlineBetweenRules",
+      "less.format.newlineBetweenSelectors",
+      "less.format.preserveNewLines",
+      "less.format.spaceAroundSelectorSeparator",
+      "less.hover.documentation",
+      "less.hover.references",
+      "less.lint.argumentsInColorFunction",
+      "less.lint.boxModel",
+      "less.lint.compatibleVendorPrefixes",
+      "less.lint.duplicateProperties",
+      "less.lint.emptyRules",
+      "less.lint.float",
+      "less.lint.fontFaceProperties",
+      "less.lint.hexColorLength",
+      "less.lint.idSelector",
+      "less.lint.ieHack",
+      "less.lint.importStatement",
+      "less.lint.important",
+      "less.lint.propertyIgnoredDueToDisplay",
+      "less.lint.universalSelector",
+      "less.lint.unknownAtRules",
+      "less.lint.unknownProperties",
+      "less.lint.unknownVendorSpecificProperties",
+      "less.lint.validProperties",
+      "less.lint.vendorPrefix",
+      "less.lint.zeroUnits",
+      "less.validate",
+      "scss.completion.completePropertyWithSemicolon",
+      "scss.completion.triggerPropertyValueCompletion",
+      "scss.format.braceStyle",
+      "scss.format.enable",
+      "scss.format.maxPreserveNewLines",
+      "scss.format.newlineBetweenRules",
+      "scss.format.newlineBetweenSelectors",
+      "scss.format.preserveNewLines",
+      "scss.format.spaceAroundSelectorSeparator",
+      "scss.hover.documentation",
+      "scss.hover.references",
+      "scss.lint.argumentsInColorFunction",
+      "scss.lint.boxModel",
+      "scss.lint.compatibleVendorPrefixes",
+      "scss.lint.duplicateProperties",
+      "scss.lint.emptyRules",
+      "scss.lint.float",
+      "scss.lint.fontFaceProperties",
+      "scss.lint.hexColorLength",
+      "scss.lint.idSelector",
+      "scss.lint.ieHack",
+      "scss.lint.importStatement",
+      "scss.lint.important",
+      "scss.lint.propertyIgnoredDueToDisplay",
+      "scss.lint.universalSelector",
+      "scss.lint.unknownAtRules",
+      "scss.lint.unknownProperties",
+      "scss.lint.unknownVendorSpecificProperties",
+      "scss.lint.validProperties",
+      "scss.lint.vendorPrefix",
+      "scss.lint.zeroUnits",
+      "scss.validate"
+    ],
+    "views": {},
+    "menus": {},
+    "bindings": []
+  },
+  "dart": {
+    "version": "10.0.0",
+    "areas": [
+      "grammars",
+      "languages"
+    ],
+    "commands": [],
+    "settings": [],
+    "views": {},
+    "menus": {},
+    "bindings": []
+  },
+  "debug-auto-launch": {
+    "version": "10.0.0",
+    "areas": [
+      "commands"
+    ],
+    "commands": [
+      "extension.node-debug.toggleAutoAttach"
+    ],
+    "settings": [],
+    "views": {},
+    "menus": {},
+    "bindings": []
+  },
+  "debug-server-ready": {
+    "version": "10.0.0",
+    "areas": [
+      "debuggers"
+    ],
+    "commands": [],
+    "settings": [],
+    "views": {},
+    "menus": {},
+    "bindings": []
+  },
+  "diff": {
+    "version": "10.0.0",
+    "areas": [
+      "grammars",
+      "languages"
+    ],
+    "commands": [],
+    "settings": [],
+    "views": {},
+    "menus": {},
+    "bindings": []
+  },
+  "docker": {
+    "version": "10.0.0",
+    "areas": [
+      "configurationDefaults",
+      "grammars",
+      "languages"
+    ],
+    "commands": [],
+    "settings": [],
+    "views": {},
+    "menus": {},
+    "bindings": []
+  },
+  "dotenv": {
+    "version": "10.0.0",
+    "areas": [
+      "grammars",
+      "languages"
+    ],
+    "commands": [],
+    "settings": [],
+    "views": {},
+    "menus": {},
+    "bindings": []
+  },
+  "emmet": {
+    "version": "10.0.0",
+    "areas": [
+      "commands",
+      "configuration",
+      "menus"
+    ],
+    "commands": [
+      "editor.emmet.action.wrapWithAbbreviation",
+      "editor.emmet.action.removeTag",
+      "editor.emmet.action.updateTag",
+      "editor.emmet.action.matchTag",
+      "editor.emmet.action.balanceIn",
+      "editor.emmet.action.balanceOut",
+      "editor.emmet.action.prevEditPoint",
+      "editor.emmet.action.nextEditPoint",
+      "editor.emmet.action.mergeLines",
+      "editor.emmet.action.selectPrevItem",
+      "editor.emmet.action.selectNextItem",
+      "editor.emmet.action.splitJoinTag",
+      "editor.emmet.action.toggleComment",
+      "editor.emmet.action.evaluateMathExpression",
+      "editor.emmet.action.updateImageSize",
+      "editor.emmet.action.incrementNumberByOneTenth",
+      "editor.emmet.action.incrementNumberByOne",
+      "editor.emmet.action.incrementNumberByTen",
+      "editor.emmet.action.decrementNumberByOneTenth",
+      "editor.emmet.action.decrementNumberByOne",
+      "editor.emmet.action.decrementNumberByTen",
+      "editor.emmet.action.reflectCSSValue",
+      "workbench.action.showEmmetCommands"
+    ],
+    "settings": [
+      "emmet.excludeLanguages",
+      "emmet.extensionsPath",
+      "emmet.includeLanguages",
+      "emmet.optimizeStylesheetParsing",
+      "emmet.preferences",
+      "emmet.showAbbreviationSuggestions",
+      "emmet.showExpandedAbbreviation",
+      "emmet.showSuggestionsAsSnippets",
+      "emmet.syntaxProfiles",
+      "emmet.triggerExpansionOnTab",
+      "emmet.useInlineCompletions",
+      "emmet.variables"
+    ],
+    "views": {},
+    "menus": {
+      "commandPalette": [
+        "editor.emmet.action.wrapWithAbbreviation",
+        "editor.emmet.action.removeTag",
+        "editor.emmet.action.updateTag",
+        "editor.emmet.action.matchTag",
+        "editor.emmet.action.balanceIn",
+        "editor.emmet.action.balanceOut",
+        "editor.emmet.action.prevEditPoint",
+        "editor.emmet.action.nextEditPoint",
+        "editor.emmet.action.mergeLines",
+        "editor.emmet.action.selectPrevItem",
+        "editor.emmet.action.selectNextItem",
+        "editor.emmet.action.splitJoinTag",
+        "editor.emmet.action.toggleComment",
+        "editor.emmet.action.evaluateMathExpression",
+        "editor.emmet.action.updateImageSize",
+        "editor.emmet.action.incrementNumberByOneTenth",
+        "editor.emmet.action.incrementNumberByOne",
+        "editor.emmet.action.incrementNumberByTen",
+        "editor.emmet.action.decrementNumberByOneTenth",
+        "editor.emmet.action.decrementNumberByOne",
+        "editor.emmet.action.decrementNumberByTen",
+        "editor.emmet.action.reflectCSSValue"
+      ]
+    },
+    "bindings": []
+  },
+  "extension-editing": {
+    "version": "10.0.0",
+    "areas": [
+      "jsonValidation",
+      "languages"
+    ],
+    "commands": [],
+    "settings": [],
+    "views": {},
+    "menus": {},
+    "bindings": []
+  },
+  "fsharp": {
+    "version": "10.0.0",
+    "areas": [
+      "configurationDefaults",
+      "grammars",
+      "languages",
+      "snippets"
+    ],
+    "commands": [],
+    "settings": [],
+    "views": {},
+    "menus": {},
+    "bindings": []
+  },
+  "git": {
+    "version": "10.0.0",
+    "areas": [
+      "colors",
+      "commands",
+      "configuration",
+      "configurationDefaults",
+      "continueEditSession",
+      "keybindings",
+      "menus",
+      "submenus",
+      "viewsWelcome"
+    ],
+    "commands": [
+      "git.continueInLocalClone",
+      "git.clone",
+      "git.cloneRecursive",
+      "git.init",
+      "git.openRepository",
+      "git.reopenClosedRepositories",
+      "git.close",
+      "git.closeOtherRepositories",
+      "git.openWorktree",
+      "git.openWorktreeInNewWindow",
+      "git.refresh",
+      "git.compareWithWorkspace",
+      "git.openChange",
+      "git.openAllChanges",
+      "git.openFile",
+      "git.openFile2",
+      "git.openHEADFile",
+      "git.stage",
+      "git.stageAll",
+      "git.stageAllTracked",
+      "git.stageAllUntracked",
+      "git.stageAllMerge",
+      "git.stageSelectedRanges",
+      "git.diff.stageHunk",
+      "git.diff.stageSelection",
+      "git.revertSelectedRanges",
+      "git.stageChange",
+      "git.stageFile",
+      "git.revertChange",
+      "git.unstage",
+      "git.unstageAll",
+      "git.unstageSelectedRanges",
+      "git.unstageChange",
+      "git.unstageFile",
+      "git.clean",
+      "git.cleanAll",
+      "git.cleanAllTracked",
+      "git.cleanAllUntracked",
+      "git.rename",
+      "git.delete",
+      "git.commit",
+      "git.commitAmend",
+      "git.commitSigned",
+      "git.commitStaged",
+      "git.commitEmpty",
+      "git.commitStagedSigned",
+      "git.commitStagedAmend",
+      "git.commitAll",
+      "git.commitAllSigned",
+      "git.commitAllAmend",
+      "git.commitNoVerify",
+      "git.commitStagedNoVerify",
+      "git.commitEmptyNoVerify",
+      "git.commitStagedSignedNoVerify",
+      "git.commitAmendNoVerify",
+      "git.commitSignedNoVerify",
+      "git.commitStagedAmendNoVerify",
+      "git.commitAllNoVerify",
+      "git.commitAllSignedNoVerify",
+      "git.commitAllAmendNoVerify",
+      "git.commitMessageAccept",
+      "git.commitMessageDiscard",
+      "git.restoreCommitTemplate",
+      "git.undoCommit",
+      "git.checkout",
+      "git.graph.checkout",
+      "git.checkoutDetached",
+      "git.graph.checkoutDetached",
+      "git.branch",
+      "git.branchFrom",
+      "git.deleteBranch",
+      "git.graph.deleteBranch",
+      "git.deleteRemoteBranch",
+      "git.renameBranch",
+      "git.merge",
+      "git.mergeAbort",
+      "git.rebase",
+      "git.createTag",
+      "git.deleteTag",
+      "git.migrateWorktreeChanges",
+      "git.createWorktree",
+      "git.deleteWorktree",
+      "git.deleteWorktree2",
+      "git.graph.deleteTag",
+      "git.deleteRemoteTag",
+      "git.fetch",
+      "git.fetchPrune",
+      "git.fetchAll",
+      "git.fetchRef",
+      "git.pull",
+      "git.pullRebase",
+      "git.pullFrom",
+      "git.pullRef",
+      "git.push",
+      "git.pushForce",
+      "git.pushTo",
+      "git.pushToForce",
+      "git.pushTags",
+      "git.pushWithTags",
+      "git.pushWithTagsForce",
+      "git.pushRef",
+      "git.cherryPick",
+      "git.graph.cherryPick",
+      "git.cherryPickAbort",
+      "git.addRemote",
+      "git.removeRemote",
+      "git.sync",
+      "git.syncRebase",
+      "git.publish",
+      "git.showOutput",
+      "git.ignore",
+      "git.revealInExplorer",
+      "git.revealFileInOS.linux",
+      "git.revealFileInOS.mac",
+      "git.revealFileInOS.windows",
+      "git.stashIncludeUntracked",
+      "git.stash",
+      "git.stashStaged",
+      "git.stashPop",
+      "git.stashPopLatest",
+      "git.stashPopEditor",
+      "git.stashApply",
+      "git.stashApplyLatest",
+      "git.stashApplyEditor",
+      "git.stashDrop",
+      "git.stashDropAll",
+      "git.stashDropEditor",
+      "git.stashView",
+      "git.timeline.openDiff",
+      "git.timeline.copyCommitId",
+      "git.timeline.copyCommitMessage",
+      "git.timeline.selectForCompare",
+      "git.timeline.compareWithSelected",
+      "git.timeline.viewCommit",
+      "git.rebaseAbort",
+      "git.closeAllDiffEditors",
+      "git.closeAllUnmodifiedEditors",
+      "git.api.getRepositories",
+      "git.api.getRepositoryState",
+      "git.api.getRemoteSources",
+      "git.acceptMerge",
+      "git.openMergeEditor",
+      "git.runGitMerge",
+      "git.runGitMergeDiff3",
+      "git.manageUnsafeRepositories",
+      "git.openRepositoriesInParentFolders",
+      "git.viewChanges",
+      "git.viewStagedChanges",
+      "git.viewUntrackedChanges",
+      "git.viewCommit",
+      "git.copyCommitId",
+      "git.copyCommitMessage",
+      "git.blame.toggleEditorDecoration",
+      "git.blame.toggleStatusBarItem",
+      "git.graph.compareRef",
+      "git.graph.compareWithRemote",
+      "git.graph.compareWithMergeBase",
+      "git.repositories.checkout",
+      "git.repositories.checkoutDetached",
+      "git.repositories.compareRef",
+      "git.repositories.createBranch",
+      "git.repositories.createTag",
+      "git.repositories.merge",
+      "git.repositories.rebase",
+      "git.repositories.deleteBranch",
+      "git.repositories.deleteTag",
+      "git.repositories.createFrom",
+      "git.repositories.stashView",
+      "git.repositories.stashApply",
+      "git.repositories.stashPop",
+      "git.repositories.stashDrop",
+      "git.repositories.createWorktree",
+      "git.repositories.openWorktree",
+      "git.repositories.openWorktreeInNewWindow",
+      "git.repositories.deleteWorktree",
+      "git.repositories.worktreeCopyBranchName",
+      "git.repositories.worktreeCopyCommitHash",
+      "git.repositories.worktreeCopyPath",
+      "git.repositories.copyCommitHash",
+      "git.repositories.copyBranchName",
+      "git.repositories.copyTagName",
+      "git.repositories.copyStashName",
+      "git.repositories.stashCopyBranchName"
+    ],
+    "settings": [
+      "git.addAICoAuthor",
+      "git.allowForcePush",
+      "git.allowNoVerifyCommit",
+      "git.alwaysShowStagedChangesResourceGroup",
+      "git.alwaysSignOff",
+      "git.autoRepositoryDetection",
+      "git.autoStash",
+      "git.autofetch",
+      "git.autofetchPeriod",
+      "git.autorefresh",
+      "git.blame.editorDecoration.disableHover",
+      "git.blame.editorDecoration.enabled",
+      "git.blame.editorDecoration.template",
+      "git.blame.ignoreWhitespace",
+      "git.blame.statusBarItem.enabled",
+      "git.blame.statusBarItem.template",
+      "git.branchPrefix",
+      "git.branchProtection",
+      "git.branchProtectionPrompt",
+      "git.branchRandomName.dictionary",
+      "git.branchRandomName.enable",
+      "git.branchSortOrder",
+      "git.branchValidationRegex",
+      "git.branchWhitespaceChar",
+      "git.checkoutType",
+      "git.closeDiffOnOperation",
+      "git.commandsToLog",
+      "git.commitShortHashLength",
+      "git.confirmCommittedDelete",
+      "git.confirmEmptyCommits",
+      "git.confirmForcePush",
+      "git.confirmNoVerifyCommit",
+      "git.confirmSync",
+      "git.countBadge",
+      "git.decorations.enabled",
+      "git.defaultBranchName",
+      "git.defaultCloneDirectory",
+      "git.detectSubmodules",
+      "git.detectSubmodulesLimit",
+      "git.detectWorktrees",
+      "git.detectWorktreesLimit",
+      "git.diagnosticsCommitHook.enabled",
+      "git.diagnosticsCommitHook.sources",
+      "git.discardUntrackedChangesToTrash",
+      "git.enableCommitSigning",
+      "git.enableSmartCommit",
+      "git.enableStatusBarSync",
+      "git.enabled",
+      "git.fetchOnPull",
+      "git.followTagsWhenSync",
+      "git.githubAuthentication",
+      "git.ignoreLegacyWarning",
+      "git.ignoreLimitWarning",
+      "git.ignoreMissingGitWarning",
+      "git.ignoreRebaseWarning",
+      "git.ignoreSubmodules",
+      "git.ignoreWindowsGit27Warning",
+      "git.ignoredRepositories",
+      "git.inputValidation",
+      "git.inputValidationLength",
+      "git.inputValidationSubjectLength",
+      "git.mergeEditor",
+      "git.openAfterClone",
+      "git.openDiffOnClick",
+      "git.openRepositoryInParentFolders",
+      "git.optimisticUpdate",
+      "git.path",
+      "git.postCommitCommand",
+      "git.promptToSaveFilesBeforeCommit",
+      "git.promptToSaveFilesBeforeStash",
+      "git.pruneOnFetch",
+      "git.pullBeforeCheckout",
+      "git.pullTags",
+      "git.rebaseWhenSync",
+      "git.rememberPostCommitCommand",
+      "git.replaceTagsWhenPull",
+      "git.repositoryScanIgnoredFolders",
+      "git.repositoryScanMaxDepth",
+      "git.requireGitUserConfig",
+      "git.scanRepositories",
+      "git.showActionButton",
+      "git.showCommitInput",
+      "git.showInlineOpenFileAction",
+      "git.showProgress",
+      "git.showPushSuccessNotification",
+      "git.showReferenceDetails",
+      "git.similarityThreshold",
+      "git.smartCommitChanges",
+      "git.statusLimit",
+      "git.suggestSmartCommit",
+      "git.supportCancellation",
+      "git.terminalAuthentication",
+      "git.terminalGitEditor",
+      "git.timeline.date",
+      "git.timeline.showAuthor",
+      "git.timeline.showUncommitted",
+      "git.untrackedChanges",
+      "git.useCommitInputAsStashMessage",
+      "git.useEditorAsCommitInput",
+      "git.useForcePushIfIncludes",
+      "git.useForcePushWithLease",
+      "git.useIntegratedAskPass",
+      "git.verboseCommit",
+      "git.worktreeIncludeFiles",
+      "git.worktreeSymlinkFolders"
+    ],
+    "views": {},
+    "menus": {
+      "commandPalette": [
+        "git.continueInLocalClone",
+        "git.clone",
+        "git.cloneRecursive",
+        "git.init",
+        "git.openRepository",
+        "git.close",
+        "git.closeOtherRepositories",
+        "git.openWorktree",
+        "git.openWorktreeInNewWindow",
+        "git.refresh",
+        "git.openFile",
+        "git.openHEADFile",
+        "git.openChange",
+        "git.stage",
+        "git.stageAll",
+        "git.stageAllTracked",
+        "git.stageAllUntracked",
+        "git.stageAllMerge",
+        "git.stageSelectedRanges",
+        "git.stageChange",
+        "git.revertSelectedRanges",
+        "git.revertChange",
+        "git.openFile2",
+        "git.unstage",
+        "git.unstageAll",
+        "git.unstageSelectedRanges",
+        "git.unstageChange",
+        "git.clean",
+        "git.cleanAll",
+        "git.cleanAllTracked",
+        "git.cleanAllUntracked",
+        "git.rename",
+        "git.delete",
+        "git.commit",
+        "git.commitAmend",
+        "git.commitSigned",
+        "git.commitStaged",
+        "git.commitEmpty",
+        "git.commitStagedSigned",
+        "git.commitStagedAmend",
+        "git.commitAll",
+        "git.commitAllSigned",
+        "git.commitAllAmend",
+        "git.rebaseAbort",
+        "git.commitNoVerify",
+        "git.commitStagedNoVerify",
+        "git.commitEmptyNoVerify",
+        "git.commitStagedSignedNoVerify",
+        "git.commitAmendNoVerify",
+        "git.commitSignedNoVerify",
+        "git.commitStagedAmendNoVerify",
+        "git.commitAllNoVerify",
+        "git.commitAllSignedNoVerify",
+        "git.commitAllAmendNoVerify",
+        "git.restoreCommitTemplate",
+        "git.commitMessageAccept",
+        "git.commitMessageDiscard",
+        "git.revealInExplorer",
+        "git.revealFileInOS.linux",
+        "git.revealFileInOS.mac",
+        "git.revealFileInOS.windows",
+        "git.undoCommit",
+        "git.checkout",
+        "git.branch",
+        "git.branchFrom",
+        "git.deleteBranch",
+        "git.deleteRemoteBranch",
+        "git.renameBranch",
+        "git.cherryPick",
+        "git.cherryPickAbort",
+        "git.pull",
+        "git.pullFrom",
+        "git.pullRebase",
+        "git.merge",
+        "git.mergeAbort",
+        "git.rebase",
+        "git.createTag",
+        "git.deleteTag",
+        "git.migrateWorktreeChanges",
+        "git.createWorktree",
+        "git.openWorktree",
+        "git.openWorktreeInNewWindow",
+        "git.deleteWorktree",
+        "git.deleteWorktree2",
+        "git.deleteRemoteTag",
+        "git.fetch",
+        "git.fetchPrune",
+        "git.fetchAll",
+        "git.push",
+        "git.pushForce",
+        "git.pushTo",
+        "git.pushToForce",
+        "git.pushWithTags",
+        "git.pushWithTagsForce",
+        "git.pushTags",
+        "git.addRemote",
+        "git.removeRemote",
+        "git.sync",
+        "git.syncRebase",
+        "git.publish",
+        "git.showOutput",
+        "git.ignore",
+        "git.stashIncludeUntracked",
+        "git.stash",
+        "git.stashStaged",
+        "git.stashPop",
+        "git.stashPopLatest",
+        "git.stashPopEditor",
+        "git.stashApply",
+        "git.stashApplyLatest",
+        "git.stashApplyEditor",
+        "git.stashDrop",
+        "git.stashDropAll",
+        "git.stashDropEditor",
+        "git.timeline.openDiff",
+        "git.timeline.copyCommitId",
+        "git.timeline.copyCommitMessage",
+        "git.timeline.selectForCompare",
+        "git.timeline.compareWithSelected",
+        "git.timeline.viewCommit",
+        "git.closeAllDiffEditors",
+        "git.api.getRepositories",
+        "git.api.getRepositoryState",
+        "git.api.getRemoteSources",
+        "git.openMergeEditor",
+        "git.manageUnsafeRepositories",
+        "git.openRepositoriesInParentFolders",
+        "git.stashView",
+        "git.viewChanges",
+        "git.viewStagedChanges",
+        "git.viewUntrackedChanges",
+        "git.viewCommit",
+        "git.stageFile",
+        "git.unstageFile",
+        "git.fetchRef",
+        "git.pullRef",
+        "git.pushRef",
+        "git.copyCommitId",
+        "git.copyCommitMessage",
+        "git.graph.checkout",
+        "git.graph.checkoutDetached",
+        "git.graph.deleteBranch",
+        "git.graph.compareRef",
+        "git.graph.deleteTag",
+        "git.graph.cherryPick",
+        "git.graph.compareWithMergeBase",
+        "git.graph.compareWithRemote",
+        "git.diff.stageHunk",
+        "git.diff.stageSelection",
+        "git.repositories.checkout",
+        "git.repositories.checkoutDetached",
+        "git.repositories.compareRef",
+        "git.repositories.createBranch",
+        "git.repositories.createTag",
+        "git.repositories.merge",
+        "git.repositories.rebase",
+        "git.repositories.deleteBranch",
+        "git.repositories.deleteTag",
+        "git.repositories.createFrom",
+        "git.repositories.stashView",
+        "git.repositories.stashApply",
+        "git.repositories.stashPop",
+        "git.repositories.stashDrop",
+        "git.repositories.createWorktree",
+        "git.repositories.openWorktree",
+        "git.repositories.openWorktreeInNewWindow",
+        "git.repositories.deleteWorktree",
+        "git.repositories.worktreeCopyBranchName",
+        "git.repositories.worktreeCopyCommitHash",
+        "git.repositories.worktreeCopyPath",
+        "git.repositories.copyCommitHash",
+        "git.repositories.copyBranchName",
+        "git.repositories.copyTagName",
+        "git.repositories.copyStashName",
+        "git.repositories.stashCopyBranchName"
+      ],
+      "scm/title": [
+        "git.commit",
+        "git.refresh",
+        "git.pull",
+        "git.push",
+        "git.clone",
+        "git.checkout",
+        "git.fetch",
+        "git.commit",
+        "git.changes",
+        "git.pullpush",
+        "git.branch",
+        "git.remotes",
+        "git.stash",
+        "git.tags",
+        "git.worktrees",
+        "git.showOutput"
+      ],
+      "scm/repositories/title": [
+        "git.reopenClosedRepositories"
+      ],
+      "scm/repository": [
+        "git.pull",
+        "git.push",
+        "git.clone",
+        "git.checkout",
+        "git.fetch",
+        "git.commit",
+        "git.changes",
+        "git.pullpush",
+        "git.branch",
+        "git.remotes",
+        "git.stash",
+        "git.tags",
+        "git.worktrees",
+        "git.showOutput"
+      ],
+      "scm/sourceControl": [
+        "git.close",
+        "git.closeOtherRepositories",
+        "git.openWorktree",
+        "git.openWorktreeInNewWindow",
+        "git.deleteWorktree2"
+      ],
+      "scm/artifactGroup/context": [
+        "git.repositories.createBranch",
+        "git.repositories.createTag",
+        "git.repositories.stash",
+        "git.repositories.createWorktree"
+      ],
+      "scm/artifact/context": [
+        "git.repositories.checkout",
+        "git.repositories.stashApply",
+        "git.repositories.stashView",
+        "git.repositories.stashApply",
+        "git.repositories.stashPop",
+        "git.repositories.stashDrop",
+        "git.repositories.stashCopyBranchName",
+        "git.repositories.copyStashName",
+        "git.repositories.checkout",
+        "git.repositories.checkoutDetached",
+        "git.repositories.merge",
+        "git.repositories.rebase",
+        "git.repositories.createFrom",
+        "git.repositories.deleteBranch",
+        "git.repositories.deleteTag",
+        "git.repositories.compareRef",
+        "git.repositories.copyCommitHash",
+        "git.repositories.copyBranchName",
+        "git.repositories.copyTagName",
+        "git.repositories.openWorktreeInNewWindow",
+        "git.repositories.openWorktree",
+        "git.repositories.openWorktreeInNewWindow",
+        "git.repositories.deleteWorktree",
+        "git.repositories.worktreeCopyCommitHash",
+        "git.repositories.worktreeCopyBranchName",
+        "git.repositories.worktreeCopyPath"
+      ],
+      "scm/resourceGroup/context": [
+        "git.stageAllMerge",
+        "git.stageAllMerge",
+        "git.unstageAll",
+        "git.unstageAll",
+        "git.viewStagedChanges",
+        "git.viewChanges",
+        "git.cleanAll",
+        "git.stageAll",
+        "git.cleanAll",
+        "git.stageAll",
+        "git.cleanAllTracked",
+        "git.stageAllTracked",
+        "git.cleanAllTracked",
+        "git.stageAllTracked",
+        "git.cleanAllUntracked",
+        "git.stageAllUntracked",
+        "git.viewUntrackedChanges",
+        "git.cleanAllUntracked",
+        "git.stageAllUntracked"
+      ],
+      "scm/resourceFolder/context": [
+        "git.stage",
+        "git.stage",
+        "git.unstage",
+        "git.unstage",
+        "git.stage",
+        "git.clean",
+        "git.clean",
+        "git.stage",
+        "git.ignore",
+        "git.stage",
+        "git.stage",
+        "git.clean",
+        "git.clean",
+        "git.ignore"
+      ],
+      "scm/resourceState/context": [
+        "git.stage",
+        "git.openFile",
+        "git.stage",
+        "git.revealFileInOS.linux",
+        "git.revealFileInOS.mac",
+        "git.revealFileInOS.windows",
+        "git.revealInExplorer",
+        "git.openFile2",
+        "git.openChange",
+        "git.openChange",
+        "git.openFile",
+        "git.openHEADFile",
+        "git.unstage",
+        "git.unstage",
+        "git.revealFileInOS.linux",
+        "git.revealFileInOS.mac",
+        "git.revealFileInOS.windows",
+        "git.revealInExplorer",
+        "git.compareWithWorkspace",
+        "git.openFile2",
+        "git.openChange",
+        "git.openChange",
+        "git.openHEADFile",
+        "git.openFile",
+        "git.stage",
+        "git.clean",
+        "git.clean",
+        "git.stage",
+        "git.compareWithWorkspace",
+        "git.openFile2",
+        "git.openChange",
+        "git.ignore",
+        "git.revealFileInOS.linux",
+        "git.revealFileInOS.mac",
+        "git.revealFileInOS.windows",
+        "git.revealInExplorer",
+        "git.openChange",
+        "git.openHEADFile",
+        "git.openFile",
+        "git.stage",
+        "git.clean",
+        "git.clean",
+        "git.stage",
+        "git.openFile2",
+        "git.openChange",
+        "git.ignore"
+      ],
+      "scm/history/title": [
+        "git.fetchAll",
+        "git.pullRef",
+        "git.pushRef",
+        "git.publish"
+      ],
+      "scm/historyItem/context": [
+        "git.graph.checkoutDetached",
+        "git.branch",
+        "git.createTag",
+        "git.graph.cherryPick",
+        "git.graph.compareWithRemote",
+        "git.graph.compareWithMergeBase",
+        "git.graph.compareRef",
+        "git.copyCommitId",
+        "git.copyCommitMessage"
+      ],
+      "scm/historyItemRef/context": [
+        "git.graph.checkout",
+        "git.graph.deleteBranch",
+        "git.graph.deleteTag"
+      ],
+      "editor/title": [
+        "git.openFile",
+        "git.openFile",
+        "git.openFile",
+        "git.openChange",
+        "git.stashApplyEditor",
+        "git.stashDropEditor",
+        "git.stage",
+        "git.unstage",
+        "git.stage",
+        "git.stageSelectedRanges",
+        "git.unstage",
+        "git.unstageSelectedRanges",
+        "git.revertSelectedRanges"
+      ],
+      "editor/context": [
+        "git.stageSelectedRanges",
+        "git.unstageSelectedRanges",
+        "git.revertSelectedRanges"
+      ],
+      "editor/content": [
+        "git.acceptMerge",
+        "git.openMergeEditor",
+        "git.commitMessageAccept",
+        "git.commitMessageDiscard"
+      ],
+      "multiDiffEditor/resource/title": [
+        "git.stageFile",
+        "git.stageFile",
+        "git.unstageFile"
+      ],
+      "diffEditor/gutter/hunk": [
+        "git.diff.stageHunk"
+      ],
+      "diffEditor/gutter/selection": [
+        "git.diff.stageSelection"
+      ],
+      "scm/change/title": [
+        "git.stageChange",
+        "git.revertChange",
+        "git.unstageChange"
+      ],
+      "timeline/item/context": [
+        "git.timeline.viewCommit",
+        "git.timeline.openDiff",
+        "git.timeline.viewCommit",
+        "git.timeline.compareWithSelected",
+        "git.timeline.selectForCompare",
+        "git.timeline.copyCommitId",
+        "git.timeline.copyCommitMessage"
+      ],
+      "git.commit": [
+        "git.commit",
+        "git.commitStaged",
+        "git.commitAll",
+        "git.undoCommit",
+        "git.rebaseAbort",
+        "git.commitNoVerify",
+        "git.commitStagedNoVerify",
+        "git.commitAllNoVerify",
+        "git.commitAmend",
+        "git.commitStagedAmend",
+        "git.commitAllAmend",
+        "git.commitAmendNoVerify",
+        "git.commitStagedAmendNoVerify",
+        "git.commitAllAmendNoVerify",
+        "git.commitSigned",
+        "git.commitStagedSigned",
+        "git.commitAllSigned",
+        "git.commitSignedNoVerify",
+        "git.commitStagedSignedNoVerify",
+        "git.commitAllSignedNoVerify"
+      ],
+      "git.changes": [
+        "git.stageAll",
+        "git.unstageAll",
+        "git.cleanAll"
+      ],
+      "git.pullpush": [
+        "git.sync",
+        "git.syncRebase",
+        "git.pull",
+        "git.pullRebase",
+        "git.pullFrom",
+        "git.push",
+        "git.pushForce",
+        "git.pushTo",
+        "git.pushToForce",
+        "git.fetch",
+        "git.fetchPrune",
+        "git.fetchAll"
+      ],
+      "git.branch": [
+        "git.merge",
+        "git.rebase",
+        "git.branch",
+        "git.branchFrom",
+        "git.renameBranch",
+        "git.deleteBranch",
+        "git.deleteRemoteBranch",
+        "git.publish"
+      ],
+      "git.remotes": [
+        "git.addRemote",
+        "git.removeRemote"
+      ],
+      "git.stash": [
+        "git.stash",
+        "git.stashIncludeUntracked",
+        "git.stashStaged",
+        "git.stashApplyLatest",
+        "git.stashApply",
+        "git.stashPopLatest",
+        "git.stashPop",
+        "git.stashDrop",
+        "git.stashDropAll",
+        "git.stashView"
+      ],
+      "git.repositories.stash": [
+        "git.stash",
+        "git.stashStaged",
+        "git.stashIncludeUntracked"
+      ],
+      "git.tags": [
+        "git.createTag",
+        "git.deleteTag",
+        "git.deleteRemoteTag",
+        "git.pushTags"
+      ],
+      "git.worktrees": [
+        "git.openWorktree",
+        "git.openWorktreeInNewWindow",
+        "git.createWorktree",
+        "git.deleteWorktree2"
+      ]
+    },
+    "bindings": [
+      {
+        "command": "git.stageSelectedRanges",
+        "key": "ctrl+k ctrl+alt+s",
+        "mac": "cmd+k cmd+alt+s",
+        "when": "editorTextFocus && resourceScheme == file"
+      },
+      {
+        "command": "git.unstageSelectedRanges",
+        "key": "ctrl+k ctrl+n",
+        "mac": "cmd+k cmd+n",
+        "when": "editorTextFocus && isInDiffEditor && isInDiffRightEditor && resourceScheme == git"
+      },
+      {
+        "command": "git.revertSelectedRanges",
+        "key": "ctrl+k ctrl+r",
+        "mac": "cmd+k cmd+r",
+        "when": "editorTextFocus && resourceScheme == file"
+      }
+    ]
+  },
+  "git-base": {
+    "version": "10.0.0",
+    "areas": [
+      "commands",
+      "grammars",
+      "languages",
+      "menus"
+    ],
+    "commands": [
+      "git-base.api.getRemoteSources"
+    ],
+    "settings": [],
+    "views": {},
+    "menus": {
+      "commandPalette": [
+        "git-base.api.getRemoteSources"
+      ]
+    },
+    "bindings": []
+  },
+  "github": {
+    "version": "0.0.1",
+    "areas": [
+      "commands",
+      "configuration",
+      "continueEditSession",
+      "markdown.previewStyles",
+      "menus",
+      "viewsWelcome"
+    ],
+    "commands": [
+      "github.publish",
+      "github.copyVscodeDevLink",
+      "github.copyVscodeDevLinkFile",
+      "github.copyVscodeDevLinkWithoutRange",
+      "github.openOnVscodeDev",
+      "github.graph.openOnGitHub",
+      "github.timeline.openOnGitHub",
+      "github.createPullRequest",
+      "github.openPullRequest"
+    ],
+    "settings": [
+      "github.branchProtection",
+      "github.gitAuthentication",
+      "github.gitProtocol",
+      "github.showAvatar"
+    ],
+    "views": {},
+    "menus": {
+      "commandPalette": [
+        "github.publish",
+        "github.createPullRequest",
+        "github.openPullRequest",
+        "github.graph.openOnGitHub",
+        "github.copyVscodeDevLink",
+        "github.copyVscodeDevLinkFile",
+        "github.copyVscodeDevLinkWithoutRange",
+        "github.openOnVscodeDev",
+        "github.timeline.openOnGitHub"
+      ],
+      "file/share": [
+        "github.copyVscodeDevLinkFile"
+      ],
+      "editor/context/share": [
+        "github.copyVscodeDevLink"
+      ],
+      "explorer/context/share": [
+        "github.copyVscodeDevLinkWithoutRange"
+      ],
+      "editor/lineNumber/context": [
+        "github.copyVscodeDevLink",
+        "github.copyVscodeDevLink"
+      ],
+      "editor/title/context/share": [
+        "github.copyVscodeDevLinkWithoutRange"
+      ],
+      "scm/historyItem/context": [
+        "github.graph.openOnGitHub"
+      ],
+      "timeline/item/context": [
+        "github.timeline.openOnGitHub"
+      ],
+      "agents/changes/actions/primary": []
+    },
+    "bindings": []
+  },
+  "github-authentication": {
+    "version": "0.0.2",
+    "areas": [
+      "authentication",
+      "configuration"
+    ],
+    "commands": [],
+    "settings": [
+      "github-authentication.preferDeviceCodeFlow",
+      "github-authentication.useElectronFetch",
+      "github-enterprise.uri",
+      "github-enterprise.uris"
+    ],
+    "views": {},
+    "menus": {},
+    "bindings": []
+  },
+  "go": {
+    "version": "10.0.0",
+    "areas": [
+      "configurationDefaults",
+      "grammars",
+      "languages"
+    ],
+    "commands": [],
+    "settings": [],
+    "views": {},
+    "menus": {},
+    "bindings": []
+  },
+  "groovy": {
+    "version": "10.0.0",
+    "areas": [
+      "grammars",
+      "languages",
+      "snippets"
+    ],
+    "commands": [],
+    "settings": [],
+    "views": {},
+    "menus": {},
+    "bindings": []
+  },
+  "grunt": {
+    "version": "10.0.0",
+    "areas": [
+      "configuration",
+      "taskDefinitions"
+    ],
+    "commands": [],
+    "settings": [
+      "grunt.autoDetect"
+    ],
+    "views": {},
+    "menus": {},
+    "bindings": []
+  },
+  "gulp": {
+    "version": "10.0.0",
+    "areas": [
+      "configuration",
+      "taskDefinitions"
+    ],
+    "commands": [],
+    "settings": [
+      "gulp.autoDetect"
+    ],
+    "views": {},
+    "menus": {},
+    "bindings": []
+  },
+  "handlebars": {
+    "version": "10.0.0",
+    "areas": [
+      "grammars",
+      "htmlLanguageParticipants",
+      "languages"
+    ],
+    "commands": [],
+    "settings": [],
+    "views": {},
+    "menus": {},
+    "bindings": []
+  },
+  "hlsl": {
+    "version": "10.0.0",
+    "areas": [
+      "grammars",
+      "languages"
+    ],
+    "commands": [],
+    "settings": [],
+    "views": {},
+    "menus": {},
+    "bindings": []
+  },
+  "html": {
+    "version": "10.0.0",
+    "areas": [
+      "grammars",
+      "languages",
+      "snippets"
+    ],
+    "commands": [],
+    "settings": [],
+    "views": {},
+    "menus": {},
+    "bindings": []
+  },
+  "html-language-features": {
+    "version": "10.0.0",
+    "areas": [
+      "configuration",
+      "configurationDefaults",
+      "jsonValidation"
+    ],
+    "commands": [],
+    "settings": [
+      "html.autoClosingTags",
+      "html.autoCreateQuotes",
+      "html.completion.attributeDefaultValue",
+      "html.customData",
+      "html.format.contentUnformatted",
+      "html.format.enable",
+      "html.format.extraLiners",
+      "html.format.indentHandlebars",
+      "html.format.indentInnerHtml",
+      "html.format.maxPreserveNewLines",
+      "html.format.preserveNewLines",
+      "html.format.templating",
+      "html.format.unformatted",
+      "html.format.unformattedContentDelimiter",
+      "html.format.wrapAttributes",
+      "html.format.wrapAttributesIndentSize",
+      "html.format.wrapLineLength",
+      "html.hover.documentation",
+      "html.hover.references",
+      "html.suggest.hideEndTagSuggestions",
+      "html.suggest.html5",
+      "html.trace.server",
+      "html.validate.scripts",
+      "html.validate.styles"
+    ],
+    "views": {},
+    "menus": {},
+    "bindings": []
+  },
+  "ini": {
+    "version": "10.0.0",
+    "areas": [
+      "grammars",
+      "languages"
+    ],
+    "commands": [],
+    "settings": [],
+    "views": {},
+    "menus": {},
+    "bindings": []
+  },
+  "ipynb": {
+    "version": "10.0.0",
+    "areas": [
+      "commands",
+      "configuration",
+      "menus",
+      "notebookRenderer",
+      "notebooks"
+    ],
+    "commands": [
+      "ipynb.newUntitledIpynb",
+      "ipynb.openIpynbInNotebookEditor",
+      "ipynb.cleanInvalidImageAttachment",
+      "notebook.cellOutput.copy",
+      "notebook.cellOutput.addToChat",
+      "notebook.cellOutput.openInTextEditor"
+    ],
+    "settings": [
+      "ipynb.experimental.serialization",
+      "ipynb.pasteImagesAsAttachments.enabled"
+    ],
+    "views": {},
+    "menus": {
+      "file/newFile": [
+        "ipynb.newUntitledIpynb"
+      ],
+      "commandPalette": [
+        "ipynb.newUntitledIpynb",
+        "ipynb.openIpynbInNotebookEditor",
+        "ipynb.cleanInvalidImageAttachment",
+        "notebook.cellOutput.copy",
+        "notebook.cellOutput.openInTextEditor"
+      ],
+      "webview/context": [
+        "notebook.cellOutput.copy",
+        "notebook.cellOutput.copy",
+        "notebook.cellOutput.addToChat",
+        "notebook.cellOutput.openInTextEditor"
+      ]
+    },
+    "bindings": []
+  },
+  "jake": {
+    "version": "10.0.0",
+    "areas": [
+      "configuration",
+      "taskDefinitions"
+    ],
+    "commands": [],
+    "settings": [
+      "jake.autoDetect"
+    ],
+    "views": {},
+    "menus": {},
+    "bindings": []
+  },
+  "java": {
+    "version": "10.0.0",
+    "areas": [
+      "grammars",
+      "languages",
+      "snippets"
+    ],
+    "commands": [],
+    "settings": [],
+    "views": {},
+    "menus": {},
+    "bindings": []
+  },
+  "javascript": {
+    "version": "10.0.0",
+    "areas": [
+      "configurationDefaults",
+      "grammars",
+      "languages",
+      "semanticTokenScopes",
+      "snippets"
+    ],
+    "commands": [],
+    "settings": [],
+    "views": {},
+    "menus": {},
+    "bindings": []
+  },
+  "json": {
+    "version": "10.0.0",
+    "areas": [
+      "grammars",
+      "languages"
+    ],
+    "commands": [],
+    "settings": [],
+    "views": {},
+    "menus": {},
+    "bindings": []
+  },
+  "json-language-features": {
+    "version": "10.0.0",
+    "areas": [
+      "commands",
+      "configuration",
+      "configurationDefaults",
+      "jsonValidation",
+      "jsonValidationRegistry"
+    ],
+    "commands": [
+      "json.clearCache",
+      "json.sort"
+    ],
+    "settings": [
+      "json.colorDecorators.enable",
+      "json.format.enable",
+      "json.format.keepLines",
+      "json.maxItemsComputed",
+      "json.schemaDownload.enable",
+      "json.schemaDownload.trustedDomains",
+      "json.schemas",
+      "json.trace.server",
+      "json.validate.enable"
+    ],
+    "views": {},
+    "menus": {},
+    "bindings": []
+  },
+  "julia": {
+    "version": "10.0.0",
+    "areas": [
+      "configurationDefaults",
+      "grammars",
+      "languages"
+    ],
+    "commands": [],
+    "settings": [],
+    "views": {},
+    "menus": {},
+    "bindings": []
+  },
+  "latex": {
+    "version": "10.0.0",
+    "areas": [
+      "grammars",
+      "languages"
+    ],
+    "commands": [],
+    "settings": [],
+    "views": {},
+    "menus": {},
+    "bindings": []
+  },
+  "less": {
+    "version": "10.0.0",
+    "areas": [
+      "grammars",
+      "languages",
+      "problemMatchers"
+    ],
+    "commands": [],
+    "settings": [],
+    "views": {},
+    "menus": {},
+    "bindings": []
+  },
+  "log": {
+    "version": "10.0.0",
+    "areas": [
+      "grammars",
+      "languages"
+    ],
+    "commands": [],
+    "settings": [],
+    "views": {},
+    "menus": {},
+    "bindings": []
+  },
+  "lua": {
+    "version": "10.0.0",
+    "areas": [
+      "grammars",
+      "languages"
+    ],
+    "commands": [],
+    "settings": [],
+    "views": {},
+    "menus": {},
+    "bindings": []
+  },
+  "make": {
+    "version": "10.0.0",
+    "areas": [
+      "configurationDefaults",
+      "grammars",
+      "languages"
+    ],
+    "commands": [],
+    "settings": [],
+    "views": {},
+    "menus": {},
+    "bindings": []
+  },
+  "markdown-basics": {
+    "version": "30.0.0",
+    "areas": [
+      "configurationDefaults",
+      "grammars",
+      "languages",
+      "snippets"
+    ],
+    "commands": [],
+    "settings": [],
+    "views": {},
+    "menus": {},
+    "bindings": []
+  },
+  "markdown-language-features": {
+    "version": "10.0.0",
+    "areas": [
+      "commands",
+      "configuration",
+      "configurationDefaults",
+      "customEditors",
+      "jsonValidation",
+      "keybindings",
+      "linkPresentationProviders",
+      "markdown.previewScripts",
+      "markdown.previewStyles",
+      "menus",
+      "notebookRenderer"
+    ],
+    "commands": [
+      "markdown.editor.triggerSuggest",
+      "markdown.editor.rename",
+      "markdown.editor.zoomIn",
+      "markdown.editor.zoomOut",
+      "markdown.editor.resetZoom",
+      "_markdown.copyImage",
+      "_markdown.openImage",
+      "_markdown.openFrontMatterSettings",
+      "markdown.showPreview",
+      "markdown.showPreviewToSide",
+      "markdown.showLockedPreviewToSide",
+      "markdown.showSource",
+      "markdown.showPreviewSecuritySelector",
+      "markdown.preview.refresh",
+      "markdown.preview.toggleLock",
+      "markdown.findAllFileReferences",
+      "markdown.reopenAsPreview",
+      "markdown.reopenAsSource",
+      "markdown.togglePreview",
+      "markdown.editor.insertLinkFromWorkspace",
+      "markdown.editor.insertImageFromWorkspace",
+      "markdown.editor.cursorLeft",
+      "markdown.editor.cursorRight",
+      "markdown.editor.cursorUp",
+      "markdown.editor.cursorDown",
+      "markdown.editor.cursorLeftSelect",
+      "markdown.editor.cursorRightSelect",
+      "markdown.editor.cursorUpSelect",
+      "markdown.editor.cursorDownSelect",
+      "markdown.editor.cursorWordLeft",
+      "markdown.editor.cursorWordRight",
+      "markdown.editor.cursorWordLeftSelect",
+      "markdown.editor.cursorWordRightSelect",
+      "markdown.editor.cursorVisualLineStart",
+      "markdown.editor.cursorVisualLineEnd",
+      "markdown.editor.cursorVisualLineStartSelect",
+      "markdown.editor.cursorVisualLineEndSelect",
+      "markdown.editor.cursorLogicalLineStart",
+      "markdown.editor.cursorLogicalLineEnd",
+      "markdown.editor.cursorLogicalLineStartSelect",
+      "markdown.editor.cursorLogicalLineEndSelect",
+      "markdown.editor.cursorDocumentStart",
+      "markdown.editor.cursorDocumentEnd",
+      "markdown.editor.cursorDocumentStartSelect",
+      "markdown.editor.cursorDocumentEndSelect",
+      "markdown.editor.selectAll",
+      "markdown.editor.deleteLeft",
+      "markdown.editor.deleteRight",
+      "markdown.editor.deleteWordLeft",
+      "markdown.editor.deleteWordRight",
+      "markdown.editor.deleteLineLeft",
+      "markdown.editor.deleteLineRight",
+      "markdown.editor.copyLinesUp",
+      "markdown.editor.copyLinesDown",
+      "markdown.editor.moveLinesUp",
+      "markdown.editor.moveLinesDown",
+      "markdown.editor.deleteLines",
+      "markdown.editor.joinLines",
+      "markdown.editor.toggleBold",
+      "markdown.editor.toggleItalic",
+      "markdown.editor.toggleInlineCode",
+      "markdown.editor.toggleLink",
+      "markdown.editor.toggleLocked",
+      "markdown.editor.undo",
+      "markdown.editor.redo",
+      "markdown.editor.insertTab",
+      "markdown.editor.outdent",
+      "markdown.editor.toggleTabFocus",
+      "markdown.editor.smartEnter",
+      "markdown.editor.insertHardLineBreak",
+      "markdown.editor.insertParagraph",
+      "markdown.editor.openInsertMenu",
+      "markdown.editor.insertTable",
+      "markdown.editor.table.insertRowAbove",
+      "markdown.editor.table.insertRowBelow",
+      "markdown.editor.table.deleteRow",
+      "markdown.editor.table.insertColumnLeft",
+      "markdown.editor.table.insertColumnRight",
+      "markdown.editor.table.deleteColumn",
+      "markdown.editor.table.alignColumnLeft",
+      "markdown.editor.table.alignColumnCenter",
+      "markdown.editor.table.alignColumnRight",
+      "markdown.editor.table.alignColumnNone"
+    ],
+    "settings": [
+      "markdown.copyFiles.destination",
+      "markdown.copyFiles.overwriteBehavior",
+      "markdown.editor.drop.copyIntoWorkspace",
+      "markdown.editor.drop.enabled",
+      "markdown.editor.filePaste.audioSnippet",
+      "markdown.editor.filePaste.copyIntoWorkspace",
+      "markdown.editor.filePaste.enabled",
+      "markdown.editor.filePaste.videoSnippet",
+      "markdown.editor.highlightActiveBlock",
+      "markdown.editor.initialMode",
+      "markdown.editor.insertActions.enabled",
+      "markdown.editor.pasteUrlAsFormattedLink.enabled",
+      "markdown.editor.quickSuggestions",
+      "markdown.editor.renderWhitespace",
+      "markdown.editor.updateLinksOnPaste.enabled",
+      "markdown.editor.zoom",
+      "markdown.experimental.richLinks.enabled",
+      "markdown.links.openLocation",
+      "markdown.occurrencesHighlight.enabled",
+      "markdown.preferredMdPathExtensionStyle",
+      "markdown.preview.breaks",
+      "markdown.preview.doubleClickToSwitchToEditor",
+      "markdown.preview.fontFamily",
+      "markdown.preview.fontSize",
+      "markdown.preview.frontMatter",
+      "markdown.preview.lineHeight",
+      "markdown.preview.linkify",
+      "markdown.preview.markEditorSelection",
+      "markdown.preview.openMarkdownLinks",
+      "markdown.preview.scrollEditorWithPreview",
+      "markdown.preview.scrollPreviewWithEditor",
+      "markdown.preview.typographer",
+      "markdown.server.log",
+      "markdown.styles",
+      "markdown.suggest.paths.enabled",
+      "markdown.suggest.paths.includeWorkspaceHeaderCompletions",
+      "markdown.trace.server",
+      "markdown.updateLinksOnFileMove.enableForDirectories",
+      "markdown.updateLinksOnFileMove.enabled",
+      "markdown.updateLinksOnFileMove.include",
+      "markdown.validate.duplicateLinkDefinitions.enabled",
+      "markdown.validate.enabled",
+      "markdown.validate.fileLinks.enabled",
+      "markdown.validate.fileLinks.markdownFragmentLinks",
+      "markdown.validate.fragmentLinks.enabled",
+      "markdown.validate.ignoredLinks",
+      "markdown.validate.referenceLinks.enabled",
+      "markdown.validate.unusedLinkDefinitions.enabled"
+    ],
+    "views": {},
+    "menus": {
+      "webview/context": [
+        "_markdown.copyImage",
+        "_markdown.openImage",
+        "_markdown.openFrontMatterSettings"
+      ],
+      "editor/title": [
+        "markdown.showPreviewToSide",
+        "markdown.reopenAsPreview",
+        "markdown.showSource",
+        "markdown.reopenAsSource",
+        "markdown.preview.refresh",
+        "markdown.preview.toggleLock",
+        "markdown.showPreviewSecuritySelector"
+      ],
+      "modalEditor/editorTitle": [
+        "markdown.showPreviewToSide",
+        "markdown.reopenAsPreview",
+        "markdown.reopenAsSource"
+      ],
+      "explorer/context": [
+        "markdown.showPreview",
+        "markdown.findAllFileReferences"
+      ],
+      "editor/title/context": [
+        "markdown.showPreview",
+        "markdown.findAllFileReferences"
+      ],
+      "commandPalette": [
+        "markdown.editor.triggerSuggest",
+        "markdown.editor.rename",
+        "markdown.editor.zoomIn",
+        "markdown.editor.zoomOut",
+        "markdown.editor.resetZoom",
+        "_markdown.openImage",
+        "_markdown.copyImage",
+        "markdown.showPreview",
+        "markdown.showPreviewToSide",
+        "markdown.showLockedPreviewToSide",
+        "markdown.showSource",
+        "markdown.showPreviewSecuritySelector",
+        "markdown.showPreviewSecuritySelector",
+        "markdown.preview.toggleLock",
+        "markdown.preview.refresh",
+        "markdown.preview.refresh",
+        "markdown.findAllFileReferences",
+        "markdown.reopenAsPreview",
+        "markdown.reopenAsSource",
+        "markdown.togglePreview",
+        "markdown.editor.cursorLeft",
+        "markdown.editor.cursorRight",
+        "markdown.editor.cursorUp",
+        "markdown.editor.cursorDown",
+        "markdown.editor.cursorLeftSelect",
+        "markdown.editor.cursorRightSelect",
+        "markdown.editor.cursorUpSelect",
+        "markdown.editor.cursorDownSelect",
+        "markdown.editor.cursorWordLeft",
+        "markdown.editor.cursorWordRight",
+        "markdown.editor.cursorWordLeftSelect",
+        "markdown.editor.cursorWordRightSelect",
+        "markdown.editor.cursorVisualLineStart",
+        "markdown.editor.cursorVisualLineEnd",
+        "markdown.editor.cursorVisualLineStartSelect",
+        "markdown.editor.cursorVisualLineEndSelect",
+        "markdown.editor.cursorLogicalLineStart",
+        "markdown.editor.cursorLogicalLineEnd",
+        "markdown.editor.cursorLogicalLineStartSelect",
+        "markdown.editor.cursorLogicalLineEndSelect",
+        "markdown.editor.cursorDocumentStart",
+        "markdown.editor.cursorDocumentEnd",
+        "markdown.editor.cursorDocumentStartSelect",
+        "markdown.editor.cursorDocumentEndSelect",
+        "markdown.editor.selectAll",
+        "markdown.editor.deleteLeft",
+        "markdown.editor.deleteRight",
+        "markdown.editor.deleteWordLeft",
+        "markdown.editor.deleteWordRight",
+        "markdown.editor.deleteLineLeft",
+        "markdown.editor.deleteLineRight",
+        "markdown.editor.copyLinesUp",
+        "markdown.editor.copyLinesDown",
+        "markdown.editor.moveLinesUp",
+        "markdown.editor.moveLinesDown",
+        "markdown.editor.deleteLines",
+        "markdown.editor.joinLines",
+        "markdown.editor.toggleBold",
+        "markdown.editor.toggleItalic",
+        "markdown.editor.toggleInlineCode",
+        "markdown.editor.toggleLink",
+        "markdown.editor.toggleLocked",
+        "markdown.editor.undo",
+        "markdown.editor.redo",
+        "markdown.editor.insertTab",
+        "markdown.editor.outdent",
+        "markdown.editor.toggleTabFocus",
+        "markdown.editor.smartEnter",
+        "markdown.editor.insertHardLineBreak",
+        "markdown.editor.insertParagraph",
+        "markdown.editor.openInsertMenu",
+        "markdown.editor.insertTable",
+        "markdown.editor.table.insertRowAbove",
+        "markdown.editor.table.insertRowBelow",
+        "markdown.editor.table.deleteRow",
+        "markdown.editor.table.insertColumnLeft",
+        "markdown.editor.table.insertColumnRight",
+        "markdown.editor.table.deleteColumn",
+        "markdown.editor.table.alignColumnLeft",
+        "markdown.editor.table.alignColumnCenter",
+        "markdown.editor.table.alignColumnRight",
+        "markdown.editor.table.alignColumnNone"
+      ]
+    },
+    "bindings": [
+      {
+        "command": "markdown.editor.triggerSuggest",
+        "key": "ctrl+space",
+        "when": "activeCustomEditorId == 'vscode.markdown.editor' && markdownEditorFocus"
+      },
+      {
+        "command": "markdown.editor.rename",
+        "key": "f2",
+        "when": "activeCustomEditorId == 'vscode.markdown.editor' && markdownEditorFocus"
+      },
+      {
+        "command": "markdown.showPreviewToSide",
+        "key": "ctrl+k v",
+        "mac": "cmd+k v",
+        "when": "editorFocus && editorLangId =~ /^(markdown|prompt|instructions|chatagent|skill)$/ && !notebookEditorFocused"
+      },
+      {
+        "command": "markdown.togglePreview",
+        "key": "shift+ctrl+v",
+        "mac": "shift+cmd+v",
+        "when": "!terminalFocus && ((editorFocus && resourceLangId =~ /^(markdown|prompt|instructions|chatagent|skill)$/ && !notebookEditorFocused) || activeCustomEditorId == 'vscode.markdown.preview.editor')"
+      },
+      {
+        "command": "markdown.editor.cursorLeft",
+        "key": "ctrl+b",
+        "when": "activeCustomEditorId == 'vscode.markdown.editor' && markdownEditorFocus && isMac"
+      },
+      {
+        "command": "markdown.editor.cursorLeft",
+        "key": "left",
+        "when": "activeCustomEditorId == 'vscode.markdown.editor' && markdownEditorFocus"
+      },
+      {
+        "command": "markdown.editor.cursorRight",
+        "key": "ctrl+f",
+        "when": "activeCustomEditorId == 'vscode.markdown.editor' && markdownEditorFocus && isMac"
+      },
+      {
+        "command": "markdown.editor.cursorRight",
+        "key": "right",
+        "when": "activeCustomEditorId == 'vscode.markdown.editor' && markdownEditorFocus"
+      },
+      {
+        "command": "markdown.editor.cursorUp",
+        "key": "ctrl+p",
+        "when": "activeCustomEditorId == 'vscode.markdown.editor' && markdownEditorFocus && isMac"
+      },
+      {
+        "command": "markdown.editor.cursorUp",
+        "key": "up",
+        "when": "activeCustomEditorId == 'vscode.markdown.editor' && markdownEditorFocus"
+      },
+      {
+        "command": "markdown.editor.cursorDown",
+        "key": "ctrl+n",
+        "when": "activeCustomEditorId == 'vscode.markdown.editor' && markdownEditorFocus && isMac"
+      },
+      {
+        "command": "markdown.editor.cursorDown",
+        "key": "down",
+        "when": "activeCustomEditorId == 'vscode.markdown.editor' && markdownEditorFocus"
+      },
+      {
+        "command": "markdown.editor.cursorLeftSelect",
+        "key": "shift+left",
+        "when": "activeCustomEditorId == 'vscode.markdown.editor' && markdownEditorFocus"
+      },
+      {
+        "command": "markdown.editor.cursorRightSelect",
+        "key": "shift+right",
+        "when": "activeCustomEditorId == 'vscode.markdown.editor' && markdownEditorFocus"
+      },
+      {
+        "command": "markdown.editor.cursorUpSelect",
+        "key": "shift+up",
+        "when": "activeCustomEditorId == 'vscode.markdown.editor' && markdownEditorFocus"
+      },
+      {
+        "command": "markdown.editor.cursorDownSelect",
+        "key": "shift+down",
+        "when": "activeCustomEditorId == 'vscode.markdown.editor' && markdownEditorFocus"
+      },
+      {
+        "command": "markdown.editor.cursorWordLeft",
+        "key": "alt+left",
+        "when": "activeCustomEditorId == 'vscode.markdown.editor' && markdownEditorFocus && isMac"
+      },
+      {
+        "command": "markdown.editor.cursorWordLeft",
+        "key": "ctrl+left",
+        "when": "activeCustomEditorId == 'vscode.markdown.editor' && markdownEditorFocus && !isMac"
+      },
+      {
+        "command": "markdown.editor.cursorWordRight",
+        "key": "alt+right",
+        "when": "activeCustomEditorId == 'vscode.markdown.editor' && markdownEditorFocus && isMac"
+      },
+      {
+        "command": "markdown.editor.cursorWordRight",
+        "key": "ctrl+right",
+        "when": "activeCustomEditorId == 'vscode.markdown.editor' && markdownEditorFocus && !isMac"
+      },
+      {
+        "command": "markdown.editor.cursorWordLeftSelect",
+        "key": "shift+alt+left",
+        "when": "activeCustomEditorId == 'vscode.markdown.editor' && markdownEditorFocus && isMac"
+      },
+      {
+        "command": "markdown.editor.cursorWordLeftSelect",
+        "key": "ctrl+shift+left",
+        "when": "activeCustomEditorId == 'vscode.markdown.editor' && markdownEditorFocus && !isMac"
+      },
+      {
+        "command": "markdown.editor.cursorWordRightSelect",
+        "key": "shift+alt+right",
+        "when": "activeCustomEditorId == 'vscode.markdown.editor' && markdownEditorFocus && isMac"
+      },
+      {
+        "command": "markdown.editor.cursorWordRightSelect",
+        "key": "ctrl+shift+right",
+        "when": "activeCustomEditorId == 'vscode.markdown.editor' && markdownEditorFocus && !isMac"
+      },
+      {
+        "command": "markdown.editor.cursorVisualLineStart",
+        "key": "cmd+left",
+        "when": "activeCustomEditorId == 'vscode.markdown.editor' && markdownEditorFocus && isMac"
+      },
+      {
+        "command": "markdown.editor.cursorVisualLineStart",
+        "key": "home",
+        "when": "activeCustomEditorId == 'vscode.markdown.editor' && markdownEditorFocus"
+      },
+      {
+        "command": "markdown.editor.cursorVisualLineEnd",
+        "key": "cmd+right",
+        "when": "activeCustomEditorId == 'vscode.markdown.editor' && markdownEditorFocus && isMac"
+      },
+      {
+        "command": "markdown.editor.cursorVisualLineEnd",
+        "key": "end",
+        "when": "activeCustomEditorId == 'vscode.markdown.editor' && markdownEditorFocus"
+      },
+      {
+        "command": "markdown.editor.cursorVisualLineStartSelect",
+        "key": "shift+cmd+left",
+        "when": "activeCustomEditorId == 'vscode.markdown.editor' && markdownEditorFocus && isMac"
+      },
+      {
+        "command": "markdown.editor.cursorVisualLineStartSelect",
+        "key": "shift+home",
+        "when": "activeCustomEditorId == 'vscode.markdown.editor' && markdownEditorFocus"
+      },
+      {
+        "command": "markdown.editor.cursorVisualLineEndSelect",
+        "key": "shift+cmd+right",
+        "when": "activeCustomEditorId == 'vscode.markdown.editor' && markdownEditorFocus && isMac"
+      },
+      {
+        "command": "markdown.editor.cursorVisualLineEndSelect",
+        "key": "shift+end",
+        "when": "activeCustomEditorId == 'vscode.markdown.editor' && markdownEditorFocus"
+      },
+      {
+        "command": "markdown.editor.cursorLogicalLineStart",
+        "key": "ctrl+a",
+        "when": "activeCustomEditorId == 'vscode.markdown.editor' && markdownEditorFocus && isMac"
+      },
+      {
+        "command": "markdown.editor.cursorLogicalLineEnd",
+        "key": "ctrl+e",
+        "when": "activeCustomEditorId == 'vscode.markdown.editor' && markdownEditorFocus && isMac"
+      },
+      {
+        "command": "markdown.editor.cursorLogicalLineStartSelect",
+        "key": "ctrl+shift+a",
+        "when": "activeCustomEditorId == 'vscode.markdown.editor' && markdownEditorFocus && isMac"
+      },
+      {
+        "command": "markdown.editor.cursorLogicalLineEndSelect",
+        "key": "ctrl+shift+e",
+        "when": "activeCustomEditorId == 'vscode.markdown.editor' && markdownEditorFocus && isMac"
+      },
+      {
+        "command": "markdown.editor.cursorDocumentStart",
+        "key": "cmd+up",
+        "when": "activeCustomEditorId == 'vscode.markdown.editor' && markdownEditorFocus && isMac"
+      },
+      {
+        "command": "markdown.editor.cursorDocumentStart",
+        "key": "ctrl+home",
+        "when": "activeCustomEditorId == 'vscode.markdown.editor' && markdownEditorFocus && !isMac"
+      },
+      {
+        "command": "markdown.editor.cursorDocumentEnd",
+        "key": "cmd+down",
+        "when": "activeCustomEditorId == 'vscode.markdown.editor' && markdownEditorFocus && isMac"
+      },
+      {
+        "command": "markdown.editor.cursorDocumentEnd",
+        "key": "ctrl+end",
+        "when": "activeCustomEditorId == 'vscode.markdown.editor' && markdownEditorFocus && !isMac"
+      },
+      {
+        "command": "markdown.editor.cursorDocumentStartSelect",
+        "key": "shift+cmd+up",
+        "when": "activeCustomEditorId == 'vscode.markdown.editor' && markdownEditorFocus && isMac"
+      },
+      {
+        "command": "markdown.editor.cursorDocumentStartSelect",
+        "key": "ctrl+shift+home",
+        "when": "activeCustomEditorId == 'vscode.markdown.editor' && markdownEditorFocus && !isMac"
+      },
+      {
+        "command": "markdown.editor.cursorDocumentEndSelect",
+        "key": "shift+cmd+down",
+        "when": "activeCustomEditorId == 'vscode.markdown.editor' && markdownEditorFocus && isMac"
+      },
+      {
+        "command": "markdown.editor.cursorDocumentEndSelect",
+        "key": "ctrl+shift+end",
+        "when": "activeCustomEditorId == 'vscode.markdown.editor' && markdownEditorFocus && !isMac"
+      },
+      {
+        "command": "markdown.editor.selectAll",
+        "key": "cmd+a",
+        "when": "activeCustomEditorId == 'vscode.markdown.editor' && markdownEditorFocus && isMac"
+      },
+      {
+        "command": "markdown.editor.selectAll",
+        "key": "ctrl+a",
+        "when": "activeCustomEditorId == 'vscode.markdown.editor' && markdownEditorFocus && !isMac"
+      },
+      {
+        "command": "markdown.editor.deleteLeft",
+        "key": "ctrl+h",
+        "when": "activeCustomEditorId == 'vscode.markdown.editor' && markdownEditorFocus && isMac"
+      },
+      {
+        "command": "markdown.editor.deleteLeft",
+        "key": "ctrl+backspace",
+        "when": "activeCustomEditorId == 'vscode.markdown.editor' && markdownEditorFocus && isMac"
+      },
+      {
+        "command": "markdown.editor.deleteLeft",
+        "key": "backspace",
+        "when": "activeCustomEditorId == 'vscode.markdown.editor' && markdownEditorFocus"
+      },
+      {
+        "command": "markdown.editor.deleteLeft",
+        "key": "shift+backspace",
+        "when": "activeCustomEditorId == 'vscode.markdown.editor' && markdownEditorFocus"
+      },
+      {
+        "command": "markdown.editor.deleteRight",
+        "key": "ctrl+d",
+        "when": "activeCustomEditorId == 'vscode.markdown.editor' && markdownEditorFocus && isMac"
+      },
+      {
+        "command": "markdown.editor.deleteRight",
+        "key": "ctrl+delete",
+        "when": "activeCustomEditorId == 'vscode.markdown.editor' && markdownEditorFocus && isMac"
+      },
+      {
+        "command": "markdown.editor.deleteRight",
+        "key": "delete",
+        "when": "activeCustomEditorId == 'vscode.markdown.editor' && markdownEditorFocus"
+      },
+      {
+        "command": "markdown.editor.deleteWordLeft",
+        "key": "alt+backspace",
+        "when": "activeCustomEditorId == 'vscode.markdown.editor' && markdownEditorFocus && isMac"
+      },
+      {
+        "command": "markdown.editor.deleteWordLeft",
+        "key": "ctrl+backspace",
+        "when": "activeCustomEditorId == 'vscode.markdown.editor' && markdownEditorFocus && !isMac"
+      },
+      {
+        "command": "markdown.editor.deleteWordRight",
+        "key": "alt+delete",
+        "when": "activeCustomEditorId == 'vscode.markdown.editor' && markdownEditorFocus && isMac"
+      },
+      {
+        "command": "markdown.editor.deleteWordRight",
+        "key": "ctrl+delete",
+        "when": "activeCustomEditorId == 'vscode.markdown.editor' && markdownEditorFocus && !isMac"
+      },
+      {
+        "command": "markdown.editor.deleteLineLeft",
+        "key": "cmd+backspace",
+        "when": "activeCustomEditorId == 'vscode.markdown.editor' && markdownEditorFocus && isMac"
+      },
+      {
+        "command": "markdown.editor.deleteLineRight",
+        "key": "cmd+delete",
+        "when": "activeCustomEditorId == 'vscode.markdown.editor' && markdownEditorFocus && isMac"
+      },
+      {
+        "command": "markdown.editor.deleteLineRight",
+        "key": "ctrl+k",
+        "when": "activeCustomEditorId == 'vscode.markdown.editor' && markdownEditorFocus && isMac"
+      },
+      {
+        "command": "markdown.editor.copyLinesUp",
+        "key": "shift+alt+up",
+        "when": "activeCustomEditorId == 'vscode.markdown.editor' && markdownEditorFocus && isMac"
+      },
+      {
+        "command": "markdown.editor.copyLinesUp",
+        "key": "shift+alt+up",
+        "when": "activeCustomEditorId == 'vscode.markdown.editor' && markdownEditorFocus && isWindows"
+      },
+      {
+        "command": "markdown.editor.copyLinesUp",
+        "key": "ctrl+shift+alt+up",
+        "when": "activeCustomEditorId == 'vscode.markdown.editor' && markdownEditorFocus && isLinux"
+      },
+      {
+        "command": "markdown.editor.copyLinesDown",
+        "key": "shift+alt+down",
+        "when": "activeCustomEditorId == 'vscode.markdown.editor' && markdownEditorFocus && isMac"
+      },
+      {
+        "command": "markdown.editor.copyLinesDown",
+        "key": "shift+alt+down",
+        "when": "activeCustomEditorId == 'vscode.markdown.editor' && markdownEditorFocus && isWindows"
+      },
+      {
+        "command": "markdown.editor.copyLinesDown",
+        "key": "ctrl+shift+alt+down",
+        "when": "activeCustomEditorId == 'vscode.markdown.editor' && markdownEditorFocus && isLinux"
+      },
+      {
+        "command": "markdown.editor.moveLinesUp",
+        "key": "alt+up",
+        "when": "activeCustomEditorId == 'vscode.markdown.editor' && markdownEditorFocus"
+      },
+      {
+        "command": "markdown.editor.moveLinesDown",
+        "key": "alt+down",
+        "when": "activeCustomEditorId == 'vscode.markdown.editor' && markdownEditorFocus"
+      },
+      {
+        "command": "markdown.editor.deleteLines",
+        "key": "shift+cmd+k",
+        "when": "activeCustomEditorId == 'vscode.markdown.editor' && markdownEditorFocus && isMac"
+      },
+      {
+        "command": "markdown.editor.deleteLines",
+        "key": "ctrl+shift+k",
+        "when": "activeCustomEditorId == 'vscode.markdown.editor' && markdownEditorFocus && !isMac"
+      },
+      {
+        "command": "markdown.editor.joinLines",
+        "key": "ctrl+j",
+        "when": "activeCustomEditorId == 'vscode.markdown.editor' && markdownEditorFocus && isMac"
+      },
+      {
+        "command": "markdown.editor.toggleBold",
+        "key": "cmd+b",
+        "when": "activeCustomEditorId == 'vscode.markdown.editor' && markdownEditorFocus && isMac"
+      },
+      {
+        "command": "markdown.editor.toggleBold",
+        "key": "ctrl+b",
+        "when": "activeCustomEditorId == 'vscode.markdown.editor' && markdownEditorFocus && !isMac"
+      },
+      {
+        "command": "markdown.editor.toggleItalic",
+        "key": "cmd+i",
+        "when": "activeCustomEditorId == 'vscode.markdown.editor' && markdownEditorFocus && isMac"
+      },
+      {
+        "command": "markdown.editor.toggleItalic",
+        "key": "ctrl+i",
+        "when": "activeCustomEditorId == 'vscode.markdown.editor' && markdownEditorFocus && !isMac"
+      },
+      {
+        "command": "markdown.editor.toggleLocked",
+        "key": "cmd+e",
+        "when": "activeCustomEditorId == 'vscode.markdown.editor' && markdownEditorFocus && isMac"
+      },
+      {
+        "command": "markdown.editor.undo",
+        "key": "cmd+z",
+        "when": "activeCustomEditorId == 'vscode.markdown.editor' && markdownEditorFocus && isMac"
+      },
+      {
+        "command": "markdown.editor.undo",
+        "key": "ctrl+z",
+        "when": "activeCustomEditorId == 'vscode.markdown.editor' && markdownEditorFocus && !isMac"
+      },
+      {
+        "command": "markdown.editor.redo",
+        "key": "shift+cmd+z",
+        "when": "activeCustomEditorId == 'vscode.markdown.editor' && markdownEditorFocus && isMac"
+      },
+      {
+        "command": "markdown.editor.redo",
+        "key": "ctrl+shift+z",
+        "when": "activeCustomEditorId == 'vscode.markdown.editor' && markdownEditorFocus && !isMac"
+      },
+      {
+        "command": "markdown.editor.redo",
+        "key": "ctrl+y",
+        "when": "activeCustomEditorId == 'vscode.markdown.editor' && markdownEditorFocus && !isMac"
+      },
+      {
+        "command": "markdown.editor.smartEnter",
+        "key": "enter",
+        "when": "activeCustomEditorId == 'vscode.markdown.editor' && markdownEditorFocus"
+      },
+      {
+        "command": "markdown.editor.insertHardLineBreak",
+        "key": "shift+enter",
+        "when": "activeCustomEditorId == 'vscode.markdown.editor' && markdownEditorFocus"
+      },
+      {
+        "command": "markdown.editor.insertParagraph",
+        "key": "cmd+enter",
+        "when": "activeCustomEditorId == 'vscode.markdown.editor' && markdownEditorFocus && isMac"
+      },
+      {
+        "command": "markdown.editor.insertParagraph",
+        "key": "ctrl+enter",
+        "when": "activeCustomEditorId == 'vscode.markdown.editor' && markdownEditorFocus"
+      },
+      {
+        "command": "markdown.editor.openInsertMenu",
+        "key": "cmd+.",
+        "when": "activeCustomEditorId == 'vscode.markdown.editor' && markdownEditorFocus && isMac"
+      },
+      {
+        "command": "markdown.editor.openInsertMenu",
+        "key": "ctrl+.",
+        "when": "activeCustomEditorId == 'vscode.markdown.editor' && markdownEditorFocus && !isMac"
+      },
+      {
+        "command": "markdown.editor.openInsertMenu",
+        "key": "alt+insert",
+        "when": "activeCustomEditorId == 'vscode.markdown.editor' && markdownEditorFocus"
+      }
+    ]
+  },
+  "markdown-math": {
+    "version": "10.0.0",
+    "areas": [
+      "configuration",
+      "grammars",
+      "languages",
+      "markdown.markdownItPlugins",
+      "markdown.previewStyles",
+      "notebookRenderer"
+    ],
+    "commands": [],
+    "settings": [
+      "markdown.math.enabled",
+      "markdown.math.macros"
+    ],
+    "views": {},
+    "menus": {},
+    "bindings": []
+  },
+  "merge-conflict": {
+    "version": "10.0.0",
+    "areas": [
+      "commands",
+      "configuration",
+      "menus"
+    ],
+    "commands": [
+      "merge-conflict.accept.all-current",
+      "merge-conflict.accept.all-incoming",
+      "merge-conflict.accept.all-both",
+      "merge-conflict.accept.current",
+      "merge-conflict.accept.incoming",
+      "merge-conflict.accept.selection",
+      "merge-conflict.accept.both",
+      "merge-conflict.next",
+      "merge-conflict.previous",
+      "merge-conflict.compare"
+    ],
+    "settings": [
+      "merge-conflict.autoNavigateNextConflict.enabled",
+      "merge-conflict.codeLens.enabled",
+      "merge-conflict.decorators.enabled",
+      "merge-conflict.diffViewPosition"
+    ],
+    "views": {},
+    "menus": {
+      "scm/resourceState/context": [
+        "merge-conflict.accept.all-current",
+        "merge-conflict.accept.all-incoming"
+      ],
+      "editor/title": [
+        "merge-conflict.previous",
+        "merge-conflict.next"
+      ]
+    },
+    "bindings": []
+  },
+  "mermaid-markdown-features": {
+    "version": "10.0.0",
+    "areas": [
+      "chatOutputRenderers",
+      "commands",
+      "configuration",
+      "languageModelTools",
+      "markdown.codeBlockEditorProviders",
+      "markdown.markdownItPlugins",
+      "markdown.previewScripts",
+      "menus",
+      "notebookRenderer"
+    ],
+    "commands": [
+      "_mermaid-markdown.resetPanZoom",
+      "_mermaid-markdown.openInEditor",
+      "_mermaid-markdown.copySource"
+    ],
+    "settings": [
+      "markdown-mermaid.controls.show",
+      "markdown-mermaid.darkModeTheme",
+      "markdown-mermaid.interactiveEditing.enabled",
+      "markdown-mermaid.languages",
+      "markdown-mermaid.lightModeTheme",
+      "markdown-mermaid.maxHeight",
+      "markdown-mermaid.maxTextSize",
+      "markdown-mermaid.mouseNavigation.enabled",
+      "markdown-mermaid.resizable"
+    ],
+    "views": {},
+    "menus": {
+      "commandPalette": [
+        "_mermaid-markdown.resetPanZoom",
+        "_mermaid-markdown.openInEditor",
+        "_mermaid-markdown.copySource"
+      ],
+      "webview/context": [
+        "_mermaid-markdown.openInEditor",
+        "_mermaid-markdown.copySource",
+        "_mermaid-markdown.resetPanZoom"
+      ]
+    },
+    "bindings": []
+  },
+  "microsoft-authentication": {
+    "version": "0.0.1",
+    "areas": [
+      "authentication",
+      "configuration"
+    ],
+    "commands": [],
+    "settings": [
+      "microsoft-authentication.implementation",
+      "microsoft-sovereign-cloud.customEnvironment",
+      "microsoft-sovereign-cloud.environment"
+    ],
+    "views": {},
+    "menus": {},
+    "bindings": []
+  },
+  "ms-vscode.js-debug": {
+    "version": "1.151.0",
+    "areas": [
+      "breakpoints",
+      "commands",
+      "configuration",
+      "debuggers",
+      "grammars",
+      "keybindings",
+      "languages",
+      "menus",
+      "terminal",
+      "views",
+      "viewsWelcome"
+    ],
+    "commands": [
+      "extension.js-debug.prettyPrint",
+      "extension.js-debug.toggleSkippingFile",
+      "extension.js-debug.addCustomBreakpoints",
+      "extension.js-debug.removeAllCustomBreakpoints",
+      "extension.js-debug.addXHRBreakpoints",
+      "extension.js-debug.removeXHRBreakpoint",
+      "extension.js-debug.editXHRBreakpoints",
+      "extension.pwa-node-debug.attachNodeProcess",
+      "extension.js-debug.npmScript",
+      "extension.js-debug.createDebuggerTerminal",
+      "extension.js-debug.startProfile",
+      "extension.js-debug.stopProfile",
+      "extension.js-debug.revealPage",
+      "extension.js-debug.debugLink",
+      "extension.js-debug.createDiagnostics",
+      "extension.js-debug.getDiagnosticLogs",
+      "extension.node-debug.startWithStopOnEntry",
+      "extension.js-debug.openEdgeDevTools",
+      "extension.js-debug.callers.add",
+      "extension.js-debug.callers.remove",
+      "extension.js-debug.callers.removeAll",
+      "extension.js-debug.callers.goToCaller",
+      "extension.js-debug.callers.gotToTarget",
+      "extension.js-debug.enableSourceMapStepping",
+      "extension.js-debug.disableSourceMapStepping",
+      "extension.js-debug.network.viewRequest",
+      "extension.js-debug.network.clear",
+      "extension.js-debug.network.openBody",
+      "extension.js-debug.network.openBodyInHex",
+      "extension.js-debug.network.replayXHR",
+      "extension.js-debug.network.copyUri"
+    ],
+    "settings": [
+      "debug.javascript.autoAttachFilter",
+      "debug.javascript.autoAttachSmartPattern",
+      "debug.javascript.automaticallyTunnelRemoteServer",
+      "debug.javascript.breakOnConditionalError",
+      "debug.javascript.codelens.npmScripts",
+      "debug.javascript.debugByLinkOptions",
+      "debug.javascript.defaultRuntimeExecutable",
+      "debug.javascript.enableNetworkView",
+      "debug.javascript.pickAndAttachOptions",
+      "debug.javascript.resolveDebugEntrypoint",
+      "debug.javascript.resourceRequestOptions",
+      "debug.javascript.terminalOptions",
+      "debug.javascript.unmapMissingSources"
+    ],
+    "views": {
+      "debug": [
+        "jsBrowserBreakpoints",
+        "jsExcludedCallers",
+        "jsDebugNetworkTree"
+      ]
+    },
+    "menus": {
+      "commandPalette": [
+        "extension.js-debug.prettyPrint",
+        "extension.js-debug.startProfile",
+        "extension.js-debug.stopProfile",
+        "extension.js-debug.revealPage",
+        "extension.js-debug.debugLink",
+        "extension.js-debug.createDiagnostics",
+        "extension.js-debug.getDiagnosticLogs",
+        "extension.js-debug.openEdgeDevTools",
+        "extension.js-debug.callers.add",
+        "extension.js-debug.callers.goToCaller",
+        "extension.js-debug.callers.gotToTarget",
+        "extension.js-debug.network.copyUri",
+        "extension.js-debug.network.openBody",
+        "extension.js-debug.network.openBodyInHex",
+        "extension.js-debug.network.replayXHR",
+        "extension.js-debug.network.viewRequest",
+        "extension.js-debug.network.clear",
+        "extension.js-debug.enableSourceMapStepping",
+        "extension.js-debug.disableSourceMapStepping"
+      ],
+      "debug/callstack/context": [
+        "extension.js-debug.revealPage",
+        "extension.js-debug.toggleSkippingFile",
+        "extension.js-debug.startProfile",
+        "extension.js-debug.stopProfile",
+        "extension.js-debug.startProfile",
+        "extension.js-debug.stopProfile",
+        "extension.js-debug.callers.add"
+      ],
+      "debug/toolBar": [
+        "extension.js-debug.stopProfile",
+        "extension.js-debug.openEdgeDevTools",
+        "extension.js-debug.enableSourceMapStepping"
+      ],
+      "view/title": [
+        "extension.js-debug.addCustomBreakpoints",
+        "extension.js-debug.removeAllCustomBreakpoints",
+        "extension.js-debug.callers.removeAll",
+        "extension.js-debug.disableSourceMapStepping",
+        "extension.js-debug.enableSourceMapStepping",
+        "extension.js-debug.network.clear"
+      ],
+      "view/item/context": [
+        "extension.js-debug.addXHRBreakpoints",
+        "extension.js-debug.editXHRBreakpoints",
+        "extension.js-debug.editXHRBreakpoints",
+        "extension.js-debug.removeXHRBreakpoint",
+        "extension.js-debug.removeXHRBreakpoint",
+        "extension.js-debug.addXHRBreakpoints",
+        "extension.js-debug.callers.goToCaller",
+        "extension.js-debug.callers.gotToTarget",
+        "extension.js-debug.callers.remove",
+        "extension.js-debug.network.viewRequest",
+        "extension.js-debug.network.openBody",
+        "extension.js-debug.network.openBodyInHex",
+        "extension.js-debug.network.copyUri",
+        "extension.js-debug.network.replayXHR"
+      ],
+      "editor/title": [
+        "extension.js-debug.prettyPrint"
+      ]
+    },
+    "bindings": [
+      {
+        "command": "extension.node-debug.startWithStopOnEntry",
+        "key": "F10",
+        "mac": "F10",
+        "when": "debugConfigurationType == pwa-node && !inDebugMode || debugConfigurationType == pwa-extensionHost && !inDebugMode || debugConfigurationType == node && !inDebugMode"
+      },
+      {
+        "command": "extension.node-debug.startWithStopOnEntry",
+        "key": "F11",
+        "mac": "F11",
+        "when": "debugConfigurationType == pwa-node && !inDebugMode && activeViewlet == workbench.view.debug || debugConfigurationType == pwa-extensionHost && !inDebugMode && activeViewlet == workbench.view.debug || debugConfigurationType == node && !inDebugMode && activeViewlet == workbench.view.debug"
+      }
+    ]
+  },
+  "ms-vscode.js-debug-companion": {
+    "version": "1.1.3",
+    "areas": [],
+    "commands": [],
+    "settings": [],
+    "views": {},
+    "menus": {},
+    "bindings": []
+  },
+  "ms-vscode.vscode-js-profile-table": {
+    "version": "1.0.11",
+    "areas": [
+      "commands",
+      "customEditors",
+      "menus"
+    ],
+    "commands": [
+      "extension.jsProfileVisualizer.table.clearCodeLenses"
+    ],
+    "settings": [],
+    "views": {},
+    "menus": {
+      "commandPalette": [
+        "extension.jsProfileVisualizer.table.clearCodeLenses"
+      ]
+    },
+    "bindings": []
+  },
+  "notebook-renderers": {
+    "version": "10.0.0",
+    "areas": [
+      "notebookRenderer"
+    ],
+    "commands": [],
+    "settings": [],
+    "views": {},
+    "menus": {},
+    "bindings": []
+  },
+  "npm": {
+    "version": "10.0.0",
+    "areas": [
+      "commands",
+      "configuration",
+      "jsonValidation",
+      "languages",
+      "menus",
+      "taskDefinitions",
+      "terminalQuickFixes",
+      "views"
+    ],
+    "commands": [
+      "npm.runScript",
+      "npm.debugScript",
+      "npm.openScript",
+      "npm.runInstall",
+      "npm.refresh",
+      "npm.runSelectedScript",
+      "npm.runScriptFromFolder",
+      "npm.packageManager"
+    ],
+    "settings": [
+      "npm.autoDetect",
+      "npm.enableRunFromFolder",
+      "npm.exclude",
+      "npm.fetchOnlinePackageInfo",
+      "npm.packageManager",
+      "npm.runSilent",
+      "npm.scriptExplorerAction",
+      "npm.scriptExplorerExclude",
+      "npm.scriptHover",
+      "npm.scriptRunner"
+    ],
+    "views": {
+      "explorer": [
+        "npm"
+      ]
+    },
+    "menus": {
+      "commandPalette": [
+        "npm.refresh",
+        "npm.runScript",
+        "npm.debugScript",
+        "npm.openScript",
+        "npm.runInstall",
+        "npm.runSelectedScript",
+        "npm.runScriptFromFolder",
+        "npm.packageManager"
+      ],
+      "editor/context": [
+        "npm.runSelectedScript"
+      ],
+      "view/title": [
+        "npm.refresh"
+      ],
+      "view/item/context": [
+        "npm.openScript",
+        "npm.runInstall",
+        "npm.openScript",
+        "npm.runScript",
+        "npm.runScript",
+        "npm.debugScript",
+        "npm.debugScript"
+      ],
+      "explorer/context": [
+        "npm.runScriptFromFolder"
+      ]
+    },
+    "bindings": []
+  },
+  "objective-c": {
+    "version": "10.0.0",
+    "areas": [
+      "grammars",
+      "languages"
+    ],
+    "commands": [],
+    "settings": [],
+    "views": {},
+    "menus": {},
+    "bindings": []
+  },
+  "pdf-preview": {
+    "version": "10.0.0",
+    "areas": [
+      "commands",
+      "customEditors",
+      "keybindings",
+      "menus"
+    ],
+    "commands": [
+      "pdfPreview.zoomIn",
+      "pdfPreview.zoomOut",
+      "pdfPreview.selectZoom",
+      "pdfPreview.goToPage",
+      "pdfPreview.goToSection",
+      "pdfPreview.find",
+      "pdfPreview.findNext",
+      "pdfPreview.findPrevious"
+    ],
+    "settings": [],
+    "views": {},
+    "menus": {
+      "commandPalette": [
+        "pdfPreview.zoomIn",
+        "pdfPreview.zoomOut",
+        "pdfPreview.selectZoom",
+        "pdfPreview.goToPage",
+        "pdfPreview.goToSection",
+        "pdfPreview.find",
+        "pdfPreview.findNext",
+        "pdfPreview.findPrevious"
+      ],
+      "editor/title": [
+        "pdfPreview.goToSection"
+      ]
+    },
+    "bindings": [
+      {
+        "command": "pdfPreview.find",
+        "key": "ctrl+f",
+        "mac": "cmd+f",
+        "when": "activeCustomEditorId == 'vscode.pdfPreview' && editorAreaFocus"
+      },
+      {
+        "command": "pdfPreview.findNext",
+        "key": "f3",
+        "mac": "cmd+g",
+        "when": "activeCustomEditorId == 'vscode.pdfPreview' && editorAreaFocus"
+      },
+      {
+        "command": "pdfPreview.findPrevious",
+        "key": "shift+f3",
+        "mac": "shift+cmd+g",
+        "when": "activeCustomEditorId == 'vscode.pdfPreview' && editorAreaFocus"
+      },
+      {
+        "command": "pdfPreview.goToPage",
+        "key": "ctrl+g",
+        "when": "activeCustomEditorId == 'vscode.pdfPreview' && editorAreaFocus"
+      }
+    ]
+  },
+  "perl": {
+    "version": "10.0.0",
+    "areas": [
+      "grammars",
+      "languages"
+    ],
+    "commands": [],
+    "settings": [],
+    "views": {},
+    "menus": {},
+    "bindings": []
+  },
+  "php": {
+    "version": "10.0.0",
+    "areas": [
+      "grammars",
+      "languages",
+      "snippets"
+    ],
+    "commands": [],
+    "settings": [],
+    "views": {},
+    "menus": {},
+    "bindings": []
+  },
+  "php-language-features": {
+    "version": "10.0.0",
+    "areas": [
+      "configuration",
+      "jsonValidation"
+    ],
+    "commands": [],
+    "settings": [
+      "php.suggest.basic",
+      "php.validate.enable",
+      "php.validate.executablePath",
+      "php.validate.run"
+    ],
+    "views": {},
+    "menus": {},
+    "bindings": []
+  },
+  "powershell": {
+    "version": "10.0.0",
+    "areas": [
+      "grammars",
+      "languages"
+    ],
+    "commands": [],
+    "settings": [],
+    "views": {},
+    "menus": {},
+    "bindings": []
+  },
+  "prompt-basics": {
+    "version": "10.0.0",
+    "areas": [
+      "configurationDefaults",
+      "grammars",
+      "languages"
+    ],
+    "commands": [],
+    "settings": [],
+    "views": {},
+    "menus": {},
+    "bindings": []
+  },
+  "pug": {
+    "version": "10.0.0",
+    "areas": [
+      "configurationDefaults",
+      "grammars",
+      "languages"
+    ],
+    "commands": [],
+    "settings": [],
+    "views": {},
+    "menus": {},
+    "bindings": []
+  },
+  "python": {
+    "version": "10.0.0",
+    "areas": [
+      "configurationDefaults",
+      "grammars",
+      "languages"
+    ],
+    "commands": [],
+    "settings": [],
+    "views": {},
+    "menus": {},
+    "bindings": []
+  },
+  "r": {
+    "version": "10.0.0",
+    "areas": [
+      "grammars",
+      "languages"
+    ],
+    "commands": [],
+    "settings": [],
+    "views": {},
+    "menus": {},
+    "bindings": []
+  },
+  "razor": {
+    "version": "10.0.0",
+    "areas": [
+      "grammars",
+      "languages"
+    ],
+    "commands": [],
+    "settings": [],
+    "views": {},
+    "menus": {},
+    "bindings": []
+  },
+  "references-view": {
+    "version": "10.0.0",
+    "areas": [
+      "commands",
+      "configuration",
+      "keybindings",
+      "menus",
+      "views",
+      "viewsContainers"
+    ],
+    "commands": [
+      "references-view.findReferences",
+      "references-view.findImplementations",
+      "references-view.clearHistory",
+      "references-view.clear",
+      "references-view.refresh",
+      "references-view.pickFromHistory",
+      "references-view.removeReferenceItem",
+      "references-view.copy",
+      "references-view.copyAll",
+      "references-view.copyPath",
+      "references-view.refind",
+      "references-view.showCallHierarchy",
+      "references-view.showOutgoingCalls",
+      "references-view.showIncomingCalls",
+      "references-view.removeCallItem",
+      "references-view.next",
+      "references-view.prev",
+      "references-view.showTypeHierarchy",
+      "references-view.showSupertypes",
+      "references-view.showSubtypes",
+      "references-view.removeTypeItem"
+    ],
+    "settings": [
+      "references.preferredLocation"
+    ],
+    "views": {
+      "references-view": [
+        "references-view.tree"
+      ]
+    },
+    "menus": {
+      "editor/context": [
+        "references-view.findReferences",
+        "references-view.findImplementations",
+        "references-view.showCallHierarchy",
+        "references-view.showTypeHierarchy"
+      ],
+      "view/title": [
+        "references-view.clear",
+        "references-view.clearHistory",
+        "references-view.refresh",
+        "references-view.showOutgoingCalls",
+        "references-view.showIncomingCalls",
+        "references-view.showSupertypes",
+        "references-view.showSubtypes"
+      ],
+      "view/item/context": [
+        "references-view.removeReferenceItem",
+        "references-view.removeCallItem",
+        "references-view.removeTypeItem",
+        "references-view.refind",
+        "references-view.removeReferenceItem",
+        "references-view.removeCallItem",
+        "references-view.removeTypeItem",
+        "references-view.refind",
+        "references-view.copy",
+        "references-view.copyPath",
+        "references-view.copyAll",
+        "references-view.showOutgoingCalls",
+        "references-view.showIncomingCalls",
+        "references-view.showSupertypes",
+        "references-view.showSubtypes"
+      ],
+      "commandPalette": [
+        "references-view.removeReferenceItem",
+        "references-view.removeCallItem",
+        "references-view.removeTypeItem",
+        "references-view.copy",
+        "references-view.copyAll",
+        "references-view.copyPath",
+        "references-view.refind",
+        "references-view.findReferences",
+        "references-view.clear",
+        "references-view.clearHistory",
+        "references-view.refresh",
+        "references-view.pickFromHistory",
+        "references-view.next",
+        "references-view.prev"
+      ]
+    },
+    "bindings": [
+      {
+        "command": "references-view.findReferences",
+        "key": "shift+alt+f12",
+        "when": "editorHasReferenceProvider"
+      },
+      {
+        "command": "references-view.next",
+        "key": "f4",
+        "when": "reference-list.hasResult"
+      },
+      {
+        "command": "references-view.prev",
+        "key": "shift+f4",
+        "when": "reference-list.hasResult"
+      },
+      {
+        "command": "references-view.showCallHierarchy",
+        "key": "shift+alt+h",
+        "when": "editorHasCallHierarchyProvider"
+      }
+    ]
+  },
+  "restructuredtext": {
+    "version": "10.0.0",
+    "areas": [
+      "grammars",
+      "languages"
+    ],
+    "commands": [],
+    "settings": [],
+    "views": {},
+    "menus": {},
+    "bindings": []
+  },
+  "ruby": {
+    "version": "10.0.0",
+    "areas": [
+      "configurationDefaults",
+      "grammars",
+      "languages"
+    ],
+    "commands": [],
+    "settings": [],
+    "views": {},
+    "menus": {},
+    "bindings": []
+  },
+  "rust": {
+    "version": "10.0.0",
+    "areas": [
+      "grammars",
+      "languages"
+    ],
+    "commands": [],
+    "settings": [],
+    "views": {},
+    "menus": {},
+    "bindings": []
+  },
+  "scss": {
+    "version": "10.0.0",
+    "areas": [
+      "grammars",
+      "languages",
+      "problemMatchers"
+    ],
+    "commands": [],
+    "settings": [],
+    "views": {},
+    "menus": {},
+    "bindings": []
+  },
+  "search-result": {
+    "version": "10.0.0",
+    "areas": [
+      "configurationDefaults",
+      "grammars",
+      "languages"
+    ],
+    "commands": [],
+    "settings": [],
+    "views": {},
+    "menus": {},
+    "bindings": []
+  },
+  "shaderlab": {
+    "version": "10.0.0",
+    "areas": [
+      "grammars",
+      "languages"
+    ],
+    "commands": [],
+    "settings": [],
+    "views": {},
+    "menus": {},
+    "bindings": []
+  },
+  "shellscript": {
+    "version": "10.0.0",
+    "areas": [
+      "configurationDefaults",
+      "grammars",
+      "languages"
+    ],
+    "commands": [],
+    "settings": [],
+    "views": {},
+    "menus": {},
+    "bindings": []
+  },
+  "simple-browser": {
+    "version": "10.0.0",
+    "areas": [
+      "commands",
+      "configuration",
+      "menus"
+    ],
+    "commands": [
+      "simpleBrowser.show"
+    ],
+    "settings": [
+      "simpleBrowser.focusLockIndicator.enabled"
+    ],
+    "views": {},
+    "menus": {
+      "commandPalette": [
+        "simpleBrowser.show"
+      ]
+    },
+    "bindings": []
+  },
+  "sql": {
+    "version": "10.0.0",
+    "areas": [
+      "grammars",
+      "languages"
+    ],
+    "commands": [],
+    "settings": [],
+    "views": {},
+    "menus": {},
+    "bindings": []
+  },
+  "swift": {
+    "version": "10.0.0",
+    "areas": [
+      "grammars",
+      "languages",
+      "snippets"
+    ],
+    "commands": [],
+    "settings": [],
+    "views": {},
+    "menus": {},
+    "bindings": []
+  },
+  "terminal-suggest": {
+    "version": "1.0.1",
+    "areas": [
+      "commands",
+      "terminal"
+    ],
+    "commands": [
+      "terminal.integrated.suggest.clearCachedGlobals"
+    ],
+    "settings": [],
+    "views": {},
+    "menus": {},
+    "bindings": []
+  },
+  "theme-abyss": {
+    "version": "10.0.0",
+    "areas": [
+      "themes"
+    ],
+    "commands": [],
+    "settings": [],
+    "views": {},
+    "menus": {},
+    "bindings": []
+  },
+  "theme-defaults": {
+    "version": "10.0.0",
+    "areas": [
+      "iconThemes",
+      "themes"
+    ],
+    "commands": [],
+    "settings": [],
+    "views": {},
+    "menus": {},
+    "bindings": []
+  },
+  "theme-kimbie-dark": {
+    "version": "10.0.0",
+    "areas": [
+      "themes"
+    ],
+    "commands": [],
+    "settings": [],
+    "views": {},
+    "menus": {},
+    "bindings": []
+  },
+  "theme-modern-icons": {
+    "version": "1.0.0",
+    "areas": [
+      "iconThemes"
+    ],
+    "commands": [],
+    "settings": [],
+    "views": {},
+    "menus": {},
+    "bindings": []
+  },
+  "theme-monokai": {
+    "version": "10.0.0",
+    "areas": [
+      "themes"
+    ],
+    "commands": [],
+    "settings": [],
+    "views": {},
+    "menus": {},
+    "bindings": []
+  },
+  "theme-monokai-dimmed": {
+    "version": "10.0.0",
+    "areas": [
+      "themes"
+    ],
+    "commands": [],
+    "settings": [],
+    "views": {},
+    "menus": {},
+    "bindings": []
+  },
+  "theme-quietlight": {
+    "version": "10.0.0",
+    "areas": [
+      "themes"
+    ],
+    "commands": [],
+    "settings": [],
+    "views": {},
+    "menus": {},
+    "bindings": []
+  },
+  "theme-red": {
+    "version": "10.0.0",
+    "areas": [
+      "themes"
+    ],
+    "commands": [],
+    "settings": [],
+    "views": {},
+    "menus": {},
+    "bindings": []
+  },
+  "theme-seti": {
+    "version": "10.0.0",
+    "areas": [
+      "iconThemes"
+    ],
+    "commands": [],
+    "settings": [],
+    "views": {},
+    "menus": {},
+    "bindings": []
+  },
+  "theme-solarized-dark": {
+    "version": "10.0.0",
+    "areas": [
+      "themes"
+    ],
+    "commands": [],
+    "settings": [],
+    "views": {},
+    "menus": {},
+    "bindings": []
+  },
+  "theme-solarized-light": {
+    "version": "10.0.0",
+    "areas": [
+      "themes"
+    ],
+    "commands": [],
+    "settings": [],
+    "views": {},
+    "menus": {},
+    "bindings": []
+  },
+  "theme-tomorrow-night-blue": {
+    "version": "10.0.0",
+    "areas": [
+      "themes"
+    ],
+    "commands": [],
+    "settings": [],
+    "views": {},
+    "menus": {},
+    "bindings": []
+  },
+  "tunnel-forwarding": {
+    "version": "10.0.0",
+    "areas": [
+      "commands"
+    ],
+    "commands": [
+      "tunnel-forwarding.showLog",
+      "tunnel-forwarding.restart"
+    ],
+    "settings": [],
+    "views": {},
+    "menus": {},
+    "bindings": []
+  },
+  "typescript-basics": {
+    "version": "10.0.0",
+    "areas": [
+      "grammars",
+      "languages",
+      "semanticTokenScopes",
+      "snippets"
+    ],
+    "commands": [],
+    "settings": [],
+    "views": {},
+    "menus": {},
+    "bindings": []
+  },
+  "typescript-language-features": {
+    "version": "10.0.0",
+    "areas": [
+      "breakpoints",
+      "commands",
+      "configuration",
+      "jsonValidation",
+      "menus",
+      "problemMatchers",
+      "problemPatterns",
+      "taskDefinitions"
+    ],
+    "commands": [
+      "typescript.reloadProjects",
+      "javascript.reloadProjects",
+      "typescript.selectTypeScriptVersion",
+      "typescript.goToProjectConfig",
+      "javascript.goToProjectConfig",
+      "typescript.openTsServerLog",
+      "typescript.restartTsServer",
+      "typescript.findAllFileReferences",
+      "typescript.goToSourceDefinition",
+      "typescript.sortImports",
+      "javascript.sortImports",
+      "typescript.removeUnusedImports",
+      "javascript.removeUnusedImports",
+      "typescript.experimental.enableTsgo",
+      "typescript.experimental.disableTsgo"
+    ],
+    "settings": [
+      "javascript.autoClosingTags",
+      "javascript.format.enable",
+      "javascript.format.indentSwitchCase",
+      "javascript.format.insertSpaceAfterCommaDelimiter",
+      "javascript.format.insertSpaceAfterConstructor",
+      "javascript.format.insertSpaceAfterFunctionKeywordForAnonymousFunctions",
+      "javascript.format.insertSpaceAfterKeywordsInControlFlowStatements",
+      "javascript.format.insertSpaceAfterOpeningAndBeforeClosingEmptyBraces",
+      "javascript.format.insertSpaceAfterOpeningAndBeforeClosingJsxExpressionBraces",
+      "javascript.format.insertSpaceAfterOpeningAndBeforeClosingNonemptyBraces",
+      "javascript.format.insertSpaceAfterOpeningAndBeforeClosingNonemptyBrackets",
+      "javascript.format.insertSpaceAfterOpeningAndBeforeClosingNonemptyParenthesis",
+      "javascript.format.insertSpaceAfterOpeningAndBeforeClosingTemplateStringBraces",
+      "javascript.format.insertSpaceAfterSemicolonInForStatements",
+      "javascript.format.insertSpaceBeforeAndAfterBinaryOperators",
+      "javascript.format.insertSpaceBeforeFunctionParenthesis",
+      "javascript.format.placeOpenBraceOnNewLineForControlBlocks",
+      "javascript.format.placeOpenBraceOnNewLineForFunctions",
+      "javascript.format.semicolons",
+      "javascript.inlayHints.functionLikeReturnTypes.enabled",
+      "javascript.inlayHints.parameterNames.enabled",
+      "javascript.inlayHints.parameterNames.suppressWhenArgumentMatchesName",
+      "javascript.inlayHints.parameterTypes.enabled",
+      "javascript.inlayHints.propertyDeclarationTypes.enabled",
+      "javascript.inlayHints.variableTypes.enabled",
+      "javascript.inlayHints.variableTypes.suppressWhenTypeMatchesName",
+      "javascript.preferGoToSourceDefinition",
+      "javascript.preferences.autoImportFileExcludePatterns",
+      "javascript.preferences.autoImportSpecifierExcludeRegexes",
+      "javascript.preferences.importModuleSpecifier",
+      "javascript.preferences.importModuleSpecifierEnding",
+      "javascript.preferences.jsxAttributeCompletionStyle",
+      "javascript.preferences.organizeImports",
+      "javascript.preferences.quoteStyle",
+      "javascript.preferences.renameMatchingJsxTags",
+      "javascript.preferences.useAliasesForRenames",
+      "javascript.referencesCodeLens.enabled",
+      "javascript.referencesCodeLens.showOnAllFunctions",
+      "javascript.suggest.autoImports",
+      "javascript.suggest.classMemberSnippets.enabled",
+      "javascript.suggest.completeFunctionCalls",
+      "javascript.suggest.completeJSDocs",
+      "javascript.suggest.enabled",
+      "javascript.suggest.includeAutomaticOptionalChainCompletions",
+      "javascript.suggest.includeCompletionsForImportStatements",
+      "javascript.suggest.jsdoc.generateReturns",
+      "javascript.suggest.names",
+      "javascript.suggest.paths",
+      "javascript.suggestionActions.enabled",
+      "javascript.updateImportsOnFileMove.enabled",
+      "javascript.updateImportsOnPaste.enabled",
+      "javascript.validate.enable",
+      "js/ts.autoClosingTags.enabled",
+      "js/ts.experimental.useTsgo",
+      "js/ts.format.enabled",
+      "js/ts.format.indentSwitchCase",
+      "js/ts.format.insertSpaceAfterCommaDelimiter",
+      "js/ts.format.insertSpaceAfterConstructor",
+      "js/ts.format.insertSpaceAfterFunctionKeywordForAnonymousFunctions",
+      "js/ts.format.insertSpaceAfterKeywordsInControlFlowStatements",
+      "js/ts.format.insertSpaceAfterOpeningAndBeforeClosingEmptyBraces",
+      "js/ts.format.insertSpaceAfterOpeningAndBeforeClosingJsxExpressionBraces",
+      "js/ts.format.insertSpaceAfterOpeningAndBeforeClosingNonemptyBraces",
+      "js/ts.format.insertSpaceAfterOpeningAndBeforeClosingNonemptyBrackets",
+      "js/ts.format.insertSpaceAfterOpeningAndBeforeClosingNonemptyParenthesis",
+      "js/ts.format.insertSpaceAfterOpeningAndBeforeClosingTemplateStringBraces",
+      "js/ts.format.insertSpaceAfterSemicolonInForStatements",
+      "js/ts.format.insertSpaceAfterTypeAssertion",
+      "js/ts.format.insertSpaceBeforeAndAfterBinaryOperators",
+      "js/ts.format.insertSpaceBeforeFunctionParenthesis",
+      "js/ts.format.placeOpenBraceOnNewLineForControlBlocks",
+      "js/ts.format.placeOpenBraceOnNewLineForFunctions",
+      "js/ts.format.semicolons",
+      "js/ts.hover.maximumLength",
+      "js/ts.implementationsCodeLens.enabled",
+      "js/ts.implementationsCodeLens.showOnAllClassMethods",
+      "js/ts.implementationsCodeLens.showOnInterfaceMethods",
+      "js/ts.implicitProjectConfig.checkJs",
+      "js/ts.implicitProjectConfig.experimentalDecorators",
+      "js/ts.implicitProjectConfig.module",
+      "js/ts.implicitProjectConfig.strict",
+      "js/ts.implicitProjectConfig.strictFunctionTypes",
+      "js/ts.implicitProjectConfig.strictNullChecks",
+      "js/ts.implicitProjectConfig.target",
+      "js/ts.inlayHints.enumMemberValues.enabled",
+      "js/ts.inlayHints.functionLikeReturnTypes.enabled",
+      "js/ts.inlayHints.parameterNames.enabled",
+      "js/ts.inlayHints.parameterNames.suppressWhenArgumentMatchesName",
+      "js/ts.inlayHints.parameterTypes.enabled",
+      "js/ts.inlayHints.propertyDeclarationTypes.enabled",
+      "js/ts.inlayHints.variableTypes.enabled",
+      "js/ts.inlayHints.variableTypes.suppressWhenTypeMatchesName",
+      "js/ts.locale",
+      "js/ts.preferGoToSourceDefinition",
+      "js/ts.preferences.autoImportFileExcludePatterns",
+      "js/ts.preferences.autoImportSpecifierExcludeRegexes",
+      "js/ts.preferences.importModuleSpecifier",
+      "js/ts.preferences.importModuleSpecifierEnding",
+      "js/ts.preferences.includePackageJsonAutoImports",
+      "js/ts.preferences.jsxAttributeCompletionStyle",
+      "js/ts.preferences.organizeImports",
+      "js/ts.preferences.preferTypeOnlyAutoImports",
+      "js/ts.preferences.quoteStyle",
+      "js/ts.preferences.renameMatchingJsxTags",
+      "js/ts.preferences.useAliasesForRenames",
+      "js/ts.referencesCodeLens.enabled",
+      "js/ts.referencesCodeLens.showOnAllFunctions",
+      "js/ts.reportStyleChecksAsWarnings",
+      "js/ts.suggest.autoImports",
+      "js/ts.suggest.classMemberSnippets.enabled",
+      "js/ts.suggest.completeFunctionCalls",
+      "js/ts.suggest.enabled",
+      "js/ts.suggest.includeAutomaticOptionalChainCompletions",
+      "js/ts.suggest.includeCompletionsForImportStatements",
+      "js/ts.suggest.jsdoc.enabled",
+      "js/ts.suggest.jsdoc.generateReturns",
+      "js/ts.suggest.names",
+      "js/ts.suggest.objectLiteralMethodSnippets.enabled",
+      "js/ts.suggest.paths",
+      "js/ts.suggestionActions.enabled",
+      "js/ts.tsc.autoDetect",
+      "js/ts.tsdk.path",
+      "js/ts.tsdk.promptToUseWorkspaceVersion",
+      "js/ts.tsserver.automaticTypeAcquisition.enabled",
+      "js/ts.tsserver.checkNpmIsInstalled",
+      "js/ts.tsserver.diagnosticDir",
+      "js/ts.tsserver.experimental.enableProjectDiagnostics",
+      "js/ts.tsserver.heapProfile",
+      "js/ts.tsserver.heapSnapshot",
+      "js/ts.tsserver.log",
+      "js/ts.tsserver.maxMemory",
+      "js/ts.tsserver.node.path",
+      "js/ts.tsserver.npm.path",
+      "js/ts.tsserver.pluginPaths",
+      "js/ts.tsserver.tracing.enabled",
+      "js/ts.tsserver.useSyntaxServer",
+      "js/ts.tsserver.watchOptions",
+      "js/ts.tsserver.web.projectWideIntellisense.enabled",
+      "js/ts.tsserver.web.projectWideIntellisense.suppressSemanticErrors",
+      "js/ts.tsserver.web.typeAcquisition.enabled",
+      "js/ts.updateImportsOnFileMove.enabled",
+      "js/ts.updateImportsOnPaste.enabled",
+      "js/ts.validate.enabled",
+      "js/ts.workspaceSymbols.excludeLibrarySymbols",
+      "js/ts.workspaceSymbols.scope",
+      "typescript.autoClosingTags",
+      "typescript.check.npmIsInstalled",
+      "typescript.disableAutomaticTypeAcquisition",
+      "typescript.enablePromptUseWorkspaceTsdk",
+      "typescript.experimental.useTsgo",
+      "typescript.format.enable",
+      "typescript.format.indentSwitchCase",
+      "typescript.format.insertSpaceAfterCommaDelimiter",
+      "typescript.format.insertSpaceAfterConstructor",
+      "typescript.format.insertSpaceAfterFunctionKeywordForAnonymousFunctions",
+      "typescript.format.insertSpaceAfterKeywordsInControlFlowStatements",
+      "typescript.format.insertSpaceAfterOpeningAndBeforeClosingEmptyBraces",
+      "typescript.format.insertSpaceAfterOpeningAndBeforeClosingJsxExpressionBraces",
+      "typescript.format.insertSpaceAfterOpeningAndBeforeClosingNonemptyBraces",
+      "typescript.format.insertSpaceAfterOpeningAndBeforeClosingNonemptyBrackets",
+      "typescript.format.insertSpaceAfterOpeningAndBeforeClosingNonemptyParenthesis",
+      "typescript.format.insertSpaceAfterOpeningAndBeforeClosingTemplateStringBraces",
+      "typescript.format.insertSpaceAfterSemicolonInForStatements",
+      "typescript.format.insertSpaceAfterTypeAssertion",
+      "typescript.format.insertSpaceBeforeAndAfterBinaryOperators",
+      "typescript.format.insertSpaceBeforeFunctionParenthesis",
+      "typescript.format.placeOpenBraceOnNewLineForControlBlocks",
+      "typescript.format.placeOpenBraceOnNewLineForFunctions",
+      "typescript.format.semicolons",
+      "typescript.implementationsCodeLens.enabled",
+      "typescript.implementationsCodeLens.showOnAllClassMethods",
+      "typescript.implementationsCodeLens.showOnInterfaceMethods",
+      "typescript.inlayHints.enumMemberValues.enabled",
+      "typescript.inlayHints.functionLikeReturnTypes.enabled",
+      "typescript.inlayHints.parameterNames.enabled",
+      "typescript.inlayHints.parameterNames.suppressWhenArgumentMatchesName",
+      "typescript.inlayHints.parameterTypes.enabled",
+      "typescript.inlayHints.propertyDeclarationTypes.enabled",
+      "typescript.inlayHints.variableTypes.enabled",
+      "typescript.inlayHints.variableTypes.suppressWhenTypeMatchesName",
+      "typescript.locale",
+      "typescript.npm",
+      "typescript.preferGoToSourceDefinition",
+      "typescript.preferences.autoImportFileExcludePatterns",
+      "typescript.preferences.autoImportSpecifierExcludeRegexes",
+      "typescript.preferences.importModuleSpecifier",
+      "typescript.preferences.importModuleSpecifierEnding",
+      "typescript.preferences.includePackageJsonAutoImports",
+      "typescript.preferences.jsxAttributeCompletionStyle",
+      "typescript.preferences.organizeImports",
+      "typescript.preferences.preferTypeOnlyAutoImports",
+      "typescript.preferences.quoteStyle",
+      "typescript.preferences.renameMatchingJsxTags",
+      "typescript.preferences.useAliasesForRenames",
+      "typescript.referencesCodeLens.enabled",
+      "typescript.referencesCodeLens.showOnAllFunctions",
+      "typescript.reportStyleChecksAsWarnings",
+      "typescript.suggest.autoImports",
+      "typescript.suggest.classMemberSnippets.enabled",
+      "typescript.suggest.completeFunctionCalls",
+      "typescript.suggest.completeJSDocs",
+      "typescript.suggest.enabled",
+      "typescript.suggest.includeAutomaticOptionalChainCompletions",
+      "typescript.suggest.includeCompletionsForImportStatements",
+      "typescript.suggest.jsdoc.generateReturns",
+      "typescript.suggest.objectLiteralMethodSnippets.enabled",
+      "typescript.suggest.paths",
+      "typescript.suggestionActions.enabled",
+      "typescript.tsc.autoDetect",
+      "typescript.tsdk",
+      "typescript.tsserver.enableTracing",
+      "typescript.tsserver.experimental.enableProjectDiagnostics",
+      "typescript.tsserver.log",
+      "typescript.tsserver.maxTsServerMemory",
+      "typescript.tsserver.nodePath",
+      "typescript.tsserver.pluginPaths",
+      "typescript.tsserver.useSyntaxServer",
+      "typescript.tsserver.watchOptions",
+      "typescript.tsserver.web.projectWideIntellisense.enabled",
+      "typescript.tsserver.web.projectWideIntellisense.suppressSemanticErrors",
+      "typescript.tsserver.web.typeAcquisition.enabled",
+      "typescript.updateImportsOnFileMove.enabled",
+      "typescript.updateImportsOnPaste.enabled",
+      "typescript.validate.enable",
+      "typescript.workspaceSymbols.excludeLibrarySymbols",
+      "typescript.workspaceSymbols.scope"
+    ],
+    "views": {},
+    "menus": {
+      "commandPalette": [
+        "typescript.reloadProjects",
+        "typescript.reloadProjects",
+        "javascript.reloadProjects",
+        "javascript.reloadProjects",
+        "typescript.goToProjectConfig",
+        "typescript.goToProjectConfig",
+        "javascript.goToProjectConfig",
+        "javascript.goToProjectConfig",
+        "typescript.selectTypeScriptVersion",
+        "typescript.openTsServerLog",
+        "typescript.restartTsServer",
+        "typescript.findAllFileReferences",
+        "typescript.goToSourceDefinition",
+        "typescript.sortImports",
+        "javascript.sortImports",
+        "typescript.removeUnusedImports",
+        "javascript.removeUnusedImports"
+      ],
+      "editor/context": [
+        "typescript.goToSourceDefinition"
+      ],
+      "explorer/context": [
+        "typescript.findAllFileReferences",
+        "typescript.findAllFileReferences",
+        "typescript.findAllFileReferences",
+        "typescript.findAllFileReferences"
+      ],
+      "editor/title/context": [
+        "typescript.findAllFileReferences",
+        "typescript.findAllFileReferences",
+        "typescript.findAllFileReferences",
+        "typescript.findAllFileReferences"
+      ]
+    },
+    "bindings": []
+  },
+  "vb": {
+    "version": "10.0.0",
+    "areas": [
+      "grammars",
+      "languages",
+      "snippets"
+    ],
+    "commands": [],
+    "settings": [],
+    "views": {},
+    "menus": {},
+    "bindings": []
+  },
+  "xml": {
+    "version": "10.0.0",
+    "areas": [
+      "grammars",
+      "languages"
+    ],
+    "commands": [],
+    "settings": [],
+    "views": {},
+    "menus": {},
+    "bindings": []
+  },
+  "yaml": {
+    "version": "10.0.0",
+    "areas": [
+      "configurationDefaults",
+      "grammars",
+      "languages"
+    ],
+    "commands": [],
+    "settings": [],
+    "views": {},
+    "menus": {},
+    "bindings": []
+  }
+}

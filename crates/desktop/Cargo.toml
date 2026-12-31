@@ -1,0 +1,47 @@
+[package]
+name = "vrs-desktop"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+vrs-app = { path = "../app" }
+vrs-services = { path = "../services" }
+vrs-commands = { path = "../commands" }
+vrs-editor = { path = "../editor" }
+vrs-workspace = { path = "../workspace" }
+eframe = { version = "0.31.1", default-features = false, features = ["default_fonts", "glow", "accesskit", "x11", "wayland"] }
+egui-file-dialog = "0.10"
+unicode-segmentation.workspace = true
+cosmic-text = "0.12.1"
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[features]
+native-probe = ["dep:winit", "dep:egui-winit", "dep:egui-wgpu", "dep:accesskit_winit", "dep:pollster", "dep:wgpu"]
+
+[dependencies.winit]
+version = "0.30"
+optional = true
+
+[dependencies.egui-winit]
+version = "0.31.1"
+features = ["accesskit"]
+optional = true
+
+[dependencies.egui-wgpu]
+version = "0.31.1"
+features = ["winit"]
+optional = true
+
+[dependencies.wgpu]
+version = "24"
+optional = true
+
+[dependencies.accesskit_winit]
+version = "0.23"
+optional = true
+
+[dependencies.pollster]
+version = "0.4"
+optional = true

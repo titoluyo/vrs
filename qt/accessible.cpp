@@ -1,0 +1,194 @@
+#include "editor.h"
+#include "controls.h"
+#include "window.h"
+#include <QAccessibleWidget>
+#include <algorithm>
+#include <limits>
+
+namespace {
+int boundedOffset(size_t offset) {
+    return int(std::min(offset, size_t(std::numeric_limits<int>::max())));
+}
+
+// Una vista que Rust ya cerró puede seguir en Qt durante el cambio de grupo.
+// Devolver un valor vacío si su identificador ya no se puede resolver.
+template<typename T, typename Read>
+T queryOr(T fallback, Read read) {
+    try {
+        return read();
+    } catch (const std::exception &) {
+        return fallback;
+    }
+}
+}
+
+class AccessibleEditor final : public QAccessibleWidget,
+                               public QAccessibleTextInterface,
+                               public QAccessibleEditableTextInterface {
+public:
+    explicit AccessibleEditor(Editor *view) : QAccessibleWidget(view, QAccessible::EditableText) {}
+    void *interface_cast(QAccessible::InterfaceType type) override {
+        if (view()->retired)
+            return nullptr;
+        if (type == QAccessible::TextInterface)
+            return static_cast<QAccessibleTextInterface *>(this);
+        if (type == QAccessible::EditableTextInterface)
+            return static_cast<QAccessibleEditableTextInterface *>(this);
+        return QAccessibleWidget::interface_cast(type);
+    }
+
+    QAccessible::State state() const override {
+        auto state = QAccessibleWidget::state();
+        if (view()->retired)
+            return state;
+        state.editable = true;
+        state.multiLine = true;
+        state.selectableText = true;
+        return state;
+    }
+
+    QString text(QAccessible::Text role) const override {
+        if (role == QAccessible::Name)
+            return view()->accessibleName();
+        return QAccessibleWidget::text(role);
+    }
+
+    int selectionCount() const override {
+        auto s = offsets();
+        return int(s.head != s.anchor);
+    }
+    void selection(int index, int *start, int *end) const override {
+        auto s = offsets();
+        if (index != 0 || s.head == s.anchor) {
+            *start = *end = -1;
+            return;
+        }
+        *start = boundedOffset(std::min(s.head, s.anchor));
+        *end = boundedOffset(std::max(s.head, s.anchor));
+    }
+    void addSelection(int start, int end) override { setSelection(0, start, end); }
+    void setSelection(int index, int start, int end) override {
+        if (index == 0 && !view()->retired)
+            view()->owner.apply(view()->id, start, end, false);
+    }
+    void removeSelection(int index) override {
+        if (index == 0)
+            setCursorPosition(cursorPosition());
+    }
+    int cursorPosition() const override { return boundedOffset(offsets().head); }
+    void setCursorPosition(int pos) override { setSelection(0, pos, pos); }
+    void deleteText(int start, int end) override { replaceText(start, end, {}); }
+    void insertText(int at, const QString &text) override { replaceText(at, at, text); }
+    void replaceText(int start, int end, const QString &text) override {
+        if (!view()->retired)
+            view()->owner.apply(view()->id, start, end, true, text);
+    }
+    int characterCount() const override {
+        if (view()->retired)
+            return 0;
+        return queryOr(0, [this] { return boundedOffset(view()->model.length(view()->id)); });
+    }
+    QString text(int start, int end) const override {
+        if (end == -1)
+            end = characterCount();
+        if (view()->retired || start < 0 || end < start)
+            return {};
+        return queryOr(QString(), [this, start, end] {
+            return labelOf(view()->model.range(view()->id, size_t(start), size_t(end)));
+        });
+    }
+    QRect characterRect(int at) const override {
+        if (view()->retired || at < 0)
+            return {};
+        return queryOr(QRect(), [this, at] {
+            const auto point = view()->model.location(view()->id, size_t(at));
+            auto box = view()->textRect(point, QTextLine::CursorOnCharacter);
+            if (!box.isEmpty())
+                box.moveTopLeft(view()->mapToGlobal(box.topLeft()));
+            return box;
+        });
+    }
+    int offsetAtPoint(const QPoint &point) const override {
+        auto *editor = view();
+        const auto pos = editor->viewport()->mapFromGlobal(point);
+        if (editor->retired || !editor->viewport()->rect().contains(pos))
+            return -1;
+        return queryOr(-1, [editor, pos] {
+            return boundedOffset(editor->model.offset(editor->id, editor->hit(pos, QTextLine::CursorOnCharacter)));
+        });
+    }
+    void scrollToSubstring(int start, int end) override {
+        if (view()->retired || start < 0 || end < start)
+            return;
+        auto *editor = view();
+        try {
+            const auto from = editor->model.location(editor->id, size_t(start));
+            const auto to = editor->model.location(editor->id, size_t(end));
+            editor->revealText(from, to);
+        } catch (const std::exception &) {
+            // Los extremos pueden pertenecer a una revisión o vista que ya no existe.
+            return;
+        }
+    }
+    QString attributes(int, int *start, int *end) const override {
+        *start = 0;
+        *end = characterCount();
+        return {};
+    }
+private:
+    Editor *view() const { return static_cast<Editor *>(widget()); }
+    vrs::Offsets offsets() const {
+        if (view()->retired)
+            return {};
+        return queryOr(vrs::Offsets{}, [this] { return view()->model.offsets(view()->id); });
+    }
+};
+
+void Editor::installAccessibility() {
+    static const bool registered = [] {
+        QAccessible::installFactory([](const QString &, QObject *object) -> QAccessibleInterface * {
+            if (auto *editor = dynamic_cast<Editor *>(object))
+                return new AccessibleEditor(editor);
+            return nullptr;
+        });
+        return true;
+    }();
+    Q_UNUSED(registered);
+}
+
+void Editor::notifyAccessibility(uint64_t previous, bool moved) {
+    if (!QAccessible::isActive() || (previous == revision && !moved))
+        return;
+    const auto offsets = model.offsets(id);
+    int cursor = boundedOffset(offsets.head);
+    int other = boundedOffset(offsets.anchor);
+    if (previous != revision) {
+        const auto edit = model.text_change(id, previous);
+        const int at = boundedOffset(edit.start);
+        const auto removed = labelOf(edit.removed);
+        const auto inserted = labelOf(edit.inserted);
+        const auto fits = std::numeric_limits<int>::max() - at;
+        if ((removed.isEmpty() && inserted.isEmpty()) || size_t(at) != edit.start
+            || removed.size() > fits || inserted.size() > fits) {
+            QAccessibleEvent event(this, QAccessible::DocumentContentChanged);
+            QAccessible::updateAccessibility(&event);
+        } else if (removed.isEmpty()) {
+            QAccessibleTextInsertEvent event(this, at, inserted);
+            event.setCursorPosition(cursor);
+            QAccessible::updateAccessibility(&event);
+        } else if (inserted.isEmpty()) {
+            QAccessibleTextRemoveEvent event(this, at, removed);
+            event.setCursorPosition(cursor);
+            QAccessible::updateAccessibility(&event);
+        } else {
+            QAccessibleTextUpdateEvent event(this, at, removed, inserted);
+            event.setCursorPosition(cursor);
+            QAccessible::updateAccessibility(&event);
+        }
+    }
+    QAccessibleTextSelectionEvent selection(this, std::min(cursor, other), std::max(cursor, other));
+    selection.setCursorPosition(cursor);
+    QAccessible::updateAccessibility(&selection);
+    QAccessibleTextCursorEvent caret(this, cursor);
+    QAccessible::updateAccessibility(&caret);
+}

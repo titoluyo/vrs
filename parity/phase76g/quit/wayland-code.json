@@ -1,0 +1,19 @@
+{
+  "app": "code",
+  "binary": "1211cf04b2b83bd76856e971817272d6a2da79458b8eb6702261762e656b2bae",
+  "wayland": true,
+  "trials": [
+    {
+      "exit_code": 0,
+      "document": "5ff69429b9f1ea49bf838d99ec9e8e1626fa580f379752561b7e4bfb8dd5a288"
+    },
+    {
+      "exit_code": 0,
+      "document": "5ff69429b9f1ea49bf838d99ec9e8e1626fa580f379752561b7e4bfb8dd5a288"
+    },
+    {
+      "exit_code": 0,
+      "document": "5ff69429b9f1ea49bf838d99ec9e8e1626fa580f379752561b7e4bfb8dd5a288"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "filter": "@command:workbench.action.files.save",
+  "cells": [
+    "File: Save",
+    "Ctrl+S",
+    "editorTextFocus",
+    "System"
+  ]
+}

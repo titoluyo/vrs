@@ -1,0 +1,42 @@
+{
+  "rows": [
+    [
+      "nota",
+      "a/nota.txt",
+      "Search files by name"
+    ],
+    [
+      "nota",
+      "b/nota.txt",
+      "Search files by name"
+    ],
+    [
+      "notaz",
+      "",
+      "Search files by name"
+    ],
+    [
+      "nota",
+      "a/nota.txt",
+      "Search files by name"
+    ],
+    [
+      "nota",
+      "b/nota.txt",
+      "Search files by name"
+    ]
+  ],
+  "editor": [
+    "Editor de texto nota.txt, grupo 3",
+    "dos"
+  ],
+  "after_cancel": [
+    "Editor de texto nota.txt, grupo 3",
+    "dos"
+  ],
+  "speech": {
+    "messages": [],
+    "announcements": 0,
+    "content": true
+  }
+}

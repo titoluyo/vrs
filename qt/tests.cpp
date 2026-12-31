@@ -1,0 +1,316 @@
+#include "editor.h"
+#include "window.h"
+#include <QAbstractScrollArea>
+#include <QAccessible>
+#include <QInputMethodEvent>
+#include <QHoverEvent>
+#include <QKeyEvent>
+#include <QPointer>
+#include <QApplication>
+#include <QElapsedTimer>
+#include <QFile>
+#include <QScrollBar>
+#include <QStatusBar>
+#include <QTemporaryDir>
+#include <QThread>
+#include <QMouseEvent>
+#include <QTabBar>
+#include <QToolButton>
+#include <cstdio>
+
+#define CHECK(test) do { if (!(test)) { std::fprintf(stderr, "Fallo en %d: %s\n", __LINE__, #test); return 1; } } while (false)
+
+// Un lector puede conservar la interfaz de texto después de cambiar de pestaña.
+// La referencia a la vista previa nunca debe actuar sobre la que tomó su lugar.
+static int switchTabs(const QTemporaryDir &dir) {
+    const auto first = dir.filePath("primera.txt");
+    const auto second = dir.filePath("segunda.txt");
+    for (const auto &path : {first, second}) {
+        QFile file(path);
+        CHECK(file.open(QIODevice::WriteOnly));
+        CHECK(file.write(path == first ? "uno" : "dos") == 3);
+    }
+
+    Window window;
+    window.show();
+    CHECK(window.openFile(first));
+    QApplication::processEvents();
+    QPointer<Editor> previous = window.editorAt(0);
+    auto *iface = QAccessible::queryAccessibleInterface(previous);
+    CHECK(iface && iface->textInterface() && iface->editableTextInterface());
+    auto *text = iface->textInterface();
+    auto *editable = iface->editableTextInterface();
+    CHECK(text->text(0, -1) == "uno");
+    CHECK(window.openFile(second));
+    CHECK(previous && !previous->isVisible() && !previous->isEnabled() && !previous->activeView());
+    CHECK(iface->state().invisible && !iface->state().editable);
+    CHECK(!iface->textInterface() && !iface->editableTextInterface());
+    CHECK(text->characterCount() == 0 && text->text(0, 3).isEmpty());
+    CHECK(text->characterRect(0).isEmpty() && text->offsetAtPoint(QPoint()) == -1);
+    CHECK(!previous->inputMethodQuery(Qt::ImSurroundingText).isValid());
+    editable->replaceText(0, 3, "error");
+    text->setSelection(0, 0, 2);
+    QKeyEvent key(QEvent::KeyPress, Qt::Key_X, Qt::NoModifier, "x");
+    QApplication::sendEvent(previous, &key);
+    QInputMethodEvent ime;
+    ime.setCommitString("y");
+    QApplication::sendEvent(previous, &ime);
+    auto *current = window.editorAt(0);
+    CHECK(window.focusWidget() == current && current != previous);
+    CHECK(QAccessible::queryAccessibleInterface(current)->textInterface()->text(0, -1) == "dos");
+
+    const bool reader = QAccessible::isActive();
+    QApplication::sendPostedEvents(nullptr, QEvent::DeferredDelete);
+    CHECK(bool(previous) == reader);
+    CHECK(window.openFile(first));
+    QApplication::sendPostedEvents(nullptr, QEvent::DeferredDelete);
+    CHECK(!previous);
+    auto *restored = QAccessible::queryAccessibleInterface(window.editorAt(0))->textInterface();
+    CHECK(restored->text(0, -1) == "uno" && restored->selectionCount() == 0);
+    CHECK(window.close());
+    return 0;
+}
+
+static int insertAfterActive(const QTemporaryDir &dir) {
+    Window window;
+    CHECK(window.openFile(dir.filePath("primera.txt")));
+    CHECK(window.openFile(dir.filePath("segunda.txt")));
+    window.show();
+    QApplication::processEvents();
+    auto *tabs = window.findChild<QTabBar *>();
+    CHECK(tabs && tabs->count() == 2);
+    auto *bar = QAccessible::queryAccessibleInterface(tabs);
+    CHECK(bar && bar->selectionInterface());
+    auto *second = bar->child(1);
+    const auto token = window.editorAt(0)->token();
+    QPointer<QWidget> close = tabs->tabButton(1, QTabBar::RightSide);
+    CHECK(second && close && bar->selectionInterface()->select(bar->child(0)));
+    window.command("workbench.action.files.newUntitledFile");
+    CHECK(tabs->count() == 3 && tabs->currentIndex() == 1);
+    CHECK(tabs->tabText(1) == "Untitled-1" && tabs->tabText(2) == "segunda.txt");
+    CHECK(bar->child(2) == second && bar->indexOfChild(second) == 2);
+    CHECK(close && tabs->tabButton(2, QTabBar::RightSide) == close);
+    CHECK(bar->selectionInterface()->select(second) && window.editorAt(0)->token() == token);
+    auto *button = QAccessible::queryAccessibleInterface(close);
+    CHECK(button && button->actionInterface());
+    button->actionInterface()->doAction(QAccessibleActionInterface::pressAction());
+    CHECK(tabs->count() == 2 && tabs->tabText(1) == "Untitled-1");
+    CHECK(window.editorAt(0)->token() != token && window.focusWidget() == window.editorAt(0));
+    CHECK(window.close());
+    return 0;
+}
+
+static int tabHover(const QTemporaryDir &dir) {
+    Window window;
+    CHECK(window.openFile(dir.filePath("primera.txt")));
+    CHECK(window.openFile(dir.filePath("segunda.txt")));
+    window.show();
+    QApplication::processEvents();
+    auto *tabs = window.findChild<QTabBar *>();
+    CHECK(tabs && tabs->count() == 2 && tabs->currentIndex() == 1);
+    auto *button = tabs->tabButton(0, QTabBar::RightSide);
+    CHECK(button && button->isVisible() && tabs->rect().contains(button->geometry()));
+    auto *editor = window.editorAt(0);
+    auto *focus = window.focusWidget();
+    const auto label = tabs->tabRect(0).center();
+    CHECK(!button->geometry().contains(label));
+    auto hover = [tabs](QEvent::Type type, QPoint point) {
+        QHoverEvent event(type, point, tabs->mapToGlobal(point), QPointF(-1, -1));
+        QApplication::sendEvent(tabs, &event);
+    };
+    auto hasInk = [tabs, button] {
+        const auto image = tabs->grab(button->geometry()).toImage();
+        for (int y = 0; y < image.height(); ++y)
+            for (int x = 0; x < image.width(); ++x)
+                if (image.pixelColor(x, y).lightness() > 100)
+                    return true;
+        return false;
+    };
+    hover(QEvent::HoverLeave, {-1, -1});
+    CHECK(!hasInk());
+    hover(QEvent::HoverEnter, label);
+    CHECK(hasInk());
+    hover(QEvent::HoverMove, tabs->tabRect(1).center());
+    CHECK(!hasInk());
+    hover(QEvent::HoverMove, label);
+    CHECK(hasInk());
+    hover(QEvent::HoverLeave, {-1, -1});
+    CHECK(!hasInk());
+    CHECK(tabs->currentIndex() == 1 && window.editorAt(0) == editor && window.focusWidget() == focus);
+    CHECK(window.close());
+    return 0;
+}
+
+static int middleClose(const QTemporaryDir &dir) {
+    Window window;
+    CHECK(window.openFile(dir.filePath("primera.txt")));
+    CHECK(window.openFile(dir.filePath("segunda.txt")));
+    window.show();
+    QApplication::processEvents();
+    auto *tabs = window.findChild<QTabBar *>();
+    CHECK(tabs && tabs->count() == 2 && tabs->currentIndex() == 1);
+    auto middle = [](QWidget *widget, QPoint pos, QEvent::Type type) {
+        const auto held = type == QEvent::MouseButtonRelease ? Qt::NoButton : Qt::MiddleButton;
+        QMouseEvent event(type, pos, widget->mapToGlobal(pos), Qt::MiddleButton, held, {});
+        QApplication::sendEvent(widget, &event);
+    };
+    const auto first = tabs->tabRect(0).center();
+    auto *editor = window.editorAt(0);
+    middle(tabs, first, QEvent::MouseButtonPress);
+    CHECK(window.editorAt(0) == editor && tabs->currentIndex() == 1);
+    middle(tabs, tabs->tabRect(1).center(), QEvent::MouseButtonRelease);
+    CHECK(tabs->count() == 2 && window.editorAt(0) == editor);
+    middle(tabs, first, QEvent::MouseButtonPress);
+    middle(tabs, first, QEvent::MouseButtonRelease);
+    CHECK(tabs->count() == 1 && tabs->tabText(0) == "segunda.txt");
+    CHECK(window.editorAt(0) == editor && window.focusWidget() == editor);
+
+    // La pestaña bajo el puntero puede cambiar antes de soltar el botón.
+    CHECK(window.openFile(dir.filePath("primera.txt")));
+    middle(tabs, first, QEvent::MouseButtonPress);
+    auto *close = qobject_cast<QToolButton *>(tabs->tabButton(0, QTabBar::RightSide));
+    CHECK(close);
+    close->click();
+    middle(tabs, first, QEvent::MouseButtonRelease);
+    CHECK(tabs->count() == 1 && tabs->tabText(0) == "primera.txt");
+    CHECK(window.close());
+    return 0;
+}
+
+static int retiredGroup(const QTemporaryDir &dir) {
+    Window window;
+    CHECK(window.openFile(dir.filePath("primera.txt")));
+    window.show();
+    window.command("workbench.action.splitEditor");
+    QApplication::processEvents();
+    CHECK(window.groupCount() == 2);
+    auto *second = window.editorAt(1);
+    QPointer<QToolButton> split;
+    for (auto *button : second->parentWidget()->findChildren<QToolButton *>()) {
+        if (button->accessibleName() == "Dividir el editor")
+            split = button;
+    }
+    CHECK(split && split->isVisible());
+    window.tab(second->token(), vrs::TabAction::Close);
+    CHECK(window.groupCount() == 1);
+    auto *first = window.editorAt(0);
+    // La acción ya estaba en la cola al cerrar el grupo.
+    if (split)
+        split->click();
+    CHECK(window.groupCount() == 1 && window.editorAt(0) == first);
+    CHECK(window.focusWidget() == first);
+    QApplication::sendPostedEvents(nullptr, QEvent::DeferredDelete);
+    CHECK(!split && window.close());
+    return 0;
+}
+
+static int initialView(const QTemporaryDir &dir) {
+    Window window;
+    CHECK(window.openProject(dir.path()));
+    window.show();
+    QApplication::processEvents();
+    auto *tabs = window.findChild<QTabBar *>();
+    CHECK(tabs && !tabs->isVisible() && tabs->count() == 0);
+    auto *bar = QAccessible::queryAccessibleInterface(tabs);
+    CHECK(bar && bar->selectionInterface() && bar->selectionInterface()->selectedItemCount() == 0);
+    auto *empty = window.editorAt(0);
+    CHECK(empty && window.focusWidget() == empty && !empty->accessibleName().contains("Untitled"));
+    for (auto *button : tabs->findChildren<QToolButton *>())
+        CHECK(!button->accessibleName().contains("Untitled"));
+
+    // Un nuevo documento explícito sí tiene pestaña, aunque todavía mida cero bytes.
+    window.command("workbench.action.files.newUntitledFile");
+    CHECK(window.editorAt(0) == empty && tabs->isVisible() && tabs->count() == 1);
+    CHECK(tabs->tabText(0) == "Untitled-1" && bar->selectionInterface()->selectedItemCount() == 1);
+    auto *close = tabs->tabButton(0, QTabBar::RightSide);
+    CHECK(close && close->accessibleName() == "Cerrar Untitled-1");
+    window.command("workbench.action.closeActiveEditor");
+    CHECK(tabs->count() == 0 && !tabs->isVisible() && bar->selectionInterface()->selectedItemCount() == 0);
+    CHECK(!window.editorAt(0)->accessibleName().contains("Untitled"));
+    CHECK(window.close());
+
+    Window direct;
+    CHECK(direct.openFile(dir.filePath("primera.txt")));
+    direct.show();
+    CHECK(direct.editorAt(0));
+    for (auto *area : direct.findChildren<QAbstractScrollArea *>())
+        CHECK(!area->objectName().startsWith("editor-") || area == direct.editorAt(0));
+    CHECK(direct.windowTitle().contains("primera.txt") && direct.focusWidget() == direct.editorAt(0));
+    CHECK(direct.close());
+
+    Window fallback;
+    CHECK(!fallback.openFile(dir.filePath("missing")));
+    fallback.show();
+    CHECK(fallback.statusBar()->currentMessage().contains("missing"));
+    auto *editor = fallback.editorAt(0);
+    CHECK(editor && fallback.focusWidget() == editor);
+    const auto draft = editor->token();
+    fallback.commit(draft, "uno");
+    tabs = fallback.findChild<QTabBar *>();
+    CHECK(tabs && tabs->count() == 1 && tabs->tabText(0) == "Untitled-1");
+    CHECK(fallback.openFile(dir.filePath("segunda.txt")) && tabs->count() == 2);
+    CHECK(fallback.openFile(dir.filePath("primera.txt")) && tabs->count() == 3);
+    fallback.tab(draft, vrs::TabAction::Focus);
+    auto *restored = QAccessible::queryAccessibleInterface(fallback.editorAt(0));
+    CHECK(restored && restored->textInterface() && restored->textInterface()->text(0, -1) == "uno");
+    fallback.command("undo");
+    CHECK(tabs->count() == 3 && restored->textInterface()->characterCount() == 0);
+    CHECK(fallback.close());
+    return 0;
+}
+
+int main(int argc, char **argv) {
+    QApplication app(argc, argv);
+    QTemporaryDir dir;
+    CHECK(dir.isValid());
+    CHECK(switchTabs(dir) == 0);
+    CHECK(initialView(dir) == 0);
+    CHECK(insertAfterActive(dir) == 0);
+    CHECK(tabHover(dir) == 0);
+    CHECK(middleClose(dir) == 0);
+    CHECK(retiredGroup(dir) == 0);
+    const auto path = dir.filePath(QStringLiteral("edición-例.txt"));
+    const auto bytes = QByteArray("é 👩🏽‍💻\r\n").repeated(50000);
+    QFile file(path);
+    CHECK(file.open(QIODevice::WriteOnly));
+    CHECK(file.write(bytes) == bytes.size());
+    file.close();
+
+    for (int i = 0; i < 6; ++i) {
+        Window window;
+        window.show();
+        app.processEvents();
+        CHECK(!window.openFile(dir.filePath("missing")));
+        CHECK(window.statusBar()->currentMessage().count("missing") == 1);
+        CHECK(window.openFile(path));
+        CHECK(window.statusBar()->currentMessage().isEmpty());
+        const auto start = window.progress();
+        CHECK(start.bytes == size_t(bytes.size()));
+        CHECK(start.indexed > 0 && start.indexed < start.bytes);
+        window.resize(550, 350);
+        app.processEvents();
+        window.resize(1280, 800);
+        app.processEvents();
+        CHECK(!window.grab().isNull());
+        if (i % 2 == 0) {
+            QElapsedTimer deadline;
+            deadline.start();
+            while (window.progress().indexed < start.bytes && deadline.elapsed() < 5000) {
+                app.processEvents();
+                QThread::msleep(1);
+            }
+            CHECK(window.progress().indexed == start.bytes);
+            CHECK(window.progress().lines == 50001);
+            auto *editor = window.editorAt(0);
+            CHECK(editor && editor->verticalScrollBar()->maximum() > 0);
+            editor->verticalScrollBar()->triggerAction(QAbstractSlider::SliderToMaximum);
+            app.processEvents();
+        }
+        CHECK(!window.openFile(dir.path()));
+        CHECK(window.progress().bytes == start.bytes);
+        CHECK(window.close());
+    }
+    CHECK(file.open(QIODevice::ReadOnly));
+    CHECK(file.readAll() == bytes);
+    return 0;
+}

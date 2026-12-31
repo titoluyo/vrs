@@ -1,0 +1,10 @@
+{
+  "before": {
+    "measure": "8650f3728131a117893593086233848c4bad0e3d4dc030a679d79b42ab38074b",
+    "access-bench": "28564a646035622e8275a240647935ad703852b57acb5aeed52af293cb0d0ba9"
+  },
+  "after": {
+    "measure": "bdae24326cd556d3d22ea270f95e09594081e289fddd1209d37762b53d38cfa1",
+    "access-bench": "a72d1206d4760eb8954309263c5396475e7b8059cb44fd0dde08903fbd700fd5"
+  }
+}

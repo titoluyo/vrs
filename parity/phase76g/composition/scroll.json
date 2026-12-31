@@ -1,0 +1,44 @@
+[
+  {
+    "start": 5968,
+    "end": 6008,
+    "before": false,
+    "accepted": true,
+    "first": true,
+    "last": true,
+    "selection": [
+      0,
+      3
+    ],
+    "cursor": 3,
+    "focused": true
+  },
+  {
+    "start": 7389,
+    "end": 7408,
+    "before": false,
+    "accepted": true,
+    "first": true,
+    "last": true,
+    "selection": [
+      0,
+      3
+    ],
+    "cursor": 3,
+    "focused": true
+  },
+  {
+    "start": 0,
+    "end": 3,
+    "before": false,
+    "accepted": true,
+    "first": true,
+    "last": true,
+    "selection": [
+      0,
+      3
+    ],
+    "cursor": 3,
+    "focused": true
+  }
+]

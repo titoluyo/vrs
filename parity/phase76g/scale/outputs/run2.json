@@ -1,0 +1,107 @@
+{
+  "binary": "38bf09197212bb0a014066fe8c3b4207661fca5e909aa21c0a77719fe599e4a5",
+  "compositor": "sway version 1.10.1",
+  "config": "xwayland disable\ndefault_border none\nfocus_follows_mouse no\noutput HEADLESS-1 mode 1280x800 pos 0 0 scale 1\noutput HEADLESS-2 mode 1600x1000 pos 1280 0 scale 1.25\noutput HEADLESS-3 mode 1920x1200 pos 2560 0 scale 1.5\noutput HEADLESS-4 mode 2560x1600 pos 3840 0 scale 2\n",
+  "samples": [
+    {
+      "bottomClick": true,
+      "imageWidth": 928,
+      "logicalWidth": 928,
+      "manualScroll": true,
+      "mixedErrors": 0,
+      "offsetErrors": 0,
+      "platform": "wayland",
+      "rtlCaret": true,
+      "scale": 1,
+      "screen": "HEADLESS-1",
+      "visibleAfterFontChange": true
+    },
+    {
+      "bottomClick": true,
+      "imageWidth": 1160,
+      "logicalWidth": 928,
+      "manualScroll": true,
+      "mixedErrors": 0,
+      "offsetErrors": 0,
+      "platform": "wayland",
+      "rtlCaret": true,
+      "scale": 1.25,
+      "screen": "HEADLESS-2",
+      "visibleAfterFontChange": true
+    },
+    {
+      "bottomClick": true,
+      "imageWidth": 1392,
+      "logicalWidth": 928,
+      "manualScroll": true,
+      "mixedErrors": 0,
+      "offsetErrors": 0,
+      "platform": "wayland",
+      "rtlCaret": true,
+      "scale": 1.5,
+      "screen": "HEADLESS-3",
+      "visibleAfterFontChange": true
+    },
+    {
+      "bottomClick": true,
+      "imageWidth": 1856,
+      "logicalWidth": 928,
+      "manualScroll": true,
+      "mixedErrors": 0,
+      "offsetErrors": 0,
+      "platform": "wayland",
+      "rtlCaret": true,
+      "scale": 2,
+      "screen": "HEADLESS-4",
+      "visibleAfterFontChange": true
+    },
+    {
+      "bottomClick": true,
+      "imageWidth": 1392,
+      "logicalWidth": 928,
+      "manualScroll": true,
+      "mixedErrors": 0,
+      "offsetErrors": 0,
+      "platform": "wayland",
+      "rtlCaret": true,
+      "scale": 1.5,
+      "screen": "HEADLESS-3",
+      "visibleAfterFontChange": true
+    },
+    {
+      "bottomClick": true,
+      "imageWidth": 1160,
+      "logicalWidth": 928,
+      "manualScroll": true,
+      "mixedErrors": 0,
+      "offsetErrors": 0,
+      "platform": "wayland",
+      "rtlCaret": true,
+      "scale": 1.25,
+      "screen": "HEADLESS-2",
+      "visibleAfterFontChange": true
+    },
+    {
+      "bottomClick": true,
+      "imageWidth": 928,
+      "logicalWidth": 928,
+      "manualScroll": true,
+      "mixedErrors": 0,
+      "offsetErrors": 0,
+      "platform": "wayland",
+      "rtlCaret": true,
+      "scale": 1,
+      "screen": "HEADLESS-1",
+      "visibleAfterFontChange": true
+    }
+  ],
+  "preferred_scale": [
+    120,
+    150,
+    180,
+    240,
+    180,
+    150,
+    120
+  ]
+}

@@ -1,0 +1,12 @@
+[
+  {
+    "title": "alpha.txt \u2014 VRS",
+    "focus": true,
+    "clipboard": "{\n    \"command\": \"workbench.action.focusSideBar\",\n    \"key\": \"ctrl+0\",\n    \"when\": \"editorTextFocus || searchInputFocus || extensionsFocus || panelFocus || filesExplorerFocus\"\n}\n"
+  },
+  {
+    "title": "alpha.txt \u2014 VRS",
+    "focus": true,
+    "clipboard": "inicio"
+  }
+]

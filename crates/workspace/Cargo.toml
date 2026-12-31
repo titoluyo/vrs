@@ -1,0 +1,11 @@
+[package]
+name = "vrs-workspace"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+vrs-editor = { path = "../editor" }
+thiserror = "2"
+
+[dev-dependencies]
+tempfile.workspace = true

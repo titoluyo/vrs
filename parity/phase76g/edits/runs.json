@@ -1,0 +1,160 @@
+{
+  "control": "5e9a314307bd623fb81884b698f2269d05ffefbae4356e1a0a289f84da36ac12",
+  "binary": "d5aa4573db971ee5415e278edd28620fa9b7fb75bf819edbe46b309c7d72c9b7",
+  "runs": {
+    "edits-x11-0": {
+      "sha256": "960f328803f2ebc2afbd82a8d3360888e1e6feb4b3c49fc159471cc7a7ea8943",
+      "orca": []
+    },
+    "edits-x11-1": {
+      "sha256": "2ed87374f769c0cfde07fb681744f83a35bc65e4bd282781f2c308630d284c6a",
+      "orca": [
+        "EVENT MANAGER: Dequeued object:text-changed:delete for [text: 'Editor de texto reader.txt, grupo 0'] in vrs-qt (Qt 6.8.2) (0, 3, one) priority: 4, counter: 35",
+        "EVENT MANAGER: Dequeued object:text-changed:insert for [text: 'Editor de texto reader.txt, grupo 0'] in vrs-qt (Qt 6.8.2) (0, 1, x) priority: 4, counter: 36",
+        "EVENT MANAGER: Dequeued object:text-changed:delete for [text: 'Editor de texto reader.txt, grupo 3'] in vrs-qt (Qt 6.8.2) (0, 3, one) priority: 4, counter: 40",
+        "EVENT MANAGER: Dequeued object:text-changed:insert for [text: 'Editor de texto reader.txt, grupo 3'] in vrs-qt (Qt 6.8.2) (0, 1, x) priority: 4, counter: 41",
+        "EVENT MANAGER: Dequeued object:text-changed:delete for [text: 'Editor de texto reader.txt, grupo 0'] in vrs-qt (Qt 6.8.2) (0, 1, x) priority: 4, counter: 46",
+        "EVENT MANAGER: Dequeued object:text-changed:insert for [text: 'Editor de texto reader.txt, grupo 0'] in vrs-qt (Qt 6.8.2) (0, 3, one) priority: 4, counter: 47",
+        "EVENT MANAGER: Dequeued object:text-changed:delete for [text: 'Editor de texto reader.txt, grupo 3'] in vrs-qt (Qt 6.8.2) (0, 1, x) priority: 4, counter: 51",
+        "EVENT MANAGER: Dequeued object:text-changed:insert for [text: 'Editor de texto reader.txt, grupo 3'] in vrs-qt (Qt 6.8.2) (0, 3, one) priority: 4, counter: 52",
+        "EVENT MANAGER: Dequeued object:text-changed:delete for [text: 'Editor de texto reader.txt, grupo 0'] in vrs-qt (Qt 6.8.2) (0, 3, one) priority: 4, counter: 57",
+        "EVENT MANAGER: Dequeued object:text-changed:insert for [text: 'Editor de texto reader.txt, grupo 0'] in vrs-qt (Qt 6.8.2) (0, 1, x) priority: 4, counter: 58",
+        "EVENT MANAGER: Dequeued object:text-changed:delete for [text: 'Editor de texto reader.txt, grupo 3'] in vrs-qt (Qt 6.8.2) (0, 3, one) priority: 4, counter: 62",
+        "EVENT MANAGER: Dequeued object:text-changed:insert for [text: 'Editor de texto reader.txt, grupo 3'] in vrs-qt (Qt 6.8.2) (0, 1, x) priority: 4, counter: 63",
+        "EVENT MANAGER: Dequeued object:text-changed:delete for [text: 'Editor de texto reader.txt, grupo 0'] in vrs-qt (Qt 6.8.2) (0, 1, x) priority: 4, counter: 68",
+        "EVENT MANAGER: Dequeued object:text-changed:delete for [text: 'Editor de texto reader.txt, grupo 3'] in vrs-qt (Qt 6.8.2) (0, 1, x) priority: 4, counter: 71",
+        "EVENT MANAGER: Dequeued object:text-changed:insert for [text: 'Editor de texto reader.txt, grupo 0'] in vrs-qt (Qt 6.8.2) (0, 1, x) priority: 4, counter: 76",
+        "EVENT MANAGER: Dequeued object:text-changed:insert for [text: 'Editor de texto reader.txt, grupo 3'] in vrs-qt (Qt 6.8.2) (0, 1, x) priority: 4, counter: 79"
+      ]
+    },
+    "edits-x11-2": {
+      "sha256": "2ed87374f769c0cfde07fb681744f83a35bc65e4bd282781f2c308630d284c6a",
+      "orca": [
+        "EVENT MANAGER: Dequeued object:text-changed:delete for [text: 'Editor de texto reader.txt, grupo 0'] in vrs-qt (Qt 6.8.2) (0, 3, one) priority: 4, counter: 35",
+        "EVENT MANAGER: Dequeued object:text-changed:insert for [text: 'Editor de texto reader.txt, grupo 0'] in vrs-qt (Qt 6.8.2) (0, 1, x) priority: 4, counter: 36",
+        "EVENT MANAGER: Dequeued object:text-changed:delete for [text: 'Editor de texto reader.txt, grupo 3'] in vrs-qt (Qt 6.8.2) (0, 3, one) priority: 4, counter: 40",
+        "EVENT MANAGER: Dequeued object:text-changed:insert for [text: 'Editor de texto reader.txt, grupo 3'] in vrs-qt (Qt 6.8.2) (0, 1, x) priority: 4, counter: 41",
+        "EVENT MANAGER: Dequeued object:text-changed:delete for [text: 'Editor de texto reader.txt, grupo 0'] in vrs-qt (Qt 6.8.2) (0, 1, x) priority: 4, counter: 46",
+        "EVENT MANAGER: Dequeued object:text-changed:insert for [text: 'Editor de texto reader.txt, grupo 0'] in vrs-qt (Qt 6.8.2) (0, 3, one) priority: 4, counter: 47",
+        "EVENT MANAGER: Dequeued object:text-changed:delete for [text: 'Editor de texto reader.txt, grupo 3'] in vrs-qt (Qt 6.8.2) (0, 1, x) priority: 4, counter: 51",
+        "EVENT MANAGER: Dequeued object:text-changed:insert for [text: 'Editor de texto reader.txt, grupo 3'] in vrs-qt (Qt 6.8.2) (0, 3, one) priority: 4, counter: 52",
+        "EVENT MANAGER: Dequeued object:text-changed:delete for [text: 'Editor de texto reader.txt, grupo 0'] in vrs-qt (Qt 6.8.2) (0, 3, one) priority: 4, counter: 57",
+        "EVENT MANAGER: Dequeued object:text-changed:insert for [text: 'Editor de texto reader.txt, grupo 0'] in vrs-qt (Qt 6.8.2) (0, 1, x) priority: 4, counter: 58",
+        "EVENT MANAGER: Dequeued object:text-changed:delete for [text: 'Editor de texto reader.txt, grupo 3'] in vrs-qt (Qt 6.8.2) (0, 3, one) priority: 4, counter: 62",
+        "EVENT MANAGER: Dequeued object:text-changed:insert for [text: 'Editor de texto reader.txt, grupo 3'] in vrs-qt (Qt 6.8.2) (0, 1, x) priority: 4, counter: 63",
+        "EVENT MANAGER: Dequeued object:text-changed:delete for [text: 'Editor de texto reader.txt, grupo 0'] in vrs-qt (Qt 6.8.2) (0, 1, x) priority: 4, counter: 68",
+        "EVENT MANAGER: Dequeued object:text-changed:delete for [text: 'Editor de texto reader.txt, grupo 3'] in vrs-qt (Qt 6.8.2) (0, 1, x) priority: 4, counter: 71",
+        "EVENT MANAGER: Dequeued object:text-changed:insert for [text: 'Editor de texto reader.txt, grupo 0'] in vrs-qt (Qt 6.8.2) (0, 1, x) priority: 4, counter: 76",
+        "EVENT MANAGER: Dequeued object:text-changed:insert for [text: 'Editor de texto reader.txt, grupo 3'] in vrs-qt (Qt 6.8.2) (0, 1, x) priority: 4, counter: 79"
+      ]
+    },
+    "edits-x11-3": {
+      "sha256": "2ed87374f769c0cfde07fb681744f83a35bc65e4bd282781f2c308630d284c6a",
+      "orca": [
+        "EVENT MANAGER: Dequeued object:text-changed:delete for [text: 'Editor de texto reader.txt, grupo 0'] in vrs-qt (Qt 6.8.2) (0, 3, one) priority: 4, counter: 35",
+        "EVENT MANAGER: Dequeued object:text-changed:insert for [text: 'Editor de texto reader.txt, grupo 0'] in vrs-qt (Qt 6.8.2) (0, 1, x) priority: 4, counter: 36",
+        "EVENT MANAGER: Dequeued object:text-changed:delete for [text: 'Editor de texto reader.txt, grupo 3'] in vrs-qt (Qt 6.8.2) (0, 3, one) priority: 4, counter: 40",
+        "EVENT MANAGER: Dequeued object:text-changed:insert for [text: 'Editor de texto reader.txt, grupo 3'] in vrs-qt (Qt 6.8.2) (0, 1, x) priority: 4, counter: 41",
+        "EVENT MANAGER: Dequeued object:text-changed:delete for [text: 'Editor de texto reader.txt, grupo 0'] in vrs-qt (Qt 6.8.2) (0, 1, x) priority: 4, counter: 46",
+        "EVENT MANAGER: Dequeued object:text-changed:insert for [text: 'Editor de texto reader.txt, grupo 0'] in vrs-qt (Qt 6.8.2) (0, 3, one) priority: 4, counter: 47",
+        "EVENT MANAGER: Dequeued object:text-changed:delete for [text: 'Editor de texto reader.txt, grupo 3'] in vrs-qt (Qt 6.8.2) (0, 1, x) priority: 4, counter: 51",
+        "EVENT MANAGER: Dequeued object:text-changed:insert for [text: 'Editor de texto reader.txt, grupo 3'] in vrs-qt (Qt 6.8.2) (0, 3, one) priority: 4, counter: 52",
+        "EVENT MANAGER: Dequeued object:text-changed:delete for [text: 'Editor de texto reader.txt, grupo 0'] in vrs-qt (Qt 6.8.2) (0, 3, one) priority: 4, counter: 57",
+        "EVENT MANAGER: Dequeued object:text-changed:insert for [text: 'Editor de texto reader.txt, grupo 0'] in vrs-qt (Qt 6.8.2) (0, 1, x) priority: 4, counter: 58",
+        "EVENT MANAGER: Dequeued object:text-changed:delete for [text: 'Editor de texto reader.txt, grupo 3'] in vrs-qt (Qt 6.8.2) (0, 3, one) priority: 4, counter: 62",
+        "EVENT MANAGER: Dequeued object:text-changed:insert for [text: 'Editor de texto reader.txt, grupo 3'] in vrs-qt (Qt 6.8.2) (0, 1, x) priority: 4, counter: 63",
+        "EVENT MANAGER: Dequeued object:text-changed:delete for [text: 'Editor de texto reader.txt, grupo 0'] in vrs-qt (Qt 6.8.2) (0, 1, x) priority: 4, counter: 68",
+        "EVENT MANAGER: Dequeued object:text-changed:delete for [text: 'Editor de texto reader.txt, grupo 3'] in vrs-qt (Qt 6.8.2) (0, 1, x) priority: 4, counter: 71",
+        "EVENT MANAGER: Dequeued object:text-changed:insert for [text: 'Editor de texto reader.txt, grupo 0'] in vrs-qt (Qt 6.8.2) (0, 1, x) priority: 4, counter: 76",
+        "EVENT MANAGER: Dequeued object:text-changed:insert for [text: 'Editor de texto reader.txt, grupo 3'] in vrs-qt (Qt 6.8.2) (0, 1, x) priority: 4, counter: 79"
+      ]
+    },
+    "edits-wayland-0": {
+      "sha256": "960f328803f2ebc2afbd82a8d3360888e1e6feb4b3c49fc159471cc7a7ea8943",
+      "orca": [],
+      "protocol": [
+        "[3988517.021] {Default Queue}  -> xdg_toplevel#18.set_title(\"reader.txt — VRS\")",
+        "[3988528.592] {Default Queue} wl_keyboard#14.enter(2, wl_surface#16, array[0])",
+        "[3989560.450] {Default Queue} wl_keyboard#14.key(11, 3306819410, 29, 1)"
+      ]
+    },
+    "edits-wayland-1": {
+      "sha256": "2ed87374f769c0cfde07fb681744f83a35bc65e4bd282781f2c308630d284c6a",
+      "orca": [
+        "EVENT MANAGER: Dequeued object:text-changed:delete for [text: 'Editor de texto reader.txt, grupo 0'] in vrs-qt (Qt 6.8.2) (0, 3, one) priority: 4, counter: 41",
+        "EVENT MANAGER: Dequeued object:text-changed:insert for [text: 'Editor de texto reader.txt, grupo 0'] in vrs-qt (Qt 6.8.2) (0, 1, x) priority: 4, counter: 42",
+        "EVENT MANAGER: Dequeued object:text-changed:delete for [text: 'Editor de texto reader.txt, grupo 3'] in vrs-qt (Qt 6.8.2) (0, 3, one) priority: 4, counter: 46",
+        "EVENT MANAGER: Dequeued object:text-changed:insert for [text: 'Editor de texto reader.txt, grupo 3'] in vrs-qt (Qt 6.8.2) (0, 1, x) priority: 4, counter: 47",
+        "EVENT MANAGER: Dequeued object:text-changed:delete for [text: 'Editor de texto reader.txt, grupo 0'] in vrs-qt (Qt 6.8.2) (0, 1, x) priority: 4, counter: 52",
+        "EVENT MANAGER: Dequeued object:text-changed:insert for [text: 'Editor de texto reader.txt, grupo 0'] in vrs-qt (Qt 6.8.2) (0, 3, one) priority: 4, counter: 53",
+        "EVENT MANAGER: Dequeued object:text-changed:delete for [text: 'Editor de texto reader.txt, grupo 3'] in vrs-qt (Qt 6.8.2) (0, 1, x) priority: 4, counter: 57",
+        "EVENT MANAGER: Dequeued object:text-changed:insert for [text: 'Editor de texto reader.txt, grupo 3'] in vrs-qt (Qt 6.8.2) (0, 3, one) priority: 4, counter: 58",
+        "EVENT MANAGER: Dequeued object:text-changed:delete for [text: 'Editor de texto reader.txt, grupo 0'] in vrs-qt (Qt 6.8.2) (0, 3, one) priority: 4, counter: 63",
+        "EVENT MANAGER: Dequeued object:text-changed:insert for [text: 'Editor de texto reader.txt, grupo 0'] in vrs-qt (Qt 6.8.2) (0, 1, x) priority: 4, counter: 64",
+        "EVENT MANAGER: Dequeued object:text-changed:delete for [text: 'Editor de texto reader.txt, grupo 3'] in vrs-qt (Qt 6.8.2) (0, 3, one) priority: 4, counter: 68",
+        "EVENT MANAGER: Dequeued object:text-changed:insert for [text: 'Editor de texto reader.txt, grupo 3'] in vrs-qt (Qt 6.8.2) (0, 1, x) priority: 4, counter: 69",
+        "EVENT MANAGER: Dequeued object:text-changed:delete for [text: 'Editor de texto reader.txt, grupo 0'] in vrs-qt (Qt 6.8.2) (0, 1, x) priority: 4, counter: 74",
+        "EVENT MANAGER: Dequeued object:text-changed:delete for [text: 'Editor de texto reader.txt, grupo 3'] in vrs-qt (Qt 6.8.2) (0, 1, x) priority: 4, counter: 77",
+        "EVENT MANAGER: Dequeued object:text-changed:insert for [text: 'Editor de texto reader.txt, grupo 0'] in vrs-qt (Qt 6.8.2) (0, 1, x) priority: 4, counter: 82",
+        "EVENT MANAGER: Dequeued object:text-changed:insert for [text: 'Editor de texto reader.txt, grupo 3'] in vrs-qt (Qt 6.8.2) (0, 1, x) priority: 4, counter: 85"
+      ],
+      "protocol": [
+        "[4000489.316] {Default Queue}  -> xdg_toplevel#18.set_title(\"reader.txt — VRS\")",
+        "[4000508.371] {Default Queue} wl_keyboard#14.enter(2, wl_surface#16, array[0])",
+        "[4001541.000] {Default Queue} wl_keyboard#14.key(11, 3306831391, 29, 1)"
+      ]
+    },
+    "edits-wayland-2": {
+      "sha256": "2ed87374f769c0cfde07fb681744f83a35bc65e4bd282781f2c308630d284c6a",
+      "orca": [
+        "EVENT MANAGER: Dequeued object:text-changed:delete for [text: 'Editor de texto reader.txt, grupo 0'] in vrs-qt (Qt 6.8.2) (0, 3, one) priority: 4, counter: 41",
+        "EVENT MANAGER: Dequeued object:text-changed:insert for [text: 'Editor de texto reader.txt, grupo 0'] in vrs-qt (Qt 6.8.2) (0, 1, x) priority: 4, counter: 42",
+        "EVENT MANAGER: Dequeued object:text-changed:delete for [text: 'Editor de texto reader.txt, grupo 3'] in vrs-qt (Qt 6.8.2) (0, 3, one) priority: 4, counter: 46",
+        "EVENT MANAGER: Dequeued object:text-changed:insert for [text: 'Editor de texto reader.txt, grupo 3'] in vrs-qt (Qt 6.8.2) (0, 1, x) priority: 4, counter: 47",
+        "EVENT MANAGER: Dequeued object:text-changed:delete for [text: 'Editor de texto reader.txt, grupo 0'] in vrs-qt (Qt 6.8.2) (0, 1, x) priority: 4, counter: 52",
+        "EVENT MANAGER: Dequeued object:text-changed:insert for [text: 'Editor de texto reader.txt, grupo 0'] in vrs-qt (Qt 6.8.2) (0, 3, one) priority: 4, counter: 53",
+        "EVENT MANAGER: Dequeued object:text-changed:delete for [text: 'Editor de texto reader.txt, grupo 3'] in vrs-qt (Qt 6.8.2) (0, 1, x) priority: 4, counter: 57",
+        "EVENT MANAGER: Dequeued object:text-changed:insert for [text: 'Editor de texto reader.txt, grupo 3'] in vrs-qt (Qt 6.8.2) (0, 3, one) priority: 4, counter: 58",
+        "EVENT MANAGER: Dequeued object:text-changed:delete for [text: 'Editor de texto reader.txt, grupo 0'] in vrs-qt (Qt 6.8.2) (0, 3, one) priority: 4, counter: 63",
+        "EVENT MANAGER: Dequeued object:text-changed:insert for [text: 'Editor de texto reader.txt, grupo 0'] in vrs-qt (Qt 6.8.2) (0, 1, x) priority: 4, counter: 64",
+        "EVENT MANAGER: Dequeued object:text-changed:delete for [text: 'Editor de texto reader.txt, grupo 3'] in vrs-qt (Qt 6.8.2) (0, 3, one) priority: 4, counter: 68",
+        "EVENT MANAGER: Dequeued object:text-changed:insert for [text: 'Editor de texto reader.txt, grupo 3'] in vrs-qt (Qt 6.8.2) (0, 1, x) priority: 4, counter: 69",
+        "EVENT MANAGER: Dequeued object:text-changed:delete for [text: 'Editor de texto reader.txt, grupo 0'] in vrs-qt (Qt 6.8.2) (0, 1, x) priority: 4, counter: 74",
+        "EVENT MANAGER: Dequeued object:text-changed:delete for [text: 'Editor de texto reader.txt, grupo 3'] in vrs-qt (Qt 6.8.2) (0, 1, x) priority: 4, counter: 77",
+        "EVENT MANAGER: Dequeued object:text-changed:insert for [text: 'Editor de texto reader.txt, grupo 0'] in vrs-qt (Qt 6.8.2) (0, 1, x) priority: 4, counter: 82",
+        "EVENT MANAGER: Dequeued object:text-changed:insert for [text: 'Editor de texto reader.txt, grupo 3'] in vrs-qt (Qt 6.8.2) (0, 1, x) priority: 4, counter: 85"
+      ],
+      "protocol": [
+        "[4012551.469] {Default Queue}  -> xdg_toplevel#18.set_title(\"reader.txt — VRS\")",
+        "[4012574.718] {Default Queue} wl_keyboard#14.enter(2, wl_surface#16, array[0])",
+        "[4013591.375] {Default Queue} wl_keyboard#14.key(11, 3306843441, 29, 1)"
+      ]
+    },
+    "edits-wayland-3": {
+      "sha256": "2ed87374f769c0cfde07fb681744f83a35bc65e4bd282781f2c308630d284c6a",
+      "orca": [
+        "EVENT MANAGER: Dequeued object:text-changed:delete for [text: 'Editor de texto reader.txt, grupo 0'] in vrs-qt (Qt 6.8.2) (0, 3, one) priority: 4, counter: 41",
+        "EVENT MANAGER: Dequeued object:text-changed:insert for [text: 'Editor de texto reader.txt, grupo 0'] in vrs-qt (Qt 6.8.2) (0, 1, x) priority: 4, counter: 42",
+        "EVENT MANAGER: Dequeued object:text-changed:delete for [text: 'Editor de texto reader.txt, grupo 3'] in vrs-qt (Qt 6.8.2) (0, 3, one) priority: 4, counter: 46",
+        "EVENT MANAGER: Dequeued object:text-changed:insert for [text: 'Editor de texto reader.txt, grupo 3'] in vrs-qt (Qt 6.8.2) (0, 1, x) priority: 4, counter: 47",
+        "EVENT MANAGER: Dequeued object:text-changed:delete for [text: 'Editor de texto reader.txt, grupo 0'] in vrs-qt (Qt 6.8.2) (0, 1, x) priority: 4, counter: 52",
+        "EVENT MANAGER: Dequeued object:text-changed:insert for [text: 'Editor de texto reader.txt, grupo 0'] in vrs-qt (Qt 6.8.2) (0, 3, one) priority: 4, counter: 53",
+        "EVENT MANAGER: Dequeued object:text-changed:delete for [text: 'Editor de texto reader.txt, grupo 3'] in vrs-qt (Qt 6.8.2) (0, 1, x) priority: 4, counter: 57",
+        "EVENT MANAGER: Dequeued object:text-changed:insert for [text: 'Editor de texto reader.txt, grupo 3'] in vrs-qt (Qt 6.8.2) (0, 3, one) priority: 4, counter: 58",
+        "EVENT MANAGER: Dequeued object:text-changed:delete for [text: 'Editor de texto reader.txt, grupo 0'] in vrs-qt (Qt 6.8.2) (0, 3, one) priority: 4, counter: 63",
+        "EVENT MANAGER: Dequeued object:text-changed:insert for [text: 'Editor de texto reader.txt, grupo 0'] in vrs-qt (Qt 6.8.2) (0, 1, x) priority: 4, counter: 64",
+        "EVENT MANAGER: Dequeued object:text-changed:delete for [text: 'Editor de texto reader.txt, grupo 3'] in vrs-qt (Qt 6.8.2) (0, 3, one) priority: 4, counter: 68",
+        "EVENT MANAGER: Dequeued object:text-changed:insert for [text: 'Editor de texto reader.txt, grupo 3'] in vrs-qt (Qt 6.8.2) (0, 1, x) priority: 4, counter: 69",
+        "EVENT MANAGER: Dequeued object:text-changed:delete for [text: 'Editor de texto reader.txt, grupo 0'] in vrs-qt (Qt 6.8.2) (0, 1, x) priority: 4, counter: 74",
+        "EVENT MANAGER: Dequeued object:text-changed:delete for [text: 'Editor de texto reader.txt, grupo 3'] in vrs-qt (Qt 6.8.2) (0, 1, x) priority: 4, counter: 77",
+        "EVENT MANAGER: Dequeued object:text-changed:insert for [text: 'Editor de texto reader.txt, grupo 0'] in vrs-qt (Qt 6.8.2) (0, 1, x) priority: 4, counter: 82",
+        "EVENT MANAGER: Dequeued object:text-changed:insert for [text: 'Editor de texto reader.txt, grupo 3'] in vrs-qt (Qt 6.8.2) (0, 1, x) priority: 4, counter: 85"
+      ],
+      "protocol": [
+        "[4024590.805] {Default Queue}  -> xdg_toplevel#18.set_title(\"reader.txt — VRS\")",
+        "[4024601.009] {Default Queue} wl_keyboard#14.enter(2, wl_surface#16, array[0])",
+        "[4025644.286] {Default Queue} wl_keyboard#14.key(11, 3306855494, 29, 1)"
+      ]
+    }
+  }
+}

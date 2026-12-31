@@ -1,0 +1,26 @@
+{
+  "Spaces": {
+    "text": "uno é\r\n    dos\t🌍\r\n        tres\r\n     mixta\r\n      seis\r\n         \r\nfin\r\n",
+    "clipboard": "dos\t🌍"
+  },
+  "undo": {
+    "text": "uno é\r\n\tdos\t🌍\r\n\t\ttres\r\n \tmixta\r\n      seis\r\n\t \t\r\nfin\r\n",
+    "clipboard": "dos\t🌍"
+  },
+  "redo": {
+    "text": "uno é\r\n    dos\t🌍\r\n        tres\r\n     mixta\r\n      seis\r\n         \r\nfin\r\n",
+    "clipboard": "dos\t🌍"
+  },
+  "Tabs": {
+    "text": "uno é\r\n\tdos\t🌍\r\n\t\ttres\r\n\t mixta\r\n\t  seis\r\n\t\t \r\nfin\r\n",
+    "clipboard": "dos\t🌍"
+  },
+  "spaces_again": {
+    "text": "uno é\r\n    dos\t🌍\r\n        tres\r\n     mixta\r\n      seis\r\n         \r\nfin\r\n",
+    "clipboard": "dos\t🌍"
+  },
+  "restore": {
+    "text": "uno é\r\n\tdos\t🌍\r\n\t\ttres\r\n \tmixta\r\n      seis\r\n\t \t\r\nfin\r\n",
+    "clipboard": "dos\t🌍"
+  }
+}

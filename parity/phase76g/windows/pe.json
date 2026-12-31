@@ -1,0 +1,41 @@
+{
+  "before": {
+    "ninja": {
+      "binary": "bcab9a99b2845b5bfe35d914fb6badfdc57e715a5a41568ff0f4ec815774aa13",
+      "timestamp": 1798636622,
+      "checksum": 8824863,
+      "excluding_timestamp_and_checksum": "aca2be8103b5cd4581252943cd08b49b512f811d3cab1939f8a3abae89df7f5c"
+    },
+    "multi": {
+      "binary": "4f33691cb3dde8f2ae931cb0b2df5bcc3d2ba8f99224c39619aeaec60d848054",
+      "timestamp": 1798637161,
+      "checksum": 8825402,
+      "excluding_timestamp_and_checksum": "aca2be8103b5cd4581252943cd08b49b512f811d3cab1939f8a3abae89df7f5c"
+    }
+  },
+  "after": {
+    "ninja": {
+      "binary": "adfeba9067929a9baad4931b2d9c00dd46e2a04e891e85a3b3a3bd4e4fa9c811",
+      "timestamp": 0,
+      "checksum": 8796316,
+      "excluding_timestamp_and_checksum": "aca2be8103b5cd4581252943cd08b49b512f811d3cab1939f8a3abae89df7f5c"
+    },
+    "multi": {
+      "binary": "adfeba9067929a9baad4931b2d9c00dd46e2a04e891e85a3b3a3bd4e4fa9c811",
+      "timestamp": 0,
+      "checksum": 8796316,
+      "excluding_timestamp_and_checksum": "aca2be8103b5cd4581252943cd08b49b512f811d3cab1939f8a3abae89df7f5c"
+    }
+  },
+  "files": {
+    "bin/Qt6Core.dll": "353e1d52813996279fe08a084dada0c955cfd399d4280b349470cedcaeddeb24",
+    "bin/Qt6Gui.dll": "15ee6af128b115b0634ea144e5276f8d1ecf5c4fe21d899c578ac3a6eb8f1d33",
+    "bin/Qt6Widgets.dll": "bb570e591e206a1a6234684d3b3bce5c69744cf9248ee5c8254cf686bf9ee88d",
+    "bin/libgcc_s_seh-1.dll": "172cfdc9d83703ec0a0ca2cee08f6cf2a166b801717ee51a56b3a63b36bc2f83",
+    "bin/libstdc++-6.dll": "5fe5d4d8f6636eb6f2dc55be99dc5dc8a6c40db1abdf592e84480d1e6985abd0",
+    "bin/libwinpthread-1.dll": "fc3cd567190f3f24e8201c2e1602f7d1f1e583a572efb7dbd8746d7928538e94",
+    "bin/platforms/qwindows.dll": "8b757e3c2c11935d337a0aaba1881eca61e9ee240793ae078f89818c5e96bac0",
+    "bin/qt.conf": "fb5f60b3e7f3a86fdae1c71fc8dc7c69157551da54a831206ea81bf14e3b07d6",
+    "bin/vrs-qt.exe": "adfeba9067929a9baad4931b2d9c00dd46e2a04e891e85a3b3a3bd4e4fa9c811"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "app": "qt",
+  "sha256": "7b2d0cf2a8a2f0088814828829d61ec2f4e49220e752157af2b26c5f779ac5b6",
+  "sender": "3d557a26617652a3f3c5caf87a6793dbe0d0ffad5ab2715967fdb8dfa62ca0a3",
+  "steps": [
+    {
+      "paths": [
+        "á Uno 東京.txt"
+      ],
+      "title": "á Uno 東京.txt — VRS"
+    },
+    {
+      "paths": [
+        "segundo.txt",
+        "tercero.txt"
+      ],
+      "title": "segundo.txt — VRS"
+    },
+    {
+      "paths": [
+        "start.txt"
+      ],
+      "title": "● start.txt — VRS"
+    }
+  ],
+  "initial": {
+    "a.txt": "e3673c35632eec8195fe8511912ce4bd977ca4b671da4ca89d71cedf4ed7780c",
+    "b.txt": "144d2cc24a124270fdeecd2cd679b16c198e89ba779fd45967a93513869c0d25",
+    "segundo.txt": "01c5c8db46b3c51ae7a2b538f49adeb4674be4bfd02c2f8b6501ccb33657d1c3",
+    "src/c.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "start.txt": "01f9bf4bb49ac52d7d7a7d61f79e51c2cba94c5f75e034143ea614f0d87b929c",
+    "tercero.txt": "976d775140699ec3709bc219aeab3799436461fb3eff0f3431d2a534986eb2a0",
+    "á Uno 東京.txt": "0a51610b1eef1522638b5da10031fc73d8857064f9e29d2c406791537e86ae05"
+  },
+  "final": {
+    "a.txt": "e3673c35632eec8195fe8511912ce4bd977ca4b671da4ca89d71cedf4ed7780c",
+    "b.txt": "144d2cc24a124270fdeecd2cd679b16c198e89ba779fd45967a93513869c0d25",
+    "segundo.txt": "01c5c8db46b3c51ae7a2b538f49adeb4674be4bfd02c2f8b6501ccb33657d1c3",
+    "src/c.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "start.txt": "1d977de1ab8c9a61300e00668bd5a118a16d167192f3a6c94832e8f0118b2d18",
+    "tercero.txt": "976d775140699ec3709bc219aeab3799436461fb3eff0f3431d2a534986eb2a0",
+    "á Uno 東京.txt": "0a51610b1eef1522638b5da10031fc73d8857064f9e29d2c406791537e86ae05"
+  }
+}

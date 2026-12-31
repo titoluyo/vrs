@@ -1,0 +1,250 @@
+{
+  "before": {
+    "app": "qt",
+    "sha256": "86e8349d5ab6e45ea6371ad15a649fb534d662ee1b32cb4cd7f79020b03b0fac",
+    "clipboard_initial": "destino",
+    "primary": null,
+    "clipboard_after_drag": "destino",
+    "middle_paste": false,
+    "clipboard_after_middle": "destino",
+    "copy": "abc",
+    "save_after_focus_change": true,
+    "paste": true,
+    "files": [
+      "e7ad27d313706811c1f56c6174076e10e15394fa177bfd720b82aaea837b4821",
+      "a9eac05b9e875d117ac2870f9b4ea5e7877129581582efb481dc2999794831a5"
+    ]
+  },
+  "brief": [
+    {
+      "app": "code",
+      "sha256": "1211cf04b2b83bd76856e971817272d6a2da79458b8eb6702261762e656b2bae",
+      "clipboard_initial": "destino",
+      "primary": "abc",
+      "clipboard_after_drag": "destino",
+      "middle_paste": true,
+      "clipboard_after_middle": "destino",
+      "copy": "abc",
+      "save_after_focus_change": true,
+      "paste": true,
+      "keyboard": "zabc café 東京 🌍",
+      "collapsed": "zabc café 東京 🌍",
+      "clipboard_after_keyboard": "abc",
+      "files": [
+        "e7ad27d313706811c1f56c6174076e10e15394fa177bfd720b82aaea837b4821",
+        "7ccacfce1fd8e0f92796b93c488520dd4cbd76f142404f4d27781c8317d4916f"
+      ]
+    },
+    {
+      "app": "code",
+      "sha256": "1211cf04b2b83bd76856e971817272d6a2da79458b8eb6702261762e656b2bae",
+      "clipboard_initial": "destino",
+      "primary": "abc",
+      "clipboard_after_drag": "destino",
+      "middle_paste": true,
+      "clipboard_after_middle": "destino",
+      "copy": "abc",
+      "save_after_focus_change": true,
+      "paste": true,
+      "keyboard": "zabc café 東京 🌍",
+      "collapsed": "zabc café 東京 🌍",
+      "clipboard_after_keyboard": "abc",
+      "files": [
+        "e7ad27d313706811c1f56c6174076e10e15394fa177bfd720b82aaea837b4821",
+        "7ccacfce1fd8e0f92796b93c488520dd4cbd76f142404f4d27781c8317d4916f"
+      ]
+    },
+    {
+      "app": "code",
+      "sha256": "1211cf04b2b83bd76856e971817272d6a2da79458b8eb6702261762e656b2bae",
+      "clipboard_initial": "destino",
+      "primary": "abc",
+      "clipboard_after_drag": "destino",
+      "middle_paste": true,
+      "clipboard_after_middle": "destino",
+      "copy": "abc",
+      "save_after_focus_change": false,
+      "paste": true,
+      "keyboard": "abc",
+      "collapsed": "abc",
+      "clipboard_after_keyboard": "abc",
+      "files": [
+        "a138f097e3be8de599cdcb22c83bede36b62a625f4d582c70a24abe7dd8cdd7c",
+        "7ccacfce1fd8e0f92796b93c488520dd4cbd76f142404f4d27781c8317d4916f"
+      ]
+    },
+    {
+      "app": "qt",
+      "sha256": "7a0ebe4a7105833fa84f11073958ea992112f0052dc08d335db02f90ca02b64e",
+      "clipboard_initial": "destino",
+      "primary": "abc",
+      "clipboard_after_drag": "destino",
+      "middle_paste": true,
+      "clipboard_after_middle": "destino",
+      "copy": "abc",
+      "save_after_focus_change": true,
+      "paste": true,
+      "keyboard": "zabc café 東京 🌍",
+      "collapsed": "zabc café 東京 🌍",
+      "clipboard_after_keyboard": "abc",
+      "files": [
+        "e7ad27d313706811c1f56c6174076e10e15394fa177bfd720b82aaea837b4821",
+        "7ccacfce1fd8e0f92796b93c488520dd4cbd76f142404f4d27781c8317d4916f"
+      ]
+    },
+    {
+      "app": "qt",
+      "sha256": "7a0ebe4a7105833fa84f11073958ea992112f0052dc08d335db02f90ca02b64e",
+      "clipboard_initial": "destino",
+      "primary": "abc",
+      "clipboard_after_drag": "destino",
+      "middle_paste": true,
+      "clipboard_after_middle": "destino",
+      "copy": "abc",
+      "save_after_focus_change": true,
+      "paste": true,
+      "keyboard": "zabc café 東京 🌍",
+      "collapsed": "zabc café 東京 🌍",
+      "clipboard_after_keyboard": "abc",
+      "files": [
+        "e7ad27d313706811c1f56c6174076e10e15394fa177bfd720b82aaea837b4821",
+        "7ccacfce1fd8e0f92796b93c488520dd4cbd76f142404f4d27781c8317d4916f"
+      ]
+    },
+    {
+      "app": "qt",
+      "sha256": "7a0ebe4a7105833fa84f11073958ea992112f0052dc08d335db02f90ca02b64e",
+      "clipboard_initial": "destino",
+      "primary": "abc",
+      "clipboard_after_drag": "destino",
+      "middle_paste": true,
+      "clipboard_after_middle": "destino",
+      "copy": "abc",
+      "save_after_focus_change": true,
+      "paste": true,
+      "keyboard": "zabc café 東京 🌍",
+      "collapsed": "zabc café 東京 🌍",
+      "clipboard_after_keyboard": "abc",
+      "files": [
+        "e7ad27d313706811c1f56c6174076e10e15394fa177bfd720b82aaea837b4821",
+        "7ccacfce1fd8e0f92796b93c488520dd4cbd76f142404f4d27781c8317d4916f"
+      ]
+    }
+  ],
+  "sustained": [
+    {
+      "app": "code",
+      "sha256": "1211cf04b2b83bd76856e971817272d6a2da79458b8eb6702261762e656b2bae",
+      "clipboard_initial": "destino",
+      "primary": "abc",
+      "clipboard_after_drag": "destino",
+      "middle_paste": true,
+      "clipboard_after_middle": "destino",
+      "copy": "abc",
+      "save_after_focus_change": true,
+      "paste": true,
+      "keyboard": "zabc café 東京 🌍",
+      "collapsed": "zabc café 東京 🌍",
+      "clipboard_after_keyboard": "abc",
+      "files": [
+        "e7ad27d313706811c1f56c6174076e10e15394fa177bfd720b82aaea837b4821",
+        "7ccacfce1fd8e0f92796b93c488520dd4cbd76f142404f4d27781c8317d4916f"
+      ]
+    },
+    {
+      "app": "code",
+      "sha256": "1211cf04b2b83bd76856e971817272d6a2da79458b8eb6702261762e656b2bae",
+      "clipboard_initial": "destino",
+      "primary": "abc",
+      "clipboard_after_drag": "destino",
+      "middle_paste": true,
+      "clipboard_after_middle": "destino",
+      "copy": "abc",
+      "save_after_focus_change": true,
+      "paste": true,
+      "keyboard": "zabc café 東京 🌍",
+      "collapsed": "zabc café 東京 🌍",
+      "clipboard_after_keyboard": "abc",
+      "files": [
+        "e7ad27d313706811c1f56c6174076e10e15394fa177bfd720b82aaea837b4821",
+        "7ccacfce1fd8e0f92796b93c488520dd4cbd76f142404f4d27781c8317d4916f"
+      ]
+    },
+    {
+      "app": "code",
+      "sha256": "1211cf04b2b83bd76856e971817272d6a2da79458b8eb6702261762e656b2bae",
+      "clipboard_initial": "destino",
+      "primary": "abc",
+      "clipboard_after_drag": "destino",
+      "middle_paste": true,
+      "clipboard_after_middle": "destino",
+      "copy": "abc",
+      "save_after_focus_change": true,
+      "paste": true,
+      "keyboard": "zabc café 東京 🌍",
+      "collapsed": "zabc café 東京 🌍",
+      "clipboard_after_keyboard": "abc",
+      "files": [
+        "e7ad27d313706811c1f56c6174076e10e15394fa177bfd720b82aaea837b4821",
+        "7ccacfce1fd8e0f92796b93c488520dd4cbd76f142404f4d27781c8317d4916f"
+      ]
+    },
+    {
+      "app": "qt",
+      "sha256": "7a0ebe4a7105833fa84f11073958ea992112f0052dc08d335db02f90ca02b64e",
+      "clipboard_initial": "destino",
+      "primary": "abc",
+      "clipboard_after_drag": "destino",
+      "middle_paste": true,
+      "clipboard_after_middle": "destino",
+      "copy": "abc",
+      "save_after_focus_change": true,
+      "paste": true,
+      "keyboard": "zabc café 東京 🌍",
+      "collapsed": "zabc café 東京 🌍",
+      "clipboard_after_keyboard": "abc",
+      "files": [
+        "e7ad27d313706811c1f56c6174076e10e15394fa177bfd720b82aaea837b4821",
+        "7ccacfce1fd8e0f92796b93c488520dd4cbd76f142404f4d27781c8317d4916f"
+      ]
+    },
+    {
+      "app": "qt",
+      "sha256": "7a0ebe4a7105833fa84f11073958ea992112f0052dc08d335db02f90ca02b64e",
+      "clipboard_initial": "destino",
+      "primary": "abc",
+      "clipboard_after_drag": "destino",
+      "middle_paste": true,
+      "clipboard_after_middle": "destino",
+      "copy": "abc",
+      "save_after_focus_change": true,
+      "paste": true,
+      "keyboard": "zabc café 東京 🌍",
+      "collapsed": "zabc café 東京 🌍",
+      "clipboard_after_keyboard": "abc",
+      "files": [
+        "e7ad27d313706811c1f56c6174076e10e15394fa177bfd720b82aaea837b4821",
+        "7ccacfce1fd8e0f92796b93c488520dd4cbd76f142404f4d27781c8317d4916f"
+      ]
+    },
+    {
+      "app": "qt",
+      "sha256": "7a0ebe4a7105833fa84f11073958ea992112f0052dc08d335db02f90ca02b64e",
+      "clipboard_initial": "destino",
+      "primary": "abc",
+      "clipboard_after_drag": "destino",
+      "middle_paste": true,
+      "clipboard_after_middle": "destino",
+      "copy": "abc",
+      "save_after_focus_change": true,
+      "paste": true,
+      "keyboard": "zabc café 東京 🌍",
+      "collapsed": "zabc café 東京 🌍",
+      "clipboard_after_keyboard": "abc",
+      "files": [
+        "e7ad27d313706811c1f56c6174076e10e15394fa177bfd720b82aaea837b4821",
+        "7ccacfce1fd8e0f92796b93c488520dd4cbd76f142404f4d27781c8317d4916f"
+      ]
+    }
+  ]
+}

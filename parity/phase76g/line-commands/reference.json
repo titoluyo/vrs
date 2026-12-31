@@ -1,0 +1,22 @@
+[
+  {
+    "title": "alpha.txt - project - Visual Studio Code",
+    "focus": true,
+    "clipboard": "{\n  \"key\": \"ctrl+shift+enter\",\n  \"command\": \"editor.action.insertLineBefore\",\n  \"when\": \"editorTextFocus && !editorReadonly\"\n}"
+  },
+  {
+    "title": "alpha.txt - project - Visual Studio Code",
+    "focus": true,
+    "clipboard": "inicio"
+  },
+  {
+    "title": "alpha.txt - project - Visual Studio Code",
+    "focus": true,
+    "clipboard": "{\n  \"key\": \"ctrl+enter\",\n  \"command\": \"editor.action.insertLineAfter\",\n  \"when\": \"editorTextFocus && !editorReadonly\"\n}"
+  },
+  {
+    "title": "alpha.txt - project - Visual Studio Code",
+    "focus": true,
+    "clipboard": "inicio"
+  }
+]

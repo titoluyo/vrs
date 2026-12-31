@@ -1,0 +1,43 @@
+[
+  {
+    "after": "16833858976892892291e0bf4df1a5443e421e89534f9928105cba9b3868d5f2",
+    "before": "1c6db160dc55de11f1976c85ddc1c7df7e72c84c6cfdec127978def9f9f97988",
+    "binary": "b5a0e70d759543de17554bd41600dac186b766f6a22c72492642d81bf32a8e8e",
+    "bytes": 6786,
+    "exit_code": 0,
+    "libraries": [
+      "libQt6Core.so.6.8.2",
+      "libQt6DBus.so.6.8.2",
+      "libQt6Gui.so.6.8.2",
+      "libQt6Widgets.so.6.8.2",
+      "libQt6XcbQpa.so.6.8.2",
+      "libqxcb.so"
+    ],
+    "product": "vrs-qt"
+  },
+  {
+    "after": "7598cd74248bd9311ff2c2fc341d9cec1a5914c40c6dcf8768e2958e4881f8ac",
+    "before": "16833858976892892291e0bf4df1a5443e421e89534f9928105cba9b3868d5f2",
+    "binary": "57d42dfbefb2c980655f9c123d5906f3a7dd8cd69a259e9c7ce27cc3d1c65fff",
+    "bytes": 6787,
+    "exit_code": 0,
+    "libraries": [],
+    "product": "vrs-desktop"
+  },
+  {
+    "after": "16833858976892892291e0bf4df1a5443e421e89534f9928105cba9b3868d5f2",
+    "before": "7598cd74248bd9311ff2c2fc341d9cec1a5914c40c6dcf8768e2958e4881f8ac",
+    "binary": "b5a0e70d759543de17554bd41600dac186b766f6a22c72492642d81bf32a8e8e",
+    "bytes": 6786,
+    "exit_code": 0,
+    "libraries": [
+      "libQt6Core.so.6.8.2",
+      "libQt6DBus.so.6.8.2",
+      "libQt6Gui.so.6.8.2",
+      "libQt6Widgets.so.6.8.2",
+      "libQt6XcbQpa.so.6.8.2",
+      "libqxcb.so"
+    ],
+    "product": "vrs-qt"
+  }
+]

@@ -1,0 +1,31 @@
+{
+  "mode": "start-file",
+  "initial_close": 1,
+  "missing": {},
+  "editors": [
+    [
+      "Editor de texto nota.txt, grupo 0",
+      "uno"
+    ],
+    [
+      "Editor de texto Untitled-1, grupo 0",
+      ""
+    ],
+    [
+      "Editor de texto nota.txt, grupo 0",
+      "uno"
+    ]
+  ],
+  "selected": [
+    [
+      "nota.txt"
+    ],
+    [
+      "Untitled-1"
+    ],
+    [
+      "nota.txt"
+    ]
+  ],
+  "saved": "uno"
+}

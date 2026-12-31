@@ -1,0 +1,198 @@
+{
+  "sha256": "6c892e28c7a2d2a0791f4948753ebebc1272fe38ffe1502a061c6df3e116753b",
+  "states": {
+    "editor": {
+      "views": [
+        {
+          "name": "Editor de texto reader.txt, grupo 0",
+          "focused": true,
+          "editable": true,
+          "caret": 3,
+          "selected": "one",
+          "text": "one two\nhola café\ntres\n"
+        }
+      ],
+      "focus": [
+        [
+          "Editor de texto reader.txt, grupo 0",
+          "one two\nhola café\ntres\n"
+        ]
+      ]
+    },
+    "search": {
+      "views": [
+        {
+          "name": "Editor de texto reader.txt, grupo 0",
+          "focused": false,
+          "editable": true,
+          "caret": 3,
+          "selected": "one",
+          "text": "one two\nhola café\ntres\n"
+        }
+      ],
+      "focus": [
+        [
+          "Buscar en carpeta",
+          "one"
+        ]
+      ]
+    },
+    "hidden": {
+      "views": [
+        {
+          "name": "Editor de texto reader.txt, grupo 0",
+          "focused": true,
+          "editable": true,
+          "caret": 3,
+          "selected": "one",
+          "text": "one two\nhola café\ntres\n"
+        }
+      ],
+      "focus": [
+        [
+          "Editor de texto reader.txt, grupo 0",
+          "one two\nhola café\ntres\n"
+        ]
+      ]
+    },
+    "focus": {
+      "views": [
+        {
+          "name": "Editor de texto reader.txt, grupo 0",
+          "focused": false,
+          "editable": true,
+          "caret": 3,
+          "selected": "one",
+          "text": "one two\nhola café\ntres\n"
+        }
+      ],
+      "focus": [
+        [
+          "Buscar en carpeta",
+          "one"
+        ]
+      ]
+    },
+    "restored": {
+      "views": [
+        {
+          "name": "Editor de texto reader.txt, grupo 0",
+          "focused": true,
+          "editable": true,
+          "caret": 3,
+          "selected": "one",
+          "text": "one two\nhola café\ntres\n"
+        }
+      ],
+      "focus": [
+        [
+          "Editor de texto reader.txt, grupo 0",
+          "one two\nhola café\ntres\n"
+        ]
+      ]
+    },
+    "palette": {
+      "views": [
+        {
+          "name": "Editor de texto reader.txt, grupo 0",
+          "focused": false,
+          "editable": true,
+          "caret": 3,
+          "selected": "one",
+          "text": "one two\nhola café\ntres\n"
+        }
+      ],
+      "focus": [
+        [
+          "Command Palette",
+          ">Toggle Primary Side Bar Visibility"
+        ],
+        [
+          "View: Toggle Primary Side Bar Visibility, Ctrl+B",
+          null
+        ]
+      ]
+    },
+    "choice": {
+      "views": [
+        {
+          "name": "Editor de texto reader.txt, grupo 0",
+          "focused": false,
+          "editable": true,
+          "caret": 3,
+          "selected": "one",
+          "text": "one two\nhola café\ntres\n"
+        }
+      ],
+      "focus": [
+        [
+          "Command Palette",
+          ">Toggle Primary Side Bar Visibility"
+        ],
+        [
+          "View: Toggle Primary Side Bar Position",
+          null
+        ]
+      ]
+    },
+    "other": {
+      "views": [
+        {
+          "name": "Editor de texto reader.txt, grupo 0",
+          "focused": false,
+          "editable": true,
+          "caret": 3,
+          "selected": "one",
+          "text": "one two\nhola café\ntres\n"
+        }
+      ],
+      "focus": [
+        [
+          "Buscar en carpeta",
+          "one"
+        ]
+      ]
+    },
+    "last": {
+      "views": [
+        {
+          "name": "Editor de texto reader.txt, grupo 0",
+          "focused": true,
+          "editable": true,
+          "caret": 3,
+          "selected": "one",
+          "text": "one two\nhola café\ntres\n"
+        }
+      ],
+      "focus": [
+        [
+          "Editor de texto reader.txt, grupo 0",
+          "one two\nhola café\ntres\n"
+        ]
+      ]
+    }
+  },
+  "announcements": [
+    "1 of 4, View: Toggle Primary Side Bar Visibility, Ctrl+B",
+    "similar commands. 2 of 4, View: Toggle Secondary Side Bar Visibility, Ctrl+Alt+B",
+    "3 of 4, View: Toggle Primary Side Bar Position"
+  ],
+  "positions": 0,
+  "audio": [
+    {
+      "message": "1 of 4, View: Toggle Primary Side Bar Visibility, Ctrl+B",
+      "samples": 122839,
+      "peak": 30309
+    },
+    {
+      "message": "similar commands. 2 of 4, View: Toggle Secondary Side Bar Visibility, Ctrl+Alt+B",
+      "samples": 170113,
+      "peak": 30301
+    },
+    {
+      "message": "3 of 4, View: Toggle Primary Side Bar Position",
+      "samples": 90172,
+      "peak": 30303
+    }
+  ]
+}

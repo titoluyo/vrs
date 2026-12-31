@@ -1,0 +1,46 @@
+[
+  {
+    "step": "snippet",
+    "title": "● main.rs — VRS",
+    "files": {
+      "a.txt": "e3673c35632eec8195fe8511912ce4bd977ca4b671da4ca89d71cedf4ed7780c",
+      "b.txt": "144d2cc24a124270fdeecd2cd679b16c198e89ba779fd45967a93513869c0d25",
+      "src/c.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "src/lib.rs": "9bd53514a4076210a57bd66cf6ed60c2344776a1d3b3620c98911dbfd2b7024b",
+      "src/main.rs": "b486696dcacce1f7ecb531e87e25011b93c6e9d1eda13f823683c66175d6337a"
+    }
+  },
+  {
+    "step": "search",
+    "title": "main.rs — VRS",
+    "files": {
+      "a.txt": "e3673c35632eec8195fe8511912ce4bd977ca4b671da4ca89d71cedf4ed7780c",
+      "b.txt": "144d2cc24a124270fdeecd2cd679b16c198e89ba779fd45967a93513869c0d25",
+      "src/c.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "src/lib.rs": "9bd53514a4076210a57bd66cf6ed60c2344776a1d3b3620c98911dbfd2b7024b",
+      "src/main.rs": "61da77208ef81150cd298e8807bbdf938a279dd31861994b3d8796be273fdc60"
+    }
+  },
+  {
+    "step": "result",
+    "title": "lib.rs — VRS",
+    "files": {
+      "a.txt": "e3673c35632eec8195fe8511912ce4bd977ca4b671da4ca89d71cedf4ed7780c",
+      "b.txt": "144d2cc24a124270fdeecd2cd679b16c198e89ba779fd45967a93513869c0d25",
+      "src/c.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "src/lib.rs": "9bd53514a4076210a57bd66cf6ed60c2344776a1d3b3620c98911dbfd2b7024b",
+      "src/main.rs": "61da77208ef81150cd298e8807bbdf938a279dd31861994b3d8796be273fdc60"
+    }
+  },
+  {
+    "step": "extensions",
+    "title": "lib.rs — VRS",
+    "files": {
+      "a.txt": "e3673c35632eec8195fe8511912ce4bd977ca4b671da4ca89d71cedf4ed7780c",
+      "b.txt": "144d2cc24a124270fdeecd2cd679b16c198e89ba779fd45967a93513869c0d25",
+      "src/c.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "src/lib.rs": "9bd53514a4076210a57bd66cf6ed60c2344776a1d3b3620c98911dbfd2b7024b",
+      "src/main.rs": "61da77208ef81150cd298e8807bbdf938a279dd31861994b3d8796be273fdc60"
+    }
+  }
+]

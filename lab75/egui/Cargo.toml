@@ -1,0 +1,14 @@
+[workspace]
+
+[package]
+name = "lab-egui"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[profile.release]
+opt-level = 1
+
+[dependencies]
+lab-common = { path = "../common" }
+eframe = { version = "=0.31.1", default-features = false, features = ["default_fonts","glow","x11","wayland","accesskit"] }

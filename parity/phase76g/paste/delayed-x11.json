@@ -1,0 +1,19 @@
+{
+  "app": "qt",
+  "sha256": "b417b1e65f305853c7995f707ce49f0d1de046f66f8bc43ea43ba87924e70c58",
+  "clipboard_initial": "destino",
+  "primary": "abc",
+  "clipboard_after_drag": "destino",
+  "middle_paste": true,
+  "clipboard_after_middle": "destino",
+  "copy": "abc",
+  "save_after_focus_change": true,
+  "paste": true,
+  "keyboard": "zabc caf\u00e9 \u6771\u4eac \ud83c\udf0d",
+  "collapsed": "zabc caf\u00e9 \u6771\u4eac \ud83c\udf0d",
+  "clipboard_after_keyboard": "abc",
+  "files": [
+    "e7ad27d313706811c1f56c6174076e10e15394fa177bfd720b82aaea837b4821",
+    "7ccacfce1fd8e0f92796b93c488520dd4cbd76f142404f4d27781c8317d4916f"
+  ]
+}

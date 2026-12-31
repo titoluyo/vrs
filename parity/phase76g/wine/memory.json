@@ -1,0 +1,79 @@
+{
+  "exe": "7132ae4bb35d45d4c9af2162c0ffeb568f85e68de9f9cbedc93c63ffda55c8bd",
+  "gui": "4c9e20a5985e0195cdb3d16ca4e05c6090c74912c5b0843eeccc7cca0cf33a41",
+  "limitKiB": 16777216,
+  "install": [
+    {
+      "engine": "default",
+      "round": 1,
+      "exit": 0,
+      "allocationErrors": [
+        35184372154368,
+        31017502638080
+      ],
+      "peakKiB": 183856
+    },
+    {
+      "engine": "gdi",
+      "round": 1,
+      "exit": 0,
+      "allocationErrors": [],
+      "peakKiB": 181368
+    },
+    {
+      "engine": "freetype",
+      "round": 1,
+      "exit": 0,
+      "allocationErrors": [],
+      "peakKiB": 179564
+    },
+    {
+      "engine": "default",
+      "round": 2,
+      "exit": 0,
+      "allocationErrors": [
+        35184372154368,
+        31017502638080
+      ],
+      "peakKiB": 183936
+    },
+    {
+      "engine": "gdi",
+      "round": 2,
+      "exit": 0,
+      "allocationErrors": [],
+      "peakKiB": 181528
+    },
+    {
+      "engine": "freetype",
+      "round": 2,
+      "exit": 0,
+      "allocationErrors": [],
+      "peakKiB": 176212
+    },
+    {
+      "engine": "default",
+      "round": 3,
+      "exit": 0,
+      "allocationErrors": [
+        35184372154368,
+        31017502638080
+      ],
+      "peakKiB": 184044
+    },
+    {
+      "engine": "gdi",
+      "round": 3,
+      "exit": 0,
+      "allocationErrors": [],
+      "peakKiB": 182636
+    },
+    {
+      "engine": "freetype",
+      "round": 3,
+      "exit": 0,
+      "allocationErrors": [],
+      "peakKiB": 175084
+    }
+  ]
+}

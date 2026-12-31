@@ -1,0 +1,23 @@
+[package]
+name = "vrs-qt-bridge"
+edition.workspace = true
+version.workspace = true
+publish = false
+
+[lib]
+crate-type = ["staticlib"]
+
+[dependencies]
+vrs-commands = { path = "../commands" }
+vrs-services = { path = "../services" }
+vrs-editor = { path = "../editor" }
+vrs-app = { path = "../app" }
+vrs-workspace = { path = "../workspace" }
+cxx = "1"
+thiserror = "2"
+
+[build-dependencies]
+cxx-build = "1"
+
+[dev-dependencies]
+tempfile.workspace = true

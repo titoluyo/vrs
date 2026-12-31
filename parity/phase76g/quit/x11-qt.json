@@ -1,0 +1,19 @@
+{
+  "app": "qt",
+  "binary": "5f728a3f373030926a407bb2ed3a65a432812e8d25d88514524ec5a866ffacc8",
+  "wayland": false,
+  "trials": [
+    {
+      "exit_code": 0,
+      "document": "5ff69429b9f1ea49bf838d99ec9e8e1626fa580f379752561b7e4bfb8dd5a288"
+    },
+    {
+      "exit_code": 0,
+      "document": "5ff69429b9f1ea49bf838d99ec9e8e1626fa580f379752561b7e4bfb8dd5a288"
+    },
+    {
+      "exit_code": 0,
+      "document": "5ff69429b9f1ea49bf838d99ec9e8e1626fa580f379752561b7e4bfb8dd5a288"
+    }
+  ]
+}

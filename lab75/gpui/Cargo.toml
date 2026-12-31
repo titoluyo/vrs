@@ -1,0 +1,19 @@
+[workspace]
+
+[package]
+name = "lab-gpui"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[profile.release]
+opt-level = 1
+
+[dependencies]
+lab-common = { path = "../common" }
+gpui = "=0.3.0"
+gpui_platform = { version = "=0.3.0", features = ["x11","wayland"] }
+
+[[bin]]
+name = "lab-gpui"
+path = "../gpui.rs"

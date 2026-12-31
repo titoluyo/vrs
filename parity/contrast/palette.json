@@ -1,0 +1,14 @@
+{
+  "colors": {
+    "editor.background": "#ffffff",
+    "editor.foreground": "#000000",
+    "editorCursor.foreground": "#000000",
+    "editorLineNumber.foreground": "#343434",
+    "editorLineNumber.activeForeground": "#000088",
+    "editor.selectionBackground": "#001030",
+    "editor.selectionForeground": "#ffffff",
+    "editor.inactiveSelectionBackground": "#582154",
+    "editor.lineHighlightBackground": "#e1f5ff",
+    "editor.lineHighlightBorder": "#004078"
+  }
+}

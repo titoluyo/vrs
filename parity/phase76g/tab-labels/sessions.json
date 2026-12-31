@@ -1,0 +1,173 @@
+{
+  "binaries": {
+    "code": "1211cf04b2b83bd76856e971817272d6a2da79458b8eb6702261762e656b2bae",
+    "old": "d5da895b03ff34eeea66b179d446af4f12037e0300004e62942f9d7557a0b49f",
+    "qt": "3d4ee02c1f79f0efae86ceaa83a09f68d638045589f62bcecfef088fde9d89e2"
+  },
+  "x11": {
+    "ref1": {
+      "trace": "11071c18cd74be6932043387579aae470352d51237338182ff5dcf1ffe2a5a97",
+      "three": "d0ec14478ddfd5c67b103eeaa8007be82a35db552d9e6db388b3e12835b48a7c"
+    },
+    "ref2": {
+      "trace": "11071c18cd74be6932043387579aae470352d51237338182ff5dcf1ffe2a5a97",
+      "three": "1caf209c48256750dcaa14d425b3e8080ebee106d97e483a5bdf1f4c884d8c27"
+    },
+    "ref3": {
+      "trace": "11071c18cd74be6932043387579aae470352d51237338182ff5dcf1ffe2a5a97",
+      "three": "532c8a327c6ace2a8aaa8ffeb457451e9f13faff799d682a0f0423a02a0e2c2e"
+    },
+    "old": {
+      "trace": "8409bd83cc5a03f398b299e0090050a28a9a0482b89d3b1d4c801325086e7450",
+      "three": "5429854a6332ddad17ec6267f6fc79a05f98d4d5026c1b2b574fbc076a175396"
+    },
+    "qt": {
+      "trace": "8409bd83cc5a03f398b299e0090050a28a9a0482b89d3b1d4c801325086e7450",
+      "three": "81c60d340bbdedd564d8c448235463d148ad0e37057adc775438c37eac6b8374"
+    },
+    "traces": {
+      "P01": "7bfd5b22395aad9baae125e46024aabd686de556c5703bd740bce72249b99a12",
+      "P02": "b83bb5e266d25c22f5dce6e70690458081f0595e0ad6af9334f2187a87a864e4",
+      "P03": "7c94ec57dd56c2a2b76f4a752eab117c4a521d573d9a2f19bba2a1b4bc1bdfe0",
+      "P04": "15867263e704c2d91697076abe8192eac8722e4f9ed87242818aa5601ab5a65c",
+      "P05": "d325034ab335d88190402333a4e5398a54cc22a9e2a0d31144bfb281ca09ba15",
+      "P06": "29c869d94a1eb3b89654ab1d21832313c3d5e6d447060ee7db9ca6fe54501043"
+    }
+  },
+  "files": {
+    "a.txt": "e3673c35632eec8195fe8511912ce4bd977ca4b671da4ca89d71cedf4ed7780c",
+    "b.txt": "144d2cc24a124270fdeecd2cd679b16c198e89ba779fd45967a93513869c0d25",
+    "one/readme.txt": "8ffbcf002e8ad0cf38be1b3c3f6c61a4a991c0b201c37fbdf8be09e33b083c86",
+    "src/c.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "three/one/readme.txt": "f9f70916546c55f188a518b5690e9fd5309ba15d255a9db8e14f24ebb6e493bb",
+    "two/readme.txt": "138f885fe5e85b85976ef30c49517de6b6d621ea4e1217ee6324744898c0ee89"
+  },
+  "states": {
+    "code": [
+      {
+        "step": "one",
+        "title": "readme.txt - project - Visual Studio Code",
+        "focus": true,
+        "clipboard": "primero"
+      },
+      {
+        "step": "two",
+        "title": "readme.txt - project - Visual Studio Code",
+        "focus": true,
+        "clipboard": "segundo"
+      },
+      {
+        "step": "three",
+        "title": "readme.txt - project - Visual Studio Code",
+        "focus": true,
+        "clipboard": "tercero"
+      },
+      {
+        "step": "back",
+        "title": "readme.txt - project - Visual Studio Code",
+        "focus": true,
+        "clipboard": "segundo"
+      },
+      {
+        "step": "single",
+        "title": "readme.txt - project - Visual Studio Code",
+        "focus": true,
+        "clipboard": "primero"
+      }
+    ],
+    "old": [
+      {
+        "step": "one",
+        "title": "readme.txt — VRS",
+        "focus": true,
+        "clipboard": "primero"
+      },
+      {
+        "step": "two",
+        "title": "readme.txt — VRS",
+        "focus": true,
+        "clipboard": "segundo"
+      },
+      {
+        "step": "three",
+        "title": "readme.txt — VRS",
+        "focus": true,
+        "clipboard": "tercero"
+      },
+      {
+        "step": "back",
+        "title": "readme.txt — VRS",
+        "focus": true,
+        "clipboard": "segundo"
+      },
+      {
+        "step": "single",
+        "title": "readme.txt — VRS",
+        "focus": true,
+        "clipboard": "primero"
+      }
+    ],
+    "qt": [
+      {
+        "step": "one",
+        "title": "readme.txt — VRS",
+        "focus": true,
+        "clipboard": "primero"
+      },
+      {
+        "step": "two",
+        "title": "readme.txt — VRS",
+        "focus": true,
+        "clipboard": "segundo"
+      },
+      {
+        "step": "three",
+        "title": "readme.txt — VRS",
+        "focus": true,
+        "clipboard": "tercero"
+      },
+      {
+        "step": "back",
+        "title": "readme.txt — VRS",
+        "focus": true,
+        "clipboard": "segundo"
+      },
+      {
+        "step": "single",
+        "title": "readme.txt — VRS",
+        "focus": true,
+        "clipboard": "primero"
+      }
+    ]
+  },
+  "wayland": {
+    "ref1": {
+      "trace": "11071c18cd74be6932043387579aae470352d51237338182ff5dcf1ffe2a5a97",
+      "three": "fcc58693487d317bd430e739ce7e5848c6fcd3fad21fcf9d33f11c8723f4a380"
+    },
+    "ref2": {
+      "trace": "11071c18cd74be6932043387579aae470352d51237338182ff5dcf1ffe2a5a97",
+      "three": "cb5563a7dfe2eaf6be907d4ee9e24eb6910fc64902d2d06833d674675258d306"
+    },
+    "ref3": {
+      "trace": "11071c18cd74be6932043387579aae470352d51237338182ff5dcf1ffe2a5a97",
+      "three": "b213593a70e24d1459e350227d1b9718adebf56010b2eee8381d4a56410fb231"
+    },
+    "old": {
+      "trace": "8409bd83cc5a03f398b299e0090050a28a9a0482b89d3b1d4c801325086e7450",
+      "three": "c7e02a493b411d0b278d6aec56cd54430aca2d42d2d91c36f4582bf61aee9483"
+    },
+    "qt": {
+      "trace": "8409bd83cc5a03f398b299e0090050a28a9a0482b89d3b1d4c801325086e7450",
+      "three": "081fda68ff606bddf16539dbfc1e379b0b590d0a0c4074546691c37ec0be3a29"
+    },
+    "traces": {
+      "P01": "2deff99720f9378c24304228b4e0d49b42dbf3ec86df24ba131cbd1729723bdd",
+      "P02": "b83bb5e266d25c22f5dce6e70690458081f0595e0ad6af9334f2187a87a864e4",
+      "P03": "7c94ec57dd56c2a2b76f4a752eab117c4a521d573d9a2f19bba2a1b4bc1bdfe0",
+      "P04": "15867263e704c2d91697076abe8192eac8722e4f9ed87242818aa5601ab5a65c",
+      "P05": "d325034ab335d88190402333a4e5398a54cc22a9e2a0d31144bfb281ca09ba15",
+      "P06": "29c869d94a1eb3b89654ab1d21832313c3d5e6d447060ee7db9ca6fe54501043"
+    }
+  }
+}

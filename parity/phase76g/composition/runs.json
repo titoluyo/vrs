@@ -1,0 +1,108 @@
+{
+  "control": [
+    {
+      "sha256": "69fccc08b22f4618f89cd0fb74837d712af81c7eb2adf8190015b59929fb959f"
+    },
+    {
+      "sha256": "69fccc08b22f4618f89cd0fb74837d712af81c7eb2adf8190015b59929fb959f"
+    },
+    {
+      "sha256": "69fccc08b22f4618f89cd0fb74837d712af81c7eb2adf8190015b59929fb959f"
+    },
+    {
+      "sha256": "69fccc08b22f4618f89cd0fb74837d712af81c7eb2adf8190015b59929fb959f"
+    }
+  ],
+  "new": [
+    {
+      "sha256": "f7a31a0dc5bcb6312a9ff52b0105c5412cd1eb0b4179014f5ba2d4a8100987ad"
+    },
+    {
+      "sha256": "f7a31a0dc5bcb6312a9ff52b0105c5412cd1eb0b4179014f5ba2d4a8100987ad"
+    },
+    {
+      "sha256": "f7a31a0dc5bcb6312a9ff52b0105c5412cd1eb0b4179014f5ba2d4a8100987ad"
+    },
+    {
+      "sha256": "f7a31a0dc5bcb6312a9ff52b0105c5412cd1eb0b4179014f5ba2d4a8100987ad"
+    }
+  ],
+  "other": [
+    {
+      "sha256": "99ae6d1be7151bdd5081ff9c081ef9830ddba191a2aa78d4c42b61fe15060b36"
+    },
+    {
+      "sha256": "99ae6d1be7151bdd5081ff9c081ef9830ddba191a2aa78d4c42b61fe15060b36"
+    },
+    {
+      "sha256": "99ae6d1be7151bdd5081ff9c081ef9830ddba191a2aa78d4c42b61fe15060b36"
+    },
+    {
+      "sha256": "99ae6d1be7151bdd5081ff9c081ef9830ddba191a2aa78d4c42b61fe15060b36"
+    }
+  ],
+  "ibus-qt": [
+    {
+      "sha256": "6e2889bdadc5d2e35a779987be97e3b01b1e6240bcfa832df2be812fb5b03cb9",
+      "pixels": {
+        "cancel": 3350,
+        "candidates": 1909,
+        "commit": 1909,
+        "selected": 1909,
+        "undo": 1909
+      }
+    },
+    {
+      "sha256": "6e2889bdadc5d2e35a779987be97e3b01b1e6240bcfa832df2be812fb5b03cb9",
+      "pixels": {
+        "cancel": 3335,
+        "candidates": 1894,
+        "commit": 1894,
+        "selected": 1894,
+        "undo": 1894
+      }
+    },
+    {
+      "sha256": "6e2889bdadc5d2e35a779987be97e3b01b1e6240bcfa832df2be812fb5b03cb9",
+      "pixels": {
+        "cancel": 3332,
+        "candidates": 1891,
+        "commit": 1891,
+        "selected": 1891,
+        "undo": 1891
+      }
+    }
+  ],
+  "ibus-wayland": [
+    {
+      "sha256": "37da614a11082d0a029e1abf5dd7c06974d3cebd2f83c864302642efa1f5732c",
+      "pixels": {
+        "cancel": 1921,
+        "candidates": 1921,
+        "commit": 1921,
+        "selected": 1921,
+        "undo": 1921
+      }
+    },
+    {
+      "sha256": "37da614a11082d0a029e1abf5dd7c06974d3cebd2f83c864302642efa1f5732c",
+      "pixels": {
+        "cancel": 1847,
+        "candidates": 1847,
+        "commit": 1847,
+        "selected": 1847,
+        "undo": 1847
+      }
+    },
+    {
+      "sha256": "37da614a11082d0a029e1abf5dd7c06974d3cebd2f83c864302642efa1f5732c",
+      "pixels": {
+        "cancel": 1870,
+        "candidates": 1870,
+        "commit": 1870,
+        "selected": 1870,
+        "undo": 1870
+      }
+    }
+  ]
+}

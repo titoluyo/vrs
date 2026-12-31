@@ -1,0 +1,74 @@
+"""Duración observada en Actions y estimación del cómputo antes de descuentos."""
+
+import argparse
+from datetime import datetime
+import json
+from math import ceil
+import subprocess
+
+# Milésimas de USD por minuto. Revisar al cambiar las máquinas o las tarifas.
+# https://docs.github.com/en/billing/reference/actions-runner-pricing
+RATES = {"ubuntu-latest": 6, "windows-latest": 10, "macos-15": 62, "macos-15-intel": 62}
+
+
+def jobs(run_id):
+    # Incluir intentos anteriores, incluso si se repitió solo el trabajo fallido.
+    endpoint = (
+        f"repos/{{owner}}/{{repo}}/actions/runs/{run_id}/jobs?filter=all&per_page=100"
+    )
+    data = subprocess.check_output(
+        ["gh", "api", endpoint, "--paginate", "--jq", ".jobs[] | @json"]
+    )
+    return map(json.loads, data.splitlines())
+
+
+def report(records):
+    yield "### Cómputo de Actions por intento"
+    yield ""
+    yield "| Intento | Trabajo | Estado | Segundos | Minutos redondeados | USD estimados |"
+    yield "|---:|---|---|---:|---:|---:|"
+    total = 0
+    omitted = 0
+    seen = set()
+    for job in sorted(records, key=lambda j: j["run_attempt"]):
+        start, end = job["started_at"], job["completed_at"]
+        runner = next((label for label in job["labels"] if label in RATES), None)
+        if not start or not end or not runner or not job["steps"]:
+            omitted += 1
+            continue
+        # Al reintentar solo los fallos, GitHub copia los trabajos correctos
+        # con otro ID, manteniendo el runner y los instantes originales.
+        execution = (job["runner_id"], job["name"], start, end)
+        if execution in seen:
+            continue
+        seen.add(execution)
+        duration = datetime.fromisoformat(end) - datetime.fromisoformat(start)
+        seconds = duration.total_seconds()
+        minutes = ceil(seconds / 60)
+        cost = minutes * RATES[runner]
+        total += cost
+        name = job["name"].replace("|", " ").replace("\n", " ")
+        yield (
+            f"| {job['run_attempt']} | {name} | {job['conclusion']} | "
+            f"{seconds:g} | {minutes} | {cost / 1000:.3f} |"
+        )
+    yield ""
+    yield f"**Total estimado de trabajos medidos · {total / 1000:.3f} USD**"
+    yield ""
+    yield (
+        f"Excluidos · {omitted} trabajos en curso, sin pasos o sin tarifa conocida. "
+        "El propio resumen se mide al volver a consultar la ejecución terminada. "
+        "El cálculo omite almacenamiento y descuentos del plan."
+    )
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("run_id", type=int)
+    args = parser.parse_args()
+    for line in report(jobs(args.run_id)):
+        print(line)
+
+
+if __name__ == "__main__":
+    main()

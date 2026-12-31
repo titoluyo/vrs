@@ -1,0 +1,11 @@
+{
+  "a.txt": "e3673c35632eec8195fe8511912ce4bd977ca4b671da4ca89d71cedf4ed7780c",
+  "b.txt": "144d2cc24a124270fdeecd2cd679b16c198e89ba779fd45967a93513869c0d25",
+  "docs/aa-scope.rs": "3c424ff7cf6f428675241fa35b15c8509c49f3db834d97a0b3b8f6b42d9305ff",
+  "docs/log-view.ts": "836ff184e7b41b1e13cb5fd89fa1de98dbbab99e9d2918913ff43b86a5c7c213",
+  "src/c.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "src/cafe\u0301-loader.rs": "d47712cceb4c780603026e6325221c1bcff90679ebc076baa51c71ebe796717c",
+  "src/quick_open.rs": "22c72aa82ce77c82e2ca65a711c79eaa4b51c57f85f91489ceeacc7b385943ba",
+  "tools/QueryBitmapParser.rs": "b17d45121150928f2146af49e195eff1eef5d67325be273a733fb74acadaa342",
+  "tools/scope.rs": "5f161c9149882e0e10124bc5dd5c11f0fbe8ec452edd52bcec76b01e9252cb33"
+}

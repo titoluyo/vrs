@@ -1,0 +1,98 @@
+{
+  "binaries": {
+    "vrs-desktop": "8188e657fb9489bed72953aa64e1c86edcb96a9e29b48782c3f2e6cc95fc361d",
+    "vrs-qt": "50d52e54fbbac01126c9d6ae53bcdbf99399685ef3929933167d0ae0f56d147d"
+  },
+  "index": "d45b1d0e55e62c8622cb7f92eefa46920475a817909a1371c2d9fde8bfe87b05",
+  "installations": 3,
+  "modules": {
+    "Core": "353e1d52813996279fe08a084dada0c955cfd399d4280b349470cedcaeddeb24",
+    "Gui": "15ee6af128b115b0634ea144e5276f8d1ecf5c4fe21d899c578ac3a6eb8f1d33",
+    "Widgets": "bb570e591e206a1a6234684d3b3bce5c69744cf9248ee5c8254cf686bf9ee88d",
+    "platform": "8b757e3c2c11935d337a0aaba1881eca61e9ee240793ae078f89818c5e96bac0"
+  },
+  "platform": "windows:fontengine=freetype",
+  "recovery": [
+    [
+      {
+        "after": "16833858976892892291e0bf4df1a5443e421e89534f9928105cba9b3868d5f2",
+        "before": "1c6db160dc55de11f1976c85ddc1c7df7e72c84c6cfdec127978def9f9f97988",
+        "exit_code": 0,
+        "focus_ms": 3678,
+        "product": "vrs-qt"
+      },
+      {
+        "after": "7598cd74248bd9311ff2c2fc341d9cec1a5914c40c6dcf8768e2958e4881f8ac",
+        "before": "16833858976892892291e0bf4df1a5443e421e89534f9928105cba9b3868d5f2",
+        "exit_code": 0,
+        "focus_ms": 1813,
+        "product": "vrs-desktop"
+      },
+      {
+        "after": "16833858976892892291e0bf4df1a5443e421e89534f9928105cba9b3868d5f2",
+        "before": "7598cd74248bd9311ff2c2fc341d9cec1a5914c40c6dcf8768e2958e4881f8ac",
+        "exit_code": 0,
+        "focus_ms": 4734,
+        "product": "vrs-qt"
+      }
+    ],
+    [
+      {
+        "after": "16833858976892892291e0bf4df1a5443e421e89534f9928105cba9b3868d5f2",
+        "before": "1c6db160dc55de11f1976c85ddc1c7df7e72c84c6cfdec127978def9f9f97988",
+        "exit_code": 0,
+        "focus_ms": 4090,
+        "product": "vrs-qt"
+      },
+      {
+        "after": "7598cd74248bd9311ff2c2fc341d9cec1a5914c40c6dcf8768e2958e4881f8ac",
+        "before": "16833858976892892291e0bf4df1a5443e421e89534f9928105cba9b3868d5f2",
+        "exit_code": 0,
+        "focus_ms": 1753,
+        "product": "vrs-desktop"
+      },
+      {
+        "after": "16833858976892892291e0bf4df1a5443e421e89534f9928105cba9b3868d5f2",
+        "before": "7598cd74248bd9311ff2c2fc341d9cec1a5914c40c6dcf8768e2958e4881f8ac",
+        "exit_code": 0,
+        "focus_ms": 4304,
+        "product": "vrs-qt"
+      }
+    ],
+    [
+      {
+        "after": "16833858976892892291e0bf4df1a5443e421e89534f9928105cba9b3868d5f2",
+        "before": "1c6db160dc55de11f1976c85ddc1c7df7e72c84c6cfdec127978def9f9f97988",
+        "exit_code": 0,
+        "focus_ms": 3751,
+        "product": "vrs-qt"
+      },
+      {
+        "after": "7598cd74248bd9311ff2c2fc341d9cec1a5914c40c6dcf8768e2958e4881f8ac",
+        "before": "16833858976892892291e0bf4df1a5443e421e89534f9928105cba9b3868d5f2",
+        "exit_code": 0,
+        "focus_ms": 2228,
+        "product": "vrs-desktop"
+      },
+      {
+        "after": "16833858976892892291e0bf4df1a5443e421e89534f9928105cba9b3868d5f2",
+        "before": "7598cd74248bd9311ff2c2fc341d9cec1a5914c40c6dcf8768e2958e4881f8ac",
+        "exit_code": 0,
+        "focus_ms": 5597,
+        "product": "vrs-qt"
+      }
+    ]
+  ],
+  "runtime": {
+    "abi": "mingw",
+    "kernel": "10.0.19043",
+    "product": "windows",
+    "qpa": "windows",
+    "qt": "6.8.2",
+    "qt_arch": "x86_64",
+    "qt_build": "6.8.2",
+    "system_arch": "x86_64",
+    "version": "10"
+  },
+  "wine": "wine-10.0 (Debian 10.0~repack-6)"
+}

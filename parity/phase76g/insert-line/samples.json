@@ -1,0 +1,60 @@
+{
+  "executables": {
+    "code": "1211cf04b2b83bd76856e971817272d6a2da79458b8eb6702261762e656b2bae",
+    "before": "904c874cf78c43b5030f5d81e515397d30d12f1ea274d3e997e643a6e766aef4",
+    "qt": "4f2d13843db0f8b497aae1a768e222ef7f8f98554e3020536b7554a5b6b9f6dd",
+    "egui": "906cbdc9755e8a16e25c8c81ac2e5efcc25251502a897178c0ff8c12fafd0a1f"
+  },
+  "x11": {
+    "meta": {
+      "binary": "4f2d13843db0f8b497aae1a768e222ef7f8f98554e3020536b7554a5b6b9f6dd",
+      "revision": "3e9bc3534026c4a523af2878aaf81e020650c4b0",
+      "platform": "Linux 6.18.64 x86_64",
+      "font": "DejaVuSansMono.ttf: \"DejaVu Sans Mono\" \"Book\""
+    },
+    "states": {
+      "reference1": "ac230add0095dc895aa6b424bcfebc89f66f62dd1afe75dc4936ff11784af7bf",
+      "reference2": "ac230add0095dc895aa6b424bcfebc89f66f62dd1afe75dc4936ff11784af7bf",
+      "reference3": "ac230add0095dc895aa6b424bcfebc89f66f62dd1afe75dc4936ff11784af7bf",
+      "qt": "ac230add0095dc895aa6b424bcfebc89f66f62dd1afe75dc4936ff11784af7bf",
+      "egui": "ac230add0095dc895aa6b424bcfebc89f66f62dd1afe75dc4936ff11784af7bf"
+    },
+    "restored": "43f5b93568f8d83d77a329e811c5a2063732a5dbbb48b3a4ed7a39b23dc9d454",
+    "control": "El archivo no cambió en above_first",
+    "diff/results.csv": {
+      "records": 46,
+      "sha256": "15c05ca9c81f7580e8581e386bb3960bf94aa7deb9a35bc39e7ec56c920eb10b"
+    },
+    "regions.csv": {
+      "records": 324,
+      "sha256": "6d4d7904d144da34330acc46d4ccec2ff2cc24c689e69212c0250ffead055005"
+    }
+  },
+  "wayland": {
+    "meta": {
+      "compositor": "sway version 1.10.1",
+      "config": "xwayland disable\ndefault_border none\nfocus_follows_mouse no\ninput type:keyboard xkb_layout us\ninput type:keyboard xkb_options compose:ralt\noutput * mode 1280x800\n",
+      "binary": "4f2d13843db0f8b497aae1a768e222ef7f8f98554e3020536b7554a5b6b9f6dd",
+      "revision": "3e9bc3534026c4a523af2878aaf81e020650c4b0",
+      "platform": "Linux 6.18.64 x86_64",
+      "font": "DejaVuSansMono.ttf: \"DejaVu Sans Mono\" \"Book\""
+    },
+    "states": {
+      "reference1": "ac230add0095dc895aa6b424bcfebc89f66f62dd1afe75dc4936ff11784af7bf",
+      "reference2": "ac230add0095dc895aa6b424bcfebc89f66f62dd1afe75dc4936ff11784af7bf",
+      "reference3": "ac230add0095dc895aa6b424bcfebc89f66f62dd1afe75dc4936ff11784af7bf",
+      "qt": "ac230add0095dc895aa6b424bcfebc89f66f62dd1afe75dc4936ff11784af7bf",
+      "egui": "ac230add0095dc895aa6b424bcfebc89f66f62dd1afe75dc4936ff11784af7bf"
+    },
+    "restored": "43f5b93568f8d83d77a329e811c5a2063732a5dbbb48b3a4ed7a39b23dc9d454",
+    "control": "El archivo no cambió en above_first",
+    "diff/results.csv": {
+      "records": 46,
+      "sha256": "4ad556a64df2eb63391a3b9a823b8c4e8df8c4ade07ac9bed568791c3387e736"
+    },
+    "regions.csv": {
+      "records": 324,
+      "sha256": "2a9e66e3e51e2c3d900e00613e327c78976eeb383ba853dc08fb15ccf81210dd"
+    }
+  }
+}

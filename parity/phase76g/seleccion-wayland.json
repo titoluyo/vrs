@@ -1,0 +1,294 @@
+{
+  "sustained": [
+    {
+      "app": "code",
+      "sha256": "1211cf04b2b83bd76856e971817272d6a2da79458b8eb6702261762e656b2bae",
+      "wayland": {
+        "compositor": "sway version 1.10.1",
+        "config": "xwayland disable\ndefault_border none\nfocus_follows_mouse no\ninput type:keyboard xkb_layout us\ninput type:keyboard xkb_options compose:ralt\noutput * mode 1280x800\n",
+        "brief": false
+      },
+      "clipboard_initial": "destino",
+      "primary": "abc",
+      "clipboard_after_drag": "destino",
+      "middle_paste": true,
+      "clipboard_after_middle": "destino",
+      "copy": "abc",
+      "save_after_focus_change": true,
+      "paste": true,
+      "keyboard": "zabc café 東京 🌍",
+      "collapsed": "zabc café 東京 🌍",
+      "clipboard_after_keyboard": "abc",
+      "files": [
+        "e7ad27d313706811c1f56c6174076e10e15394fa177bfd720b82aaea837b4821",
+        "7ccacfce1fd8e0f92796b93c488520dd4cbd76f142404f4d27781c8317d4916f"
+      ]
+    },
+    {
+      "app": "code",
+      "sha256": "1211cf04b2b83bd76856e971817272d6a2da79458b8eb6702261762e656b2bae",
+      "wayland": {
+        "compositor": "sway version 1.10.1",
+        "config": "xwayland disable\ndefault_border none\nfocus_follows_mouse no\ninput type:keyboard xkb_layout us\ninput type:keyboard xkb_options compose:ralt\noutput * mode 1280x800\n",
+        "brief": false
+      },
+      "clipboard_initial": "destino",
+      "primary": "abc",
+      "clipboard_after_drag": "destino",
+      "middle_paste": true,
+      "clipboard_after_middle": "destino",
+      "copy": "abc",
+      "save_after_focus_change": true,
+      "paste": true,
+      "keyboard": "zabc café 東京 🌍",
+      "collapsed": "zabc café 東京 🌍",
+      "clipboard_after_keyboard": "abc",
+      "files": [
+        "e7ad27d313706811c1f56c6174076e10e15394fa177bfd720b82aaea837b4821",
+        "7ccacfce1fd8e0f92796b93c488520dd4cbd76f142404f4d27781c8317d4916f"
+      ]
+    },
+    {
+      "app": "code",
+      "sha256": "1211cf04b2b83bd76856e971817272d6a2da79458b8eb6702261762e656b2bae",
+      "wayland": {
+        "compositor": "sway version 1.10.1",
+        "config": "xwayland disable\ndefault_border none\nfocus_follows_mouse no\ninput type:keyboard xkb_layout us\ninput type:keyboard xkb_options compose:ralt\noutput * mode 1280x800\n",
+        "brief": false
+      },
+      "clipboard_initial": "destino",
+      "primary": "abc",
+      "clipboard_after_drag": "destino",
+      "middle_paste": true,
+      "clipboard_after_middle": "destino",
+      "copy": "abc",
+      "save_after_focus_change": true,
+      "paste": true,
+      "keyboard": "zabc café 東京 🌍",
+      "collapsed": "zabc café 東京 🌍",
+      "clipboard_after_keyboard": "abc",
+      "files": [
+        "e7ad27d313706811c1f56c6174076e10e15394fa177bfd720b82aaea837b4821",
+        "7ccacfce1fd8e0f92796b93c488520dd4cbd76f142404f4d27781c8317d4916f"
+      ]
+    },
+    {
+      "app": "qt",
+      "sha256": "b417b1e65f305853c7995f707ce49f0d1de046f66f8bc43ea43ba87924e70c58",
+      "wayland": {
+        "compositor": "sway version 1.10.1",
+        "config": "xwayland disable\ndefault_border none\nfocus_follows_mouse no\ninput type:keyboard xkb_layout us\ninput type:keyboard xkb_options compose:ralt\noutput * mode 1280x800\n",
+        "brief": false
+      },
+      "clipboard_initial": "destino",
+      "primary": "abc",
+      "clipboard_after_drag": "destino",
+      "middle_paste": true,
+      "clipboard_after_middle": "destino",
+      "copy": "abc",
+      "save_after_focus_change": true,
+      "paste": true,
+      "keyboard": "zabc café 東京 🌍",
+      "collapsed": "zabc café 東京 🌍",
+      "clipboard_after_keyboard": "abc",
+      "files": [
+        "e7ad27d313706811c1f56c6174076e10e15394fa177bfd720b82aaea837b4821",
+        "7ccacfce1fd8e0f92796b93c488520dd4cbd76f142404f4d27781c8317d4916f"
+      ]
+    },
+    {
+      "app": "qt",
+      "sha256": "b417b1e65f305853c7995f707ce49f0d1de046f66f8bc43ea43ba87924e70c58",
+      "wayland": {
+        "compositor": "sway version 1.10.1",
+        "config": "xwayland disable\ndefault_border none\nfocus_follows_mouse no\ninput type:keyboard xkb_layout us\ninput type:keyboard xkb_options compose:ralt\noutput * mode 1280x800\n",
+        "brief": false
+      },
+      "clipboard_initial": "destino",
+      "primary": "abc",
+      "clipboard_after_drag": "destino",
+      "middle_paste": true,
+      "clipboard_after_middle": "destino",
+      "copy": "abc",
+      "save_after_focus_change": true,
+      "paste": true,
+      "keyboard": "zabc café 東京 🌍",
+      "collapsed": "zabc café 東京 🌍",
+      "clipboard_after_keyboard": "abc",
+      "files": [
+        "e7ad27d313706811c1f56c6174076e10e15394fa177bfd720b82aaea837b4821",
+        "7ccacfce1fd8e0f92796b93c488520dd4cbd76f142404f4d27781c8317d4916f"
+      ]
+    },
+    {
+      "app": "qt",
+      "sha256": "b417b1e65f305853c7995f707ce49f0d1de046f66f8bc43ea43ba87924e70c58",
+      "wayland": {
+        "compositor": "sway version 1.10.1",
+        "config": "xwayland disable\ndefault_border none\nfocus_follows_mouse no\ninput type:keyboard xkb_layout us\ninput type:keyboard xkb_options compose:ralt\noutput * mode 1280x800\n",
+        "brief": false
+      },
+      "clipboard_initial": "destino",
+      "primary": "abc",
+      "clipboard_after_drag": "destino",
+      "middle_paste": true,
+      "clipboard_after_middle": "destino",
+      "copy": "abc",
+      "save_after_focus_change": true,
+      "paste": true,
+      "keyboard": "zabc café 東京 🌍",
+      "collapsed": "zabc café 東京 🌍",
+      "clipboard_after_keyboard": "abc",
+      "files": [
+        "e7ad27d313706811c1f56c6174076e10e15394fa177bfd720b82aaea837b4821",
+        "7ccacfce1fd8e0f92796b93c488520dd4cbd76f142404f4d27781c8317d4916f"
+      ]
+    }
+  ],
+  "brief": [
+    {
+      "app": "code",
+      "sha256": "1211cf04b2b83bd76856e971817272d6a2da79458b8eb6702261762e656b2bae",
+      "wayland": {
+        "compositor": "sway version 1.10.1",
+        "config": "xwayland disable\ndefault_border none\nfocus_follows_mouse no\ninput type:keyboard xkb_layout us\ninput type:keyboard xkb_options compose:ralt\noutput * mode 1280x800\n",
+        "brief": true
+      },
+      "clipboard_initial": "destino",
+      "primary": "abc",
+      "clipboard_after_drag": "destino",
+      "middle_paste": true,
+      "clipboard_after_middle": "destino",
+      "copy": "abc",
+      "save_after_focus_change": true,
+      "paste": true,
+      "keyboard": "zabc café 東京 🌍",
+      "collapsed": "zabc café 東京 🌍",
+      "clipboard_after_keyboard": "abc",
+      "files": [
+        "e7ad27d313706811c1f56c6174076e10e15394fa177bfd720b82aaea837b4821",
+        "7ccacfce1fd8e0f92796b93c488520dd4cbd76f142404f4d27781c8317d4916f"
+      ]
+    },
+    {
+      "app": "code",
+      "sha256": "1211cf04b2b83bd76856e971817272d6a2da79458b8eb6702261762e656b2bae",
+      "wayland": {
+        "compositor": "sway version 1.10.1",
+        "config": "xwayland disable\ndefault_border none\nfocus_follows_mouse no\ninput type:keyboard xkb_layout us\ninput type:keyboard xkb_options compose:ralt\noutput * mode 1280x800\n",
+        "brief": true
+      },
+      "clipboard_initial": "destino",
+      "primary": "abc",
+      "clipboard_after_drag": "destino",
+      "middle_paste": true,
+      "clipboard_after_middle": "destino",
+      "copy": "abc",
+      "save_after_focus_change": true,
+      "paste": true,
+      "keyboard": "zabc café 東京 🌍",
+      "collapsed": "zabc café 東京 🌍",
+      "clipboard_after_keyboard": "abc",
+      "files": [
+        "e7ad27d313706811c1f56c6174076e10e15394fa177bfd720b82aaea837b4821",
+        "7ccacfce1fd8e0f92796b93c488520dd4cbd76f142404f4d27781c8317d4916f"
+      ]
+    },
+    {
+      "app": "code",
+      "sha256": "1211cf04b2b83bd76856e971817272d6a2da79458b8eb6702261762e656b2bae",
+      "wayland": {
+        "compositor": "sway version 1.10.1",
+        "config": "xwayland disable\ndefault_border none\nfocus_follows_mouse no\ninput type:keyboard xkb_layout us\ninput type:keyboard xkb_options compose:ralt\noutput * mode 1280x800\n",
+        "brief": true
+      },
+      "clipboard_initial": "destino",
+      "primary": "abc",
+      "clipboard_after_drag": "destino",
+      "middle_paste": true,
+      "clipboard_after_middle": "destino",
+      "copy": "abc",
+      "save_after_focus_change": true,
+      "paste": true,
+      "keyboard": "zabc café 東京 🌍",
+      "collapsed": "zabc café 東京 🌍",
+      "clipboard_after_keyboard": "abc",
+      "files": [
+        "e7ad27d313706811c1f56c6174076e10e15394fa177bfd720b82aaea837b4821",
+        "7ccacfce1fd8e0f92796b93c488520dd4cbd76f142404f4d27781c8317d4916f"
+      ]
+    },
+    {
+      "app": "qt",
+      "sha256": "b417b1e65f305853c7995f707ce49f0d1de046f66f8bc43ea43ba87924e70c58",
+      "wayland": {
+        "compositor": "sway version 1.10.1",
+        "config": "xwayland disable\ndefault_border none\nfocus_follows_mouse no\ninput type:keyboard xkb_layout us\ninput type:keyboard xkb_options compose:ralt\noutput * mode 1280x800\n",
+        "brief": true
+      },
+      "clipboard_initial": "destino",
+      "primary": "abc",
+      "clipboard_after_drag": "destino",
+      "middle_paste": true,
+      "clipboard_after_middle": "destino",
+      "copy": "abc",
+      "save_after_focus_change": true,
+      "paste": true,
+      "keyboard": "zabc café 東京 🌍",
+      "collapsed": "zabc café 東京 🌍",
+      "clipboard_after_keyboard": "abc",
+      "files": [
+        "e7ad27d313706811c1f56c6174076e10e15394fa177bfd720b82aaea837b4821",
+        "7ccacfce1fd8e0f92796b93c488520dd4cbd76f142404f4d27781c8317d4916f"
+      ]
+    },
+    {
+      "app": "qt",
+      "sha256": "b417b1e65f305853c7995f707ce49f0d1de046f66f8bc43ea43ba87924e70c58",
+      "wayland": {
+        "compositor": "sway version 1.10.1",
+        "config": "xwayland disable\ndefault_border none\nfocus_follows_mouse no\ninput type:keyboard xkb_layout us\ninput type:keyboard xkb_options compose:ralt\noutput * mode 1280x800\n",
+        "brief": true
+      },
+      "clipboard_initial": "destino",
+      "primary": "abc",
+      "clipboard_after_drag": "destino",
+      "middle_paste": true,
+      "clipboard_after_middle": "destino",
+      "copy": "abc",
+      "save_after_focus_change": true,
+      "paste": true,
+      "keyboard": "zabc café 東京 🌍",
+      "collapsed": "zabc café 東京 🌍",
+      "clipboard_after_keyboard": "abc",
+      "files": [
+        "e7ad27d313706811c1f56c6174076e10e15394fa177bfd720b82aaea837b4821",
+        "7ccacfce1fd8e0f92796b93c488520dd4cbd76f142404f4d27781c8317d4916f"
+      ]
+    },
+    {
+      "app": "qt",
+      "sha256": "b417b1e65f305853c7995f707ce49f0d1de046f66f8bc43ea43ba87924e70c58",
+      "wayland": {
+        "compositor": "sway version 1.10.1",
+        "config": "xwayland disable\ndefault_border none\nfocus_follows_mouse no\ninput type:keyboard xkb_layout us\ninput type:keyboard xkb_options compose:ralt\noutput * mode 1280x800\n",
+        "brief": true
+      },
+      "clipboard_initial": "destino",
+      "primary": "abc",
+      "clipboard_after_drag": "destino",
+      "middle_paste": true,
+      "clipboard_after_middle": "destino",
+      "copy": "abc",
+      "save_after_focus_change": true,
+      "paste": true,
+      "keyboard": "zabc café 東京 🌍",
+      "collapsed": "zabc café 東京 🌍",
+      "clipboard_after_keyboard": "abc",
+      "files": [
+        "e7ad27d313706811c1f56c6174076e10e15394fa177bfd720b82aaea837b4821",
+        "7ccacfce1fd8e0f92796b93c488520dd4cbd76f142404f4d27781c8317d4916f"
+      ]
+    }
+  ]
+}

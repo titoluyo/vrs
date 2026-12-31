@@ -1,0 +1,155 @@
+{
+  "installed": {
+    "bin/Qt6Core.dll": {
+      "sha256": "353e1d52813996279fe08a084dada0c955cfd399d4280b349470cedcaeddeb24",
+      "subsystem": "Windows CUI",
+      "imports": [
+        "ADVAPI32.dll",
+        "AUTHZ.dll",
+        "KERNEL32.dll",
+        "MPR.dll",
+        "NETAPI32.dll",
+        "SHELL32.dll",
+        "USER32.dll",
+        "USERENV.dll",
+        "VERSION.dll",
+        "WINMM.dll",
+        "WS2_32.dll",
+        "api-ms-win-core-synch-l1-2-0.dll",
+        "libgcc_s_seh-1.dll",
+        "libstdc++-6.dll",
+        "libwinpthread-1.dll",
+        "msvcrt.dll",
+        "ole32.dll"
+      ]
+    },
+    "bin/Qt6Gui.dll": {
+      "sha256": "4c9e20a5985e0195cdb3d16ca4e05c6090c74912c5b0843eeccc7cca0cf33a41",
+      "subsystem": "Windows CUI",
+      "imports": [
+        "DWrite.dll",
+        "GDI32.dll",
+        "KERNEL32.dll",
+        "Qt6Core.dll",
+        "SHELL32.dll",
+        "USER32.dll",
+        "UxTheme.dll",
+        "d3d11.dll",
+        "d3d12.dll",
+        "dxgi.dll",
+        "libgcc_s_seh-1.dll",
+        "libstdc++-6.dll",
+        "libwinpthread-1.dll",
+        "msvcrt.dll",
+        "ole32.dll"
+      ]
+    },
+    "bin/Qt6Widgets.dll": {
+      "sha256": "bb570e591e206a1a6234684d3b3bce5c69744cf9248ee5c8254cf686bf9ee88d",
+      "subsystem": "Windows CUI",
+      "imports": [
+        "GDI32.dll",
+        "KERNEL32.dll",
+        "Qt6Core.dll",
+        "Qt6Gui.dll",
+        "USER32.dll",
+        "UxTheme.dll",
+        "dwmapi.dll",
+        "libstdc++-6.dll",
+        "msvcrt.dll"
+      ]
+    },
+    "bin/libgcc_s_seh-1.dll": {
+      "sha256": "172cfdc9d83703ec0a0ca2cee08f6cf2a166b801717ee51a56b3a63b36bc2f83",
+      "subsystem": "Windows CUI",
+      "imports": [
+        "KERNEL32.dll",
+        "libwinpthread-1.dll",
+        "msvcrt.dll"
+      ]
+    },
+    "bin/libstdc++-6.dll": {
+      "sha256": "5fe5d4d8f6636eb6f2dc55be99dc5dc8a6c40db1abdf592e84480d1e6985abd0",
+      "subsystem": "Windows CUI",
+      "imports": [
+        "KERNEL32.dll",
+        "libgcc_s_seh-1.dll",
+        "libwinpthread-1.dll",
+        "msvcrt.dll"
+      ]
+    },
+    "bin/libwinpthread-1.dll": {
+      "sha256": "fc3cd567190f3f24e8201c2e1602f7d1f1e583a572efb7dbd8746d7928538e94",
+      "subsystem": "Windows CUI",
+      "imports": [
+        "KERNEL32.dll",
+        "msvcrt.dll"
+      ]
+    },
+    "bin/platforms/qwindows.dll": {
+      "sha256": "8b757e3c2c11935d337a0aaba1881eca61e9ee240793ae078f89818c5e96bac0",
+      "subsystem": "Windows CUI",
+      "imports": [
+        "ADVAPI32.dll",
+        "GDI32.dll",
+        "IMM32.dll",
+        "KERNEL32.dll",
+        "OLEAUT32.dll",
+        "Qt6Core.dll",
+        "Qt6Gui.dll",
+        "SETUPAPI.dll",
+        "SHCORE.dll",
+        "SHELL32.dll",
+        "SHLWAPI.dll",
+        "USER32.dll",
+        "WINMM.dll",
+        "WTSAPI32.dll",
+        "api-ms-win-core-winrt-l1-1-0.dll",
+        "api-ms-win-core-winrt-string-l1-1-0.dll",
+        "comdlg32.dll",
+        "d3d9.dll",
+        "dwmapi.dll",
+        "libstdc++-6.dll",
+        "msvcrt.dll",
+        "ole32.dll"
+      ]
+    },
+    "bin/vrs-qt.exe": {
+      "sha256": "7132ae4bb35d45d4c9af2162c0ffeb568f85e68de9f9cbedc93c63ffda55c8bd",
+      "subsystem": "Windows GUI",
+      "imports": [
+        "KERNEL32.dll",
+        "Qt6Core.dll",
+        "Qt6Gui.dll",
+        "Qt6Widgets.dll",
+        "SHELL32.dll",
+        "USERENV.dll",
+        "WS2_32.dll",
+        "api-ms-win-core-synch-l1-2-0.dll",
+        "bcryptprimitives.dll",
+        "kernel32.dll",
+        "libgcc_s_seh-1.dll",
+        "libstdc++-6.dll",
+        "msvcrt.dll",
+        "ntdll.dll",
+        "ntdll.dll"
+      ]
+    }
+  },
+  "build": {
+    "contrast-test.exe": "7305d41d6813d50aa378746190100ebd0bfffc833088e3b6661515758b7ee0ed",
+    "drop-source.exe": "f010ccf9f975adb474322690502331bdfbfcf5ec95f7b514791831e87a39518f",
+    "drop-test.exe": "92e589b1a1c995c1be675b5a0a9d7e2383df8fe01a6f9b5e5d0cbadfc3f04e0c",
+    "editing-test.exe": "e0b46a0fc961e32bc40357213b148b50953c2dc8fdadf051aa5294f7d6c55b31",
+    "extensions-test.exe": "b257488b6c5a35eaf95df483be00b49c8da2c92a76702643ab88474696d99ff4",
+    "geometry-test.exe": "da98e19aeb771582d5e76608a9f4d2442c355039575a587d26c10ab1aa0c3d97",
+    "input-test.exe": "24070090dfdc8fb1ba61ee9b52c6d6a3cd1ea4aea99727fbb6d4d83dc301759e",
+    "language-test.exe": "be3b156a12122326640f4abd844e790a3ff705ad170e12c04fc18b38aa836299",
+    "layout-test.exe": "ecbff52296feb3bb75a474f1b7311572784f166946c8e237f46ec5573000c594",
+    "navigation-test.exe": "9de280ebbbc998b299c1024fc7b034321f44699020c1750c4bf6ca98695cf026",
+    "search-test.exe": "dd5047d02c40ce5dd452fce5fce05bea122f14c0494f7e905c32efcacd274833",
+    "vrs-qt.exe": "7132ae4bb35d45d4c9af2162c0ffeb568f85e68de9f9cbedc93c63ffda55c8bd",
+    "window-test.exe": "c23af1d83ba238dd2f651abac9fb02e1333b13fe4906a28f9400df945dfff793",
+    "vrs_qt_bridge-d405492d00dd9a2e.exe": "7da6e811d27f3f52fdb965b84288976697a7c14c69f684adcd91e3e6eafd79f5"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "binary": "4e448b8da25100a6a04895f96a36d3c1b9a41d29fde4d35100089dfd5a169450",
+  "project": {
+    "a.txt": "672f759df3d1745e904e04474e775ed537def42594b0c1b5c21db4f1dda4276c",
+    "b.txt": "144d2cc24a124270fdeecd2cd679b16c198e89ba779fd45967a93513869c0d25",
+    "src/c.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "clipboard": {
+    "start": "BASE",
+    "tab": "BASE",
+    "accent": "BASE",
+    "emoji": "BASE",
+    "end": "BASE",
+    "line": "BASE",
+    "multi": "BASE",
+    "all": "BASE",
+    "reverse": "BASE",
+    "cancel": "BASE",
+    "jump": "abc"
+  },
+  "captures": {
+    "accent": "4dd0dc6d4f3a2ba2f03a9c8fb057f0c8d5f1888923aed3a0e124cc87df842eae",
+    "all": "4703d25b87f751a6db7e1d70deba140ae374afb85d5f7b2fc875ad327c425375",
+    "cancel": "3c74d2bb00938842b205a843fc905d3e90d9efbfd1bd5fb8027fb929a78dbf25",
+    "emoji": "f7390bb7dad7b77b0071f1282e8e4479e8c8fb6909d88827a661b63f25843152",
+    "end": "a617440725998e2655a555ec8f1b19b33de3e79f4de226187870780839a7e59b",
+    "jump": "4a3a09ac22678be37f7b1f255fa26ca9ac03484f34ef8c047a0614550b30a5e0",
+    "line": "4ffc82064cf28c6fbfdecb1ea568b86828f3e3b122950f94531518dfc15af9ba",
+    "multi": "8f02258eac53b8769b2836e7a69af1b712d102a8f9d7a4615bf842e1826b869e",
+    "reverse": "558971af5955bdd22c2571dd425e9dc2c323d51a106a2134155d0b7aed97f2e6",
+    "start": "626d31d1ba87200d291af0dcb74713b797cda5c4751bbc548e3a62a563adee02",
+    "tab": "76f9293eecaec19ee92073333b868f1cd3982fc1d5865f8d886d1dd508170eb4"
+  }
+}

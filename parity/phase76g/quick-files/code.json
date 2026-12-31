@@ -1,0 +1,38 @@
+[
+  {
+    "query": "qbp",
+    "title": "QueryBitmapParser.rs - project - Visual Studio Code",
+    "focus": true,
+    "clipboard": "parser"
+  },
+  {
+    "query": "qoprs",
+    "title": "quick_open.rs - project - Visual Studio Code",
+    "focus": true,
+    "clipboard": "quick"
+  },
+  {
+    "query": "lvt",
+    "title": "log-view.ts - project - Visual Studio Code",
+    "focus": true,
+    "clipboard": "log"
+  },
+  {
+    "query": "src/qo",
+    "title": "quick_open.rs - project - Visual Studio Code",
+    "focus": true,
+    "clipboard": "quick"
+  },
+  {
+    "query": "cldr",
+    "title": "cafe\u0301-loader.rs - project - Visual Studio Code",
+    "focus": true,
+    "clipboard": "loader"
+  },
+  {
+    "query": "scope.rs",
+    "title": "scope.rs - project - Visual Studio Code",
+    "focus": true,
+    "clipboard": "scope"
+  }
+]

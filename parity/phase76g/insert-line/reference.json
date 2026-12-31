@@ -1,0 +1,46 @@
+{
+  "above_first": {
+    "split": "\r\n  inicio\r\n    café 🌍 fin\r\n\t\tdos\r\n  \tmixta\r\n    \r\nfin",
+    "marked": "x\r\n  inicio\r\n    café 🌍 fin\r\n\t\tdos\r\n  \tmixta\r\n    \r\nfin"
+  },
+  "above_spaces": {
+    "split": "  inicio\r\n  \r\n    café 🌍 fin\r\n\t\tdos\r\n  \tmixta\r\n    \r\nfin",
+    "marked": "  inicio\r\n  x\r\n    café 🌍 fin\r\n\t\tdos\r\n  \tmixta\r\n    \r\nfin"
+  },
+  "below_start": {
+    "split": "  inicio\r\n    café 🌍 fin\r\n    \r\n\t\tdos\r\n  \tmixta\r\n    \r\nfin",
+    "marked": "  inicio\r\n    café 🌍 fin\r\n    x\r\n\t\tdos\r\n  \tmixta\r\n    \r\nfin"
+  },
+  "below_middle": {
+    "split": "  inicio\r\n    café 🌍 fin\r\n    \r\n\t\tdos\r\n  \tmixta\r\n    \r\nfin",
+    "marked": "  inicio\r\n    café 🌍 fin\r\n    x\r\n\t\tdos\r\n  \tmixta\r\n    \r\nfin"
+  },
+  "below_mixed": {
+    "split": "  inicio\r\n    café 🌍 fin\r\n\t\tdos\r\n  \tmixta\r\n    \r\n    \r\nfin",
+    "marked": "  inicio\r\n    café 🌍 fin\r\n\t\tdos\r\n  \tmixta\r\n    x\r\n    \r\nfin"
+  },
+  "above_blank": {
+    "split": "  inicio\r\n    café 🌍 fin\r\n\t\tdos\r\n  \tmixta\r\n    \r\n    \r\nfin",
+    "marked": "  inicio\r\n    café 🌍 fin\r\n\t\tdos\r\n  \tmixta\r\n    x\r\n    \r\nfin"
+  },
+  "below_last": {
+    "split": "  inicio\r\n    café 🌍 fin\r\n\t\tdos\r\n  \tmixta\r\n    \r\nfin\r\n",
+    "marked": "  inicio\r\n    café 🌍 fin\r\n\t\tdos\r\n  \tmixta\r\n    \r\nfin\r\nx"
+  },
+  "forward": {
+    "split": "  inicio\r\n    café 🌍 fin\r\n\t\tdos\r\n    \r\n  \tmixta\r\n    \r\nfin",
+    "marked": "  inicio\r\n    café 🌍 fin\r\n\t\tdos\r\n    x\r\n  \tmixta\r\n    \r\nfin"
+  },
+  "reverse": {
+    "split": "  inicio\r\n  \r\n    café 🌍 fin\r\n\t\tdos\r\n  \tmixta\r\n    \r\nfin",
+    "marked": "  inicio\r\n  x\r\n    café 🌍 fin\r\n\t\tdos\r\n  \tmixta\r\n    \r\nfin"
+  },
+  "forward_above": {
+    "split": "  inicio\r\n    café 🌍 fin\r\n    \r\n\t\tdos\r\n  \tmixta\r\n    \r\nfin",
+    "marked": "  inicio\r\n    café 🌍 fin\r\n    x\r\n\t\tdos\r\n  \tmixta\r\n    \r\nfin"
+  },
+  "reverse_below": {
+    "split": "  inicio\r\n    café 🌍 fin\r\n    \r\n\t\tdos\r\n  \tmixta\r\n    \r\nfin",
+    "marked": "  inicio\r\n    café 🌍 fin\r\n    x\r\n\t\tdos\r\n  \tmixta\r\n    \r\nfin"
+  }
+}

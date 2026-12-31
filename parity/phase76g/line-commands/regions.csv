@@ -1,0 +1,9 @@
+profile,image,x,y,width,height,old_percent,qt_percent,control_max_percent
+x11,palette-0.png,340,6,602,79,43.08003,20.19639,0.0
+x11,keyboard-0.png,128,94,1024,612,49.16146,4.3698,1.19118
+x11,palette-1.png,340,6,602,79,43.09475,19.58871,0.0
+x11,keyboard-1.png,128,94,1024,612,49.16146,4.23831,0.0
+wayland,palette-0.png,340,6,602,79,43.08003,20.19639,0.03785
+wayland,keyboard-0.png,128,94,1024,612,49.70448,5.47242,1.19118
+wayland,palette-1.png,340,6,602,79,43.0611,19.55507,0.86421
+wayland,keyboard-1.png,128,94,1024,612,49.16146,4.23831,0.0

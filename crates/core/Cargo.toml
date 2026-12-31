@@ -1,0 +1,10 @@
+[package]
+name = "vrs-core"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+thiserror = "2"
+unicode-segmentation.workspace = true
+tempfile.workspace = true
+sha2 = { version = "0.11", default-features = false }

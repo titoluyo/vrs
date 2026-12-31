@@ -1,0 +1,9 @@
+profile,case,step,region,before,after,reference_max
+x11,P06,chord,window,22.02217,21.88037,0.91816
+x11,P06,chord,sidebar,22.66192,22.51248,0.00987
+x11,P06,chord,editor,22.95742,22.71386,2.16565
+x11,P06,chord,secondary,28.81855,28.78126,0.07094
+wayland,P06,chord,window,22.08271,21.94092,0.03477
+wayland,P06,chord,sidebar,22.66192,22.51248,0.00135
+wayland,P06,chord,editor,22.95742,22.71386,0.0
+wayland,P06,chord,secondary,28.81855,28.78126,0.06912

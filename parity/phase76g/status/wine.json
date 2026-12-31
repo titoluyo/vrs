@@ -1,0 +1,175 @@
+{
+  "binaries": {
+    "bridge": "9e9d233e2609485af2d759488cffe022f37d3b63899d2250c27d89a64919050d",
+    "vrs-desktop": "b838a1245afc4d11bee224aca7c29139c68286c418a44cdf1f76801457a3dd97",
+    "vrs-qt": "d32d4efa80e2432ee7fc1cc2836f2df8bb104adca59f6d16492e367830721695"
+  },
+  "bridge": "test result: ok. 25 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 12.16s",
+  "geometry": [
+    {
+      "bottomClick": true,
+      "emojiAdvance": 14,
+      "imageWidth": 914,
+      "logicalWidth": 914,
+      "manualScroll": true,
+      "mixedErrors": 0,
+      "offsetErrors": 0,
+      "platform": "windows",
+      "rtlCaret": true,
+      "scale": 1,
+      "scrollToSubstring": true,
+      "visibleAfterFontChange": true
+    },
+    {
+      "bottomClick": true,
+      "emojiAdvance": 14,
+      "imageWidth": 1143,
+      "logicalWidth": 914,
+      "manualScroll": true,
+      "mixedErrors": 0,
+      "offsetErrors": 0,
+      "platform": "windows",
+      "rtlCaret": true,
+      "scale": 1.25,
+      "scrollToSubstring": true,
+      "visibleAfterFontChange": true
+    },
+    {
+      "bottomClick": true,
+      "emojiAdvance": 14,
+      "imageWidth": 1055,
+      "logicalWidth": 703,
+      "manualScroll": true,
+      "mixedErrors": 0,
+      "offsetErrors": 0,
+      "platform": "windows",
+      "rtlCaret": true,
+      "scale": 1.5,
+      "scrollToSubstring": true,
+      "visibleAfterFontChange": true
+    },
+    {
+      "bottomClick": true,
+      "emojiAdvance": 14,
+      "imageWidth": 872,
+      "logicalWidth": 436,
+      "manualScroll": true,
+      "mixedErrors": 0,
+      "offsetErrors": 0,
+      "platform": "windows",
+      "rtlCaret": true,
+      "scale": 2,
+      "scrollToSubstring": true,
+      "visibleAfterFontChange": true
+    }
+  ],
+  "installations": 3,
+  "modules": {
+    "Core": "353e1d52813996279fe08a084dada0c955cfd399d4280b349470cedcaeddeb24",
+    "Gui": "15ee6af128b115b0634ea144e5276f8d1ecf5c4fe21d899c578ac3a6eb8f1d33",
+    "Widgets": "bb570e591e206a1a6234684d3b3bce5c69744cf9248ee5c8254cf686bf9ee88d",
+    "platform": "8b757e3c2c11935d337a0aaba1881eca61e9ee240793ae078f89818c5e96bac0"
+  },
+  "platform": "windows:fontengine=freetype",
+  "recovery": [
+    [
+      {
+        "after": "16833858976892892291e0bf4df1a5443e421e89534f9928105cba9b3868d5f2",
+        "before": "1c6db160dc55de11f1976c85ddc1c7df7e72c84c6cfdec127978def9f9f97988",
+        "exit_code": 0,
+        "focus_ms": 1703,
+        "product": "vrs-qt"
+      },
+      {
+        "after": "7598cd74248bd9311ff2c2fc341d9cec1a5914c40c6dcf8768e2958e4881f8ac",
+        "before": "16833858976892892291e0bf4df1a5443e421e89534f9928105cba9b3868d5f2",
+        "exit_code": 0,
+        "focus_ms": 1231,
+        "product": "vrs-desktop"
+      },
+      {
+        "after": "16833858976892892291e0bf4df1a5443e421e89534f9928105cba9b3868d5f2",
+        "before": "7598cd74248bd9311ff2c2fc341d9cec1a5914c40c6dcf8768e2958e4881f8ac",
+        "exit_code": 0,
+        "focus_ms": 1915,
+        "product": "vrs-qt"
+      }
+    ],
+    [
+      {
+        "after": "16833858976892892291e0bf4df1a5443e421e89534f9928105cba9b3868d5f2",
+        "before": "1c6db160dc55de11f1976c85ddc1c7df7e72c84c6cfdec127978def9f9f97988",
+        "exit_code": 0,
+        "focus_ms": 1982,
+        "product": "vrs-qt"
+      },
+      {
+        "after": "7598cd74248bd9311ff2c2fc341d9cec1a5914c40c6dcf8768e2958e4881f8ac",
+        "before": "16833858976892892291e0bf4df1a5443e421e89534f9928105cba9b3868d5f2",
+        "exit_code": 0,
+        "focus_ms": 1274,
+        "product": "vrs-desktop"
+      },
+      {
+        "after": "16833858976892892291e0bf4df1a5443e421e89534f9928105cba9b3868d5f2",
+        "before": "7598cd74248bd9311ff2c2fc341d9cec1a5914c40c6dcf8768e2958e4881f8ac",
+        "exit_code": 0,
+        "focus_ms": 1982,
+        "product": "vrs-qt"
+      }
+    ],
+    [
+      {
+        "after": "16833858976892892291e0bf4df1a5443e421e89534f9928105cba9b3868d5f2",
+        "before": "1c6db160dc55de11f1976c85ddc1c7df7e72c84c6cfdec127978def9f9f97988",
+        "exit_code": 0,
+        "focus_ms": 1990,
+        "product": "vrs-qt"
+      },
+      {
+        "after": "7598cd74248bd9311ff2c2fc341d9cec1a5914c40c6dcf8768e2958e4881f8ac",
+        "before": "16833858976892892291e0bf4df1a5443e421e89534f9928105cba9b3868d5f2",
+        "exit_code": 0,
+        "focus_ms": 1668,
+        "product": "vrs-desktop"
+      },
+      {
+        "after": "16833858976892892291e0bf4df1a5443e421e89534f9928105cba9b3868d5f2",
+        "before": "7598cd74248bd9311ff2c2fc341d9cec1a5914c40c6dcf8768e2958e4881f8ac",
+        "exit_code": 0,
+        "focus_ms": 2623,
+        "product": "vrs-qt"
+      }
+    ]
+  ],
+  "runtime": {
+    "abi": "mingw",
+    "kernel": "10.0.19043",
+    "product": "windows",
+    "qpa": "windows",
+    "qt": "6.8.2",
+    "qt_arch": "x86_64",
+    "qt_build": "6.8.2",
+    "system_arch": "x86_64",
+    "version": "10"
+  },
+  "rust": {
+    "cargo": "cargo 1.101.0 (6b5fa4792 2026-12-16)",
+    "rust-analyzer": "rust-analyzer 1.101.0 (4fe83d837 2026-12-22)",
+    "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)"
+  },
+  "tests": {
+    "contrast": "77e492b6adc73347fdb58d71d7a739013c1ea043b82d030019d14e738914af69",
+    "drop": "9e727c06020138af2f8372dcce25d4ec9c7579e9b7e82ee56a2f3180accd5d0b",
+    "editing": "9b8a1efa25a42c89f970beafcf82bba00dc0ba34eb145974dcda81627dd473c3",
+    "extensions": "1ea49a9db23573e1985ec7b7952dfb40f6e7dfdbfb1a35d69ca518c66c306c66",
+    "geometry": "8f6e940ae17a19ba64f3bd5ad1cae8fa6bddf356b73b5e83003cdfd88d58b43d",
+    "input": "7c3db7d887313fcb980d19a5fea8a84a7a20d910848065fa24fc7ebfb68920a8",
+    "language": "1b9af7f2890e5884f7ee4dd38d05e6e31e725f1e57a54d3adca6051838bff571",
+    "layout": "959fd2c323cbf9ce6976b9bde13d52ceb5a1bbf0c3e1c4fbc3a39a6a8bd90e41",
+    "navigation": "3b99e5729ed688c8b85d3f41cfd69714ae49a1f03ed40a474798516f6daa0efd",
+    "search": "a3b13777e979e3ac49bb29eb4113fe15a6ecd1e19b6ec880961aba8bda6bd255",
+    "window": "615230d86f1cab54b7e4c6444ae1a3aa2abc4220f54611f68d60696dfa623d0b"
+  },
+  "wine": "wine-10.0 (Debian 10.0~repack-6)"
+}

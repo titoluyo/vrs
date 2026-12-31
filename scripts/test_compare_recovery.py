@@ -1,0 +1,160 @@
+"""Comparación local de informes, incluidas incompatibilidades entre destinos."""
+
+from copy import deepcopy
+import json
+from pathlib import Path
+import unittest
+from unittest.mock import patch
+from tempfile import TemporaryDirectory
+
+import compare_recovery as recovery
+
+
+ROOT = Path(__file__).resolve().parents[1] / "parity/phase76g/paired-keys"
+
+
+class ComparisonTests(unittest.TestCase):
+    def setUp(self):
+        # Datos simulados a partir de un recorrido de X11. Ningún proceso gráfico.
+        self.control = json.loads((ROOT / "arch-session.json").read_bytes())["xcb"]
+        self.control["index"] = "1" * 64
+        self.trial = deepcopy(self.control)
+        self.trial["binaries"]["vrs-desktop"] = "2" * 64
+        self.trial["rollback"] = dict(
+            previous_index_sha256="3" * 64,
+            previous_archive="4" * 64,
+            previous_source_sha256="5" * 64,
+            revisions={"vrs-qt": self.control["revision"], "vrs-desktop": "b" * 40},
+        )
+
+    def emulate(self, system, qpa, arch, **fields):
+        for report in (self.control, self.trial):
+            info = report["diagnostic"]
+            info.update(system=system, host=arch, qpa=qpa,
+                        modules={name: "6" * 64 for name in (*recovery.MODULES, "platform")})
+            info["runtime"].update(qpa=qpa, qt_arch=arch, system_arch=arch, **fields)
+            del report["archive"], report["source_sha256"]
+            report["session"] = dict(ssh=False)
+            if system == "Windows":
+                report["session"]["rdp"] = True
+            for name, (_, steps) in recovery.recovery_cases(True).items():
+                for record, (_, keys, _) in zip(report[name], steps, strict=True):
+                    record["instructions"] = recovery.instructions(system, keys)
+        rollback = self.trial["rollback"]
+        del rollback["previous_source_sha256"], rollback["previous_archive"]
+
+    def test_windows_client_and_msvc(self):
+        self.emulate("Windows", "windows", "x86_64", abi="msvc", host_os={"windows_11": True})
+        result = recovery.compare(self.control, self.trial)
+        self.assertTrue(result["session"]["rdp"])
+        self.assertEqual(result["saved_bytes"], {"words": [39, 39, 25], "recovery": [6786, 6787, 6786]})
+        for fields in (dict(abi="mingw"), dict(abi="msvc", host_os={"windows_11": False})):
+            for report in (self.control, self.trial):
+                report["diagnostic"]["runtime"].update(fields)
+            with self.assertRaises(ValueError):
+                recovery.compare(self.control, self.trial)
+
+    def test_xwayland_is_distinct_from_an_x11_session(self):
+        for report in (self.control, self.trial):
+            report["session"].update(session_type="wayland", wayland_display=True, private="HOME")
+        data = recovery.compare(self.control, self.trial)
+        self.assertEqual((data["qpa"], data["session"]["session_type"]), ("xcb", "wayland"))
+        self.assertNotIn("private", data["session"])
+        for report in (self.control, self.trial):
+            report["session"]["x_display"] = False
+        with self.assertRaisesRegex(ValueError, "pantalla"):
+            recovery.compare(self.control, self.trial)
+
+    def test_intel_mac_cannot_be_recorded_as_apple_silicon(self):
+        self.emulate("Darwin", "cocoa", "x86_64", translated=False)
+        self.assertEqual(recovery.compare(self.control, self.trial)["arch"], "x86_64")
+        for report in (self.control, self.trial):
+            report["diagnostic"]["runtime"]["system_arch"] = "arm64"
+        with self.assertRaises(ValueError):
+            recovery.compare(self.control, self.trial)
+
+    def test_apple_silicon_and_rosetta(self):
+        self.emulate("Darwin", "cocoa", "arm64", translated=False)
+        self.assertEqual(recovery.compare(self.control, self.trial)["arch"], "arm64")
+        for report in (self.control, self.trial):
+            report["diagnostic"]["runtime"]["translated"] = True
+        with self.assertRaisesRegex(ValueError, "Rosetta"):
+            recovery.compare(self.control, self.trial)
+
+    def test_wrong_previous_pair_or_incompatible_platform(self):
+        for field in ("index", "diagnostic", "revision", "session", "source_sha256", "archive"):
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                recovery.compare(self.control, {**self.trial, field: "0" * 64})
+        for field, replacement in [
+            ("previous_index_sha256", self.control["index"]),
+            ("previous_archive", self.control["archive"]),
+            ("previous_source_sha256", self.control["source_sha256"]),
+            ("revisions", {"vrs-qt": "0" * 40, "vrs-desktop": "b" * 40}),
+        ]:
+            trial = deepcopy(self.trial)
+            trial["rollback"][field] = replacement
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                recovery.compare(self.control, trial)
+        with self.assertRaises(ValueError):
+            recovery.compare(self.control, {**self.trial, "binaries": self.control["binaries"]})
+        with self.assertRaises(ValueError):
+            recovery.compare(self.trial, self.control)
+
+    def test_validate_each_save_even_if_both_reports_agree(self):
+        for field, wrong in [("bytes", 6787), ("instructions", []), ("before", "1" * 64),
+                             ("after", "2" * 64), ("exit_code", 1), ("product", "vrs-desktop")]:
+            reports = deepcopy((self.control, self.trial))
+            for report in reports:
+                report["recovery"][0][field] = wrong
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, "paso 1"):
+                recovery.compare(*reports)
+        self.trial["recovery"].pop()
+        with self.assertRaisesRegex(ValueError, "incompleto"):
+            recovery.compare(self.control, self.trial)
+
+    def test_words_optional_only_when_both_omit_them(self):
+        del self.trial["words"]
+        with self.assertRaises(ValueError):
+            recovery.compare(self.control, self.trial)
+        del self.control["words"]
+        self.assertEqual(recovery.compare(self.control, self.trial)["saved_bytes"],
+                         {"recovery": [6786, 6787, 6786]})
+
+    def test_command_reads_only_reports_and_fails_closed(self):
+        with TemporaryDirectory() as temp:
+            current = Path(temp) / "control.json"
+            previous = Path(temp) / "anterior.json"
+            current.write_text(json.dumps(self.control), encoding="utf8")
+            previous.write_text(json.dumps(self.trial), encoding="utf8")
+            with (patch("sys.argv", ["compare_recovery.py", str(current), str(previous)]),
+                  patch("subprocess.run") as run, patch("builtins.print") as display):
+                recovery.main()
+                self.assertEqual(json.loads(display.call_args.args[0])["qpa"], "xcb")
+                previous.write_bytes(b"{}")
+                with self.assertRaises(SystemExit) as error, patch("sys.stderr"):
+                    recovery.main()
+                self.assertEqual(error.exception.code, 2)
+                run.assert_not_called()
+
+
+class RecordedRecoveryTests(unittest.TestCase):
+    def test_arch_fallback_matches_previous_session_in_both_profiles(self):
+        directory = ROOT / "arch-return"
+        prior = json.loads((ROOT / "arch-session.json").read_bytes())
+        env = json.loads((directory / "environment.json").read_bytes())
+        self.assertTrue(env["same_pair_rejected"])
+        self.assertEqual(env["interfaces"], ["lo"])
+        self.assertTrue(env["read_only_root"])
+        self.assertNotEqual(env["uid"], 0)
+        for qpa in ("xcb", "wayland"):
+            control = json.loads((directory / f"{qpa}-control.json").read_bytes())
+            trial = json.loads((directory / f"{qpa}-fallback.json").read_bytes())
+            result = recovery.compare(control, trial)
+            self.assertEqual((result["system"], result["qpa"]), ("Linux", qpa))
+            self.assertEqual(result["qt_revision"], "1dc17c042297350b49e0a5bb58f831ab757ab039")
+            self.assertEqual(result["egui_previous"], prior[qpa]["revision"])
+            self.assertEqual(trial["binaries"]["vrs-desktop"], prior[qpa]["binaries"]["vrs-desktop"])
+            for field in ("archive", "source_sha256"):
+                self.assertEqual(trial["rollback"]["previous_" + field], prior[qpa][field])
+            for case in ("words", "recovery"):
+                self.assertEqual(trial[case], prior[qpa][case])

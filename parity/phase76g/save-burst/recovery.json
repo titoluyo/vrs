@@ -1,0 +1,60 @@
+{
+  "packages": {
+    "vrs-desktop": {
+      "archive": "a74978fa79777c2ed847e251e53582b1e50dcb92e04b6e7cb444533ce0732b64",
+      "binary": "6169013db6a9084bc1287dd1a96546234b643bdda95828fd0655f652b4be7f48",
+      "bytes": 7019622
+    },
+    "vrs-qt": {
+      "archive": "ff22149d0b3698012b3a71d8e051bba2c554ddafe7e3d4e0471bb4f5a66c96e4",
+      "binary": "c993bba91b98c2aa7dd203cc77738cd07f357b6efbfb257277cc0c25dd543a9a",
+      "bytes": 2956057
+    }
+  },
+  "x11": [
+    {
+      "product": "vrs-qt",
+      "before": "1c6db160dc55de11f1976c85ddc1c7df7e72c84c6cfdec127978def9f9f97988",
+      "after": "16833858976892892291e0bf4df1a5443e421e89534f9928105cba9b3868d5f2",
+      "bytes": 6786,
+      "exit_code": 0
+    },
+    {
+      "product": "vrs-desktop",
+      "before": "16833858976892892291e0bf4df1a5443e421e89534f9928105cba9b3868d5f2",
+      "after": "7598cd74248bd9311ff2c2fc341d9cec1a5914c40c6dcf8768e2958e4881f8ac",
+      "bytes": 6787,
+      "exit_code": 0
+    },
+    {
+      "product": "vrs-qt",
+      "before": "7598cd74248bd9311ff2c2fc341d9cec1a5914c40c6dcf8768e2958e4881f8ac",
+      "after": "16833858976892892291e0bf4df1a5443e421e89534f9928105cba9b3868d5f2",
+      "bytes": 6786,
+      "exit_code": 0
+    }
+  ],
+  "wayland": [
+    {
+      "product": "vrs-qt",
+      "before": "1c6db160dc55de11f1976c85ddc1c7df7e72c84c6cfdec127978def9f9f97988",
+      "after": "16833858976892892291e0bf4df1a5443e421e89534f9928105cba9b3868d5f2",
+      "bytes": 6786,
+      "exit_code": 0
+    },
+    {
+      "product": "vrs-desktop",
+      "before": "16833858976892892291e0bf4df1a5443e421e89534f9928105cba9b3868d5f2",
+      "after": "7598cd74248bd9311ff2c2fc341d9cec1a5914c40c6dcf8768e2958e4881f8ac",
+      "bytes": 6787,
+      "exit_code": 0
+    },
+    {
+      "product": "vrs-qt",
+      "before": "7598cd74248bd9311ff2c2fc341d9cec1a5914c40c6dcf8768e2958e4881f8ac",
+      "after": "16833858976892892291e0bf4df1a5443e421e89534f9928105cba9b3868d5f2",
+      "bytes": 6786,
+      "exit_code": 0
+    }
+  ]
+}

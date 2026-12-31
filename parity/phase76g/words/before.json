@@ -1,0 +1,194 @@
+[
+  {
+    "key": "Right",
+    "value": "uno",
+    "focus": true,
+    "alpha": true
+  },
+  {
+    "key": "Right",
+    "value": "uno  café.foo_bar",
+    "focus": true,
+    "alpha": true
+  },
+  {
+    "key": "Right",
+    "value": "uno  café.foo_bar +",
+    "focus": true,
+    "alpha": true
+  },
+  {
+    "key": "Right",
+    "value": "uno  café.foo_bar + é",
+    "focus": true,
+    "alpha": true
+  },
+  {
+    "key": "Right",
+    "value": "uno  café.foo_bar + é\r\n  fin",
+    "focus": true,
+    "alpha": true
+  },
+  {
+    "key": "Right",
+    "value": "uno  café.foo_bar + é\r\n  fin",
+    "focus": true,
+    "alpha": true
+  },
+  {
+    "key": "Right",
+    "value": "uno  café.foo_bar + é\r\n  fin",
+    "focus": true,
+    "alpha": true
+  },
+  {
+    "key": "Right",
+    "value": "uno  café.foo_bar + é\r\n  fin",
+    "focus": true,
+    "alpha": true
+  },
+  {
+    "key": "Left",
+    "value": "  fin\r\n",
+    "focus": true,
+    "alpha": true
+  },
+  {
+    "key": "Left",
+    "value": "  fin\r\n",
+    "focus": true,
+    "alpha": true
+  },
+  {
+    "key": "Left",
+    "value": "  fin\r\n",
+    "focus": true,
+    "alpha": true
+  },
+  {
+    "key": "Left",
+    "value": "  fin\r\n",
+    "focus": true,
+    "alpha": true
+  },
+  {
+    "key": "Left",
+    "value": "  fin\r\n",
+    "focus": true,
+    "alpha": true
+  },
+  {
+    "key": "Left",
+    "value": "  fin\r\n",
+    "focus": true,
+    "alpha": true
+  },
+  {
+    "key": "Left",
+    "value": "  fin\r\n",
+    "focus": true,
+    "alpha": true
+  },
+  {
+    "key": "Left",
+    "value": "  fin\r\n",
+    "focus": true,
+    "alpha": true
+  },
+  {
+    "key": "Delete",
+    "value": "uno  café.foo_bar + é\r\n  fin",
+    "focus": true,
+    "alpha": true
+  },
+  {
+    "key": "Delete",
+    "value": "uno  café.foo_bar + é\r\n  fin",
+    "focus": true,
+    "alpha": true
+  },
+  {
+    "key": "Delete",
+    "value": "uno  café.foo_bar + é\r\n  fin",
+    "focus": true,
+    "alpha": true
+  },
+  {
+    "key": "Delete",
+    "value": "uno  café.foo_bar + é\r\n  fin",
+    "focus": true,
+    "alpha": true
+  },
+  {
+    "key": "Delete",
+    "value": "uno  café.foo_bar + é\r\n  fin",
+    "focus": true,
+    "alpha": true
+  },
+  {
+    "key": "Delete",
+    "value": "uno  café.foo_bar + é\r\n  fin",
+    "focus": true,
+    "alpha": true
+  },
+  {
+    "key": "Delete",
+    "value": "uno  café.foo_bar + é\r\n  fin",
+    "focus": true,
+    "alpha": true
+  },
+  {
+    "key": "Undo",
+    "value": "uno  café.foo_bar + é\r\n  fin",
+    "focus": true,
+    "alpha": true
+  },
+  {
+    "key": "BackSpace",
+    "value": "uno  café.foo_bar + é\r\n  fin",
+    "focus": true,
+    "alpha": true
+  },
+  {
+    "key": "BackSpace",
+    "value": "uno  café.foo_bar + é\r\n  fin",
+    "focus": true,
+    "alpha": true
+  },
+  {
+    "key": "BackSpace",
+    "value": "uno  café.foo_bar + é\r\n  fin",
+    "focus": true,
+    "alpha": true
+  },
+  {
+    "key": "BackSpace",
+    "value": "uno  café.foo_bar + é\r\n  fin",
+    "focus": true,
+    "alpha": true
+  },
+  {
+    "key": "BackSpace",
+    "value": "uno  café.foo_bar + é\r\n  fin",
+    "focus": true,
+    "alpha": true
+  },
+  {
+    "key": "BackSpace",
+    "value": "uno  café.foo_bar + é\r\n  fin",
+    "focus": true,
+    "alpha": true
+  },
+  {
+    "key": "BackSpace",
+    "value": "uno  café.foo_bar + é\r\n  fin",
+    "focus": true,
+    "alpha": true
+  },
+  {
+    "key": "Undo",
+    "value": "uno  café.foo_bar + é\r\n  fin",
+    "focus": true,
+    "alpha": true
+  }
+]

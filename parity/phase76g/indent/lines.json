@@ -1,0 +1,14 @@
+{
+  "first": {
+    "text": "🌏x\r\n\r\nfin",
+    "clipboard": "🌏x\r\n"
+  },
+  "empty": {
+    "text": "🌏x\r\n\r\nfin",
+    "clipboard": "\r\n"
+  },
+  "last": {
+    "text": "🌏x\r\n\r\nfin",
+    "clipboard": "fin\r\n"
+  }
+}

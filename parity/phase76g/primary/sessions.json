@@ -1,0 +1,1131 @@
+{
+  "binaries": {
+    "code": "1211cf04b2b83bd76856e971817272d6a2da79458b8eb6702261762e656b2bae",
+    "old": "0ea766eb3f798ccb52b76dbdb1f514104c335c62a9dfe5ed622f43229be1c924",
+    "qt": "a38be141c01638facbaebc5d40d45d7c76343847950039a4767599d19faf19b3"
+  },
+  "x11": {
+    "ref1": [
+      {
+        "step": "start",
+        "title": "a.txt - project - Visual Studio Code",
+        "focus": true,
+        "colors": [
+          [
+            24,
+            24,
+            24
+          ],
+          [
+            31,
+            31,
+            31
+          ],
+          [
+            24,
+            24,
+            24
+          ]
+        ],
+        "clipboard": "001"
+      },
+      {
+        "step": "right",
+        "title": "a.txt - project - Visual Studio Code",
+        "focus": true,
+        "colors": [
+          [
+            31,
+            31,
+            31
+          ],
+          [
+            24,
+            24,
+            24
+          ],
+          [
+            24,
+            24,
+            24
+          ]
+        ],
+        "clipboard": "001"
+      },
+      {
+        "step": "closed",
+        "title": "a.txt - project - Visual Studio Code",
+        "focus": true,
+        "colors": [
+          [
+            31,
+            31,
+            31
+          ],
+          [
+            31,
+            31,
+            31
+          ],
+          [
+            24,
+            24,
+            24
+          ]
+        ],
+        "clipboard": "001"
+      },
+      {
+        "step": "cancel",
+        "title": "a.txt - project - Visual Studio Code",
+        "focus": true,
+        "colors": [
+          [
+            31,
+            31,
+            31
+          ],
+          [
+            31,
+            31,
+            31
+          ],
+          [
+            24,
+            24,
+            24
+          ]
+        ],
+        "clipboard": "001"
+      },
+      {
+        "step": "focus",
+        "title": "a.txt - project - Visual Studio Code",
+        "focus": true,
+        "colors": [
+          [
+            31,
+            31,
+            31
+          ],
+          [
+            24,
+            24,
+            24
+          ],
+          [
+            24,
+            24,
+            24
+          ]
+        ],
+        "clipboard": "001"
+      },
+      {
+        "step": "left",
+        "title": "a.txt - project - Visual Studio Code",
+        "focus": true,
+        "colors": [
+          [
+            24,
+            24,
+            24
+          ],
+          [
+            31,
+            31,
+            31
+          ],
+          [
+            24,
+            24,
+            24
+          ]
+        ],
+        "clipboard": "001"
+      }
+    ],
+    "ref2": [
+      {
+        "step": "start",
+        "title": "a.txt - project - Visual Studio Code",
+        "focus": true,
+        "colors": [
+          [
+            24,
+            24,
+            24
+          ],
+          [
+            31,
+            31,
+            31
+          ],
+          [
+            24,
+            24,
+            24
+          ]
+        ],
+        "clipboard": "001"
+      },
+      {
+        "step": "right",
+        "title": "a.txt - project - Visual Studio Code",
+        "focus": true,
+        "colors": [
+          [
+            31,
+            31,
+            31
+          ],
+          [
+            24,
+            24,
+            24
+          ],
+          [
+            24,
+            24,
+            24
+          ]
+        ],
+        "clipboard": "001"
+      },
+      {
+        "step": "closed",
+        "title": "a.txt - project - Visual Studio Code",
+        "focus": true,
+        "colors": [
+          [
+            31,
+            31,
+            31
+          ],
+          [
+            31,
+            31,
+            31
+          ],
+          [
+            24,
+            24,
+            24
+          ]
+        ],
+        "clipboard": "001"
+      },
+      {
+        "step": "cancel",
+        "title": "a.txt - project - Visual Studio Code",
+        "focus": true,
+        "colors": [
+          [
+            31,
+            31,
+            31
+          ],
+          [
+            31,
+            31,
+            31
+          ],
+          [
+            24,
+            24,
+            24
+          ]
+        ],
+        "clipboard": "001"
+      },
+      {
+        "step": "focus",
+        "title": "a.txt - project - Visual Studio Code",
+        "focus": true,
+        "colors": [
+          [
+            31,
+            31,
+            31
+          ],
+          [
+            24,
+            24,
+            24
+          ],
+          [
+            24,
+            24,
+            24
+          ]
+        ],
+        "clipboard": "001"
+      },
+      {
+        "step": "left",
+        "title": "a.txt - project - Visual Studio Code",
+        "focus": true,
+        "colors": [
+          [
+            24,
+            24,
+            24
+          ],
+          [
+            31,
+            31,
+            31
+          ],
+          [
+            24,
+            24,
+            24
+          ]
+        ],
+        "clipboard": "001"
+      }
+    ],
+    "ref3": [
+      {
+        "step": "start",
+        "title": "a.txt - project - Visual Studio Code",
+        "focus": true,
+        "colors": [
+          [
+            24,
+            24,
+            24
+          ],
+          [
+            31,
+            31,
+            31
+          ],
+          [
+            24,
+            24,
+            24
+          ]
+        ],
+        "clipboard": "001"
+      },
+      {
+        "step": "right",
+        "title": "a.txt - project - Visual Studio Code",
+        "focus": true,
+        "colors": [
+          [
+            31,
+            31,
+            31
+          ],
+          [
+            24,
+            24,
+            24
+          ],
+          [
+            24,
+            24,
+            24
+          ]
+        ],
+        "clipboard": "001"
+      },
+      {
+        "step": "closed",
+        "title": "a.txt - project - Visual Studio Code",
+        "focus": true,
+        "colors": [
+          [
+            31,
+            31,
+            31
+          ],
+          [
+            31,
+            31,
+            31
+          ],
+          [
+            24,
+            24,
+            24
+          ]
+        ],
+        "clipboard": "001"
+      },
+      {
+        "step": "cancel",
+        "title": "a.txt - project - Visual Studio Code",
+        "focus": true,
+        "colors": [
+          [
+            31,
+            31,
+            31
+          ],
+          [
+            31,
+            31,
+            31
+          ],
+          [
+            24,
+            24,
+            24
+          ]
+        ],
+        "clipboard": "001"
+      },
+      {
+        "step": "focus",
+        "title": "a.txt - project - Visual Studio Code",
+        "focus": true,
+        "colors": [
+          [
+            31,
+            31,
+            31
+          ],
+          [
+            24,
+            24,
+            24
+          ],
+          [
+            24,
+            24,
+            24
+          ]
+        ],
+        "clipboard": "001"
+      },
+      {
+        "step": "left",
+        "title": "a.txt - project - Visual Studio Code",
+        "focus": true,
+        "colors": [
+          [
+            24,
+            24,
+            24
+          ],
+          [
+            31,
+            31,
+            31
+          ],
+          [
+            24,
+            24,
+            24
+          ]
+        ],
+        "clipboard": "001"
+      }
+    ],
+    "qt": [
+      {
+        "step": "start",
+        "title": "a.txt — VRS",
+        "focus": true,
+        "colors": [
+          [
+            24,
+            24,
+            24
+          ],
+          [
+            31,
+            31,
+            31
+          ],
+          [
+            24,
+            24,
+            24
+          ]
+        ],
+        "clipboard": "001"
+      },
+      {
+        "step": "right",
+        "title": "a.txt — VRS",
+        "focus": true,
+        "colors": [
+          [
+            31,
+            31,
+            31
+          ],
+          [
+            24,
+            24,
+            24
+          ],
+          [
+            24,
+            24,
+            24
+          ]
+        ],
+        "clipboard": "001"
+      },
+      {
+        "step": "closed",
+        "title": "a.txt — VRS",
+        "focus": true,
+        "colors": [
+          [
+            31,
+            31,
+            31
+          ],
+          [
+            31,
+            31,
+            31
+          ],
+          [
+            24,
+            24,
+            24
+          ]
+        ],
+        "clipboard": "001"
+      },
+      {
+        "step": "cancel",
+        "title": "a.txt — VRS",
+        "focus": true,
+        "colors": [
+          [
+            31,
+            31,
+            31
+          ],
+          [
+            31,
+            31,
+            31
+          ],
+          [
+            24,
+            24,
+            24
+          ]
+        ],
+        "clipboard": "001"
+      },
+      {
+        "step": "focus",
+        "title": "a.txt — VRS",
+        "focus": true,
+        "colors": [
+          [
+            31,
+            31,
+            31
+          ],
+          [
+            24,
+            24,
+            24
+          ],
+          [
+            24,
+            24,
+            24
+          ]
+        ],
+        "clipboard": "001"
+      },
+      {
+        "step": "left",
+        "title": "a.txt — VRS",
+        "focus": true,
+        "colors": [
+          [
+            24,
+            24,
+            24
+          ],
+          [
+            31,
+            31,
+            31
+          ],
+          [
+            24,
+            24,
+            24
+          ]
+        ],
+        "clipboard": "001"
+      }
+    ]
+  },
+  "wayland": {
+    "ref1": [
+      {
+        "step": "start",
+        "title": "a.txt - project - Visual Studio Code",
+        "focus": true,
+        "colors": [
+          [
+            24,
+            24,
+            24
+          ],
+          [
+            31,
+            31,
+            31
+          ],
+          [
+            24,
+            24,
+            24
+          ]
+        ],
+        "clipboard": "001"
+      },
+      {
+        "step": "right",
+        "title": "a.txt - project - Visual Studio Code",
+        "focus": true,
+        "colors": [
+          [
+            31,
+            31,
+            31
+          ],
+          [
+            24,
+            24,
+            24
+          ],
+          [
+            24,
+            24,
+            24
+          ]
+        ],
+        "clipboard": "001"
+      },
+      {
+        "step": "closed",
+        "title": "a.txt - project - Visual Studio Code",
+        "focus": true,
+        "colors": [
+          [
+            31,
+            31,
+            31
+          ],
+          [
+            31,
+            31,
+            31
+          ],
+          [
+            24,
+            24,
+            24
+          ]
+        ],
+        "clipboard": "001"
+      },
+      {
+        "step": "cancel",
+        "title": "a.txt - project - Visual Studio Code",
+        "focus": true,
+        "colors": [
+          [
+            31,
+            31,
+            31
+          ],
+          [
+            31,
+            31,
+            31
+          ],
+          [
+            24,
+            24,
+            24
+          ]
+        ],
+        "clipboard": "001"
+      },
+      {
+        "step": "focus",
+        "title": "a.txt - project - Visual Studio Code",
+        "focus": true,
+        "colors": [
+          [
+            31,
+            31,
+            31
+          ],
+          [
+            24,
+            24,
+            24
+          ],
+          [
+            24,
+            24,
+            24
+          ]
+        ],
+        "clipboard": "001"
+      },
+      {
+        "step": "left",
+        "title": "a.txt - project - Visual Studio Code",
+        "focus": true,
+        "colors": [
+          [
+            24,
+            24,
+            24
+          ],
+          [
+            31,
+            31,
+            31
+          ],
+          [
+            24,
+            24,
+            24
+          ]
+        ],
+        "clipboard": "001"
+      }
+    ],
+    "ref2": [
+      {
+        "step": "start",
+        "title": "a.txt - project - Visual Studio Code",
+        "focus": true,
+        "colors": [
+          [
+            24,
+            24,
+            24
+          ],
+          [
+            31,
+            31,
+            31
+          ],
+          [
+            24,
+            24,
+            24
+          ]
+        ],
+        "clipboard": "001"
+      },
+      {
+        "step": "right",
+        "title": "a.txt - project - Visual Studio Code",
+        "focus": true,
+        "colors": [
+          [
+            31,
+            31,
+            31
+          ],
+          [
+            24,
+            24,
+            24
+          ],
+          [
+            24,
+            24,
+            24
+          ]
+        ],
+        "clipboard": "001"
+      },
+      {
+        "step": "closed",
+        "title": "a.txt - project - Visual Studio Code",
+        "focus": true,
+        "colors": [
+          [
+            31,
+            31,
+            31
+          ],
+          [
+            31,
+            31,
+            31
+          ],
+          [
+            24,
+            24,
+            24
+          ]
+        ],
+        "clipboard": "001"
+      },
+      {
+        "step": "cancel",
+        "title": "a.txt - project - Visual Studio Code",
+        "focus": true,
+        "colors": [
+          [
+            31,
+            31,
+            31
+          ],
+          [
+            31,
+            31,
+            31
+          ],
+          [
+            24,
+            24,
+            24
+          ]
+        ],
+        "clipboard": "001"
+      },
+      {
+        "step": "focus",
+        "title": "a.txt - project - Visual Studio Code",
+        "focus": true,
+        "colors": [
+          [
+            31,
+            31,
+            31
+          ],
+          [
+            24,
+            24,
+            24
+          ],
+          [
+            24,
+            24,
+            24
+          ]
+        ],
+        "clipboard": "001"
+      },
+      {
+        "step": "left",
+        "title": "a.txt - project - Visual Studio Code",
+        "focus": true,
+        "colors": [
+          [
+            24,
+            24,
+            24
+          ],
+          [
+            31,
+            31,
+            31
+          ],
+          [
+            24,
+            24,
+            24
+          ]
+        ],
+        "clipboard": "001"
+      }
+    ],
+    "ref3": [
+      {
+        "step": "start",
+        "title": "a.txt - project - Visual Studio Code",
+        "focus": true,
+        "colors": [
+          [
+            24,
+            24,
+            24
+          ],
+          [
+            31,
+            31,
+            31
+          ],
+          [
+            24,
+            24,
+            24
+          ]
+        ],
+        "clipboard": "001"
+      },
+      {
+        "step": "right",
+        "title": "a.txt - project - Visual Studio Code",
+        "focus": true,
+        "colors": [
+          [
+            31,
+            31,
+            31
+          ],
+          [
+            24,
+            24,
+            24
+          ],
+          [
+            24,
+            24,
+            24
+          ]
+        ],
+        "clipboard": "001"
+      },
+      {
+        "step": "closed",
+        "title": "a.txt - project - Visual Studio Code",
+        "focus": true,
+        "colors": [
+          [
+            31,
+            31,
+            31
+          ],
+          [
+            31,
+            31,
+            31
+          ],
+          [
+            24,
+            24,
+            24
+          ]
+        ],
+        "clipboard": "001"
+      },
+      {
+        "step": "cancel",
+        "title": "a.txt - project - Visual Studio Code",
+        "focus": true,
+        "colors": [
+          [
+            31,
+            31,
+            31
+          ],
+          [
+            31,
+            31,
+            31
+          ],
+          [
+            24,
+            24,
+            24
+          ]
+        ],
+        "clipboard": "001"
+      },
+      {
+        "step": "focus",
+        "title": "a.txt - project - Visual Studio Code",
+        "focus": true,
+        "colors": [
+          [
+            31,
+            31,
+            31
+          ],
+          [
+            24,
+            24,
+            24
+          ],
+          [
+            24,
+            24,
+            24
+          ]
+        ],
+        "clipboard": "001"
+      },
+      {
+        "step": "left",
+        "title": "a.txt - project - Visual Studio Code",
+        "focus": true,
+        "colors": [
+          [
+            24,
+            24,
+            24
+          ],
+          [
+            31,
+            31,
+            31
+          ],
+          [
+            24,
+            24,
+            24
+          ]
+        ],
+        "clipboard": "001"
+      }
+    ],
+    "qt": [
+      {
+        "step": "start",
+        "title": "a.txt — VRS",
+        "focus": true,
+        "colors": [
+          [
+            24,
+            24,
+            24
+          ],
+          [
+            31,
+            31,
+            31
+          ],
+          [
+            24,
+            24,
+            24
+          ]
+        ],
+        "clipboard": "001"
+      },
+      {
+        "step": "right",
+        "title": "a.txt — VRS",
+        "focus": true,
+        "colors": [
+          [
+            31,
+            31,
+            31
+          ],
+          [
+            24,
+            24,
+            24
+          ],
+          [
+            24,
+            24,
+            24
+          ]
+        ],
+        "clipboard": "001"
+      },
+      {
+        "step": "closed",
+        "title": "a.txt — VRS",
+        "focus": true,
+        "colors": [
+          [
+            31,
+            31,
+            31
+          ],
+          [
+            31,
+            31,
+            31
+          ],
+          [
+            24,
+            24,
+            24
+          ]
+        ],
+        "clipboard": "001"
+      },
+      {
+        "step": "cancel",
+        "title": "a.txt — VRS",
+        "focus": true,
+        "colors": [
+          [
+            31,
+            31,
+            31
+          ],
+          [
+            31,
+            31,
+            31
+          ],
+          [
+            24,
+            24,
+            24
+          ]
+        ],
+        "clipboard": "001"
+      },
+      {
+        "step": "focus",
+        "title": "a.txt — VRS",
+        "focus": true,
+        "colors": [
+          [
+            31,
+            31,
+            31
+          ],
+          [
+            24,
+            24,
+            24
+          ],
+          [
+            24,
+            24,
+            24
+          ]
+        ],
+        "clipboard": "001"
+      },
+      {
+        "step": "left",
+        "title": "a.txt — VRS",
+        "focus": true,
+        "colors": [
+          [
+            24,
+            24,
+            24
+          ],
+          [
+            31,
+            31,
+            31
+          ],
+          [
+            24,
+            24,
+            24
+          ]
+        ],
+        "clipboard": "001"
+      }
+    ]
+  }
+}

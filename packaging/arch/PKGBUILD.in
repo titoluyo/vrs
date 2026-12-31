@@ -1,0 +1,47 @@
+# Generado por packaging/arch/build.sh para una prueba interna.
+pkgname=vrs-qt-preview
+pkgver=@VERSION@
+pkgrel=1
+pkgdesc='Editor VRS con Qt Widgets, prueba interna'
+arch=('x86_64')
+url='https://github.com/titoluyo/vrs'
+license=('custom')
+depends=('qt6-base' 'gcc-libs' 'glibc')
+optdepends=('qt6-wayland: integración adicional de Qt con Wayland')
+makedepends=('cmake' 'ninja' 'cargo' 'python')
+options=('!debug' '!lto')
+source=("vrs-$pkgver.tar")
+sha256sums=('@SHA256@')
+
+prepare() {
+    cd "$srcdir/vrs" || return 1
+    cargo fetch --locked --target x86_64-unknown-linux-gnu
+}
+
+build() {
+    cd "$srcdir/vrs" || return 1
+    export CARGO_NET_OFFLINE=true
+    python scripts/arch_build.py
+}
+
+check() {
+    cd "$srcdir/vrs" || return 1
+    ctest --test-dir build --output-on-failure
+}
+
+package() {
+    cd "$srcdir/vrs" || return 1
+    DESTDIR="$pkgdir" cmake --install build
+    python scripts/check_install.py "$pkgdir/usr"
+    install -d "$pkgdir/usr/share/licenses/$pkgname" "$pkgdir/usr/share/applications"
+    cp -r build/notices/. "$pkgdir/usr/share/licenses/$pkgname/"
+    cat > "$pkgdir/usr/share/applications/vrs-qt-preview.desktop" <<'DESKTOP'
+[Desktop Entry]
+Type=Application
+Name=VRS Qt Preview
+Exec=vrs-qt %f
+Icon=accessories-text-editor
+Terminal=false
+Categories=Development;TextEditor;
+DESKTOP
+}

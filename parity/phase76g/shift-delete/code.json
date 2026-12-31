@@ -1,0 +1,26 @@
+{
+  "first": {
+    "text": "0123\r\n\r\nfin",
+    "clipboard": "café 🌍\r\n"
+  },
+  "middle": {
+    "text": "café 🌍\r\n\r\nfin",
+    "clipboard": "0123\r\n"
+  },
+  "empty": {
+    "text": "café 🌍\r\n0123\r\nfin",
+    "clipboard": "\r\n"
+  },
+  "last": {
+    "text": "café 🌍\r\n0123\r\n",
+    "clipboard": "fin\r\n"
+  },
+  "selection": {
+    "text": "café \r\n0123\r\n\r\nfin",
+    "clipboard": "🌍"
+  },
+  "multi": {
+    "text": "café 🌍123\r\n\r\nfin",
+    "clipboard": "\r\n0"
+  }
+}

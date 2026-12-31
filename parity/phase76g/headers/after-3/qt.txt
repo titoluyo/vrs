@@ -1,0 +1,4 @@
+qt.accessibility.atspi: Subscription string not handled: "Window:Destroy:"
+qt.accessibility.atspi: Subscription string not handled: "Window:Destroy:"
+qt.accessibility.atspi: Subscription string not handled: "Window:Destroy:"
+qt.accessibility.atspi: Subscription string not handled: "Window:Destroy:"

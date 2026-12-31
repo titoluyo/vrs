@@ -1,0 +1,53 @@
+{
+  "session": {
+    "confirmations": [
+      {
+        "label": "¿Guardar los cambios de «$HOME/one/same & name.txt»?",
+        "alert": "Cambios sin guardar · $HOME/one/same & name.txt",
+        "speech": "alert Cambios sin guardar · $HOME/one/same & name.txt",
+        "focus": "Save",
+        "choice": "Discard"
+      },
+      {
+        "label": "¿Guardar los cambios de «$HOME/two/same & name.txt»?",
+        "alert": "Cambios sin guardar · $HOME/two/same & name.txt",
+        "speech": "alert Cambios sin guardar · $HOME/two/same & name.txt",
+        "focus": "Save",
+        "choice": "Cancel"
+      }
+    ],
+    "after_cancel": {
+      "one": "xbase\r\n",
+      "two": "ybase\r\n"
+    },
+    "before_cycle": {
+      "tabs": [
+        "same & name.txt one",
+        "same & name.txt two"
+      ],
+      "close": [
+        "Cerrar same & name.txt one",
+        "Cerrar same & name.txt two"
+      ],
+      "selected": "same & name.txt two",
+      "speech": "Editor de texto same & name.txt two, grupo 0 text"
+    },
+    "after_cycle": {
+      "tabs": [
+        "same & name.txt one",
+        "same & name.txt two"
+      ],
+      "close": [
+        "Cerrar same & name.txt one",
+        "Cerrar same & name.txt two"
+      ],
+      "selected": "same & name.txt one",
+      "speech": "Editor de texto same & name.txt one, grupo 0 text"
+    }
+  },
+  "reports": [
+    "02051a7982e04e326a426efdb587aa7e29415df37a0999f83013809e38b9dd0e",
+    "02051a7982e04e326a426efdb587aa7e29415df37a0999f83013809e38b9dd0e",
+    "02051a7982e04e326a426efdb587aa7e29415df37a0999f83013809e38b9dd0e"
+  ]
+}

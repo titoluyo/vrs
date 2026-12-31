@@ -1,0 +1,22 @@
+[
+  {
+    "title": "alpha.txt \u2014 VRS",
+    "focus": true,
+    "clipboard": "{\n    \"command\": \"workbench.action.toggleSidebarVisibility\",\n    \"key\": \"ctrl+b\",\n    \"when\": \"editorTextFocus || filesExplorerFocus\"\n}\n"
+  },
+  {
+    "title": "alpha.txt \u2014 VRS",
+    "focus": true,
+    "clipboard": "inicio"
+  },
+  {
+    "title": "alpha.txt \u2014 VRS",
+    "focus": true,
+    "clipboard": "{\n    \"command\": \"workbench.action.toggleMaximizedPanel\",\n    \"key\": \"\"\n}\n"
+  },
+  {
+    "title": "alpha.txt \u2014 VRS",
+    "focus": true,
+    "clipboard": "inicio"
+  }
+]

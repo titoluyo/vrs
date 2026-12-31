@@ -1,0 +1,126 @@
+{
+  "mode": "guided",
+  "diagnostic": {
+    "system": "Linux",
+    "host": "x86_64",
+    "qpa": "xcb",
+    "binary": "f4729dbb2678894d13ff6e3e7a725f922fd63cf1037620bcdb9ca3288123311c",
+    "runtime": {
+      "kernel": "6.18.64",
+      "product": "debian",
+      "qpa": "xcb",
+      "qt": "6.8.2",
+      "qt_arch": "x86_64",
+      "qt_build": "6.8.2",
+      "system_arch": "x86_64",
+      "version": "13"
+    },
+    "exit_code": 0,
+    "modules": {}
+  },
+  "binaries": {
+    "vrs-qt": "f4729dbb2678894d13ff6e3e7a725f922fd63cf1037620bcdb9ca3288123311c",
+    "vrs-desktop": "7a367400958e62a3d8909edb20b1609809b5c483f1203f437ee3af67770b658d"
+  },
+  "session": {
+    "ssh": false,
+    "session_type": "x11",
+    "wayland_display": false,
+    "x_display": true
+  },
+  "words": [
+    {
+      "product": "vrs-qt",
+      "before": "22b45ba1ed9244bff4e136a3599ac7d1d44b37e23d2157e992eff0bb6f027288",
+      "after": "e7a1ec089b32d6ae09667c9eb2c1d0ef2dc5e556e95d4a3d3e82a5889df5d073",
+      "exit_code": 0,
+      "bytes": 39,
+      "instructions": [
+        "Ctrl+Inicio",
+        "Ctrl+Mayús+Derecha",
+        "Ctrl+Mayús+Derecha",
+        "Ctrl+Retroceso",
+        "Ctrl+S",
+        "Ctrl+Mayús+W"
+      ]
+    },
+    {
+      "product": "vrs-qt",
+      "before": "e7a1ec089b32d6ae09667c9eb2c1d0ef2dc5e556e95d4a3d3e82a5889df5d073",
+      "after": "8e135e489b965c76c58685bf9bc246539641bfe3580e622f16684cbd8794e9ae",
+      "exit_code": 0,
+      "bytes": 39,
+      "instructions": [
+        "Ctrl+Inicio",
+        "Ctrl+Supr",
+        "Ctrl+Z",
+        "x",
+        "Ctrl+Supr",
+        "Ctrl+S",
+        "Ctrl+Mayús+W"
+      ]
+    },
+    {
+      "product": "vrs-qt",
+      "before": "8e135e489b965c76c58685bf9bc246539641bfe3580e622f16684cbd8794e9ae",
+      "after": "21776193810b1888f3d99e2d4a93da20fc1f327daf21257a82d8e9925f0cc369",
+      "exit_code": 0,
+      "bytes": 25,
+      "instructions": [
+        "Ctrl+Inicio",
+        "Abajo",
+        "Fin",
+        "Ctrl+Mayús+Izquierda",
+        "x",
+        "Ctrl+S",
+        "Ctrl+Mayús+W"
+      ]
+    }
+  ],
+  "recovery": [
+    {
+      "product": "vrs-qt",
+      "before": "1c6db160dc55de11f1976c85ddc1c7df7e72c84c6cfdec127978def9f9f97988",
+      "after": "16833858976892892291e0bf4df1a5443e421e89534f9928105cba9b3868d5f2",
+      "exit_code": 0,
+      "bytes": 6786,
+      "instructions": [
+        "Ctrl+Inicio",
+        "Mayús+Derecha",
+        "x",
+        "Ctrl+S",
+        "Ctrl+Mayús+W"
+      ]
+    },
+    {
+      "product": "vrs-desktop",
+      "before": "16833858976892892291e0bf4df1a5443e421e89534f9928105cba9b3868d5f2",
+      "after": "7598cd74248bd9311ff2c2fc341d9cec1a5914c40c6dcf8768e2958e4881f8ac",
+      "exit_code": 0,
+      "bytes": 6787,
+      "instructions": [
+        "Ctrl+Inicio",
+        "r",
+        "Ctrl+S",
+        "Ctrl+Mayús+W"
+      ]
+    },
+    {
+      "product": "vrs-qt",
+      "before": "7598cd74248bd9311ff2c2fc341d9cec1a5914c40c6dcf8768e2958e4881f8ac",
+      "after": "16833858976892892291e0bf4df1a5443e421e89534f9928105cba9b3868d5f2",
+      "exit_code": 0,
+      "bytes": 6786,
+      "instructions": [
+        "Ctrl+Inicio",
+        "Supr",
+        "Ctrl+S",
+        "Ctrl+Mayús+W"
+      ]
+    }
+  ],
+  "archive": "1047bf8a4e0e11d08d7eb491a08fbf48eb08860e138d713dcacc6d47069f5b1d",
+  "revision": "1dc17c042297350b49e0a5bb58f831ab757ab039",
+  "source_sha256": "c31b1e300b171f63aacbafd07d46c87fef2890d0c8071101bc2ee8c850dbbe65",
+  "index": "f893548d22d5c674bc12ba56be201062aecbefd723ebfbbb87049d69472d2424"
+}

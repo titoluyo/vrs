@@ -1,0 +1,1 @@
+{"binary": "63db01fd8e108b8cc3a50b1735323bcb7d942e0253080edc1578bc52e884d400", "exit_code": 0, "host": "x86_64", "modules": {}, "qpa": "xcb", "runtime": {"kernel": "6.18.64", "product": "debian", "qpa": "xcb", "qt": "6.8.2", "qt_arch": "x86_64", "qt_build": "6.8.2", "system_arch": "x86_64", "version": "13"}, "system": "Linux"}

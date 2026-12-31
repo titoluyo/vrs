@@ -1,0 +1,19 @@
+{
+  "start": {
+    "action": "Toggle",
+    "checked": true
+  },
+  "table": {
+    "filter": "\"ctrl+k ctrl+s\"",
+    "cells": [
+      "Preferences: Open Keyboard Shortcuts",
+      "Ctrl+K Ctrl+S",
+      "editorTextFocus",
+      "System"
+    ]
+  },
+  "stop": {
+    "action": "Toggle",
+    "checked": false
+  }
+}

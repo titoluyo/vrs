@@ -1,0 +1,44 @@
+{
+  "x11": {
+    "meta": {
+      "binary": "cf2b4354bf8d040c5b56703ee7dbc5118e02175c5fbc23dff8fe6cce4751505b",
+      "revision": "998790c445a97b7fda79d468975ef0eecdf5570b",
+      "platform": "Linux 6.18.64 x86_64",
+      "font": "DejaVuSansMono.ttf: \"DejaVu Sans Mono\" \"Book\""
+    },
+    "regions.csv": {
+      "source": "parity/phase76g/units/x11/regions.csv",
+      "sha256": "e053805f239f46e807ff069b5c59ac8a4b74496b7fcda8675c7e08f80e1869df"
+    },
+    "results.csv": {
+      "source": "parity/phase76g/units/x11/results.csv",
+      "sha256": "4d30e82109455ba27cc92e028149ecc946b6cc97ba1393ea184067d67a8a13d2"
+    },
+    "trace.json": {
+      "source": "parity/phase76g/units/x11/trace.json",
+      "sha256": "d325034ab335d88190402333a4e5398a54cc22a9e2a0d31144bfb281ca09ba15"
+    }
+  },
+  "wayland": {
+    "meta": {
+      "compositor": "sway version 1.10.1",
+      "config": "xwayland disable\ndefault_border none\nfocus_follows_mouse no\ninput type:keyboard xkb_layout us\ninput type:keyboard xkb_options compose:ralt\noutput * mode 1280x800\n",
+      "binary": "cf2b4354bf8d040c5b56703ee7dbc5118e02175c5fbc23dff8fe6cce4751505b",
+      "revision": "998790c445a97b7fda79d468975ef0eecdf5570b",
+      "platform": "Linux 6.18.64 x86_64",
+      "font": "DejaVuSansMono.ttf: \"DejaVu Sans Mono\" \"Book\""
+    },
+    "regions.csv": {
+      "source": "parity/phase76g/units/wayland/regions.csv",
+      "sha256": "0cf520a0c77f67c6870ca27012c03811f1da2605f05a4e091cf3ee98c9dd9b2c"
+    },
+    "results.csv": {
+      "source": "parity/phase76g/units/wayland/results.csv",
+      "sha256": "c4fdd30cb1818365a42ace2dfcc681a619b456373807e8c12b8fc8f769ada622"
+    },
+    "trace.json": {
+      "source": "parity/phase76g/units/wayland/trace.json",
+      "sha256": "d325034ab335d88190402333a4e5398a54cc22a9e2a0d31144bfb281ca09ba15"
+    }
+  }
+}

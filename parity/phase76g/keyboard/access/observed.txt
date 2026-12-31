@@ -1,0 +1,4 @@
+23:39:26.382661 - AXText: [text: 'Editor de texto reader.txt, grupo 3'] reports caret offset of 8.
+23:39:30.399062 - FOCUS MANAGER: Locus of focus is [text: 'Keyboard Shortcuts']
+23:39:33.232039 - AXText: Selected text of [text: 'Editor de texto reader.txt, grupo 0'] 'one' (0-3)
+23:39:33.238065 - FOCUS MANAGER: Locus of focus is [text: 'Editor de texto reader.txt, grupo 0']

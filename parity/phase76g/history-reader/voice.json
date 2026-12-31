@@ -1,0 +1,46 @@
+{
+  "binary": "8d6e4f566792d6600a60485fa86aef31febee85be884083803607d96d45cef69",
+  "messages": [
+    "1 of 2, b/nota.txt",
+    "Removed b/nota.txt from Recently Opened. Choose a file with the arrow keys.",
+    "1 of 1, a/nota.txt",
+    "Removed a/nota.txt from Recently Opened. No recent files."
+  ],
+  "runs": {
+    "x11": {
+      "sha256": "fa00f45549a5c04a504a96fde1e2b89a28260ffb60c2604cec7e33372f32bfad",
+      "samples": [
+        59316,
+        121858,
+        57948,
+        108919
+      ],
+      "peak": [
+        30283,
+        30303,
+        30266,
+        30303
+      ]
+    },
+    "wayland": {
+      "sha256": "fa00f45549a5c04a504a96fde1e2b89a28260ffb60c2604cec7e33372f32bfad",
+      "samples": [
+        59502,
+        121856,
+        57959,
+        108904
+      ],
+      "peak": [
+        30296,
+        30305,
+        30309,
+        30308
+      ],
+      "protocol": [
+        "[1594108.722] {Default Queue}  -> xdg_toplevel#18.set_title(\"project — VRS\")",
+        "[1594155.064] {Default Queue} wl_keyboard#14.enter(2, wl_surface#16, array[0])",
+        "[1595156.909] {Default Queue} wl_keyboard#14.key(11, 3351669647, 29, 1)"
+      ]
+    }
+  }
+}

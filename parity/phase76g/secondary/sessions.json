@@ -1,0 +1,260 @@
+{
+  "binaries": {
+    "code": "1211cf04b2b83bd76856e971817272d6a2da79458b8eb6702261762e656b2bae",
+    "old": "3d4ee02c1f79f0efae86ceaa83a09f68d638045589f62bcecfef088fde9d89e2",
+    "qt": "077088b1f635a75ae762c070c0f241420ded12e2cc3acf84c695283d97b5515d"
+  },
+  "x11": {
+    "ref1": {
+      "trace": "33457a2bae5c5d6fa91ad7fb10dee8a0a67ad63e94de4b0f0449bcc7a5f64c84",
+      "hide": "3a47c6d4a96a8b2cb91096deb872990ce45da05aa09ade7a16e61ce05bfe3418"
+    },
+    "ref2": {
+      "trace": "33457a2bae5c5d6fa91ad7fb10dee8a0a67ad63e94de4b0f0449bcc7a5f64c84",
+      "hide": "d77c77dd1ec9333866462e4fb8b382b3ffc5ddffcf24de220bc373150e9cf9b9"
+    },
+    "ref3": {
+      "trace": "33457a2bae5c5d6fa91ad7fb10dee8a0a67ad63e94de4b0f0449bcc7a5f64c84",
+      "hide": "6a649262c2f59e78392787109520f50d50ed1cdea1f7f8a90c0d3d6820fc5f62"
+    },
+    "qt": {
+      "trace": "24eade610b7b137401b66f6625317f42f5d6c38d7478e484b59d82ebff7c7684",
+      "hide": "d8ac61905bea6debaff926fc739e2bf9d34cb0e7a8a7a0db523814550ca79e10"
+    },
+    "old": {
+      "trace": "cae3a1abcbf2c7f9085e55049953723ff7ee74ea7bf5090124db5a2233033198",
+      "hide": "460a8715498f724919df4c4a19c5de9448718bca1081f3eab34e830eeccf51b6"
+    },
+    "traces": {
+      "P01": "7bfd5b22395aad9baae125e46024aabd686de556c5703bd740bce72249b99a12",
+      "P02": "b83bb5e266d25c22f5dce6e70690458081f0595e0ad6af9334f2187a87a864e4",
+      "P03": "7c94ec57dd56c2a2b76f4a752eab117c4a521d573d9a2f19bba2a1b4bc1bdfe0",
+      "P04": "15867263e704c2d91697076abe8192eac8722e4f9ed87242818aa5601ab5a65c",
+      "P05": "d325034ab335d88190402333a4e5398a54cc22a9e2a0d31144bfb281ca09ba15",
+      "P06": "29c869d94a1eb3b89654ab1d21832313c3d5e6d447060ee7db9ca6fe54501043"
+    }
+  },
+  "files": {
+    "a.txt": "e3673c35632eec8195fe8511912ce4bd977ca4b671da4ca89d71cedf4ed7780c",
+    "b.txt": "144d2cc24a124270fdeecd2cd679b16c198e89ba779fd45967a93513869c0d25",
+    "src/c.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "states": {
+    "code": [
+      {
+        "step": "start",
+        "title": "a.txt - project - Visual Studio Code",
+        "focus": true,
+        "color": [
+          24,
+          24,
+          24
+        ],
+        "visible": true,
+        "clipboard": "001"
+      },
+      {
+        "step": "hide",
+        "title": "a.txt - project - Visual Studio Code",
+        "focus": true,
+        "color": [
+          31,
+          31,
+          31
+        ],
+        "visible": false,
+        "clipboard": "001"
+      },
+      {
+        "step": "show",
+        "title": "a.txt - project - Visual Studio Code",
+        "focus": true,
+        "color": [
+          24,
+          24,
+          24
+        ],
+        "visible": true,
+        "clipboard": "001"
+      },
+      {
+        "step": "palette-hide",
+        "title": "a.txt - project - Visual Studio Code",
+        "focus": true,
+        "color": [
+          31,
+          31,
+          31
+        ],
+        "visible": false,
+        "clipboard": "001"
+      },
+      {
+        "step": "palette-show",
+        "title": "a.txt - project - Visual Studio Code",
+        "focus": true,
+        "color": [
+          24,
+          24,
+          24
+        ],
+        "visible": true,
+        "clipboard": "001"
+      }
+    ],
+    "qt": [
+      {
+        "step": "start",
+        "title": "a.txt — VRS",
+        "focus": true,
+        "color": [
+          24,
+          24,
+          24
+        ],
+        "visible": true,
+        "clipboard": "001"
+      },
+      {
+        "step": "hide",
+        "title": "a.txt — VRS",
+        "focus": true,
+        "color": [
+          31,
+          31,
+          31
+        ],
+        "visible": false,
+        "clipboard": "001"
+      },
+      {
+        "step": "show",
+        "title": "a.txt — VRS",
+        "focus": true,
+        "color": [
+          24,
+          24,
+          24
+        ],
+        "visible": true,
+        "clipboard": "001"
+      },
+      {
+        "step": "palette-hide",
+        "title": "a.txt — VRS",
+        "focus": true,
+        "color": [
+          31,
+          31,
+          31
+        ],
+        "visible": false,
+        "clipboard": "001"
+      },
+      {
+        "step": "palette-show",
+        "title": "a.txt — VRS",
+        "focus": true,
+        "color": [
+          24,
+          24,
+          24
+        ],
+        "visible": true,
+        "clipboard": "001"
+      }
+    ],
+    "old": [
+      {
+        "step": "start",
+        "title": "a.txt — VRS",
+        "focus": true,
+        "color": [
+          24,
+          24,
+          24
+        ],
+        "visible": true,
+        "clipboard": "001"
+      },
+      {
+        "step": "hide",
+        "title": "a.txt — VRS",
+        "focus": true,
+        "color": [
+          24,
+          24,
+          24
+        ],
+        "visible": true,
+        "clipboard": "001"
+      },
+      {
+        "step": "show",
+        "title": "a.txt — VRS",
+        "focus": true,
+        "color": [
+          24,
+          24,
+          24
+        ],
+        "visible": true,
+        "clipboard": "001"
+      },
+      {
+        "step": "palette-hide",
+        "title": "a.txt — VRS",
+        "focus": true,
+        "color": [
+          24,
+          24,
+          24
+        ],
+        "visible": true,
+        "clipboard": "BASE"
+      },
+      {
+        "step": "palette-show",
+        "title": "a.txt — VRS",
+        "focus": true,
+        "color": [
+          24,
+          24,
+          24
+        ],
+        "visible": true,
+        "clipboard": "BASE"
+      }
+    ]
+  },
+  "wayland": {
+    "ref1": {
+      "trace": "33457a2bae5c5d6fa91ad7fb10dee8a0a67ad63e94de4b0f0449bcc7a5f64c84",
+      "hide": "22b283e8f2639cdf9074c6c499bbf5b168573070bf911b83e0ee6abd051007ee"
+    },
+    "ref2": {
+      "trace": "33457a2bae5c5d6fa91ad7fb10dee8a0a67ad63e94de4b0f0449bcc7a5f64c84",
+      "hide": "525bb7901faff8192f264b07a473b98e4f39402a99ceae18fd751473d1b5d344"
+    },
+    "ref4": {
+      "trace": "33457a2bae5c5d6fa91ad7fb10dee8a0a67ad63e94de4b0f0449bcc7a5f64c84",
+      "hide": "dd9b2f0ae0d364bd3051d25e79e5a0ec08b1534026ce47cef16189bcefc96db4"
+    },
+    "qt": {
+      "trace": "24eade610b7b137401b66f6625317f42f5d6c38d7478e484b59d82ebff7c7684",
+      "hide": "641d89eb1fbb09ec9119e2b61167c836afb1a44d357e2ef0849e17e7397d079d"
+    },
+    "old": {
+      "trace": "cae3a1abcbf2c7f9085e55049953723ff7ee74ea7bf5090124db5a2233033198",
+      "hide": "113a39686c44e244264ca199360e4bc54e62fe4b22b2748bb0631743781d6491"
+    },
+    "traces": {
+      "P01": "2deff99720f9378c24304228b4e0d49b42dbf3ec86df24ba131cbd1729723bdd",
+      "P02": "b83bb5e266d25c22f5dce6e70690458081f0595e0ad6af9334f2187a87a864e4",
+      "P03": "7c94ec57dd56c2a2b76f4a752eab117c4a521d573d9a2f19bba2a1b4bc1bdfe0",
+      "P04": "15867263e704c2d91697076abe8192eac8722e4f9ed87242818aa5601ab5a65c",
+      "P05": "d325034ab335d88190402333a4e5398a54cc22a9e2a0d31144bfb281ca09ba15",
+      "P06": "29c869d94a1eb3b89654ab1d21832313c3d5e6d447060ee7db9ca6fe54501043"
+    }
+  }
+}

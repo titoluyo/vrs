@@ -1,0 +1,110 @@
+{
+  "binary": "4bab061bb6c2664e9c799ec33a6654db38dca01b9c07c9be1d4e557c97b43888",
+  "project": {
+    "a.txt": "e3673c35632eec8195fe8511912ce4bd977ca4b671da4ca89d71cedf4ed7780c",
+    "b.txt": "144d2cc24a124270fdeecd2cd679b16c198e89ba779fd45967a93513869c0d25",
+    "src/c.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "states": {
+    "start": [
+      "b.txt",
+      false,
+      []
+    ],
+    "held": [
+      "b.txt",
+      true,
+      [
+        1
+      ]
+    ],
+    "down": [
+      "b.txt",
+      true,
+      [
+        1
+      ]
+    ],
+    "wrap": [
+      "b.txt",
+      true,
+      [
+        1
+      ]
+    ],
+    "back": [
+      "b.txt",
+      true,
+      [
+        1
+      ]
+    ],
+    "up": [
+      "b.txt",
+      true,
+      [
+        1
+      ]
+    ],
+    "up2": [
+      "b.txt",
+      true,
+      [
+        1
+      ]
+    ],
+    "cancel": [
+      "b.txt",
+      false,
+      []
+    ],
+    "held2": [
+      "b.txt",
+      true,
+      [
+        1
+      ]
+    ],
+    "close": [
+      "a.txt",
+      false,
+      []
+    ],
+    "released": [
+      "a.txt",
+      false,
+      []
+    ],
+    "check": [
+      "a.txt",
+      true,
+      [
+        1
+      ]
+    ],
+    "end": [
+      "a.txt",
+      false,
+      []
+    ],
+    "again": [
+      "a.txt",
+      true,
+      [
+        1
+      ]
+    ],
+    "accept": [
+      "a.txt",
+      true,
+      [
+        1
+      ]
+    ],
+    "final": [
+      "b.txt",
+      false,
+      []
+    ]
+  }
+}

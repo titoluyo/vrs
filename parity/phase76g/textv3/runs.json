@@ -1,0 +1,99 @@
+{
+  "control": [
+    {
+      "sha256": "342fbc9d10325729d17e39d329ed0eca4f9d29fd60e7ca08178ac68ecd018e8b"
+    },
+    {
+      "sha256": "342fbc9d10325729d17e39d329ed0eca4f9d29fd60e7ca08178ac68ecd018e8b"
+    },
+    {
+      "sha256": "342fbc9d10325729d17e39d329ed0eca4f9d29fd60e7ca08178ac68ecd018e8b"
+    }
+  ],
+  "new": [
+    {
+      "sha256": "704e3ca6be8bc75e7152f10367e2f67172c5f452161d3b4c1f64e3fbf1fada69"
+    },
+    {
+      "sha256": "704e3ca6be8bc75e7152f10367e2f67172c5f452161d3b4c1f64e3fbf1fada69"
+    },
+    {
+      "sha256": "704e3ca6be8bc75e7152f10367e2f67172c5f452161d3b4c1f64e3fbf1fada69"
+    }
+  ],
+  "other": [
+    {
+      "sha256": "34bf69d0e9b14ca426b7d16e944c7e93f5746406fd4823a00c02bc5030851b19"
+    },
+    {
+      "sha256": "34bf69d0e9b14ca426b7d16e944c7e93f5746406fd4823a00c02bc5030851b19"
+    },
+    {
+      "sha256": "34bf69d0e9b14ca426b7d16e944c7e93f5746406fd4823a00c02bc5030851b19"
+    }
+  ],
+  "ibus-qt": [
+    {
+      "sha256": "893505d02de7ee41ca923cfff9f54dac953e01825788493600e9230d8afaffcf",
+      "pixels": {
+        "cancel": 1877,
+        "candidates": 1877,
+        "commit": 1877,
+        "selected": 1877,
+        "undo": 1877
+      }
+    },
+    {
+      "sha256": "893505d02de7ee41ca923cfff9f54dac953e01825788493600e9230d8afaffcf",
+      "pixels": {
+        "cancel": 2961,
+        "candidates": 1520,
+        "commit": 1520,
+        "selected": 1520,
+        "undo": 1520
+      }
+    },
+    {
+      "sha256": "893505d02de7ee41ca923cfff9f54dac953e01825788493600e9230d8afaffcf",
+      "pixels": {
+        "cancel": 3275,
+        "candidates": 1834,
+        "commit": 1834,
+        "selected": 1834,
+        "undo": 1834
+      }
+    }
+  ],
+  "ibus-wayland": [
+    {
+      "sha256": "dfa925ef236c061996a83f9b069bf10d2752f2ad12ea0bb7277173a11690f374",
+      "pixels": {
+        "cancel": 1670,
+        "candidates": 1670,
+        "commit": 1670,
+        "selected": 1670,
+        "undo": 1670
+      }
+    },
+    {
+      "sha256": "dfa925ef236c061996a83f9b069bf10d2752f2ad12ea0bb7277173a11690f374",
+      "pixels": {
+        "cancel": 1645,
+        "candidates": 1645,
+        "commit": 1645,
+        "selected": 1645,
+        "undo": 1645
+      }
+    },
+    {
+      "sha256": "dfa925ef236c061996a83f9b069bf10d2752f2ad12ea0bb7277173a11690f374",
+      "pixels": {
+        "cancel": 1847,
+        "candidates": 1847,
+        "commit": 1847,
+        "selected": 1847,
+        "undo": 1847
+      }
+    }
+  ]
+}

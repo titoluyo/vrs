@@ -1,0 +1,32 @@
+{
+  "binaries": {
+    "control": "b2e3cc078aebd00f56306d921d0b30e00f610c512992a9308153b99c651b0b53",
+    "candidate": "94ce84eec02ed04272b5cb370cac507be793faa78e77ac7d6f37b3bd984e479e"
+  },
+  "sha256": {
+    "views": "cd03f924a54db7ac938b6ba9353a73c5d81bbc24bf2a7aa552f6435635f1112c",
+    "views-geometry": "daed3f3c18c30d3f9a9173d1f91b4957631e6a32608d5c8b4a16475368336269",
+    "keyboard": "7658cf3dbce928efe6dcba4c9158d7ce4686125b27d1c6ab93df1027007764bb",
+    "restored": "cd03f924a54db7ac938b6ba9353a73c5d81bbc24bf2a7aa552f6435635f1112c",
+    "restored-geometry": "beea2072c49b44edd951557f18211914b78ab9290efb325b1b23334c7f64de54"
+  },
+  "actions": [
+    "1c803c02d6df2d6af74ee5d8adef4d6e915fad764bb5a03be98be4593e2e9083",
+    "1c803c02d6df2d6af74ee5d8adef4d6e915fad764bb5a03be98be4593e2e9083",
+    "1c803c02d6df2d6af74ee5d8adef4d6e915fad764bb5a03be98be4593e2e9083"
+  ],
+  "runs": [
+    {"binary": "control", "delay_ms": 300, "attempt": 1, "selection": 1, "focus": 11, "speech": 1, "interrupted": [7]},
+    {"binary": "control", "delay_ms": 2300, "attempt": 1, "selection": 1, "focus": 27, "speech": 1, "interrupted": []},
+    {"binary": "control", "delay_ms": 300, "attempt": 2, "selection": 1, "focus": 11, "speech": 1, "interrupted": [2]},
+    {"binary": "control", "delay_ms": 2300, "attempt": 2, "selection": 1, "focus": 26, "speech": 1, "interrupted": []},
+    {"binary": "control", "delay_ms": 300, "attempt": 3, "selection": 1, "focus": 11, "speech": 1, "interrupted": []},
+    {"binary": "control", "delay_ms": 2300, "attempt": 3, "selection": 1, "focus": 26, "speech": 1, "interrupted": []},
+    {"binary": "candidate", "delay_ms": 300, "attempt": 1, "selection": 0, "focus": 0, "speech": 0, "interrupted": []},
+    {"binary": "candidate", "delay_ms": 2300, "attempt": 1, "selection": 0, "focus": 0, "speech": 0, "interrupted": []},
+    {"binary": "candidate", "delay_ms": 300, "attempt": 2, "selection": 0, "focus": 0, "speech": 0, "interrupted": [2]},
+    {"binary": "candidate", "delay_ms": 2300, "attempt": 2, "selection": 0, "focus": 0, "speech": 0, "interrupted": []},
+    {"binary": "candidate", "delay_ms": 300, "attempt": 3, "selection": 0, "focus": 0, "speech": 0, "interrupted": []},
+    {"binary": "candidate", "delay_ms": 2300, "attempt": 3, "selection": 0, "focus": 0, "speech": 0, "interrupted": []}
+  ]
+}

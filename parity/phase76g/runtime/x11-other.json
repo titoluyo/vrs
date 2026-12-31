@@ -1,0 +1,64 @@
+[
+  {
+    "after": "16833858976892892291e0bf4df1a5443e421e89534f9928105cba9b3868d5f2",
+    "before": "1c6db160dc55de11f1976c85ddc1c7df7e72c84c6cfdec127978def9f9f97988",
+    "binary": "443eec93d5fdcd5f2cee071ff2434712a7cf63fd4dc3ff508719fe52826a79b6",
+    "bytes": 6786,
+    "exit_code": 0,
+    "libraries": [
+      "libQt6Core.so.6",
+      "libQt6DBus.so.6",
+      "libQt6Gui.so.6",
+      "libQt6Widgets.so.6",
+      "libQt6XcbQpa.so.6",
+      "libcomposeplatforminputcontextplugin.so",
+      "libqxcb.so"
+    ],
+    "library_sha256": {
+      "libQt6Core.so.6": "e83511f9fa8833a105b0323a730c9006a6b71b0ff55baed76e6afc9c38a03eae",
+      "libQt6DBus.so.6": "6eb2e5a473bcd6169acfc2ce8d86790081e11f3cc3adb16b14ac5be45a4ca5ce",
+      "libQt6Gui.so.6": "7b4d9c1fc1d430c10143e5f177348511c2f04634868a4f0cc4c0b2f835455b9f",
+      "libQt6Widgets.so.6": "5e00ebb324b6addf749afa0d92f85385b9aa24e1873e24f4dfd2b5600e6f2712",
+      "libQt6XcbQpa.so.6": "9fb9570f635444ea685a94a776375b1bea40ab40c89ae3eb2410cc181884cc44",
+      "libcomposeplatforminputcontextplugin.so": "0c578dd3e57957f3bb709aa0d69d8559278630f6c0c62f3c85c1a59992b55748",
+      "libqxcb.so": "b96fdf305d344f1beb87fe698a0241181320d739c7328b546452984761f42ebb"
+    },
+    "product": "vrs-qt"
+  },
+  {
+    "after": "7598cd74248bd9311ff2c2fc341d9cec1a5914c40c6dcf8768e2958e4881f8ac",
+    "before": "16833858976892892291e0bf4df1a5443e421e89534f9928105cba9b3868d5f2",
+    "binary": "31a385fb7a9436f65a22f807ea92a701bbc50fd635e9ce18403ea92031c70f44",
+    "bytes": 6787,
+    "exit_code": 0,
+    "libraries": [],
+    "library_sha256": {},
+    "product": "vrs-desktop"
+  },
+  {
+    "after": "16833858976892892291e0bf4df1a5443e421e89534f9928105cba9b3868d5f2",
+    "before": "7598cd74248bd9311ff2c2fc341d9cec1a5914c40c6dcf8768e2958e4881f8ac",
+    "binary": "443eec93d5fdcd5f2cee071ff2434712a7cf63fd4dc3ff508719fe52826a79b6",
+    "bytes": 6786,
+    "exit_code": 0,
+    "libraries": [
+      "libQt6Core.so.6",
+      "libQt6DBus.so.6",
+      "libQt6Gui.so.6",
+      "libQt6Widgets.so.6",
+      "libQt6XcbQpa.so.6",
+      "libcomposeplatforminputcontextplugin.so",
+      "libqxcb.so"
+    ],
+    "library_sha256": {
+      "libQt6Core.so.6": "e83511f9fa8833a105b0323a730c9006a6b71b0ff55baed76e6afc9c38a03eae",
+      "libQt6DBus.so.6": "6eb2e5a473bcd6169acfc2ce8d86790081e11f3cc3adb16b14ac5be45a4ca5ce",
+      "libQt6Gui.so.6": "7b4d9c1fc1d430c10143e5f177348511c2f04634868a4f0cc4c0b2f835455b9f",
+      "libQt6Widgets.so.6": "5e00ebb324b6addf749afa0d92f85385b9aa24e1873e24f4dfd2b5600e6f2712",
+      "libQt6XcbQpa.so.6": "9fb9570f635444ea685a94a776375b1bea40ab40c89ae3eb2410cc181884cc44",
+      "libcomposeplatforminputcontextplugin.so": "0c578dd3e57957f3bb709aa0d69d8559278630f6c0c62f3c85c1a59992b55748",
+      "libqxcb.so": "b96fdf305d344f1beb87fe698a0241181320d739c7328b546452984761f42ebb"
+    },
+    "product": "vrs-qt"
+  }
+]

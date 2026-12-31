@@ -1,0 +1,56 @@
+{
+  "initial": [
+    "Editor de texto nota.txt, grupo 0",
+    "xdos"
+  ],
+  "cases": [
+    {
+      "tabs": 1,
+      "cancel": false,
+      "rows": [
+        "≡  nota.txt  b",
+        "≡  nota.txt  a"
+      ],
+      "selected": 1,
+      "editor": [
+        "Editor de texto nota.txt, grupo 0",
+        "uno"
+      ]
+    },
+    {
+      "tabs": 9,
+      "cancel": false,
+      "rows": [
+        "≡  nota.txt  a",
+        "≡  nota.txt  b"
+      ],
+      "selected": 1,
+      "editor": [
+        "Editor de texto nota.txt, grupo 0",
+        "xdos"
+      ]
+    },
+    {
+      "tabs": 7,
+      "cancel": true,
+      "rows": [
+        "≡  nota.txt  b",
+        "≡  nota.txt  a"
+      ],
+      "selected": 1,
+      "editor": [
+        "Editor de texto nota.txt, grupo 0",
+        "xdos"
+      ]
+    }
+  ],
+  "saved": [
+    "uno",
+    "dos"
+  ],
+  "messages": [],
+  "defunct": 20,
+  "missing": {
+    "ListItem": 1262
+  }
+}

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 374" role="img" aria-labelledby="title desc">
+<title id="title">Pico de memoria del editor al abrir 10 MiB de texto Unicode</title>
+<desc id="desc">Pico acumulado de RSS en MiB durante 35 segundos sin editar. La línea discontinua es la versión anterior. La verde es la versión con caché limitada.</desc>
+<rect width="960" height="374" rx="12" fill="#f6f8fa"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#162e44" font-size="14">
+<text x="34" y="39" font-size="20" font-weight="bold">Pico de memoria al abrir 10 MiB</text>
+<text x="34" y="65" fill="#41546a">RSS acumulado en MiB · archivo variado · sin edición</text>
+<path d="M590 43 L626 43" stroke="#ac4714" stroke-width="3" stroke-dasharray="7 4"/>
+<text x="634" y="48" text-anchor="start" fill="#ac4714" font-weight="bold">Anterior</text>
+<path d="M745 43 L781 43" stroke="#006857" stroke-width="3" />
+<text x="789" y="48" text-anchor="start" fill="#006857" font-weight="bold">Caché limitada</text>
+<text x="60" y="105" text-anchor="start" fill="#162e44" font-weight="bold">X11 · Xvfb</text>
+<path d="M60 315.0 L403 315.0" stroke="#d6dfe8" stroke-width="1" />
+<text x="49" y="320.0" text-anchor="end" fill="#41546a" font-weight="normal">0</text>
+<path d="M60 288.29 L403 288.29" stroke="#d6dfe8" stroke-width="1" />
+<text x="49" y="293.29" text-anchor="end" fill="#41546a" font-weight="normal">20</text>
+<path d="M60 261.57 L403 261.57" stroke="#d6dfe8" stroke-width="1" />
+<text x="49" y="266.57" text-anchor="end" fill="#41546a" font-weight="normal">40</text>
+<path d="M60 234.86 L403 234.86" stroke="#d6dfe8" stroke-width="1" />
+<text x="49" y="239.86" text-anchor="end" fill="#41546a" font-weight="normal">60</text>
+<path d="M60 208.14 L403 208.14" stroke="#d6dfe8" stroke-width="1" />
+<text x="49" y="213.14" text-anchor="end" fill="#41546a" font-weight="normal">80</text>
+<path d="M60 181.43 L403 181.43" stroke="#d6dfe8" stroke-width="1" />
+<text x="49" y="186.43" text-anchor="end" fill="#41546a" font-weight="normal">100</text>
+<path d="M60 154.71 L403 154.71" stroke="#d6dfe8" stroke-width="1" />
+<text x="49" y="159.71" text-anchor="end" fill="#41546a" font-weight="normal">120</text>
+<path d="M60 128.0 L403 128.0" stroke="#d6dfe8" stroke-width="1" />
+<text x="49" y="133.0" text-anchor="end" fill="#41546a" font-weight="normal">140</text>
+<text x="60" y="340" text-anchor="middle" fill="#41546a" font-weight="normal">1</text>
+<text x="150" y="340" text-anchor="middle" fill="#41546a" font-weight="normal">10</text>
+<text x="250" y="340" text-anchor="middle" fill="#41546a" font-weight="normal">20</text>
+<text x="350" y="340" text-anchor="middle" fill="#41546a" font-weight="normal">30</text>
+<text x="400" y="340" text-anchor="middle" fill="#41546a" font-weight="normal">35</text>
+<text x="419" y="340" text-anchor="start" fill="#41546a" font-weight="normal">s</text>
+<polyline points="60,247.12 70,245.34 80,243.64 90,241.0 100,238.53 110,235.8 120,233.37 130,230.9 140,228.35 150,226.01 160,223.6 170,221.07 180,218.99 190,216.55 200,214.27 210,211.78 220,208.83 230,206.53 240,203.9 250,201.54 260,199.12 270,196.6 280,194.32 290,191.85 300,189.6 310,187.14 320,184.71 330,182.27 340,179.83 350,177.38 360,174.94 370,172.48 380,170.23 390,167.42 400,165.01" fill="none" stroke="#ac4714" stroke-width="3" stroke-linejoin="round" stroke-dasharray="7 4"/>
+<circle cx="400" cy="165.01" r="4" fill="#ac4714"/>
+<text x="412" y="170.01" text-anchor="start" fill="#ac4714" font-weight="bold">112,3</text>
+<polyline points="60,246.26 70,245.12 80,244.59 90,244.56 100,244.56 110,244.54 120,244.54 130,244.54 140,244.54 150,244.54 160,244.54 170,244.53 180,244.53 190,244.53 200,244.52 210,244.52 220,244.52 230,244.51 240,244.51 250,244.5 260,244.5 270,244.5 280,244.5 290,244.5 300,244.5 310,244.5 320,244.49 330,244.49 340,244.49 350,244.49 360,244.48 370,244.48 380,244.48 390,244.47 400,244.47" fill="none" stroke="#006857" stroke-width="3" stroke-linejoin="round" />
+<circle cx="400" cy="244.47" r="4" fill="#006857"/>
+<text x="412" y="249.47" text-anchor="start" fill="#006857" font-weight="bold">52,8</text>
+<text x="526" y="105" text-anchor="start" fill="#162e44" font-weight="bold">Wayland · Sway anidado</text>
+<path d="M526 315.0 L869 315.0" stroke="#d6dfe8" stroke-width="1" />
+<text x="515" y="320.0" text-anchor="end" fill="#41546a" font-weight="normal">0</text>
+<path d="M526 288.29 L869 288.29" stroke="#d6dfe8" stroke-width="1" />
+<text x="515" y="293.29" text-anchor="end" fill="#41546a" font-weight="normal">20</text>
+<path d="M526 261.57 L869 261.57" stroke="#d6dfe8" stroke-width="1" />
+<text x="515" y="266.57" text-anchor="end" fill="#41546a" font-weight="normal">40</text>
+<path d="M526 234.86 L869 234.86" stroke="#d6dfe8" stroke-width="1" />
+<text x="515" y="239.86" text-anchor="end" fill="#41546a" font-weight="normal">60</text>
+<path d="M526 208.14 L869 208.14" stroke="#d6dfe8" stroke-width="1" />
+<text x="515" y="213.14" text-anchor="end" fill="#41546a" font-weight="normal">80</text>
+<path d="M526 181.43 L869 181.43" stroke="#d6dfe8" stroke-width="1" />
+<text x="515" y="186.43" text-anchor="end" fill="#41546a" font-weight="normal">100</text>
+<path d="M526 154.71 L869 154.71" stroke="#d6dfe8" stroke-width="1" />
+<text x="515" y="159.71" text-anchor="end" fill="#41546a" font-weight="normal">120</text>
+<path d="M526 128.0 L869 128.0" stroke="#d6dfe8" stroke-width="1" />
+<text x="515" y="133.0" text-anchor="end" fill="#41546a" font-weight="normal">140</text>
+<text x="526" y="340" text-anchor="middle" fill="#41546a" font-weight="normal">1</text>
+<text x="616" y="340" text-anchor="middle" fill="#41546a" font-weight="normal">10</text>
+<text x="716" y="340" text-anchor="middle" fill="#41546a" font-weight="normal">20</text>
+<text x="816" y="340" text-anchor="middle" fill="#41546a" font-weight="normal">30</text>
+<text x="866" y="340" text-anchor="middle" fill="#41546a" font-weight="normal">35</text>
+<text x="885" y="340" text-anchor="start" fill="#41546a" font-weight="normal">s</text>
+<polyline points="526,236.82 536,235.02 546,233.13 556,230.56 566,227.82 576,225.33 586,222.87 596,220.6 606,218.07 616,215.41 626,213.16 636,210.69 646,208.2 656,205.64 666,203.09 676,200.48 686,198.23 696,195.79 706,193.27 716,190.74 726,188.1 736,185.83 746,183.47 756,180.86 766,178.44 776,175.58 786,173.09 796,170.67 806,167.93 816,165.51 826,162.59 836,159.9 846,156.79 856,154.02 866,151.52" fill="none" stroke="#ac4714" stroke-width="3" stroke-linejoin="round" stroke-dasharray="7 4"/>
+<circle cx="866" cy="151.52" r="4" fill="#ac4714"/>
+<text x="878" y="156.52" text-anchor="start" fill="#ac4714" font-weight="bold">122,4</text>
+<polyline points="526,238.29 536,236.14 546,229.93 556,229.88 566,229.88 576,229.88 586,229.88 596,229.88 606,229.88 616,229.88 626,229.88 636,229.88 646,229.87 656,229.86 666,229.84 676,229.84 686,229.84 696,229.84 706,229.84 716,229.84 726,229.84 736,229.84 746,229.84 756,229.84 766,229.84 776,229.84 786,229.83 796,229.83 806,229.83 816,229.81 826,229.81 836,229.81 846,229.81 856,229.81 866,229.81" fill="none" stroke="#006857" stroke-width="3" stroke-linejoin="round" />
+<circle cx="866" cy="229.81" r="4" fill="#006857"/>
+<text x="878" y="234.81" text-anchor="start" fill="#006857" font-weight="bold">63,8</text>
+</g></svg>

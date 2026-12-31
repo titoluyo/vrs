@@ -1,0 +1,38 @@
+{
+  "end": {
+    "split": "inicio\r\n    café 🌍 fin\r\n\r\n\t\tdos\r\n  \tmixta\r\n      seis\r\n    \r\nfin\r\n",
+    "marked": "inicio\r\n    café 🌍 fin\r\nx\r\n\t\tdos\r\n  \tmixta\r\n      seis\r\n    \r\nfin\r\n"
+  },
+  "middle": {
+    "split": "inicio\r\n    café 🌍\r\n fin\r\n\t\tdos\r\n  \tmixta\r\n      seis\r\n    \r\nfin\r\n",
+    "marked": "inicio\r\n    café 🌍\r\nx fin\r\n\t\tdos\r\n  \tmixta\r\n      seis\r\n    \r\nfin\r\n"
+  },
+  "start": {
+    "split": "inicio\r\n\r\n    café 🌍 fin\r\n\t\tdos\r\n  \tmixta\r\n      seis\r\n    \r\nfin\r\n",
+    "marked": "inicio\r\n\r\nx    café 🌍 fin\r\n\t\tdos\r\n  \tmixta\r\n      seis\r\n    \r\nfin\r\n"
+  },
+  "prefix": {
+    "split": "inicio\r\n  \r\n  café 🌍 fin\r\n\t\tdos\r\n  \tmixta\r\n      seis\r\n    \r\nfin\r\n",
+    "marked": "inicio\r\n  \r\nx  café 🌍 fin\r\n\t\tdos\r\n  \tmixta\r\n      seis\r\n    \r\nfin\r\n"
+  },
+  "tabs": {
+    "split": "inicio\r\n    café 🌍 fin\r\n\t\tdos\r\n\r\n  \tmixta\r\n      seis\r\n    \r\nfin\r\n",
+    "marked": "inicio\r\n    café 🌍 fin\r\n\t\tdos\r\nx\r\n  \tmixta\r\n      seis\r\n    \r\nfin\r\n"
+  },
+  "mixed": {
+    "split": "inicio\r\n    café 🌍 fin\r\n\t\tdos\r\n  \tmixta\r\n\r\n      seis\r\n    \r\nfin\r\n",
+    "marked": "inicio\r\n    café 🌍 fin\r\n\t\tdos\r\n  \tmixta\r\nx\r\n      seis\r\n    \r\nfin\r\n"
+  },
+  "partial": {
+    "split": "inicio\r\n    café 🌍 fin\r\n\t\tdos\r\n  \tmixta\r\n      seis\r\n\r\n    \r\nfin\r\n",
+    "marked": "inicio\r\n    café 🌍 fin\r\n\t\tdos\r\n  \tmixta\r\n      seis\r\nx\r\n    \r\nfin\r\n"
+  },
+  "blank": {
+    "split": "inicio\r\n    café 🌍 fin\r\n\t\tdos\r\n  \tmixta\r\n      seis\r\n    \r\n\r\nfin\r\n",
+    "marked": "inicio\r\n    café 🌍 fin\r\n\t\tdos\r\n  \tmixta\r\n      seis\r\n    \r\nx\r\nfin\r\n"
+  },
+  "selection": {
+    "split": "inicio\r\n    café 🌍 \r\n\r\n\t\tdos\r\n  \tmixta\r\n      seis\r\n    \r\nfin\r\n",
+    "marked": "inicio\r\n    café 🌍 \r\nx\r\n\t\tdos\r\n  \tmixta\r\n      seis\r\n    \r\nfin\r\n"
+  }
+}

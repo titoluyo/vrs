@@ -1,0 +1,3 @@
+[4030672.081] {Default Queue}  -> xdg_toplevel#18.set_title("reader.txt — VRS")
+[4030712.539] {Default Queue} wl_keyboard#14.enter(2, wl_surface#16, array[0])
+[4031560.277] {Default Queue} wl_keyboard#14.key(11, 3354106049, 29, 1)

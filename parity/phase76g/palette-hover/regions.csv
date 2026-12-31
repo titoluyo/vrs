@@ -1,0 +1,7 @@
+profile,step,x,y,width,height,before,after,noise
+x11,query-open,340,6,602,71,5.45131,5.45131,0.0
+x11,palette,340,6,602,363,24.10102,18.83346,0.0
+x11,filtered,340,6,602,159,28.17756,14.63883,0.03343
+wayland,query-open,340,6,602,71,5.45131,5.45131,0.0
+wayland,palette,340,6,602,363,24.10102,18.83346,0.0
+wayland,filtered,340,6,602,159,28.17756,14.63883,0.55267

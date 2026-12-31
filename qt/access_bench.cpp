@@ -1,0 +1,87 @@
+// Consultas directas al adaptador de accesibilidad, sin transporte AT-SPI.
+#include "editor.h"
+#include "window.h"
+#include <QAccessible>
+#include <QApplication>
+#include <QElapsedTimer>
+#include <QFile>
+#include <QJsonArray>
+#include <QJsonDocument>
+#include <QJsonObject>
+#include <QTemporaryDir>
+#include <cstdio>
+
+#define CHECK(test) do { if (!(test)) { std::fprintf(stderr, "Fallo en %d: %s\n", __LINE__, #test); return 1; } } while (false)
+
+namespace {
+int measure(int bytes, bool wide) {
+    QTemporaryDir dir;
+    CHECK(dir.isValid());
+    QFile file(dir.filePath("lectura.txt"));
+    const QString sample = QStringLiteral("café é 東京 👩🏽‍💻 🌍 אבג ");
+    const auto row = sample.repeated(wide ? 1024 : 1) + QStringLiteral("\r\n");
+    const auto data = row.toUtf8();
+    const int repeats = bytes / int(data.size());
+    const int length = repeats * int(row.size());
+    const int at = length - 2 - int(sample.size());
+    CHECK(file.open(QIODevice::WriteOnly));
+    CHECK(file.write(data.repeated(repeats)) == repeats * data.size());
+    file.close();
+
+    Window window;
+    CHECK(window.openFile(file.fileName()));
+    window.show();
+    auto *editor = window.editorAt(0);
+    auto *iface = QAccessible::queryAccessibleInterface(editor);
+    CHECK(iface && iface->textInterface());
+    auto *text = iface->textInterface();
+    const auto initial = window.progress();
+    QElapsedTimer timer;
+    timer.start();
+    CHECK(text->characterCount() == length);
+    const auto cold = timer.nsecsElapsed();
+    CHECK(window.progress().indexed == initial.indexed);
+    CHECK(text->text(at, length - 2) == sample);
+    CHECK(window.progress().indexed == initial.indexed);
+    text->setSelection(0, at, length);
+    QApplication::processEvents();
+    const auto complete = window.progress();
+    CHECK(complete.indexed == complete.bytes && initial.revision == complete.revision);
+    QJsonArray sizes, fragments, selections, positions;
+    for (int i = 0; i < 32; ++i) {
+        timer.start();
+        const auto count = text->characterCount();
+        sizes.append(timer.nsecsElapsed());
+        CHECK(count == length);
+        const auto start = at - i * (wide ? int(sample.size()) : int(row.size()));
+        timer.start();
+        const auto phrase = text->text(start, start + int(sample.size()));
+        fragments.append(timer.nsecsElapsed());
+        CHECK(phrase == sample);
+        int a = -1, b = -1;
+        timer.start();
+        text->selection(0, &a, &b);
+        selections.append(timer.nsecsElapsed());
+        CHECK(a == at && b == length);
+        timer.start();
+        const auto cursor = editor->inputMethodQuery(Qt::ImAbsolutePosition);
+        positions.append(timer.nsecsElapsed());
+        CHECK(cursor.isValid() && cursor.toInt() == length);
+    }
+    CHECK(window.progress().revision == initial.revision && window.close());
+    QJsonObject result{{"bytes", qint64(initial.bytes)}, {"wide", wide}, {"units", length},
+        {"indexed", qint64(initial.indexed)}, {"firstCountNs", cold}, {"countNs", sizes},
+        {"rangeNs", fragments}, {"selectionNs", selections}, {"imeNs", positions}};
+    std::puts(QJsonDocument(result).toJson(QJsonDocument::Compact).constData());
+    std::fflush(stdout);
+    return 0;
+}
+}
+
+int main(int argc, char **argv) {
+    QApplication app(argc, argv);
+    for (int size : {100 * 1024, 1024 * 1024, 10 * 1024 * 1024})
+        for (bool wide : {false, true})
+            CHECK(measure(size, wide) == 0);
+    return 0;
+}

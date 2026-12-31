@@ -1,0 +1,57 @@
+{
+  "binary": "f66b61251b9077cbed8a43f0ca78db4080708dc9c6310358d802fa1ff5c71ef7",
+  "samples": [
+    {
+      "bottomClick": true,
+      "imageWidth": 928,
+      "logicalWidth": 928,
+      "manualScroll": true,
+      "mixedErrors": 0,
+      "offsetErrors": 0,
+      "platform": "wayland",
+      "rtlCaret": true,
+      "scale": 1,
+      "visibleAfterFontChange": true,
+      "exit": 0
+    },
+    {
+      "bottomClick": true,
+      "imageWidth": 1160,
+      "logicalWidth": 928,
+      "manualScroll": true,
+      "mixedErrors": 0,
+      "offsetErrors": 0,
+      "platform": "wayland",
+      "rtlCaret": true,
+      "scale": 1.25,
+      "visibleAfterFontChange": true,
+      "exit": 0
+    },
+    {
+      "bottomClick": true,
+      "imageWidth": 1392,
+      "logicalWidth": 928,
+      "manualScroll": true,
+      "mixedErrors": 0,
+      "offsetErrors": 0,
+      "platform": "wayland",
+      "rtlCaret": true,
+      "scale": 1.5,
+      "visibleAfterFontChange": true,
+      "exit": 0
+    },
+    {
+      "bottomClick": true,
+      "imageWidth": 1856,
+      "logicalWidth": 928,
+      "manualScroll": true,
+      "mixedErrors": 0,
+      "offsetErrors": 0,
+      "platform": "wayland",
+      "rtlCaret": true,
+      "scale": 2,
+      "visibleAfterFontChange": true,
+      "exit": 0
+    }
+  ]
+}

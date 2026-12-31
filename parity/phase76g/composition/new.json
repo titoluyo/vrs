@@ -1,0 +1,134 @@
+{
+  "contexts": [
+    "(\"foo café 🌍\", 0, 0)",
+    "(\"foo café 🌍\", 3, 0)",
+    "(\"曰 café 🌍\", 3, 3)",
+    "(\"曰曰 café 🌍\", 6, 6)",
+    "(\"曰 café 🌍\", 3, 3)",
+    "(\"foo café 🌍\", 3, 0)",
+    "(\"foo café 🌍\", 14, 14)",
+    "(\"foo café 月\", 13, 13)",
+    "(\"foo café 月曰\", 16, 16)",
+    "(\"foo café 月\", 13, 13)",
+    "(\"foo café 🌍\", 14, 10)",
+    "(\"foo café 🌍\", 0, 0)"
+  ],
+  "editor": "8062e5dbf438cefaf98a99d2b37dcadd3cb38721208fc151be46c9fa77c72822",
+  "ime": "8d497c141043fb66e235d991c567274ba196e4f61b7998013f1e28dca600a8bb",
+  "library": "libQt6WaylandClient.so.6.8.2",
+  "library_hash": "1cc1357bf6c2fa36880373e0cad0206b689930edd27fc1475fcce96aae54fbce",
+  "sway": "sway version 1.10.1",
+  "records": {
+    "initial": [
+      "foo café 🌍",
+      0,
+      0
+    ],
+    "selected": [
+      "foo café 🌍",
+      3,
+      0
+    ],
+    "preview": [
+      "foo café 🌍",
+      3,
+      0
+    ],
+    "cancelled": [
+      "foo café 🌍",
+      3,
+      0
+    ],
+    "cancel-file": "b64380f039a5953f1ddcc7d947ed07c6f6ae5be7ebf90aa37c302bec08638c14",
+    "committed": [
+      "曰 café 🌍",
+      3,
+      3
+    ],
+    "following": [
+      "曰曰 café 🌍",
+      6,
+      6
+    ],
+    "following-file": "aaa2eb3aa31c8ad4f1cda69bba65a27743c59b94c074b01bc2a27a25b47bb9dc",
+    "previous": [
+      "曰 café 🌍",
+      3,
+      3
+    ],
+    "commit-file": "eb1dc2302a3af5d3537b7accb4d4bf67b6f1309df24d549212076461bdf8468f",
+    "restored": [
+      "foo café 🌍",
+      3,
+      0
+    ],
+    "undo-file": "b64380f039a5953f1ddcc7d947ed07c6f6ae5be7ebf90aa37c302bec08638c14",
+    "end": [
+      "foo café 🌍",
+      14,
+      14
+    ],
+    "amended": [
+      "foo café 月",
+      13,
+      13
+    ],
+    "appended": [
+      "foo café 月曰",
+      16,
+      16
+    ],
+    "appended-file": "fbec20228ea40e9df5628683ec0d29b2eccbf3eb4adcf39f1e7308c9969a4ecf",
+    "previous-amend": [
+      "foo café 月",
+      13,
+      13
+    ],
+    "amend-file": "71714b6ed591578bb94011eddc9da0932791f6f0d16c465feffd5bd5ccda1a93",
+    "undone": [
+      "foo café 🌍",
+      14,
+      10
+    ],
+    "final-file": "b64380f039a5953f1ddcc7d947ed07c6f6ae5be7ebf90aa37c302bec08638c14",
+    "long-start": [
+      {
+        "bytes": 3997,
+        "sha256": "557f4ce051dc03f49a885283f3a095675632209a32fc21a0cd3bc46f97bf156b"
+      },
+      0,
+      0
+    ],
+    "long-forward": [
+      {
+        "bytes": 4000,
+        "sha256": "55df2cc4dd7bb4672716f4feef7bc99c1f59bc453388989ae3d365d32c17e77b"
+      },
+      4000,
+      0
+    ],
+    "long-backward": [
+      {
+        "bytes": 3997,
+        "sha256": "557f4ce051dc03f49a885283f3a095675632209a32fc21a0cd3bc46f97bf156b"
+      },
+      0,
+      3997
+    ],
+    "back": [
+      "foo café 🌍",
+      0,
+      0
+    ]
+  },
+  "protocol": [
+    "preedit_string(\"日\", 3, 3)",
+    "preedit_string(\"\", 0, 0)",
+    "preedit_string(\"日\", 3, 3)",
+    "commit_string(\"曰\")",
+    "commit_string(\"曰\")",
+    "commit_string(\"月\")",
+    "delete_surrounding_text(4, 0)",
+    "commit_string(\"曰\")"
+  ]
+}

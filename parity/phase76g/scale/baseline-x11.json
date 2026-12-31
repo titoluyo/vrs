@@ -1,0 +1,57 @@
+{
+  "binary": "5723ddc26d70517bb1de5498d469df99a16f8fb289e45c7b6933541802d25a0c",
+  "samples": [
+    {
+      "bottomClick": false,
+      "imageWidth": 928,
+      "logicalWidth": 928,
+      "manualScroll": false,
+      "mixedErrors": 23,
+      "offsetErrors": 42,
+      "platform": "xcb",
+      "rtlCaret": false,
+      "scale": 1,
+      "visibleAfterFontChange": false,
+      "exit": 1
+    },
+    {
+      "bottomClick": false,
+      "imageWidth": 1160,
+      "logicalWidth": 928,
+      "manualScroll": false,
+      "mixedErrors": 23,
+      "offsetErrors": 42,
+      "platform": "xcb",
+      "rtlCaret": false,
+      "scale": 1.25,
+      "visibleAfterFontChange": false,
+      "exit": 1
+    },
+    {
+      "bottomClick": false,
+      "imageWidth": 1392,
+      "logicalWidth": 928,
+      "manualScroll": false,
+      "mixedErrors": 23,
+      "offsetErrors": 42,
+      "platform": "xcb",
+      "rtlCaret": false,
+      "scale": 1.5,
+      "visibleAfterFontChange": false,
+      "exit": 1
+    },
+    {
+      "bottomClick": false,
+      "imageWidth": 1856,
+      "logicalWidth": 928,
+      "manualScroll": false,
+      "mixedErrors": 23,
+      "offsetErrors": 42,
+      "platform": "xcb",
+      "rtlCaret": false,
+      "scale": 2,
+      "visibleAfterFontChange": false,
+      "exit": 1
+    }
+  ]
+}

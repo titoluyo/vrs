@@ -1,0 +1,48 @@
+{
+  "rows": [
+    [
+      "nota",
+      "a/nota.txt",
+      "Open to the Side (Ctrl+Return)"
+    ],
+    [
+      "nota",
+      "b/nota.txt",
+      "Open to the Side (Ctrl+Return)"
+    ],
+    [
+      "notaz",
+      "",
+      "Open to the Side (Ctrl+Return)"
+    ],
+    [
+      "nota",
+      "a/nota.txt",
+      "Open to the Side (Ctrl+Return)"
+    ],
+    [
+      "nota",
+      "b/nota.txt",
+      "Open to the Side (Ctrl+Return)"
+    ]
+  ],
+  "editor": [
+    "Editor de texto nota.txt, grupo 3",
+    "dos"
+  ],
+  "after_cancel": [
+    "Editor de texto nota.txt, grupo 3",
+    "dos"
+  ],
+  "speech": {
+    "messages": [
+      "1 of 2, a/nota.txt",
+      "2 of 2, b/nota.txt",
+      "No matching files",
+      "1 of 2, a/nota.txt",
+      "2 of 2, b/nota.txt"
+    ],
+    "announcements": 5,
+    "content": true
+  }
+}

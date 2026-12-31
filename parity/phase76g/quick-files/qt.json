@@ -1,0 +1,38 @@
+[
+  {
+    "query": "qbp",
+    "title": "QueryBitmapParser.rs \u2014 VRS",
+    "focus": true,
+    "clipboard": "parser"
+  },
+  {
+    "query": "qoprs",
+    "title": "quick_open.rs \u2014 VRS",
+    "focus": true,
+    "clipboard": "quick"
+  },
+  {
+    "query": "lvt",
+    "title": "log-view.ts \u2014 VRS",
+    "focus": true,
+    "clipboard": "log"
+  },
+  {
+    "query": "src/qo",
+    "title": "quick_open.rs \u2014 VRS",
+    "focus": true,
+    "clipboard": "quick"
+  },
+  {
+    "query": "cldr",
+    "title": "cafe\u0301-loader.rs \u2014 VRS",
+    "focus": true,
+    "clipboard": "loader"
+  },
+  {
+    "query": "scope.rs",
+    "title": "scope.rs \u2014 VRS",
+    "focus": true,
+    "clipboard": "scope"
+  }
+]

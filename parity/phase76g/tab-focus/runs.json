@@ -1,0 +1,394 @@
+{
+  "base": "a2c1f9644dfd778d8bc04709e5d1517b94949609",
+  "before": "20e0e3f1cbdb224053751d7dc01c7f031d9f8b199a7ad301f52365ef0a0f3c31",
+  "after": "6f87554f47158a83899871a03ba57e74e1dc2d0ce96ef7d73f407b3732de5d9a",
+  "x11": {
+    "control": {
+      "trace": "12e09e4091a0699acaa631f36ef0cf1c5afb105f33523e18f00d652c7c4aae85",
+      "valid": true,
+      "dbind": [],
+      "reader": {
+        "selection": 2,
+        "focus": 36,
+        "speech": 2,
+        "messages": [
+          "Editor de texto nota.txt, grupo 0 text",
+          "uno",
+          "Editor de texto Untitled-1, grupo 0 text",
+          "Editor de texto nota.txt, grupo 0 text",
+          "uno"
+        ],
+        "removed": 1,
+        "transfers": 2
+      }
+    },
+    "pilot": {
+      "trace": "12e09e4091a0699acaa631f36ef0cf1c5afb105f33523e18f00d652c7c4aae85",
+      "valid": true,
+      "dbind": [],
+      "reader": {
+        "selection": 2,
+        "focus": 0,
+        "speech": 3,
+        "messages": [
+          "Editor de texto nota.txt, grupo 0 text",
+          "uno",
+          "Editor de texto Untitled-1, grupo 0 text",
+          "Editor de texto nota.txt, grupo 0 text",
+          "uno"
+        ],
+        "removed": 1,
+        "transfers": 0
+      }
+    },
+    "after1": {
+      "trace": "12e09e4091a0699acaa631f36ef0cf1c5afb105f33523e18f00d652c7c4aae85",
+      "valid": true,
+      "dbind": [],
+      "reader": {
+        "selection": 2,
+        "focus": 0,
+        "speech": 0,
+        "messages": [
+          "Editor de texto nota.txt, grupo 0 text",
+          "uno",
+          "Editor de texto Untitled-1, grupo 0 text",
+          "Editor de texto nota.txt, grupo 0 text",
+          "uno"
+        ],
+        "removed": 1,
+        "transfers": 0
+      }
+    },
+    "after2": {
+      "trace": "12e09e4091a0699acaa631f36ef0cf1c5afb105f33523e18f00d652c7c4aae85",
+      "valid": true,
+      "dbind": [],
+      "reader": {
+        "selection": 2,
+        "focus": 0,
+        "speech": 0,
+        "messages": [
+          "Editor de texto nota.txt, grupo 0 text",
+          "uno",
+          "Editor de texto Untitled-1, grupo 0 text",
+          "Editor de texto nota.txt, grupo 0 text",
+          "uno"
+        ],
+        "removed": 1,
+        "transfers": 0
+      }
+    },
+    "after3": {
+      "trace": "12e09e4091a0699acaa631f36ef0cf1c5afb105f33523e18f00d652c7c4aae85",
+      "valid": true,
+      "dbind": [],
+      "reader": {
+        "selection": 2,
+        "focus": 0,
+        "speech": 0,
+        "messages": [
+          "Editor de texto nota.txt, grupo 0 text",
+          "uno",
+          "Editor de texto Untitled-1, grupo 0 text",
+          "Editor de texto nota.txt, grupo 0 text",
+          "uno"
+        ],
+        "removed": 1,
+        "transfers": 0
+      }
+    },
+    "complete": {
+      "trace": "12e09e4091a0699acaa631f36ef0cf1c5afb105f33523e18f00d652c7c4aae85",
+      "valid": true,
+      "dbind": [],
+      "reader": {
+        "selection": 2,
+        "focus": 0,
+        "speech": 0,
+        "messages": [
+          "Editor de texto nota.txt, grupo 0 text",
+          "uno",
+          "Editor de texto Untitled-1, grupo 0 text",
+          "Editor de texto nota.txt, grupo 0 text",
+          "uno"
+        ],
+        "removed": 1,
+        "transfers": 0
+      }
+    },
+    "folder": {
+      "trace": "f279852fa47cbbf303aeaa594c6191b6592859ae45aca7a901f93ae203522403",
+      "valid": true,
+      "dbind": [
+        "ChildrenChanged"
+      ]
+    },
+    "close": {
+      "trace": "02ed1bc557fd8b45c7b606b3ade348a2d72071b70e26efd39fb5e0bdef05c582",
+      "valid": true,
+      "dbind": [
+        "ChildrenChanged"
+      ]
+    },
+    "recent": {
+      "trace": "7a2f6592a27e32c1a0374572a7e4d479e9d07ace2f2ee9c12735a41efe25e98d",
+      "valid": true,
+      "dbind": [
+        "ChildrenChanged"
+      ]
+    },
+    "cycle": {
+      "trace": "0c003a9cf358bdc841b5f8846abcd101b07fc6d5872c763b54c251cf220327ef",
+      "valid": true,
+      "dbind": []
+    },
+    "scroll": "bd1cf51e4368a91d3b0868f5522f1304310a298dd0dfc38b8a9816da6f44553e",
+    "diff/results.csv": "c4dcd047b14ff16327d6f933616e30d2084bb26d0a7ae3e3e476e1337dd833e4",
+    "regions.csv": "2e2d2ab9814c801b8851f6b44b12c123753d3b697a1494182f68b578552a6a9c"
+  },
+  "wayland": {
+    "control": {
+      "trace": "12e09e4091a0699acaa631f36ef0cf1c5afb105f33523e18f00d652c7c4aae85",
+      "valid": true,
+      "dbind": [],
+      "reader": {
+        "selection": 2,
+        "focus": 42,
+        "speech": 2,
+        "messages": [
+          "Editor de texto nota.txt, grupo 0 text",
+          "uno",
+          "Editor de texto Untitled-1, grupo 0 text",
+          "Editor de texto nota.txt, grupo 0 text",
+          "uno"
+        ],
+        "removed": 1,
+        "transfers": 2
+      }
+    },
+    "pilot": {
+      "trace": "12e09e4091a0699acaa631f36ef0cf1c5afb105f33523e18f00d652c7c4aae85",
+      "valid": true,
+      "dbind": [],
+      "reader": {
+        "selection": 2,
+        "focus": 0,
+        "speech": 3,
+        "messages": [
+          "Editor de texto nota.txt, grupo 0 text",
+          "uno",
+          "Editor de texto Untitled-1, grupo 0 text",
+          "Editor de texto nota.txt, grupo 0 text",
+          "uno"
+        ],
+        "removed": 1,
+        "transfers": 0
+      }
+    },
+    "after1": {
+      "trace": "12e09e4091a0699acaa631f36ef0cf1c5afb105f33523e18f00d652c7c4aae85",
+      "valid": true,
+      "dbind": [],
+      "reader": {
+        "selection": 2,
+        "focus": 0,
+        "speech": 0,
+        "messages": [
+          "Editor de texto nota.txt, grupo 0 text",
+          "uno",
+          "Editor de texto Untitled-1, grupo 0 text",
+          "Editor de texto nota.txt, grupo 0 text",
+          "uno"
+        ],
+        "removed": 1,
+        "transfers": 0
+      }
+    },
+    "after2": {
+      "trace": "12e09e4091a0699acaa631f36ef0cf1c5afb105f33523e18f00d652c7c4aae85",
+      "valid": true,
+      "dbind": [],
+      "reader": {
+        "selection": 2,
+        "focus": 0,
+        "speech": 0,
+        "messages": [
+          "Editor de texto nota.txt, grupo 0 text",
+          "uno",
+          "Editor de texto Untitled-1, grupo 0 text",
+          "Editor de texto nota.txt, grupo 0 text",
+          "uno"
+        ],
+        "removed": 1,
+        "transfers": 0
+      }
+    },
+    "after3": {
+      "trace": "12e09e4091a0699acaa631f36ef0cf1c5afb105f33523e18f00d652c7c4aae85",
+      "valid": true,
+      "dbind": [],
+      "reader": {
+        "selection": 2,
+        "focus": 0,
+        "speech": 0,
+        "messages": [
+          "Editor de texto nota.txt, grupo 0 text",
+          "uno",
+          "Editor de texto Untitled-1, grupo 0 text",
+          "Editor de texto nota.txt, grupo 0 text",
+          "uno"
+        ],
+        "removed": 1,
+        "transfers": 0
+      }
+    },
+    "complete": {
+      "trace": "12e09e4091a0699acaa631f36ef0cf1c5afb105f33523e18f00d652c7c4aae85",
+      "valid": true,
+      "dbind": [],
+      "reader": {
+        "selection": 2,
+        "focus": 0,
+        "speech": 0,
+        "messages": [
+          "Editor de texto nota.txt, grupo 0 text",
+          "uno",
+          "Editor de texto Untitled-1, grupo 0 text",
+          "Editor de texto nota.txt, grupo 0 text",
+          "uno"
+        ],
+        "removed": 1,
+        "transfers": 0
+      }
+    },
+    "folder": {
+      "trace": "f279852fa47cbbf303aeaa594c6191b6592859ae45aca7a901f93ae203522403",
+      "valid": true,
+      "dbind": [
+        "ChildrenChanged"
+      ]
+    },
+    "close": {
+      "trace": "02ed1bc557fd8b45c7b606b3ade348a2d72071b70e26efd39fb5e0bdef05c582",
+      "valid": true,
+      "dbind": [
+        "ChildrenChanged"
+      ]
+    },
+    "recent": {
+      "trace": "7a2f6592a27e32c1a0374572a7e4d479e9d07ace2f2ee9c12735a41efe25e98d",
+      "valid": true,
+      "dbind": [
+        "ChildrenChanged"
+      ]
+    },
+    "cycle": {
+      "trace": "0c003a9cf358bdc841b5f8846abcd101b07fc6d5872c763b54c251cf220327ef",
+      "valid": true,
+      "dbind": []
+    },
+    "scroll": "bd1cf51e4368a91d3b0868f5522f1304310a298dd0dfc38b8a9816da6f44553e",
+    "diff/results.csv": "9d22615a4fda315b765a5e8112d2595b5c6c23b6666c3b0071db3c62dc4d20ea",
+    "regions.csv": "5769232cfdda4b2c501e7f2b16eba7bafd2251cab60f8ba27e55bd3a48f1d022"
+  },
+  "split": {
+    "binary": "dca07d5e512ea0b90b77674f3e4af2982601fcf00eb1552a566c6fb08b96bb99",
+    "delay_ms": 2300,
+    "direct_focus": true,
+    "tabs": {
+      "selection": 0,
+      "focus": 0,
+      "speech": 5
+    },
+    "sha256": {
+      "views": "cd03f924a54db7ac938b6ba9353a73c5d81bbc24bf2a7aa552f6435635f1112c",
+      "views-geometry": "daed3f3c18c30d3f9a9173d1f91b4957631e6a32608d5c8b4a16475368336269",
+      "keyboard": "7658cf3dbce928efe6dcba4c9158d7ce4686125b27d1c6ab93df1027007764bb",
+      "restored": "cd03f924a54db7ac938b6ba9353a73c5d81bbc24bf2a7aa552f6435635f1112c",
+      "restored-geometry": "beea2072c49b44edd951557f18211914b78ab9290efb325b1b23334c7f64de54"
+    },
+    "window_destroy": 6,
+    "voice": [
+      "Editor de texto reader.txt, grupo 0 text",
+      "Editor de texto reader.txt, grupo 3 text",
+      "hola café",
+      "Editor de texto reader.txt, grupo 0 text",
+      "one",
+      "selected",
+      "Editor de texto reader.txt, grupo 0 text",
+      "Keyboard Shortcuts text",
+      "Editor de texto reader.txt, grupo 0 text"
+    ],
+    "interrupted": []
+  },
+  "divide": {
+    "binary": "6f87554f47158a83899871a03ba57e74e1dc2d0ce96ef7d73f407b3732de5d9a",
+    "delay_ms": 2300,
+    "direct_focus": true,
+    "tabs": {
+      "selection": 0,
+      "focus": 0,
+      "speech": 0
+    },
+    "sha256": {
+      "views": "cd03f924a54db7ac938b6ba9353a73c5d81bbc24bf2a7aa552f6435635f1112c",
+      "views-geometry": "daed3f3c18c30d3f9a9173d1f91b4957631e6a32608d5c8b4a16475368336269",
+      "keyboard": "7658cf3dbce928efe6dcba4c9158d7ce4686125b27d1c6ab93df1027007764bb",
+      "restored": "cd03f924a54db7ac938b6ba9353a73c5d81bbc24bf2a7aa552f6435635f1112c",
+      "restored-geometry": "beea2072c49b44edd951557f18211914b78ab9290efb325b1b23334c7f64de54"
+    },
+    "window_destroy": 6,
+    "voice": [
+      "Editor de texto reader.txt, grupo 0 text",
+      "Editor de texto reader.txt, grupo 3 text",
+      "hola café",
+      "Editor de texto reader.txt, grupo 0 text",
+      "one",
+      "selected",
+      "Editor de texto reader.txt, grupo 0 text",
+      "Keyboard Shortcuts text",
+      "Editor de texto reader.txt, grupo 0 text"
+    ],
+    "interrupted": [
+      7
+    ]
+  },
+  "repeat-split": {
+    "binary": "6f87554f47158a83899871a03ba57e74e1dc2d0ce96ef7d73f407b3732de5d9a",
+    "delay_ms": 2300,
+    "direct_focus": true,
+    "tabs": {
+      "selection": 0,
+      "focus": 0,
+      "speech": 0
+    },
+    "sha256": {
+      "views": "cd03f924a54db7ac938b6ba9353a73c5d81bbc24bf2a7aa552f6435635f1112c",
+      "views-geometry": "daed3f3c18c30d3f9a9173d1f91b4957631e6a32608d5c8b4a16475368336269",
+      "keyboard": "7658cf3dbce928efe6dcba4c9158d7ce4686125b27d1c6ab93df1027007764bb",
+      "restored": "cd03f924a54db7ac938b6ba9353a73c5d81bbc24bf2a7aa552f6435635f1112c",
+      "restored-geometry": "beea2072c49b44edd951557f18211914b78ab9290efb325b1b23334c7f64de54"
+    },
+    "window_destroy": 6,
+    "voice": [
+      "Editor de texto reader.txt, grupo 0 text",
+      "Editor de texto reader.txt, grupo 3 text",
+      "hola café",
+      "Editor de texto reader.txt, grupo 0 text",
+      "one",
+      "selected",
+      "Editor de texto reader.txt, grupo 0 text",
+      "Keyboard Shortcuts text",
+      "Editor de texto reader.txt, grupo 0 text"
+    ],
+    "interrupted": []
+  },
+  "press": {
+    "binary": "6f87554f47158a83899871a03ba57e74e1dc2d0ce96ef7d73f407b3732de5d9a",
+    "action": "1c803c02d6df2d6af74ee5d8adef4d6e915fad764bb5a03be98be4593e2e9083",
+    "other_focus": 0,
+    "position_speech": 0
+  },
+  "paths": "02051a7982e04e326a426efdb587aa7e29415df37a0999f83013809e38b9dd0e"
+}

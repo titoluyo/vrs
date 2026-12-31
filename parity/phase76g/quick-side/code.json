@@ -1,0 +1,44 @@
+[
+  {
+    "step": "initial",
+    "title": "alpha.txt - project - Visual Studio Code",
+    "focus": true,
+    "clipboard": "origen"
+  },
+  {
+    "step": "shortcut",
+    "title": "bravo.txt - project - Visual Studio Code",
+    "focus": true,
+    "clipboard": "teclado"
+  },
+  {
+    "step": "left",
+    "title": "alpha.txt - project - Visual Studio Code",
+    "focus": true,
+    "clipboard": "origen"
+  },
+  {
+    "step": "button",
+    "title": "charlie.txt - project - Visual Studio Code",
+    "focus": true,
+    "clipboard": "boton"
+  },
+  {
+    "step": "close",
+    "title": "bravo.txt - project - Visual Studio Code",
+    "focus": true,
+    "clipboard": "teclado"
+  },
+  {
+    "step": "back",
+    "title": "alpha.txt - project - Visual Studio Code",
+    "focus": true,
+    "clipboard": "origen"
+  },
+  {
+    "step": "right",
+    "title": "bravo.txt - project - Visual Studio Code",
+    "focus": true,
+    "clipboard": "teclado"
+  }
+]

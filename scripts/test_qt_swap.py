@@ -1,0 +1,138 @@
+"""Controles negativos de sustitución de Qt Core, sin depender de un SDK."""
+
+import copy
+import hashlib
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from check_qt_swap import compare, identity, native, wine_sample
+from native_recovery import recovery_case
+from test_smoke_install import diagnostic
+
+
+def package(root, system, mark):
+    if system == "Windows":
+        files = ["bin/vrs-qt.exe", "bin/platforms/qwindows.dll"]
+        files += [f"bin/Qt6{name}.dll" for name in ("Core", "Gui", "Widgets")]
+    else:
+        files = ["Info.plist", "MacOS/vrs-qt", "PlugIns/platforms/libqcocoa.dylib"]
+        files += [
+            f"Frameworks/Qt{name}.framework/Qt{name}" for name in ("Core", "Gui", "Widgets")
+        ]
+        files = ["vrs-qt.app/Contents/" + path for path in files]
+    for relative in files:
+        path = root / relative
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(mark if "Core" in relative else relative, "utf8")
+
+
+class SwapTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        root = Path(temp.name).resolve()
+        self.original = root / "control"
+        self.modified = root / "variante"
+        for system in ("Darwin", "Windows"):
+            package(self.original, system, "Qt")
+            package(self.modified, system, "Qt-vrs-lab")
+
+    def test_module_names_and_order_for_both_installations(self):
+        for system in ("Darwin", "Windows"):
+            binary, modules = identity(self.original, system)
+            self.assertEqual(modules["Core"], hashlib.sha256(b"Qt").hexdigest())
+            self.assertEqual(len({binary, *modules.values()}), 5)
+            self.assertEqual(set(modules), {"Core", "Gui", "Widgets", "platform"})
+
+    @patch("check_qt_swap.platform.system", return_value="Darwin")
+    @patch("smoke_install.subprocess.run")
+    def test_native_sequence_uses_three_fresh_copies(self, launch, system):
+        def record(command, *, cwd, **kwargs):
+            contents = command[0].parents[1]
+            core = contents / "Frameworks/QtCore.framework/QtCore"
+            suffix = core.read_text("utf8").removeprefix("Qt")
+            data = diagnostic(qpa="cocoa", translated=False, qt="6.8.2" + suffix)
+            (cwd / "installation.json").write_text(json.dumps(data))
+
+        launch.side_effect = record
+        result = native(self.original, self.modified)
+        self.assertEqual(result["control"], result["restored"])
+        self.assertEqual(result["modified"]["runtime"]["qt"], "6.8.2-vrs-lab")
+        self.assertEqual(len({call.kwargs["cwd"] for call in launch.call_args_list}), 3)
+
+    @patch("check_qt_swap.platform.system", return_value="Darwin")
+    @patch("smoke_install.subprocess.run")
+    def test_rejects_change_inside_temporary_app(self, launch, system):
+        def mutate(command, *, cwd, **kwargs):
+            contents = command[0].parents[1]
+            plugin = contents / "PlugIns/platforms/libqcocoa.dylib"
+            plugin.write_bytes(b"changed")
+            data = diagnostic(qpa="cocoa", translated=False)
+            (cwd / "installation.json").write_text(json.dumps(data))
+
+        previous = identity(self.original, "Darwin")
+        launch.side_effect = mutate
+        with self.assertRaisesRegex(ValueError, "instalación cambió"):
+            native(self.original, self.modified)
+        self.assertEqual(identity(self.original, "Darwin"), previous)
+        launch.assert_called_once()
+
+    @patch("check_qt_swap.platform.system", return_value="Windows")
+    @patch("check_qt_swap.run")
+    def test_rejects_identical_or_unrelated_changes_before_execution(self, run, system):
+        with self.assertRaises(ValueError):
+            native(self.original, self.original)
+        for name in ("vrs-qt.exe", "Qt6Gui.dll", "Qt6Widgets.dll", "platforms/qwindows.dll"):
+            path = self.modified / "bin" / name
+            previous = path.read_bytes()
+            path.write_bytes(b"changed")
+            with self.assertRaises(ValueError):
+                native(self.original, self.modified)
+            path.write_bytes(previous)
+        run.assert_not_called()
+
+    def test_requires_marker_same_build_and_full_restoration(self):
+        def sample(path):
+            binary, modules = identity(path, "Windows")
+            return dict(binary=binary, modules=modules, runtime=diagnostic(qpa="windows"))
+
+        control = sample(self.original)
+        other = sample(self.modified)
+        with self.assertRaises(ValueError):
+            compare(control, other, control)
+        other["runtime"]["qt"] += "-vrs-lab"
+        compare(control, other, control)
+        with self.assertRaises(ValueError):
+            compare(control, other, other)
+        other["runtime"]["qt_build"] = "6.7.1"
+        with self.assertRaises(ValueError):
+            compare(control, other, control)
+
+    def test_all_wine_sessions_match_saved_bytes_and_close_normally(self):
+        initial, steps = recovery_case()
+        previous = hashlib.sha256(initial.encode()).hexdigest()
+        session = []
+        for name, _, text in steps:
+            after = hashlib.sha256(text.encode()).hexdigest()
+            session.append(dict(product=name, before=previous, after=after, exit_code=0))
+            previous = after
+        binary, modules = identity(self.original, "Windows")
+        report = dict(
+            wine="wine-10.0", platform="windows:fontengine=freetype",
+            runtime=diagnostic(qpa="windows", abi="mingw"),
+            binaries={"vrs-qt": binary, "vrs-desktop": "egui"}, modules=modules,
+            installations=3, recovery=[copy.deepcopy(session) for _ in range(3)],
+        )
+        self.assertEqual(wine_sample(report)["recoveries"], 3)
+        for key, value in (("before", "bad"), ("after", "bad"), ("exit_code", 1),
+                           ("product", "vrs-qt")):
+            changed = copy.deepcopy(report)
+            changed["recovery"][2][1][key] = value
+            with self.assertRaises(ValueError):
+                wine_sample(changed)
+        report["recovery"].pop()
+        with self.assertRaises(ValueError):
+            wine_sample(report)

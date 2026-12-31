@@ -1,0 +1,16 @@
+[package]
+name = "vrs-services"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+vrs-editor = { path = "../editor" }
+vrs-workspace = { path = "../workspace" }
+vrs-extensions = { path = "../extensions" }
+unicode-segmentation.workspace = true
+serde_json = "1"
+process-wrap = { version = "11.1", default-features = false, features = ["std", "job-object", "process-group", "kill-on-drop"] }
+url = "2"
+
+[dev-dependencies]
+tempfile.workspace = true

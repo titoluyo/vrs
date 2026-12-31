@@ -1,0 +1,13 @@
+[package]
+name = "vrs-app"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+vrs-commands = { path = "../commands" }
+vrs-workspace = { path = "../workspace" }
+thiserror = "2"
+
+[dev-dependencies]
+tempfile.workspace = true
+vrs-editor = { path = "../editor" }

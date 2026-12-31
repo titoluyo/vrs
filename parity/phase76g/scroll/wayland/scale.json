@@ -1,0 +1,65 @@
+{
+  "binary": "5ff5a3db4ee9d8bb817eeacca58072aa3b4e25cd55c130e0d104d9e8f27ad172",
+  "samples": [
+    {
+      "bottomClick": true,
+      "emojiAdvance": 15,
+      "imageWidth": 912,
+      "logicalWidth": 912,
+      "manualScroll": true,
+      "mixedErrors": 0,
+      "offsetErrors": 0,
+      "platform": "wayland",
+      "rtlCaret": true,
+      "scale": 1,
+      "scrollToSubstring": true,
+      "visibleAfterFontChange": true,
+      "exit": 0
+    },
+    {
+      "bottomClick": true,
+      "emojiAdvance": 15,
+      "imageWidth": 1140,
+      "logicalWidth": 912,
+      "manualScroll": true,
+      "mixedErrors": 0,
+      "offsetErrors": 0,
+      "platform": "wayland",
+      "rtlCaret": true,
+      "scale": 1.25,
+      "scrollToSubstring": true,
+      "visibleAfterFontChange": true,
+      "exit": 0
+    },
+    {
+      "bottomClick": true,
+      "emojiAdvance": 15,
+      "imageWidth": 1368,
+      "logicalWidth": 912,
+      "manualScroll": true,
+      "mixedErrors": 0,
+      "offsetErrors": 0,
+      "platform": "wayland",
+      "rtlCaret": true,
+      "scale": 1.5,
+      "scrollToSubstring": true,
+      "visibleAfterFontChange": true,
+      "exit": 0
+    },
+    {
+      "bottomClick": true,
+      "emojiAdvance": 15,
+      "imageWidth": 1824,
+      "logicalWidth": 912,
+      "manualScroll": true,
+      "mixedErrors": 0,
+      "offsetErrors": 0,
+      "platform": "wayland",
+      "rtlCaret": true,
+      "scale": 2,
+      "scrollToSubstring": true,
+      "visibleAfterFontChange": true,
+      "exit": 0
+    }
+  ]
+}

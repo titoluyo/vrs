@@ -1,0 +1,75 @@
+{
+  "problemMatcher": [
+    {
+      "owner": "vrs-rust-test",
+      "pattern": [
+        {
+          "regexp": "^(test [^\\r\\n]+ \\.\\.\\. FAILED)$",
+          "message": 1
+        }
+      ]
+    },
+    {
+      "owner": "vrs-rust-panic",
+      "pattern": [
+        {
+          "regexp": "^(thread '.+'(?: \\(\\d+\\))? panicked at (.+\\.rs):(\\d+):(\\d+):.*)$",
+          "message": 1,
+          "file": 2,
+          "line": 3,
+          "column": 4
+        }
+      ]
+    },
+    {
+      "owner": "vrs-lsp-definition",
+      "pattern": [
+        {
+          "regexp": "^assertion .+ failed: (F12 seleccionó .+)$",
+          "message": 1
+        }
+      ]
+    },
+    {
+      "owner": "vrs-ctest",
+      "pattern": [
+        {
+          "regexp": "^\\s*\\d+/\\d+ (Test\\s+#\\d+: .+\\*\\*\\*.*)$",
+          "message": 1
+        }
+      ]
+    },
+    {
+      "owner": "vrs-qt-check",
+      "pattern": [
+        {
+          "regexp": "^(Fallo en \\d+: .+)$",
+          "message": 1
+        }
+      ]
+    },
+    {
+      "owner": "vrs-install",
+      "pattern": [
+        {
+          "regexp": "^((?:FileNotFoundError|PermissionError|OSError|ValueError|RuntimeError|plistlib\\.InvalidFileException|subprocess\\.(?:CalledProcessError|TimeoutExpired)): .+)$",
+          "message": 1
+        }
+      ]
+    },
+    {
+      "owner": "vrs-cmake",
+      "pattern": [
+        {
+          "regexp": "^CMake Error at (.+):(\\d+) \\(.+\\):$",
+          "file": 1,
+          "line": 2
+        },
+        {
+          "regexp": "^\\s+(.+)$",
+          "message": 1
+        }
+      ]
+    }
+  ]
+}

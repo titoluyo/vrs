@@ -1,0 +1,32 @@
+{
+  "language_test": "5b1ede1b4cc36eabaf22dd15e648a48879c7ccfecba98bde45b10d81a571ba95",
+  "runs": [
+    {
+      "launch": 1,
+      "exit_code": 0,
+      "session_end": 0,
+      "process_ms": 11070,
+      "wait_for_session_ms": 4139,
+      "exceptions": 0,
+      "warnings": 1
+    },
+    {
+      "launch": 2,
+      "exit_code": 0,
+      "session_end": 0,
+      "process_ms": 11039,
+      "wait_for_session_ms": 4093,
+      "exceptions": 0,
+      "warnings": 1
+    },
+    {
+      "launch": 3,
+      "exit_code": 0,
+      "session_end": 0,
+      "process_ms": 6505,
+      "wait_for_session_ms": 4138,
+      "exceptions": 0,
+      "warnings": 1
+    }
+  ]
+}

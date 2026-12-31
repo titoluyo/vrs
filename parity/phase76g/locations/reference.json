@@ -1,0 +1,44 @@
+[
+  {
+    "query": "alpha.txt:2",
+    "key": "Return",
+    "title": "alpha.txt - project - Visual Studio Code",
+    "focus": true,
+    "clipboard": "segunda"
+  },
+  {
+    "query": "bravo.txt:3:4",
+    "key": "Return",
+    "title": "bravo.txt - project - Visual Studio Code",
+    "focus": true,
+    "clipboard": "meta"
+  },
+  {
+    "query": "src/uni:2:4",
+    "key": "Return",
+    "title": "unicode.txt - project - Visual Studio Code",
+    "focus": true,
+    "clipboard": "fin"
+  },
+  {
+    "query": "alpha.txt:3,3",
+    "key": "Return",
+    "title": "alpha.txt - project - Visual Studio Code",
+    "focus": true,
+    "clipboard": "tres"
+  },
+  {
+    "query": "bravo.txt:999",
+    "key": "Return",
+    "title": "bravo.txt - project - Visual Studio Code",
+    "focus": true,
+    "clipboard": "ultima\n"
+  },
+  {
+    "query": "alpha.txt:1:3",
+    "key": "ctrl+Return",
+    "title": "alpha.txt - project - Visual Studio Code",
+    "focus": true,
+    "clipboard": "inicio"
+  }
+]

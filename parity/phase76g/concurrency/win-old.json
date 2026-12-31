@@ -1,0 +1,260 @@
+{
+  "binary": "6b9399f37e36a1fe67b0b01a8fdd602803ddabdbc217a6cbe3ef13b4cf67d8b0",
+  "samples": [
+    {
+      "mib": 1,
+      "first": "甲",
+      "accepted": [
+        "甲",
+        "乙"
+      ],
+      "rejected": {},
+      "on_disk": "甲"
+    },
+    {
+      "mib": 1,
+      "first": "乙",
+      "accepted": [
+        "乙"
+      ],
+      "rejected": {
+        "甲": "ExternalChange"
+      },
+      "on_disk": "乙"
+    },
+    {
+      "mib": 1,
+      "first": "甲",
+      "accepted": [
+        "甲",
+        "乙"
+      ],
+      "rejected": {},
+      "on_disk": "乙"
+    },
+    {
+      "mib": 1,
+      "first": "乙",
+      "accepted": [
+        "甲",
+        "乙"
+      ],
+      "rejected": {},
+      "on_disk": "乙"
+    },
+    {
+      "mib": 1,
+      "first": "甲",
+      "accepted": [
+        "乙"
+      ],
+      "rejected": {
+        "甲": "PermissionDenied"
+      },
+      "on_disk": "乙"
+    },
+    {
+      "mib": 1,
+      "first": "乙",
+      "accepted": [
+        "甲",
+        "乙"
+      ],
+      "rejected": {},
+      "on_disk": "甲"
+    },
+    {
+      "mib": 1,
+      "first": "甲",
+      "accepted": [
+        "乙"
+      ],
+      "rejected": {
+        "甲": "PermissionDenied"
+      },
+      "on_disk": "乙"
+    },
+    {
+      "mib": 1,
+      "first": "乙",
+      "accepted": [
+        "乙"
+      ],
+      "rejected": {
+        "甲": "PermissionDenied"
+      },
+      "on_disk": "乙"
+    },
+    {
+      "mib": 1,
+      "first": "甲",
+      "accepted": [
+        "乙"
+      ],
+      "rejected": {
+        "甲": "PermissionDenied"
+      },
+      "on_disk": "乙"
+    },
+    {
+      "mib": 1,
+      "first": "乙",
+      "accepted": [
+        "甲",
+        "乙"
+      ],
+      "rejected": {},
+      "on_disk": "乙"
+    },
+    {
+      "mib": 1,
+      "first": "甲",
+      "accepted": [
+        "甲"
+      ],
+      "rejected": {
+        "乙": "PermissionDenied"
+      },
+      "on_disk": "甲"
+    },
+    {
+      "mib": 1,
+      "first": "乙",
+      "accepted": [
+        "甲",
+        "乙"
+      ],
+      "rejected": {},
+      "on_disk": "乙"
+    },
+    {
+      "mib": 10,
+      "first": "甲",
+      "accepted": [
+        "乙"
+      ],
+      "rejected": {
+        "甲": "PermissionDenied"
+      },
+      "on_disk": "乙"
+    },
+    {
+      "mib": 10,
+      "first": "乙",
+      "accepted": [
+        "甲",
+        "乙"
+      ],
+      "rejected": {},
+      "on_disk": "乙"
+    },
+    {
+      "mib": 10,
+      "first": "甲",
+      "accepted": [
+        "甲"
+      ],
+      "rejected": {
+        "乙": "PermissionDenied"
+      },
+      "on_disk": "甲"
+    },
+    {
+      "mib": 10,
+      "first": "乙",
+      "accepted": [
+        "甲"
+      ],
+      "rejected": {
+        "乙": "PermissionDenied"
+      },
+      "on_disk": "甲"
+    },
+    {
+      "mib": 10,
+      "first": "甲",
+      "accepted": [
+        "甲",
+        "乙"
+      ],
+      "rejected": {},
+      "on_disk": "甲"
+    },
+    {
+      "mib": 10,
+      "first": "乙",
+      "accepted": [
+        "乙"
+      ],
+      "rejected": {
+        "甲": "PermissionDenied"
+      },
+      "on_disk": "乙"
+    },
+    {
+      "mib": 10,
+      "first": "甲",
+      "accepted": [
+        "甲",
+        "乙"
+      ],
+      "rejected": {},
+      "on_disk": "乙"
+    },
+    {
+      "mib": 10,
+      "first": "乙",
+      "accepted": [
+        "甲"
+      ],
+      "rejected": {
+        "乙": "PermissionDenied"
+      },
+      "on_disk": "甲"
+    },
+    {
+      "mib": 10,
+      "first": "甲",
+      "accepted": [
+        "甲"
+      ],
+      "rejected": {
+        "乙": "PermissionDenied"
+      },
+      "on_disk": "甲"
+    },
+    {
+      "mib": 10,
+      "first": "乙",
+      "accepted": [
+        "乙"
+      ],
+      "rejected": {
+        "甲": "PermissionDenied"
+      },
+      "on_disk": "乙"
+    },
+    {
+      "mib": 10,
+      "first": "甲",
+      "accepted": [
+        "甲",
+        "乙"
+      ],
+      "rejected": {},
+      "on_disk": "甲"
+    },
+    {
+      "mib": 10,
+      "first": "乙",
+      "accepted": [
+        "甲"
+      ],
+      "rejected": {
+        "乙": "ExternalChange"
+      },
+      "on_disk": "甲"
+    }
+  ],
+  "wine": "wine-10.0 (Debian 10.0~repack-6)"
+}

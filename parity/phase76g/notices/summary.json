@@ -1,0 +1,99 @@
+{
+  "lock": "bdfb7100b5b70c6bfc599ad446abf9b61c5b7b5b4e71ee94e05c78cd8969f5a0",
+  "targets": {
+    "aarch64-apple-darwin": {
+      "vrs-desktop": {
+        "hashes": "dae72ae8e4126f44b1ba5a319e5ab873d744e6fbcbdceac23478b74d139f318d",
+        "missing": [
+          "dispatch"
+        ],
+        "packages": 197,
+        "review": [
+          "dispatch-0.2.0",
+          "dispatch2-0.3.1",
+          "objc2-0.6.5",
+          "objc2-app-kit-0.3.2",
+          "objc2-core-foundation-0.3.2",
+          "objc2-core-graphics-0.3.2",
+          "objc2-encode-4.1.0",
+          "objc2-foundation-0.3.2",
+          "objc2-io-kit-0.3.2"
+        ]
+      },
+      "vrs-qt": {
+        "hashes": "c85125e2533db48304f5d1a7bdef837545ac5440e99e55f08f97ae83425af9c0",
+        "missing": [],
+        "packages": 67,
+        "review": []
+      }
+    },
+    "x86_64-apple-darwin": {
+      "vrs-desktop": {
+        "hashes": "dae72ae8e4126f44b1ba5a319e5ab873d744e6fbcbdceac23478b74d139f318d",
+        "missing": [
+          "dispatch"
+        ],
+        "packages": 197,
+        "review": [
+          "dispatch-0.2.0",
+          "dispatch2-0.3.1",
+          "objc2-0.6.5",
+          "objc2-app-kit-0.3.2",
+          "objc2-core-foundation-0.3.2",
+          "objc2-core-graphics-0.3.2",
+          "objc2-encode-4.1.0",
+          "objc2-foundation-0.3.2",
+          "objc2-io-kit-0.3.2"
+        ]
+      },
+      "vrs-qt": {
+        "hashes": "c85125e2533db48304f5d1a7bdef837545ac5440e99e55f08f97ae83425af9c0",
+        "missing": [],
+        "packages": 67,
+        "review": []
+      }
+    },
+    "x86_64-pc-windows-gnu": {
+      "vrs-desktop": {
+        "hashes": "b1d5a2ba557489eefd625cabca5c7f2fdb7e2b26119bd274c284593921e641a0",
+        "missing": [],
+        "packages": 207,
+        "review": []
+      },
+      "vrs-qt": {
+        "hashes": "b2170912d107745c64c46e894d848c63beb64322d52ef919f840710352c54f51",
+        "missing": [],
+        "packages": 78,
+        "review": []
+      }
+    },
+    "x86_64-pc-windows-msvc": {
+      "vrs-desktop": {
+        "hashes": "90b953aa211b645452231a704591a60a8655e70f960bcfcdbe4cdf6dbc07bcd1",
+        "missing": [],
+        "packages": 206,
+        "review": []
+      },
+      "vrs-qt": {
+        "hashes": "b2170912d107745c64c46e894d848c63beb64322d52ef919f840710352c54f51",
+        "missing": [],
+        "packages": 78,
+        "review": []
+      }
+    },
+    "x86_64-unknown-linux-gnu": {
+      "vrs-desktop": {
+        "hashes": "b08397f19ccaca16dfe6f9414c57729ede715c581bfdede372c03d6fa2f232af",
+        "missing": [],
+        "packages": 268,
+        "review": []
+      },
+      "vrs-qt": {
+        "hashes": "c94e4eb4047768ddfcd298c3e06a1e73b5d31d7318536e3d57f28c1d61d4dc15",
+        "missing": [],
+        "packages": 67,
+        "review": []
+      }
+    }
+  }
+}

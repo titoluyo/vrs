@@ -1,0 +1,42 @@
+{
+  "control": [
+    {
+      "binary": "94ce84eec02ed04272b5cb370cac507be793faa78e77ac7d6f37b3bd984e479e",
+      "action": "1c803c02d6df2d6af74ee5d8adef4d6e915fad764bb5a03be98be4593e2e9083",
+      "other_focus": 2,
+      "position_speech": 1
+    },
+    {
+      "binary": "94ce84eec02ed04272b5cb370cac507be793faa78e77ac7d6f37b3bd984e479e",
+      "action": "1c803c02d6df2d6af74ee5d8adef4d6e915fad764bb5a03be98be4593e2e9083",
+      "other_focus": 2,
+      "position_speech": 1
+    },
+    {
+      "binary": "94ce84eec02ed04272b5cb370cac507be793faa78e77ac7d6f37b3bd984e479e",
+      "action": "1c803c02d6df2d6af74ee5d8adef4d6e915fad764bb5a03be98be4593e2e9083",
+      "other_focus": 2,
+      "position_speech": 1
+    }
+  ],
+  "candidate": [
+    {
+      "binary": "9e24c2badcfc5e5df484641a4978f1c87000c1a3bda501d246d0ec9b3526b7c3",
+      "action": "1c803c02d6df2d6af74ee5d8adef4d6e915fad764bb5a03be98be4593e2e9083",
+      "other_focus": 0,
+      "position_speech": 0
+    },
+    {
+      "binary": "9e24c2badcfc5e5df484641a4978f1c87000c1a3bda501d246d0ec9b3526b7c3",
+      "action": "1c803c02d6df2d6af74ee5d8adef4d6e915fad764bb5a03be98be4593e2e9083",
+      "other_focus": 0,
+      "position_speech": 0
+    },
+    {
+      "binary": "9e24c2badcfc5e5df484641a4978f1c87000c1a3bda501d246d0ec9b3526b7c3",
+      "action": "1c803c02d6df2d6af74ee5d8adef4d6e915fad764bb5a03be98be4593e2e9083",
+      "other_focus": 0,
+      "position_speech": 0
+    }
+  ]
+}

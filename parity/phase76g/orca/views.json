@@ -1,0 +1,18 @@
+[
+  {
+    "name": "Editor de texto reader.txt, grupo 3",
+    "focused": false,
+    "editable": true,
+    "caret": 8,
+    "selected": "",
+    "text": "one two\nhola café\ntres\n"
+  },
+  {
+    "name": "Editor de texto reader.txt, grupo 0",
+    "focused": true,
+    "editable": true,
+    "caret": 3,
+    "selected": "one",
+    "text": "one two\nhola café\ntres\n"
+  }
+]

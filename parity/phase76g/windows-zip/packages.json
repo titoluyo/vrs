@@ -1,0 +1,22 @@
+{
+  "internal_only": true,
+  "inventory_revision": "b8dcc8781d3f04e0a9359cadf253985b00c67a1f",
+  "lock": "bdfb7100b5b70c6bfc599ad446abf9b61c5b7b5b4e71ee94e05c78cd8969f5a0",
+  "packages": {
+    "vrs-desktop": {
+      "archive": "93cd54168f6ccfcf817d457c69556dd4f831cc12abf569606dec0f76813741e6",
+      "binary": "8188e657fb9489bed72953aa64e1c86edcb96a9e29b48782c3f2e6cc95fc361d",
+      "bytes": 8240765,
+      "manifest": "fd8c8f97ea071dde9080104d65bb047948b058db8b8e80608d846ca528e1aeb7",
+      "rust_packages": 207
+    },
+    "vrs-qt": {
+      "archive": "df07f27295ec798e958a5da708cf9deecf03a64c9e99ad69cb1a9650be07a1b1",
+      "binary": "50d52e54fbbac01126c9d6ae53bcdbf99399685ef3929933167d0ae0f56d147d",
+      "bytes": 24677971,
+      "manifest": "9667a884e7e7e8006af3cc402834e55154ad3506a3b8f59304ddac718ac44d84",
+      "rust_packages": 78
+    }
+  },
+  "target": "x86_64-pc-windows-gnu"
+}

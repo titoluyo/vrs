@@ -1,0 +1,169 @@
+name: Rust
+
+on:
+  push:
+    branches: [main]
+    tags: ['**']
+    paths-ignore: ['**/*.md']
+  pull_request:
+    paths-ignore: ['**/*.md']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Una revisión nueva sustituye a la anterior del PR. Conservar los hitos de main.
+concurrency:
+  group: rust-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      runners: ${{ steps.select.outputs.runners }}
+      full: ${{ steps.select.outputs.full }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - id: select
+        run: python scripts/ci_matrix.py
+      - run: python -m unittest discover -s scripts
+      - run: python -m pip install "Pillow>=12,<14"
+      - run: python -m unittest discover -s parity
+      - run: python -m unittest discover -s lab75
+
+  check:
+    needs: plan
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ fromJSON(needs.plan.outputs.runners) }}
+    runs-on: ${{ matrix.os }}
+    env:
+      RUSTUP_TOOLCHAIN: stable
+      CARGO_INCREMENTAL: '0'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install stable --profile minimal --component rustfmt,clippy
+      - name: Verificar el destino nativo de Rust
+        run: ${{ runner.os == 'Windows' && 'python' || 'python3' }} scripts/ci_host.py ${{ matrix.os }}
+      - if: runner.os == 'Linux' || needs.plan.outputs.full == 'true'
+        run: rustup component add rust-analyzer rust-src
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          key: ${{ matrix.os }}-${{ runner.arch }}
+          workspaces: |
+            .
+            lab75/common
+          cache-bin: false
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - name: Anotar fallos de pruebas y despliegue en la revisión
+        shell: bash
+        run: echo "::add-matcher::.github/tests.json"
+      - name: Verificar formato, dependencias y modelos sin interfaz
+        if: runner.os == 'Linux'
+        run: |
+          cargo fmt --all -- --check
+          cargo fmt --manifest-path lab75/common/Cargo.toml -- --check
+          python3 scripts/check_architecture.py
+          cargo test --locked -p vrs-editor -p vrs-workspace -p vrs-commands -p vrs-services -p vrs-extensions -p vrs-app
+          cargo clippy --manifest-path lab75/common/Cargo.toml --locked --all-targets -- -D warnings
+          cargo test --manifest-path lab75/common/Cargo.toml --locked
+      - run: cargo clippy --locked --workspace --all-features --all-targets -- -D warnings
+      - run: cargo test --locked --workspace
+      - name: Probar las herramientas de lenguaje con rust-analyzer
+        if: runner.os == 'Linux' || needs.plan.outputs.full == 'true'
+        run: cargo test --locked -p vrs-desktop -p vrs-qt-bridge real_server -- --ignored --nocapture
+      - run: cargo build --locked --workspace
+
+  qt:
+    needs: plan
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ fromJSON(needs.plan.outputs.runners) }}
+    runs-on: ${{ matrix.os }}
+    env:
+      RUSTUP_TOOLCHAIN: stable
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Verificar el destino del puente antes de instalar Qt
+        id: host
+        run: python scripts/ci_host.py ${{ matrix.os }}
+      - uses: jurplel/install-qt-action@b344308e4483fc892e0d27b3cd1b173ebdd95f06 # v4
+        with:
+          version: '6.8.2'
+          archives: ${{ runner.os == 'Linux' && 'qtbase icu' || 'qtbase' }}
+          cache: true
+          cache-key-prefix: qt-widgets-${{ runner.arch }}
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          key: qt-bridge-${{ matrix.os }}-${{ runner.arch }}
+          workspaces: . -> target/qt/cargo
+          cache-bin: false
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - run: cmake -S qt -B target/qt -DCMAKE_BUILD_TYPE=Release
+      - name: Anotar fallos de pruebas y despliegue en la revisión
+        shell: bash
+        run: echo "::add-matcher::.github/tests.json"
+      - name: Anotar errores de MSVC y del enlazador en la revisión
+        if: runner.os == 'Windows'
+        run: Write-Output "::add-matcher::.github/msvc.json"
+      - run: cmake --build target/qt --config Release --parallel 2
+      - run: ctest --test-dir target/qt -C Release --output-on-failure
+      - run: cmake --install target/qt --config Release --prefix target/install
+      - id: inspect
+        run: python scripts/check_install.py target/install
+
+      - name: Arrancar el paquete reubicado sin rutas del SDK
+        id: smoke
+        if: runner.os != 'Linux'
+        run: python scripts/smoke_install.py target/install --expected-arch ${{ steps.host.outputs.arch }}
+
+      - name: Identificar dependencias del paquete de macOS que falló
+        if: failure() && runner.os == 'macOS' && (steps.inspect.outcome == 'failure' || steps.smoke.outcome == 'failure')
+        shell: bash
+        run: |
+          cd target/install/vrs-qt.app/Contents
+          for file in MacOS/vrs-qt PlugIns/platforms/libqcocoa.dylib Frameworks/Qt*.framework/Versions/A/Qt*; do
+            if [[ ! -f "$file" ]]; then
+              echo "::notice::Falta $file"
+              continue
+            fi
+            otool -arch "$(uname -m)" -l "$file" | awk -v file="$file" '
+              $1 == "cmd" { cmd = $2 }
+              ($1 == "path" && cmd == "LC_RPATH") || ($1 == "name" && cmd ~ /DYLIB$/ && cmd != "LC_ID_DYLIB" && $2 !~ /^\/(usr\/lib|System\/Library)\//) {
+                sub(/^ +/, "")
+                info = info " · " cmd " " $0
+              }
+              END {print "::notice::" file info}'
+          done
+
+  usage:
+    needs: [plan, check, qt]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Resumir duración y consumo por destino
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/ci_usage.py "$GITHUB_RUN_ID" >> "$GITHUB_STEP_SUMMARY"

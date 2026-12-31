@@ -1,0 +1,44 @@
+[
+  {
+    "step": "initial",
+    "title": "alpha.txt \u2014 VRS",
+    "focus": true,
+    "clipboard": "origen"
+  },
+  {
+    "step": "shortcut",
+    "title": "bravo.txt \u2014 VRS",
+    "focus": true,
+    "clipboard": "teclado"
+  },
+  {
+    "step": "left",
+    "title": "alpha.txt \u2014 VRS",
+    "focus": true,
+    "clipboard": "origen"
+  },
+  {
+    "step": "button",
+    "title": "charlie.txt \u2014 VRS",
+    "focus": true,
+    "clipboard": "boton"
+  },
+  {
+    "step": "close",
+    "title": "bravo.txt \u2014 VRS",
+    "focus": true,
+    "clipboard": "teclado"
+  },
+  {
+    "step": "back",
+    "title": "alpha.txt \u2014 VRS",
+    "focus": true,
+    "clipboard": "origen"
+  },
+  {
+    "step": "right",
+    "title": "bravo.txt \u2014 VRS",
+    "focus": true,
+    "clipboard": "teclado"
+  }
+]

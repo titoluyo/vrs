@@ -1,0 +1,39 @@
+{
+  "binaries": {
+    "control": "3bab42ee1d16e044a7fe17b8baf103445aa96ddf126e70d3e30afef00d71a95b",
+    "candidate": "b2e3cc078aebd00f56306d921d0b30e00f610c512992a9308153b99c651b0b53"
+  },
+  "messages": [
+    "Editor de texto reader.txt, grupo 0 text",
+    "Editor de texto reader.txt, grupo 3 text",
+    "hola café",
+    "Editor de texto reader.txt, grupo 0 text",
+    "one",
+    "selected",
+    "Editor de texto reader.txt, grupo 0 text",
+    "Keyboard Shortcuts text",
+    "Editor de texto reader.txt, grupo 0 text"
+  ],
+  "sha256": {
+    "views": "cd03f924a54db7ac938b6ba9353a73c5d81bbc24bf2a7aa552f6435635f1112c",
+    "views-geometry": "daed3f3c18c30d3f9a9173d1f91b4957631e6a32608d5c8b4a16475368336269",
+    "keyboard": "7658cf3dbce928efe6dcba4c9158d7ce4686125b27d1c6ab93df1027007764bb",
+    "restored": "cd03f924a54db7ac938b6ba9353a73c5d81bbc24bf2a7aa552f6435635f1112c",
+    "restored-geometry": "beea2072c49b44edd951557f18211914b78ab9290efb325b1b23334c7f64de54"
+  },
+  "runs": [
+    {"name": "full1", "binary": "control", "delay_ms": 300, "direct_focus": false, "position_events": 2, "window_destroy": 6, "voice": [[83305, 30207], [81091, 30295], [24018, 30234], [83299, 30296], [15743, 30253], [21497, 30175], [83294, 30287], [44789, 30178], [83307, 30282]]},
+    {"name": "full2", "binary": "control", "delay_ms": 300, "direct_focus": false, "position_events": 2, "window_destroy": 6, "voice": [[83305, 30207], null, [24019, 30175], [83305, 30272], [15735, 30249], [21505, 30153], [83301, 30290], [44788, 30267], [83294, 30287]]},
+    {"name": "full3", "binary": "control", "delay_ms": 300, "direct_focus": false, "position_events": 2, "window_destroy": 6, "voice": [[83305, 30207], [81091, 30295], [24019, 30303], [83293, 30283], [15741, 30181], [21491, 30152], [83308, 30291], [44790, 30245], [83304, 30291]]},
+    {"name": "paused1", "binary": "control", "delay_ms": 2300, "direct_focus": false, "position_events": 2, "window_destroy": 6, "voice": [[83305, 30207], [81091, 30295], [24017, 30179], [83298, 30304], [15738, 30181], [21493, 30179], [83289, 30290], [44788, 30305], [83304, 30275]]},
+    {"name": "paused2", "binary": "control", "delay_ms": 2300, "direct_focus": false, "position_events": 2, "window_destroy": 6, "voice": [[83305, 30207], [81091, 30295], [24018, 30174], [83302, 30302], [15741, 30167], [21494, 30194], [83307, 30282], [44649, 30207], [83298, 30278]]},
+    {"name": "paused3", "binary": "control", "delay_ms": 2300, "direct_focus": false, "position_events": 2, "window_destroy": 6, "voice": [[83305, 30207], [81091, 30295], [24020, 30218], [83296, 30264], [15743, 30246], [21502, 30264], [83297, 30301], [44792, 30232], [83309, 30285]]},
+    {"name": "qt-300-1", "binary": "candidate", "delay_ms": 300, "direct_focus": true, "position_events": 0, "window_destroy": 6, "voice": [[83305, 30207], [81091, 30295], [24019, 30240], null, [15737, 30256], null, [83302, 30303], [44787, 30225], [83300, 30286]]},
+    {"name": "final-300-1", "binary": "candidate", "delay_ms": 300, "direct_focus": true, "position_events": 0, "window_destroy": 6, "voice": [[83305, 30207], [81091, 30295], [24014, 30305], [83301, 30266], [15731, 30242], [21509, 30205], null, [44786, 30249], [83296, 30298]]},
+    {"name": "final-2300-1", "binary": "candidate", "delay_ms": 2300, "direct_focus": true, "position_events": 0, "window_destroy": 6, "voice": [[83305, 30207], [81091, 30295], [24020, 30246], [83297, 30309], [15726, 30245], [21511, 30251], [83293, 30283], [44796, 30227], [83305, 30302]]},
+    {"name": "final-300-2", "binary": "candidate", "delay_ms": 300, "direct_focus": true, "position_events": 0, "window_destroy": 6, "voice": [[83305, 30207], null, [24022, 30268], [83299, 30303], [15731, 30190], [21505, 30272], [83298, 30279], [44784, 30272], [83305, 30279]]},
+    {"name": "final-2300-2", "binary": "candidate", "delay_ms": 2300, "direct_focus": true, "position_events": 0, "window_destroy": 6, "voice": [[83305, 30207], [81091, 30295], [24014, 30244], [83303, 30295], [15723, 30290], [21515, 30154], [83295, 30291], [44788, 30289], [83299, 30303]]},
+    {"name": "final-300-3", "binary": "candidate", "delay_ms": 300, "direct_focus": true, "position_events": 0, "window_destroy": 6, "voice": [[83305, 30207], [81091, 30295], [24018, 30284], [83296, 30259], [15724, 30294], [21514, 30247], [83291, 30277], [44790, 30272], [83295, 30291]]},
+    {"name": "final-2300-3", "binary": "candidate", "delay_ms": 2300, "direct_focus": true, "position_events": 0, "window_destroy": 6, "voice": [[83305, 30207], [81091, 30295], [24015, 30287], [83299, 30308], [15725, 30281], [21509, 30280], [83293, 30287], [44788, 30192], [83295, 30306]]}
+  ]
+}

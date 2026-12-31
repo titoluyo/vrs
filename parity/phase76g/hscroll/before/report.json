@@ -1,0 +1,21 @@
+{
+  "binary": "de915020f2670f0ce5e9330710b63b96bad29035ce0e33a3cd03da057f71e9c9",
+  "x11": {
+    "bounds": [
+      53,
+      754,
+      979,
+      768
+    ],
+    "different_pixels": 12964
+  },
+  "wayland": {
+    "bounds": [
+      53,
+      754,
+      979,
+      768
+    ],
+    "different_pixels": 12964
+  }
+}

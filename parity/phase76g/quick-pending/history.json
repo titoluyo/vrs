@@ -1,0 +1,58 @@
+{
+  "missing_paths": 0,
+  "editor": [
+    "Editor de texto nota.txt b, grupo 0",
+    "xdos"
+  ],
+  "rows": [
+    [
+      "",
+      "b/nota.txt",
+      "Open to the Side (Ctrl+Return)"
+    ],
+    [
+      "",
+      "",
+      "Open to the Side (Ctrl+Return)"
+    ],
+    [
+      "",
+      "a/nota.txt",
+      "Open to the Side (Ctrl+Return)"
+    ],
+    [
+      "",
+      "",
+      "Open to the Side (Ctrl+Return)"
+    ]
+  ],
+  "buttons": [
+    [
+      "Remove b/nota.txt from Recently Opened"
+    ],
+    [],
+    [
+      "Remove a/nota.txt from Recently Opened"
+    ],
+    []
+  ],
+  "actions": [
+    "Press",
+    "Press"
+  ],
+  "restored": [
+    "Editor de texto nota.txt b, grupo 0",
+    "xdos"
+  ],
+  "saved": [
+    "uno",
+    "dos"
+  ],
+  "messages": [
+    "1 of 2, b/nota.txt",
+    "Removed b/nota.txt from Recently Opened. Choose a file with the arrow keys.",
+    "1 of 1, a/nota.txt",
+    "Removed a/nota.txt from Recently Opened. No recent files."
+  ],
+  "announcements": 4
+}

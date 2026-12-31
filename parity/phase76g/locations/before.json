@@ -1,0 +1,44 @@
+[
+  {
+    "query": "alpha.txt:2",
+    "key": "Return",
+    "title": "project \u2014 VRS",
+    "focus": true,
+    "clipboard": "\n"
+  },
+  {
+    "query": "bravo.txt:3:4",
+    "key": "Return",
+    "title": "project \u2014 VRS",
+    "focus": true,
+    "clipboard": "\n"
+  },
+  {
+    "query": "src/uni:2:4",
+    "key": "Return",
+    "title": "project \u2014 VRS",
+    "focus": true,
+    "clipboard": "\n"
+  },
+  {
+    "query": "alpha.txt:3,3",
+    "key": "Return",
+    "title": "project \u2014 VRS",
+    "focus": true,
+    "clipboard": "\n"
+  },
+  {
+    "query": "bravo.txt:999",
+    "key": "Return",
+    "title": "project \u2014 VRS",
+    "focus": true,
+    "clipboard": "\n"
+  },
+  {
+    "query": "alpha.txt:1:3",
+    "key": "ctrl+Return",
+    "title": "project \u2014 VRS",
+    "focus": true,
+    "clipboard": "\n"
+  }
+]

@@ -1,0 +1,245 @@
+[
+  {
+    "rows": [
+      {
+        "name": "Editor de texto reader.txt, grupo 3",
+        "focused": false,
+        "editable": true,
+        "caret": 8,
+        "selected": "",
+        "text": "one two\nhola café\ntres\n"
+      },
+      {
+        "name": "Editor de texto reader.txt, grupo 0",
+        "focused": true,
+        "editable": true,
+        "caret": 3,
+        "selected": "one",
+        "text": "one two\nhola café\ntres\n"
+      }
+    ],
+    "events": []
+  },
+  {
+    "rows": [
+      {
+        "name": "Editor de texto reader.txt, grupo 3",
+        "focused": false,
+        "editable": true,
+        "caret": 6,
+        "selected": "",
+        "text": "x two\nhola café\ntres\n"
+      },
+      {
+        "name": "Editor de texto reader.txt, grupo 0",
+        "focused": true,
+        "editable": true,
+        "caret": 1,
+        "selected": "",
+        "text": "x two\nhola café\ntres\n"
+      }
+    ],
+    "events": [
+      [
+        "0",
+        "object:text-changed:delete",
+        0,
+        3,
+        "one"
+      ],
+      [
+        "0",
+        "object:text-changed:insert",
+        0,
+        1,
+        "x"
+      ],
+      [
+        "3",
+        "object:text-changed:delete",
+        0,
+        3,
+        "one"
+      ],
+      [
+        "3",
+        "object:text-changed:insert",
+        0,
+        1,
+        "x"
+      ]
+    ]
+  },
+  {
+    "rows": [
+      {
+        "name": "Editor de texto reader.txt, grupo 3",
+        "focused": false,
+        "editable": true,
+        "caret": 8,
+        "selected": "",
+        "text": "one two\nhola café\ntres\n"
+      },
+      {
+        "name": "Editor de texto reader.txt, grupo 0",
+        "focused": true,
+        "editable": true,
+        "caret": 3,
+        "selected": "one",
+        "text": "one two\nhola café\ntres\n"
+      }
+    ],
+    "events": [
+      [
+        "0",
+        "object:text-changed:delete",
+        0,
+        1,
+        "x"
+      ],
+      [
+        "0",
+        "object:text-changed:insert",
+        0,
+        3,
+        "one"
+      ],
+      [
+        "3",
+        "object:text-changed:delete",
+        0,
+        1,
+        "x"
+      ],
+      [
+        "3",
+        "object:text-changed:insert",
+        0,
+        3,
+        "one"
+      ]
+    ]
+  },
+  {
+    "rows": [
+      {
+        "name": "Editor de texto reader.txt, grupo 3",
+        "focused": false,
+        "editable": true,
+        "caret": 6,
+        "selected": "",
+        "text": "x two\nhola café\ntres\n"
+      },
+      {
+        "name": "Editor de texto reader.txt, grupo 0",
+        "focused": true,
+        "editable": true,
+        "caret": 1,
+        "selected": "",
+        "text": "x two\nhola café\ntres\n"
+      }
+    ],
+    "events": [
+      [
+        "0",
+        "object:text-changed:delete",
+        0,
+        3,
+        "one"
+      ],
+      [
+        "0",
+        "object:text-changed:insert",
+        0,
+        1,
+        "x"
+      ],
+      [
+        "3",
+        "object:text-changed:delete",
+        0,
+        3,
+        "one"
+      ],
+      [
+        "3",
+        "object:text-changed:insert",
+        0,
+        1,
+        "x"
+      ]
+    ]
+  },
+  {
+    "rows": [
+      {
+        "name": "Editor de texto reader.txt, grupo 3",
+        "focused": false,
+        "editable": true,
+        "caret": 5,
+        "selected": "",
+        "text": " two\nhola café\ntres\n"
+      },
+      {
+        "name": "Editor de texto reader.txt, grupo 0",
+        "focused": true,
+        "editable": true,
+        "caret": 0,
+        "selected": "",
+        "text": " two\nhola café\ntres\n"
+      }
+    ],
+    "events": [
+      [
+        "0",
+        "object:text-changed:delete",
+        0,
+        1,
+        "x"
+      ],
+      [
+        "3",
+        "object:text-changed:delete",
+        0,
+        1,
+        "x"
+      ]
+    ]
+  },
+  {
+    "rows": [
+      {
+        "name": "Editor de texto reader.txt, grupo 3",
+        "focused": false,
+        "editable": true,
+        "caret": 6,
+        "selected": "",
+        "text": "x two\nhola café\ntres\n"
+      },
+      {
+        "name": "Editor de texto reader.txt, grupo 0",
+        "focused": true,
+        "editable": true,
+        "caret": 1,
+        "selected": "",
+        "text": "x two\nhola café\ntres\n"
+      }
+    ],
+    "events": [
+      [
+        "0",
+        "object:text-changed:insert",
+        0,
+        1,
+        "x"
+      ],
+      [
+        "3",
+        "object:text-changed:insert",
+        0,
+        1,
+        "x"
+      ]
+    ]
+  }
+]

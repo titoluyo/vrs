@@ -1,0 +1,11 @@
+[package]
+name = "vrs-editor"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+vrs-core = { path = "../core" }
+unicode-segmentation.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

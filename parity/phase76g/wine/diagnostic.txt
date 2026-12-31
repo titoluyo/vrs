@@ -1,0 +1,52 @@
+=== trace ===
+29306.910:00e4:0128:trace:process:NtCreateUserProcess L"\\??\\Z:\\tmp\\g76-wine\\rustup\\toolchains\\1.101.0-x86_64-pc-windows-gnu\\bin\\rustc.exe" image L"Z:\\tmp\\g76-wine\\rustup\\toolchains\\1.101.0-x86_64-pc-windows-gnu\\bin\\rustc.exe" cmdline L"\"Z:\\tmp\\g76-wine\\rustup\\toolchains\\1.101.0-x86_64-pc-windows-gnu\\bin\\rustc.exe\" --print sysroot" parent (nil) machine 0
+29306.937:00e4:0128:trace:process:NtCreateUserProcess L"\\??\\Z:\\tmp\\g76-wine\\rustup\\toolchains\\1.101.0-x86_64-pc-windows-gnu\\bin\\rustc.exe" pid 0360 tid 0368 handles 0xd8/0xe0
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 4.74s
+29307.080:0360:0380:err:seh:NtRaiseException Unhandled exception code c0000409 flags 1 addr 0x6ffff0aa0dfd
+=== three ===
+Response after 4.2036ms
+Exited ExitStatus(ExitStatus(0)) after 35.7721ms
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 5.44s
+038c:err:seh:NtRaiseException Unhandled exception code c0000409 flags 1 addr 0x6ffff0aa0dfd
+Response after 22.0148ms
+Exited ExitStatus(ExitStatus(0)) after 131.0608ms
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 9.83s
+Response after 14.6175ms
+Exited ExitStatus(ExitStatus(0)) after 142.9278ms
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 9.79s
+=== control ===
+Reading stdout: true
+Exit exit code: 0, read 64 bytes
+Reading stdout: false
+error: failed printing to stdout: Pipe closed. (os error 232)
+Exit exit code: 101
+Reading stdout: true
+Exit exit code: 0, read 64 bytes
+Reading stdout: false
+error: failed printing to stdout: Pipe closed. (os error 232)
+Exit exit code: 101
+Reading stdout: true
+Exit exit code: 0, read 64 bytes
+Reading stdout: false
+error: failed printing to stdout: Pipe closed. (os error 232)
+Exit exit code: 101
+=== pipes-control ===
+Reading stdout: true
+Exit exit code: 0, read 64 bytes
+Reading stdout: false
+015c:err:seh:NtRaiseException Unhandled exception code c0000409 flags 1 addr 0x6ffff3c60dfd
+Exit exit code: 0xc0000409
+Reading stdout: true
+Exit exit code: 0, read 64 bytes
+Reading stdout: false
+017c:err:seh:NtRaiseException Unhandled exception code c0000409 flags 1 addr 0x6ffff3c60dfd
+Exit exit code: 0xc0000409
+Reading stdout: true
+Exit exit code: 0, read 64 bytes
+Reading stdout: false
+019c:err:seh:NtRaiseException Unhandled exception code c0000409 flags 1 addr 0x6ffff3c60dfd
+Exit exit code: 0xc0000409
+=== editor y puente con servidor ===
+2026-12-30T02:09:12.0984781Z  WARN notify error: Input watch path is neither a file nor a directory.
+2026-12-30T02:10:43.7673062Z  WARN notify error: Input watch path is neither a file nor a directory.
+02d0:err:seh:NtRaiseException Unhandled exception code c0000409 flags 1 addr 0x6fffebf00dfd

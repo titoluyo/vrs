@@ -1,0 +1,22 @@
+[
+  {
+    "title": "alpha.txt \u2014 VRS",
+    "focus": true,
+    "clipboard": "Insert Line Above"
+  },
+  {
+    "title": "alpha.txt \u2014 VRS",
+    "focus": true,
+    "clipboard": ">Insert Line Above"
+  },
+  {
+    "title": "alpha.txt \u2014 VRS",
+    "focus": true,
+    "clipboard": "Insert Line Below"
+  },
+  {
+    "title": "alpha.txt \u2014 VRS",
+    "focus": true,
+    "clipboard": "Insert Line Below"
+  }
+]

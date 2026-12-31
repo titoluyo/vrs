@@ -1,0 +1,101 @@
+[
+  {
+    "query": "zz-oak",
+    "count": 0,
+    "cancel": false,
+    "title": "zz-oak.txt \u2014 VRS",
+    "focus": true,
+    "clipboard": "oak",
+    "selected": [
+      0
+    ]
+  },
+  {
+    "query": "zz-pine",
+    "count": 0,
+    "cancel": false,
+    "title": "zz-pine.txt \u2014 VRS",
+    "focus": true,
+    "clipboard": "pine",
+    "selected": [
+      0
+    ]
+  },
+  {
+    "query": "zz-ash",
+    "count": 0,
+    "cancel": false,
+    "title": "zz-ash.txt \u2014 VRS",
+    "focus": true,
+    "clipboard": "ash",
+    "selected": [
+      0
+    ]
+  },
+  {
+    "query": "",
+    "count": 0,
+    "cancel": false,
+    "title": "zz-ash.txt \u2014 VRS",
+    "focus": true,
+    "clipboard": "ash",
+    "selected": [
+      0
+    ]
+  },
+  {
+    "query": "",
+    "count": 1,
+    "cancel": false,
+    "title": "zz-pine.txt \u2014 VRS",
+    "focus": true,
+    "clipboard": "pine",
+    "selected": [
+      1
+    ]
+  },
+  {
+    "query": "",
+    "count": 2,
+    "cancel": false,
+    "title": "zz-oak.txt \u2014 VRS",
+    "focus": true,
+    "clipboard": "oak",
+    "selected": [
+      2
+    ]
+  },
+  {
+    "query": "",
+    "count": 2,
+    "cancel": true,
+    "title": "zz-oak.txt \u2014 VRS",
+    "focus": true,
+    "clipboard": "oak",
+    "selected": [
+      2
+    ]
+  },
+  {
+    "query": "zz-",
+    "count": 1,
+    "cancel": false,
+    "title": "zz-oak.txt \u2014 VRS",
+    "focus": true,
+    "clipboard": "oak",
+    "selected": [
+      1
+    ]
+  },
+  {
+    "query": "",
+    "count": 3,
+    "cancel": false,
+    "title": "zz-oak.txt \u2014 VRS",
+    "focus": true,
+    "clipboard": "oak",
+    "selected": [
+      0
+    ]
+  }
+]

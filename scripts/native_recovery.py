@@ -1,0 +1,216 @@
+"""Recuperación guiada con copias locales de confianza, sin SDK ni inyección de teclas."""
+
+import argparse
+import json
+import os
+from pathlib import Path
+import platform
+import shutil
+import subprocess
+import tempfile
+
+from check_install import check_macos_desktop, check_windows, digest, qt_modules
+from compare_arch import arch_binary, checked_digest
+from smoke_install import environment, relocate, run as smoke
+
+
+def word_case():
+    tail = " + e\u0301\r\n  fin 👩🏽‍💻\r\n"
+    return "uno  café.foo_bar" + tail, [
+        ("vrs-qt", ["ctrl+shift+Right", "ctrl+shift+Right", "ctrl+BackSpace"], ".foo_bar" + tail),
+        ("vrs-qt", ["ctrl+Delete", "ctrl+z", "x", "ctrl+Delete"], "xfoo_bar" + tail),
+        ("vrs-qt", ["Down", "End", "ctrl+shift+Left", "x"], "xfoo_bar + e\u0301\r\n  fin x\r\n"),
+    ]
+
+
+def recovery_case():
+    initial = "👩🏽‍💻a\r\ne\u0301 café 🌍\r\n" * 200
+    changed = "x" + initial.removeprefix("👩🏽‍💻")
+    return initial, [
+        ("vrs-qt", ["shift+Right", "x"], changed),
+        ("vrs-desktop", ["r"], "r" + changed),
+        ("vrs-qt", ["Delete"], changed),
+    ]
+
+
+def rollback_info(current, previous, current_binary, previous_binary, previous_index):
+    if current == previous or current_binary == previous_binary:
+        raise ValueError("Se requiere otra revisión y otro ejecutable de egui")
+    return dict(previous_index_sha256=previous_index,
+                revisions={"vrs-qt": current, "vrs-desktop": previous})
+
+
+def backend(system, linux):
+    if system == "Linux":
+        if linux not in ("xcb", "wayland"):
+            raise ValueError("Indica --linux xcb o --linux wayland")
+        return linux
+    if linux is not None:
+        raise ValueError("--linux requiere Linux")
+    return {"Windows": "windows", "Darwin": "cocoa"}[system]
+
+
+def validate_host(diagnostic, desktop):
+    system = diagnostic["system"]
+    runtime = diagnostic["runtime"]
+    if system == "Windows":
+        if desktop is not None:
+            check_windows(desktop)
+        if not runtime["host_os"]["windows_11"] or diagnostic["host"].lower() not in ("amd64", "x86_64"):
+            raise ValueError("Se requiere Windows 11 cliente x64")
+    elif system == "Darwin" and desktop is not None:
+        check_macos_desktop(desktop, runtime["qt_arch"])
+
+
+def instructions(system, keys):
+    mac = system == "Darwin"
+    primary = "Cmd" if mac else "Ctrl"
+    word = "Opción" if mac else "Ctrl"
+    edit = {
+        "shift+Right": "Mayús+Derecha",
+        "Delete": "Fn+Retroceso" if mac else "Supr",
+        "ctrl+shift+Right": f"{word}+Mayús+Derecha",
+        "ctrl+shift+Left": f"{word}+Mayús+Izquierda",
+        "ctrl+Delete": "Opción+Fn+Retroceso" if mac else "Ctrl+Supr",
+        "ctrl+BackSpace": f"{word}+Retroceso",
+        "ctrl+z": f"{primary}+Z",
+        "ctrl+n": f"{primary}+N",
+        "ctrl+Next": "Cmd+Mayús+]" if mac else "Ctrl+Av Pág",
+        "ctrl+Prior": "Cmd+Mayús+[" if mac else "Ctrl+Re Pág",
+        "ctrl+Tab": "Ctrl+Tab (soltar Ctrl)",
+        "Down": "Abajo",
+        "End": "Cmd+Derecha" if mac else "Fin",
+    }
+    return ["Cmd+Arriba" if mac else "Ctrl+Inicio",
+            *(edit.get(key, key) for key in keys), f"{primary}+S", f"{primary}+Mayús+W"]
+
+
+def recovery_cases(with_editing):
+    cases = {"words": word_case()} if with_editing else {}
+    cases["recovery"] = recovery_case()
+    return cases
+
+
+def guided(source, output, system, qpa, cases, *, desktop=None):
+    if source.is_dir():
+        return _guided(source, output, system, qpa, cases, desktop)
+    if system != "Linux" or not source.is_file() or not source.name.endswith(".pkg.tar.zst"):
+        raise ValueError("Se requiere el paquete local de Arch o una instalación de prueba")
+    with tempfile.TemporaryDirectory() as directory:
+        work = Path(directory).resolve()
+        checksum = arch_binary(source, work)
+        report = _guided(work / "usr", output, system, qpa, cases, desktop)
+        if checked_digest(source) != checksum:
+            raise ValueError("El paquete cambió durante la prueba")
+        report["archive"] = checksum
+        return report
+
+
+def session_context(system):
+    """Indicios de la sesión de la terminal, sin rutas, nombres ni direcciones."""
+    context = dict(ssh=bool(os.environ.get("SSH_CONNECTION") or os.environ.get("SSH_TTY")))
+    if system == "Linux":
+        session = os.environ.get("XDG_SESSION_TYPE", "").lower()
+        context.update(
+            session_type=session if session in ("x11", "wayland", "tty") else "unknown",
+            wayland_display=bool(os.environ.get("WAYLAND_DISPLAY")),
+            x_display=bool(os.environ.get("DISPLAY")),
+        )
+    elif system == "Windows":
+        name = os.environ.get("SESSIONNAME", "").upper()
+        context["rdp"] = name.startswith("RDP-")
+    return context
+
+
+def _guided(prefix, output, system, qpa, cases, desktop):
+    """Comparte la verificación de copias y perfiles entre recorridos nativos."""
+    if output.is_relative_to(prefix):
+        raise ValueError("El destino de prueba debe estar fuera del paquete")
+    output.mkdir(mode=0o700, parents=True, exist_ok=False)
+    paths = relocate(prefix, output / "VRS edición 東京", system)
+    apps = {"vrs-qt": paths[0]}
+    if desktop is not None:
+        fallback = output / "egui" / ("vrs-desktop.exe" if system == "Windows" else "vrs-desktop")
+        fallback.parent.mkdir()
+        apps["vrs-desktop"] = shutil.copy2(desktop, fallback)
+    binaries = {name: digest(path) for name, path in apps.items()}
+    if binaries.get("vrs-desktop") == binaries["vrs-qt"]:
+        raise ValueError("La recuperación requiere un ejecutable de egui distinto de Qt")
+    diagnostic = smoke(prefix, system, qpa)
+    validate_host(diagnostic, apps.get("vrs-desktop"))
+
+    def verify_installation():
+        if (diagnostic["binary"] != binaries["vrs-qt"]
+                or (desktop is not None and digest(desktop) != binaries["vrs-desktop"])
+                or diagnostic["modules"] != qt_modules(paths)
+                or any(digest(path) != binaries[name] for name, path in apps.items())):
+            raise ValueError("La instalación difiere del diagnóstico inicial")
+
+    report = dict(mode="guided", diagnostic=diagnostic, binaries=binaries, session=session_context(system))
+    for name, case in cases.items():
+        directory = output
+        if len(cases) > 1:
+            directory = output / name
+            directory.mkdir()
+            print("Edición por palabras" if name == "words" else "Recuperación con egui")
+        report[name] = play_case(directory, system, qpa, case, apps, verify_installation)
+    verify_installation()
+    return report
+
+
+def play_case(output, system, qpa, case, apps, verify_installation):
+    path = output / "sesión 東京.txt"
+    previous, steps = case
+    with path.open("xb") as stream:
+        stream.write(previous.encode())
+    records = []
+    for i, (name, keys, expected) in enumerate(steps, 1):
+        verify_installation()
+        if path.read_bytes() != previous.encode():
+            raise ValueError("El archivo cambió entre procesos")
+        before = digest(path)
+        home = output / f"perfil-{i}"
+        home.mkdir()
+        env = environment(home, system, qpa)
+        env.pop("VRS_INSTALL_REPORT")
+        sequence = instructions(system, keys)
+        print(f"{i}/{len(steps)} · {name} · Pulsa en el editor de {path.name} y ejecuta", flush=True)
+        print(" → ".join(sequence), flush=True)
+        subprocess.run([apps[name], path], cwd=home, env=env, check=True)
+        if path.read_bytes() != expected.encode():
+            raise ValueError(f"El paso {i} no conservó los bytes esperados")
+        records.append(dict(product=name, before=before, after=digest(path), exit_code=0,
+                            bytes=path.stat().st_size, instructions=sequence))
+        previous = expected
+    return records
+
+
+def write_report(output, report):
+    with (output / "report.json").open("x", encoding="utf8") as stream:
+        json.dump(report, stream, indent=2, ensure_ascii=False)
+        stream.write("\n")
+
+
+def exercise(source, desktop, output, system, qpa, *, with_editing=False):
+    report = guided(source, output, system, qpa, recovery_cases(with_editing), desktop=desktop)
+    write_report(output, report)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("source", type=Path, help="Paquete Arch local o prefijo de prueba de CMake")
+    parser.add_argument("desktop", type=Path, help="Ejecutable release de recuperación de egui")
+    parser.add_argument("output", type=Path, help="Directorio nuevo para las copias y el informe")
+    parser.add_argument("--linux", choices=("xcb", "wayland"))
+    parser.add_argument("--with-editing", action="store_true", help="Probar también los atajos por palabra")
+    args = parser.parse_args()
+    system = platform.system()
+    if system not in ("Windows", "Darwin", "Linux"):
+        parser.error("Sistema sin perfil de prueba")
+    exercise(args.source.resolve(strict=True), args.desktop.resolve(strict=True),
+             args.output.resolve(), system, backend(system, args.linux), with_editing=args.with_editing)
+    print(args.output / "report.json")
+
+
+if __name__ == "__main__":
+    main()

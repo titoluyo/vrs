@@ -1,0 +1,15 @@
+{
+  "app": "egui",
+  "profile": "wine",
+  "sha256": "eb31dd49f0d6f5cb71e269e0db2f38962dd804b4ab5271a8816f9b357ba033e2",
+  "saved": {
+    "ascii": "aoriginal é 🌍\r\nlinea 2\r\n",
+    "altgr": "a@€|#\\[]{}original é 🌍\r\nlinea 2\r\n",
+    "acute": "a@€|#\\[]{}ñáoriginal é 🌍\r\nlinea 2\r\n",
+    "replace": "@",
+    "undo": "a@€|#\\[]{}ñáoriginal é 🌍\r\nlinea 2\r\n",
+    "alt": "a@€|#\\[]{}ñáoriginal é 🌍\r\nlinea 2\r\na",
+    "ctrl_alt": "a@€|#\\[]{}ñáoriginal é 🌍\r\nlinea 2\r\naa"
+  },
+  "exit": 0
+}

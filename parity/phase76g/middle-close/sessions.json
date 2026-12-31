@@ -1,0 +1,395 @@
+{
+  "binaries": {
+    "code": "1211cf04b2b83bd76856e971817272d6a2da79458b8eb6702261762e656b2bae",
+    "qt": "28a70bdcebf6883e0d8bc1e4c04a06a0c46f397d3d74df78342c025f3c290a6a",
+    "before": "275edb60299cac33604183285541dacb075e3e75bf9359aa5237c5c04a524ca0",
+    "egui": "6f143dd13de0c2ff0ec133905cc253f285d73e21c797cef26b3e6c31ed2f2e97"
+  },
+  "x11": {
+    "code": [
+      {
+        "step": "a",
+        "title": "a.txt - project - Visual Studio Code",
+        "focus": true
+      },
+      {
+        "step": "b",
+        "title": "b.txt - project - Visual Studio Code",
+        "focus": true
+      },
+      {
+        "step": "c",
+        "title": "c.txt - project - Visual Studio Code",
+        "focus": true
+      },
+      {
+        "step": "pressed",
+        "title": "c.txt - project - Visual Studio Code",
+        "focus": true
+      },
+      {
+        "step": "background",
+        "title": "c.txt - project - Visual Studio Code",
+        "focus": true,
+        "clipboard": "tercero"
+      },
+      {
+        "step": "recent",
+        "title": "a.txt - project - Visual Studio Code",
+        "focus": true,
+        "clipboard": "001 café é 🌍"
+      },
+      {
+        "step": "active",
+        "title": "c.txt - project - Visual Studio Code",
+        "focus": true,
+        "clipboard": "tercero"
+      },
+      {
+        "step": "last",
+        "title": "c.txt - project - Visual Studio Code",
+        "focus": true,
+        "clipboard": "tercero"
+      }
+    ],
+    "reference_traces": [
+      "abfd3825976c8b789b1c460ff7a32c28ebaba1ba73e23b157f13965484092740",
+      "abfd3825976c8b789b1c460ff7a32c28ebaba1ba73e23b157f13965484092740",
+      "abfd3825976c8b789b1c460ff7a32c28ebaba1ba73e23b157f13965484092740"
+    ],
+    "before": [
+      {
+        "step": "a",
+        "title": "a.txt — VRS",
+        "focus": true
+      },
+      {
+        "step": "b",
+        "title": "b.txt — VRS",
+        "focus": true
+      },
+      {
+        "step": "c",
+        "title": "c.txt — VRS",
+        "focus": true
+      },
+      {
+        "step": "pressed",
+        "title": "b.txt — VRS",
+        "focus": true
+      },
+      {
+        "step": "background",
+        "title": "b.txt — VRS",
+        "focus": true,
+        "clipboard": "uno"
+      },
+      {
+        "step": "recent",
+        "title": "c.txt — VRS",
+        "focus": true,
+        "clipboard": "tercero"
+      },
+      {
+        "step": "active",
+        "title": "a.txt — VRS",
+        "focus": true,
+        "clipboard": "001 café é 🌍"
+      },
+      {
+        "step": "last",
+        "title": "c.txt — VRS",
+        "focus": true,
+        "clipboard": "tercero"
+      }
+    ],
+    "qt": [
+      {
+        "step": "a",
+        "title": "a.txt — VRS",
+        "focus": true
+      },
+      {
+        "step": "b",
+        "title": "b.txt — VRS",
+        "focus": true
+      },
+      {
+        "step": "c",
+        "title": "c.txt — VRS",
+        "focus": true
+      },
+      {
+        "step": "pressed",
+        "title": "c.txt — VRS",
+        "focus": true
+      },
+      {
+        "step": "background",
+        "title": "c.txt — VRS",
+        "focus": true,
+        "clipboard": "tercero"
+      },
+      {
+        "step": "recent",
+        "title": "a.txt — VRS",
+        "focus": true,
+        "clipboard": "001 café é 🌍"
+      },
+      {
+        "step": "active",
+        "title": "c.txt — VRS",
+        "focus": true,
+        "clipboard": "tercero"
+      },
+      {
+        "step": "last",
+        "title": "c.txt — VRS",
+        "focus": true,
+        "clipboard": "tercero"
+      }
+    ],
+    "egui": [
+      {
+        "step": "a",
+        "title": "a.txt — vrs",
+        "focus": true
+      },
+      {
+        "step": "b",
+        "title": "b.txt — vrs",
+        "focus": true
+      },
+      {
+        "step": "c",
+        "title": "c.txt — vrs",
+        "focus": true
+      },
+      {
+        "step": "pressed",
+        "title": "c.txt — vrs",
+        "focus": true
+      },
+      {
+        "step": "background",
+        "title": "c.txt — vrs",
+        "focus": true,
+        "clipboard": "tercero"
+      },
+      {
+        "step": "recent",
+        "title": "a.txt — vrs",
+        "focus": true,
+        "clipboard": "001 café é 🌍"
+      },
+      {
+        "step": "active",
+        "title": "c.txt — vrs",
+        "focus": true,
+        "clipboard": "tercero"
+      },
+      {
+        "step": "last",
+        "title": "c.txt — vrs",
+        "focus": true,
+        "clipboard": "tercero"
+      }
+    ]
+  },
+  "files": {
+    "a.txt": "e3673c35632eec8195fe8511912ce4bd977ca4b671da4ca89d71cedf4ed7780c",
+    "b.txt": "144d2cc24a124270fdeecd2cd679b16c198e89ba779fd45967a93513869c0d25",
+    "src/c.txt": "f9f70916546c55f188a518b5690e9fd5309ba15d255a9db8e14f24ebb6e493bb"
+  },
+  "wayland": {
+    "code": [
+      {
+        "step": "a",
+        "title": "a.txt - project - Visual Studio Code",
+        "focus": true
+      },
+      {
+        "step": "b",
+        "title": "b.txt - project - Visual Studio Code",
+        "focus": true
+      },
+      {
+        "step": "c",
+        "title": "c.txt - project - Visual Studio Code",
+        "focus": true
+      },
+      {
+        "step": "pressed",
+        "title": "c.txt - project - Visual Studio Code",
+        "focus": true
+      },
+      {
+        "step": "background",
+        "title": "c.txt - project - Visual Studio Code",
+        "focus": true,
+        "clipboard": "tercero"
+      },
+      {
+        "step": "recent",
+        "title": "a.txt - project - Visual Studio Code",
+        "focus": true,
+        "clipboard": "001 café é 🌍"
+      },
+      {
+        "step": "active",
+        "title": "c.txt - project - Visual Studio Code",
+        "focus": true,
+        "clipboard": "tercero"
+      },
+      {
+        "step": "last",
+        "title": "c.txt - project - Visual Studio Code",
+        "focus": true,
+        "clipboard": "tercero"
+      }
+    ],
+    "reference_traces": [
+      "abfd3825976c8b789b1c460ff7a32c28ebaba1ba73e23b157f13965484092740",
+      "abfd3825976c8b789b1c460ff7a32c28ebaba1ba73e23b157f13965484092740",
+      "abfd3825976c8b789b1c460ff7a32c28ebaba1ba73e23b157f13965484092740"
+    ],
+    "before": [
+      {
+        "step": "a",
+        "title": "a.txt — VRS",
+        "focus": true
+      },
+      {
+        "step": "b",
+        "title": "b.txt — VRS",
+        "focus": true
+      },
+      {
+        "step": "c",
+        "title": "c.txt — VRS",
+        "focus": true
+      },
+      {
+        "step": "pressed",
+        "title": "b.txt — VRS",
+        "focus": true
+      },
+      {
+        "step": "background",
+        "title": "b.txt — VRS",
+        "focus": true,
+        "clipboard": "uno"
+      },
+      {
+        "step": "recent",
+        "title": "c.txt — VRS",
+        "focus": true,
+        "clipboard": "tercero"
+      },
+      {
+        "step": "active",
+        "title": "a.txt — VRS",
+        "focus": true,
+        "clipboard": "001 café é 🌍"
+      },
+      {
+        "step": "last",
+        "title": "c.txt — VRS",
+        "focus": true,
+        "clipboard": "tercero"
+      }
+    ],
+    "qt": [
+      {
+        "step": "a",
+        "title": "a.txt — VRS",
+        "focus": true
+      },
+      {
+        "step": "b",
+        "title": "b.txt — VRS",
+        "focus": true
+      },
+      {
+        "step": "c",
+        "title": "c.txt — VRS",
+        "focus": true
+      },
+      {
+        "step": "pressed",
+        "title": "c.txt — VRS",
+        "focus": true
+      },
+      {
+        "step": "background",
+        "title": "c.txt — VRS",
+        "focus": true,
+        "clipboard": "tercero"
+      },
+      {
+        "step": "recent",
+        "title": "a.txt — VRS",
+        "focus": true,
+        "clipboard": "001 café é 🌍"
+      },
+      {
+        "step": "active",
+        "title": "c.txt — VRS",
+        "focus": true,
+        "clipboard": "tercero"
+      },
+      {
+        "step": "last",
+        "title": "c.txt — VRS",
+        "focus": true,
+        "clipboard": "tercero"
+      }
+    ],
+    "egui": [
+      {
+        "step": "a",
+        "title": "a.txt — vrs",
+        "focus": true
+      },
+      {
+        "step": "b",
+        "title": "b.txt — vrs",
+        "focus": true
+      },
+      {
+        "step": "c",
+        "title": "c.txt — vrs",
+        "focus": true
+      },
+      {
+        "step": "pressed",
+        "title": "c.txt — vrs",
+        "focus": true
+      },
+      {
+        "step": "background",
+        "title": "c.txt — vrs",
+        "focus": true,
+        "clipboard": "tercero"
+      },
+      {
+        "step": "recent",
+        "title": "a.txt — vrs",
+        "focus": true,
+        "clipboard": "001 café é 🌍"
+      },
+      {
+        "step": "active",
+        "title": "c.txt — vrs",
+        "focus": true,
+        "clipboard": "tercero"
+      },
+      {
+        "step": "last",
+        "title": "c.txt — vrs",
+        "focus": true,
+        "clipboard": "tercero"
+      }
+    ]
+  }
+}

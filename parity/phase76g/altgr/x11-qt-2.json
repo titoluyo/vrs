@@ -1,0 +1,15 @@
+{
+  "app": "qt",
+  "profile": "x11",
+  "sha256": "4a24e61da52a1545ea1947010584bef8d72ae5fb78cb98096d99494a15304aad",
+  "saved": {
+    "ascii": "aoriginal é 🌍\r\nlinea 2\r\n",
+    "altgr": "a@€|#\\[]{}original é 🌍\r\nlinea 2\r\n",
+    "acute": "a@€|#\\[]{}ñáoriginal é 🌍\r\nlinea 2\r\n",
+    "replace": "@",
+    "undo": "a@€|#\\[]{}ñáoriginal é 🌍\r\nlinea 2\r\n",
+    "alt": "a@€|#\\[]{}ñáoriginal é 🌍\r\nlinea 2\r\na",
+    "ctrl_alt": "a@€|#\\[]{}ñáoriginal é 🌍\r\nlinea 2\r\naa"
+  },
+  "exit": 0
+}

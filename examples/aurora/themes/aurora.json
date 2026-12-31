@@ -1,0 +1,15 @@
+{
+  "colors": {
+    "editor.background": "#10152C",
+    "editor.foreground": "#F3F2FC",
+    "editor.selectionBackground": "#53438E",
+    "editor.lineHighlightBackground": "#1E2445",
+    "editorCursor.foreground": "#FEC75A",
+    "editorLineNumber.foreground": "#9A9FC0"
+  },
+  "tokenColors": [
+    { "scope": "keyword", "settings": { "foreground": "#FF97C2" } },
+    { "scope": "comment", "settings": { "foreground": "#87B8DA" } },
+    { "scope": "string", "settings": { "foreground": "#80EACB" } }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "buttons": [
+    "Cerrar a/nota.txt",
+    "Cerrar b/nota.txt",
+    "Cerrar a/nota.txt"
+  ],
+  "selection": [
+    1,
+    0,
+    1
+  ],
+  "reused": false,
+  "action": "Press",
+  "tabs": [
+    "Cerrar nota.txt"
+  ],
+  "editor": [
+    "Editor de texto nota.txt, grupo 0",
+    "xdos"
+  ],
+  "saved": [
+    "uno",
+    "dos"
+  ]
+}

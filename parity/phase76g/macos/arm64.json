@@ -1,0 +1,35 @@
+{
+  "internal_only": true,
+  "inventory_revision": "73d98f4167b3ceae0784541ada707baed5977084",
+  "lock": "bdfb7100b5b70c6bfc599ad446abf9b61c5b7b5b4e71ee94e05c78cd8969f5a0",
+  "packages": {
+    "vrs-desktop": {
+      "archive": "5a27dca23c7c25c4d2d9f952ac57879676c09d601fad01502f6ce502ba8acf4d",
+      "binary": "d12010959c784a5e888e7a8c69841adad3578f0aff1249af349e5cffea7b4cee",
+      "bytes": 128335,
+      "manifest": "0e4c4a96a083ecf34a186df6f391712f4a10b810f98876b58a3117a21d4c83a6",
+      "review": [
+        "dispatch-0.2.0",
+        "dispatch2-0.3.1",
+        "objc2-0.6.5",
+        "objc2-app-kit-0.3.2",
+        "objc2-core-foundation-0.3.2",
+        "objc2-core-graphics-0.3.2",
+        "objc2-encode-4.1.0",
+        "objc2-foundation-0.3.2",
+        "objc2-io-kit-0.3.2"
+      ],
+      "rust_packages": 197
+    },
+    "vrs-qt": {
+      "archive": "c0353aa8c232bd8ca03e2af63fe4e9b9a9b937359a499284132cbb4b2583f3b0",
+      "binary": "2025577a95273ce3e364813cec5c4a01d43407adc9246c92ca2284cdf73114c3",
+      "bytes": 18684684,
+      "manifest": "4dc3cc0b5d4e6ee9798cf740c14947d8ce184ae1c4b3d5d2747ee64f45a19fe2",
+      "review": [],
+      "rust_packages": 67
+    }
+  },
+  "static_probe": true,
+  "target": "aarch64-apple-darwin"
+}

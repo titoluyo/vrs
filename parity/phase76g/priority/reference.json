@@ -1,0 +1,27 @@
+[
+  {
+    "title": "alpha.txt - project - Visual Studio Code",
+    "focus": true,
+    "clipboard": "File: Save"
+  },
+  {
+    "title": "alpha.txt - project - Visual Studio Code",
+    "focus": true,
+    "clipboard": "{\n  \"key\": \"ctrl+s\",\n  \"command\": \"workbench.action.files.save\"\n}"
+  },
+  {
+    "title": "alpha.txt - project - Visual Studio Code",
+    "focus": true,
+    "clipboard": "{\n  \"key\": \"escape escape\",\n  \"command\": \"workbench.action.exitZenMode\",\n  \"when\": \"inZenMode\"\n}"
+  },
+  {
+    "title": "alpha.txt - project - Visual Studio Code",
+    "focus": true,
+    "clipboard": "@command:workbench.action.files.saveAs"
+  },
+  {
+    "title": "alpha.txt - project - Visual Studio Code",
+    "focus": true,
+    "clipboard": "inicio"
+  }
+]

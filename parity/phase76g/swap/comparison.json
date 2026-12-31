@@ -1,0 +1,77 @@
+{
+  "control": {
+    "binary": "494828cfa10e740b41d274f0b19d7667b84f6573816cba2e66fd468ecbf36f23",
+    "desktop": "2e0906a5d3a398c32005650681635bc873771f96be0de66092aeb79febc895cf",
+    "installations": 3,
+    "modules": {
+      "Core": "353e1d52813996279fe08a084dada0c955cfd399d4280b349470cedcaeddeb24",
+      "Gui": "15ee6af128b115b0634ea144e5276f8d1ecf5c4fe21d899c578ac3a6eb8f1d33",
+      "Widgets": "bb570e591e206a1a6234684d3b3bce5c69744cf9248ee5c8254cf686bf9ee88d",
+      "platform": "8b757e3c2c11935d337a0aaba1881eca61e9ee240793ae078f89818c5e96bac0"
+    },
+    "platform": "windows:fontengine=freetype",
+    "recoveries": 3,
+    "runtime": {
+      "abi": "mingw",
+      "kernel": "10.0.19043",
+      "product": "windows",
+      "qpa": "windows",
+      "qt": "6.8.2",
+      "qt_arch": "x86_64",
+      "qt_build": "6.8.2",
+      "system_arch": "x86_64",
+      "version": "10"
+    },
+    "wine": "wine-10.0 (Debian 10.0~repack-6)"
+  },
+  "modified": {
+    "binary": "494828cfa10e740b41d274f0b19d7667b84f6573816cba2e66fd468ecbf36f23",
+    "desktop": "2e0906a5d3a398c32005650681635bc873771f96be0de66092aeb79febc895cf",
+    "installations": 3,
+    "modules": {
+      "Core": "15511bd5426a659e94ac47497f75f4bd95520fe6b52b8187c7cadd6c7da50f3d",
+      "Gui": "15ee6af128b115b0634ea144e5276f8d1ecf5c4fe21d899c578ac3a6eb8f1d33",
+      "Widgets": "bb570e591e206a1a6234684d3b3bce5c69744cf9248ee5c8254cf686bf9ee88d",
+      "platform": "8b757e3c2c11935d337a0aaba1881eca61e9ee240793ae078f89818c5e96bac0"
+    },
+    "platform": "windows:fontengine=freetype",
+    "recoveries": 3,
+    "runtime": {
+      "abi": "mingw",
+      "kernel": "10.0.19043",
+      "product": "windows",
+      "qpa": "windows",
+      "qt": "6.8.2-vrs-lab",
+      "qt_arch": "x86_64",
+      "qt_build": "6.8.2",
+      "system_arch": "x86_64",
+      "version": "10"
+    },
+    "wine": "wine-10.0 (Debian 10.0~repack-6)"
+  },
+  "restored": {
+    "binary": "494828cfa10e740b41d274f0b19d7667b84f6573816cba2e66fd468ecbf36f23",
+    "desktop": "2e0906a5d3a398c32005650681635bc873771f96be0de66092aeb79febc895cf",
+    "installations": 3,
+    "modules": {
+      "Core": "353e1d52813996279fe08a084dada0c955cfd399d4280b349470cedcaeddeb24",
+      "Gui": "15ee6af128b115b0634ea144e5276f8d1ecf5c4fe21d899c578ac3a6eb8f1d33",
+      "Widgets": "bb570e591e206a1a6234684d3b3bce5c69744cf9248ee5c8254cf686bf9ee88d",
+      "platform": "8b757e3c2c11935d337a0aaba1881eca61e9ee240793ae078f89818c5e96bac0"
+    },
+    "platform": "windows:fontengine=freetype",
+    "recoveries": 3,
+    "runtime": {
+      "abi": "mingw",
+      "kernel": "10.0.19043",
+      "product": "windows",
+      "qpa": "windows",
+      "qt": "6.8.2",
+      "qt_arch": "x86_64",
+      "qt_build": "6.8.2",
+      "system_arch": "x86_64",
+      "version": "10"
+    },
+    "wine": "wine-10.0 (Debian 10.0~repack-6)"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "block": {
+    "text": "\tuno é\r\n\t  dos\r\n\r\n\t    tres 🌍\r\nfin\r\n",
+    "clipboard": "\tuno é\r\n\t  dos\r\n\r\n\t    tres 🌍\r\n"
+  },
+  "undo": {
+    "text": "uno é\r\n  dos\r\n\r\n    tres 🌍\r\nfin\r\n",
+    "clipboard": "uno é\r\n  dos\r\n\r\n    tres 🌍\r\n"
+  },
+  "redo": {
+    "text": "\tuno é\r\n\t  dos\r\n\r\n\t    tres 🌍\r\nfin\r\n",
+    "clipboard": "\tuno é\r\n\t  dos\r\n\r\n\t    tres 🌍\r\n"
+  },
+  "outdent": {
+    "text": "uno é\r\n\tdos\r\n\r\n\ttres 🌍\r\nfin\r\n",
+    "clipboard": "uno é\r\n\tdos\r\n\r\n\ttres 🌍\r\n"
+  },
+  "less": {
+    "text": "uno é\r\ndos\r\n\r\ntres 🌍\r\nfin\r\n",
+    "clipboard": "uno é\r\ndos\r\n\r\ntres 🌍\r\n"
+  },
+  "restore": {
+    "text": "uno é\r\n\tdos\r\n\r\n\ttres 🌍\r\nfin\r\n",
+    "clipboard": "uno é\r\n\tdos\r\n\r\n\ttres 🌍\r\n"
+  },
+  "line": {
+    "text": "\tuno é\r\n\tdos\r\n\r\n\ttres 🌍\r\nfin\r\n",
+    "clipboard": "\tuno é"
+  },
+  "undo_line": {
+    "text": "uno é\r\n\tdos\r\n\r\n\ttres 🌍\r\nfin\r\n",
+    "clipboard": "uno é"
+  },
+  "part": {
+    "text": "u\to é\r\n\tdos\r\n\r\n\ttres 🌍\r\nfin\r\n",
+    "clipboard": "u\to é\r\n"
+  },
+  "undo_part": {
+    "text": "uno é\r\n\tdos\r\n\r\n\ttres 🌍\r\nfin\r\n",
+    "clipboard": "n"
+  },
+  "caret": {
+    "text": "uno é\r\ndos\r\n\r\n\ttres 🌍\r\nfin\r\n",
+    "clipboard": "dos\r\n"
+  },
+  "undo_caret": {
+    "text": "uno é\r\n\tdos\r\n\r\n\ttres 🌍\r\nfin\r\n",
+    "clipboard": "\tdos\r\n"
+  }
+}
