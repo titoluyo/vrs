@@ -583,6 +583,12 @@ como interfaz predeterminada y de recuperación.
 
 ## Fase 7.6G en curso
 
+El [cursor del método de entrada](parity/phase76g/ime-scroll/README.md)
+permanece visible al componer en el extremo de una línea larga.
+Se verificaron los rectángulos enviados a Sway con Qt 6.8.2 y 6.10.3.
+En Wine se corrigió la selección con una fuente de sustitución.
+Faltan las pruebas con los métodos de entrada y fuentes de los equipos reales.
+
 En [P01](parity/phase76g/columns/README.md) se corrigió el reparto
 de espacio al redimensionar después de arrastrar un separador. Coinciden
 los límites del editor en siete estados con Xvfb y Sway anidado.

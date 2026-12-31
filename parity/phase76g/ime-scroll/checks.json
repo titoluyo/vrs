@@ -1,0 +1,81 @@
+{
+  "before": [
+    "31ff3b0498d2be0807cd76cf821a41c9b7366da8085590ebd4d96ad0156a5ed5",
+    "31ff3b0498d2be0807cd76cf821a41c9b7366da8085590ebd4d96ad0156a5ed5",
+    "31ff3b0498d2be0807cd76cf821a41c9b7366da8085590ebd4d96ad0156a5ed5"
+  ],
+  "after": [
+    "d7d972cac005fd7a8fb6238381cb1744d1e04b2f76324c953d6f789895d25d94",
+    "d7d972cac005fd7a8fb6238381cb1744d1e04b2f76324c953d6f789895d25d94",
+    "d7d972cac005fd7a8fb6238381cb1744d1e04b2f76324c953d6f789895d25d94"
+  ],
+  "other": [
+    "956e912e943e720420d234836288e6361550f30a2cc2ae0c5f92d41eda7d8c31",
+    "956e912e943e720420d234836288e6361550f30a2cc2ae0c5f92d41eda7d8c31",
+    "956e912e943e720420d234836288e6361550f30a2cc2ae0c5f92d41eda7d8c31"
+  ],
+  "ibus-qt": {
+    "app": "qt",
+    "binary": "ff2d2bfe50596550aec06b4ae66c95abc4fd3323c89d12ca09ca6e2c6337b8e6",
+    "profile": "x11",
+    "engine": "table:cangjie5",
+    "steps": [
+      {
+        "step": "selected",
+        "file": "foo café 🌍\r\nsegunda\r\n"
+      },
+      {
+        "step": "candidates",
+        "file": "foo café 🌍\r\nsegunda\r\n"
+      },
+      {
+        "step": "cancel",
+        "file": "foo café 🌍\r\nsegunda\r\n"
+      },
+      {
+        "step": "commit",
+        "file": "曰 café 🌍\r\nsegunda\r\n"
+      },
+      {
+        "step": "undo",
+        "file": "foo café 🌍\r\nsegunda\r\n"
+      }
+    ]
+  },
+  "ibus-wayland": {
+    "app": "qt",
+    "binary": "ff2d2bfe50596550aec06b4ae66c95abc4fd3323c89d12ca09ca6e2c6337b8e6",
+    "profile": "wayland",
+    "engine": "table:cangjie5",
+    "steps": [
+      {
+        "step": "selected",
+        "file": "foo café 🌍\r\nsegunda\r\n"
+      },
+      {
+        "step": "candidates",
+        "file": "foo café 🌍\r\nsegunda\r\n"
+      },
+      {
+        "step": "cancel",
+        "file": "foo café 🌍\r\nsegunda\r\n"
+      },
+      {
+        "step": "commit",
+        "file": "曰 café 🌍\r\nsegunda\r\n"
+      },
+      {
+        "step": "undo",
+        "file": "foo café 🌍\r\nsegunda\r\n"
+      }
+    ]
+  },
+  "x11": {
+    "images": 46,
+    "changes": []
+  },
+  "wayland": {
+    "images": 46,
+    "changes": []
+  }
+}

@@ -7,7 +7,9 @@ import unittest
 
 from PIL import Image
 
-from wayland_ime import FIRST, IDEOGRAPH, LONG, file_hash, short_context, verify_commits
+from wayland_ime import (
+    FIRST, IDEOGRAPH, LONG, edge_rectangles, file_hash, short_context, verify_commits, verify_edge,
+)
 
 ROOT = Path(__file__).parent / "phase76g" / "textv3"
 
@@ -17,6 +19,48 @@ def read(profile):
 
 
 class TestWaylandIme(unittest.TestCase):
+    def test_preedit_beside_scrollbar(self):
+        previous, current, other = [read(f"../ime-scroll/{name}") for name in ("before", "after", "other")]
+        self.assertNotEqual(previous["editor"], current["editor"])
+        self.assertEqual(other["editor"], current["editor"])
+        self.assertNotEqual(other["library_hash"], current["library_hash"])
+        self.assertEqual(other["records"], current["records"])
+        with self.assertRaisesRegex(ValueError, "Cursor al borde"):
+            verify_edge(previous["records"])
+        verify_edge(current["records"])
+        evidence = read("../ime-scroll/checks")
+        for name, trial in zip(("before", "after", "other"), (previous, current, other), strict=True):
+            path = ROOT.parent / "ime-scroll" / f"{name}.json"
+            self.assertEqual(evidence[name], [hashlib.sha256(path.read_bytes()).hexdigest()] * 3)
+            records = trial["records"]
+            verify_commits(records)
+            self.assertEqual(records["edge-file"], file_hash(FIRST))
+            self.assertEqual(records["edge"], short_context([LONG.encode()[-4000:].decode(), 4000, 4000]))
+        for name in ("x11", "wayland", "run1", "run2", "run3"):
+            samples = read(f"../ime-scroll/{name}")["samples"]
+            self.assertEqual(len(samples), 7 if name.startswith("run") else 4)
+            for sample in samples:
+                self.assertEqual(sample.get("exit", 0), 0)
+                self.assertLess(sample["preeditX"], sample["logicalWidth"])
+                self.assertEqual(sample["preeditX"], sample["restoredX"])
+                self.assertGreater(sample["preeditScroll"], 0)
+
+    def test_rectangles_follow_wayland_events(self):
+        trace = """
+        .set_cursor_rectangle(970, 110, 2, 19)
+        .preedit_string("日", 3, 3)
+        .set_cursor_rectangle(971, 110, 1, 19)
+        .preedit_string("", 0, 0)
+        .set_cursor_rectangle(970, 110, 2, 19)
+        .set_cursor_rectangle(123, 110, 2, 19)
+        """
+        self.assertEqual(edge_rectangles(trace), {
+            "edge-rect": [970, 110, 2, 19], "candidate-rect": [971, 110, 1, 19],
+            "cancel-rect": [970, 110, 2, 19],
+        })
+        with self.assertRaises(ValueError):
+            edge_rectangles(trace.replace(".set_cursor_rectangle(971, 110, 1, 19)", ""))
+
     def test_recorded_trials(self):
         for name, trials in read("runs").items():
             result = (ROOT / f"{name}.json").read_text("utf8")

@@ -201,7 +201,10 @@ no inicia sesiones ni establece conexiones externas.
 - La [composición provisional](../parity/phase76g/IME.md) aparece subrayada.
   En una selección de una línea desplaza el texto posterior al lugar que
   ocuparía tras confirmar. Cancelar conserva la selección. El documento
-  cambia al confirmar. Cada grupo expone un editor de texto accesible, con
+  cambia al confirmar. Si el [cursor provisional](../parity/phase76g/ime-scroll/README.md)
+  queda fuera del ancho visible, el editor se desplaza temporalmente.
+  Cancelar recupera el desplazamiento horizontal de la vista.
+  Cada grupo expone un editor de texto accesible, con
   contenido, geometría, cursor y selección propios. El ratón elige la posición
   de inserción más cercana. La [consulta accesible](../parity/phase76g/ESCALA.md)
   identifica el carácter bajo el píxel. Al cambiar de fuente se conserva la

@@ -44,7 +44,38 @@ def short_context(context):
     return context
 
 
-def exercise(app, ime, path, first):
+def edge_rectangles(trace):
+    # El proceso puede responder después de consultar el contexto. Leer la
+    # secuencia completa de text-input-v3 en el orden del cliente.
+    before, begin, rest = trace.rpartition('.preedit_string("日", 3, 3)')
+    preview, end, after = rest.partition('.preedit_string("", 0, 0)')
+    if not begin or not end:
+        raise ValueError("No se encontró la composición final y su cancelación")
+    return {"edge-rect": cursor_rect(before), "candidate-rect": cursor_rect(preview),
+            "cancel-rect": cursor_rect(after, 0)}
+
+
+def cursor_rect(trace, index=-1):
+    matches = re.findall(r"\.set_cursor_rectangle\((-?\d+), (-?\d+), (\d+), (\d+)\)", trace)
+    if not matches:
+        raise ValueError("Falta el rectángulo de entrada de Wayland")
+    return list(map(int, matches[index]))
+
+
+def verify_edge(records):
+    start, preview, restored = (records[f"{key}-rect"] for key in ("edge", "candidate", "cancel"))
+    # En el perfil de 1280 × 800, el grupo termina en x=980 y el editor
+    # deja ocho píxeles libres al final de la línea.
+    if (start != restored or start[2] != 2 or preview[2] != 1 or preview[3] != start[3]
+            or preview[1] != start[1] or abs(preview[0] - start[0]) > 1
+            or not 969 <= start[0] <= 972 or not 969 <= preview[0] <= 972):
+        raise ValueError(f"Cursor al borde del editor · {start}, {preview}, {restored}")
+    tail = short_context([LONG.encode()[-4000:].decode(), 4000, 4000])
+    if not tail == records["edge"] == records["candidate"] == records["cancel"]:
+        raise ValueError("Cambió el contexto durante la composición")
+
+
+def exercise(app, ime, path, first, *, edge=False):
     records = {}
 
     def step(name, *commands):
@@ -86,6 +117,11 @@ def exercise(app, ime, path, first):
     step("undone", "ctrl+z")
     save("final-file", first)
     step("long-start", "Down", "Home")
+    if edge:
+        for name, action in (("edge", "End"), ("candidate", "preedit"), ("cancel", "cancel")):
+            step(name, action)
+        save("edge-file", first)
+        step("return", "Home")
     step("long-forward", "shift+End")
     step("long-backward", "Right", "shift+Home")
     step("back", "ctrl+Home")
@@ -134,7 +170,7 @@ def measure(args, runtime):
                     wait(app, lambda: "a.txt" in screen.title() and screen.focused(), "editor", 0.1)
                     wait(app, lambda: ask(ime)["active"], "activación del IME", 0.1)
                     sleep(0.5)
-                    records = exercise(app, ime, path, first)
+                    records = exercise(app, ime, path, first, edge=args.edge)
                     mapped = Path(f"/proc/{app.pid}/maps").read_text()
                     libs = {Path(line.split()[-1]) for line in mapped.splitlines()
                             if "libQt6WaylandClient.so." in line}
@@ -146,6 +182,8 @@ def measure(args, runtime):
                 if ime.wait(timeout=5):
                     raise RuntimeError("Error de la sonda")
     trace = (out / "app.log").read_text()
+    if args.edge:
+        records.update(edge_rectangles(trace))
     evidence = re.findall(
         r'zwp_text_input_v3#\d+\.((?:preedit_string|commit_string|delete_surrounding_text)\(.*?\))',
         trace,
@@ -169,6 +207,8 @@ def measure(args, runtime):
         raise ValueError("Los caracteres tienen distinto ancho en este perfil")
     if not args.control:
         verify_commits(records, first)
+        if args.edge:
+            verify_edge(records)
 
 
 if __name__ == "__main__":
@@ -177,6 +217,8 @@ if __name__ == "__main__":
     parser.add_argument("probe", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--qt", type=Path)
+    parser.add_argument("--edge", action="store_true",
+                        help="Verificar el cursor provisional al final de una línea larga")
     parser.add_argument("--ideograph", action="store_true",
                         help="Sustituir 𠮷 por 月 para probar un cursor inmóvil con Noto CJK")
     parser.add_argument("--control", action="store_true",

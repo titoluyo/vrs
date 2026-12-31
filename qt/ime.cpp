@@ -36,6 +36,32 @@ void Editor::updateInputContext(bool replaced) {
 void Editor::clearPreedit() {
     preedit.clear();
     preeditLine.reset();
+    if (preeditLeft) {
+        horizontalScrollBar()->setValue(*preeditLeft);
+        preeditLeft.reset();
+        updateRange();
+    }
+}
+
+void Editor::revealPreedit() {
+    if (!composing())
+        return;
+    prepare();
+    const auto found = layouts.find(int(head.row));
+    if (found == layouts.end())
+        return;
+    auto &line = preview(*found->second);
+    const int x = qRound(line.cursorToX(preeditStart() + preeditCursor));
+    auto *bar = horizontalScrollBar();
+    // El candidato y su cursor cambian sin mover la selección de Rust.
+    // Partir del encuadre original evita acumular desplazamiento entre candidatos.
+    const int left = preeditLeft.value_or(bar->value());
+    const int next = std::clamp(left, x - bar->pageStep(), x);
+    if (next != left || preeditLeft) {
+        preeditLeft = left;
+        updateRange();
+        bar->setValue(next);
+    }
 }
 
 int Editor::preeditStart() const {
@@ -117,9 +143,12 @@ void Editor::inputMethodEvent(QInputMethodEvent *event) {
     if (preedit.isEmpty() && !event->preeditString().isEmpty())
         owner.beginComposition();
     const auto commit = event->commitString();
-    clearPreedit();
-    QScopedValueRollback<bool> applying(applyingIme, true);
     const bool replaced = event->replacementLength() || event->replacementStart();
+    if (replaced || !commit.isEmpty() || event->preeditString().isEmpty())
+        clearPreedit();
+    else
+        preeditLine.reset();
+    QScopedValueRollback<bool> applying(applyingIme, true);
     if (replaced) {
         try {
             auto offsets = model.offsets(id);
@@ -147,6 +176,7 @@ void Editor::inputMethodEvent(QInputMethodEvent *event) {
             showPreeditCursor = attr.length != 0;
         }
     }
+    revealPreedit();
     event->accept();
     viewport()->update();
     updateInputContext(replaced);

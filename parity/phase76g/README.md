@@ -209,6 +209,11 @@ La [consulta de línea](reader-lines/README.md) compara 1536 lecturas
 directas de la interfaz de accesibilidad con el mismo conjunto de
 archivos en ambas versiones.
 
+El [ensayo de composición al final de una línea](ime-scroll/README.md)
+verifica el cursor provisional a cuatro escalas y la restauración del
+desplazamiento al cancelar. Incluye las trazas de Wayland y el ensayo de
+geometría en Wine con dos resoluciones.
+
 En P01, el [arrastre de los separadores](columns/README.md) seguido de
 una reducción a 820 píxeles conserva el ancho de la barra secundaria
 y la selección. Se midieron los extremos del editor en siete estados.

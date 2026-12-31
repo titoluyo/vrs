@@ -19,6 +19,7 @@
 #include <QMouseEvent>
 #include <QMimeData>
 #include <QPointer>
+#include <QScrollBar>
 #include <QTreeWidget>
 #include <QTemporaryDir>
 #include <cstdio>
@@ -569,6 +570,23 @@ int main(int argc, char **argv) {
     CHECK(cursor > 0 && cursor < context.size() && context.mid(cursor) == "001 café 🦀");
     CHECK(right->inputMethodQuery(Qt::ImAbsolutePosition).toInt() == longLine.size());
     CHECK(right->inputMethodQuery(Qt::ImAnchorPosition).toInt() == cursor);
+    // El comienzo de la selección queda fuera de la vista. Componer allí
+    // desplaza la línea. Cancelar recupera la posición y la selección.
+    other->textInterface()->setSelection(0, 0, int(longLine.size()));
+    const int initialLeft = right->horizontalScrollBar()->value();
+    CHECK(initialLeft > 0);
+    QApplication::sendEvent(right, &preedit);
+    const auto box = right->inputMethodQuery(Qt::ImCursorRectangle).toRect();
+    CHECK(right->horizontalScrollBar()->value() < initialLeft);
+    CHECK(!box.isEmpty() && right->viewport()->rect().contains(right->viewport()->mapFrom(right, box.topLeft())));
+    key(right, Qt::Key_Escape);
+    CHECK(!right->composing() && right->horizontalScrollBar()->value() == initialLeft);
+    CHECK(right->inputMethodQuery(Qt::ImCurrentSelection).toString() == longLine);
+    QApplication::sendEvent(right, &converted);
+    QApplication::sendEvent(right, &commit);
+    CHECK(!right->composing() && text->text(0, -1) == "仮名" + original);
+    key(right, Qt::Key_Z, primary);
+    CHECK(text->text(0, -1) == longLine + original);
     key(right, Qt::Key_Z, primary);
     CHECK(text->text(0, -1) == original);
     CHECK(right->inputMethodQuery(Qt::ImSurroundingText).toString() == "001 café 🦀");

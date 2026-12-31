@@ -33,6 +33,7 @@ private:
     friend class AccessibleEditor;
     void inputMethodEvent(QInputMethodEvent *) override;
     void clearPreedit();
+    void revealPreedit();
     void updateInputContext(bool replaced = false);
     const vrs::InputContext &inputContext() const;
     int preeditStart() const;
@@ -83,6 +84,7 @@ private:
     mutable std::optional<vrs::InputContext> context;
     QString preedit;
     int preeditCursor = 0;
+    std::optional<int> preeditLeft;
     bool showPreeditCursor = true;
     bool applyingIme = false;
     mutable QRect imeCursor;

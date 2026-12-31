@@ -114,6 +114,26 @@ int measure(Window &window, const QString &content, int wideEnd, bool reportScre
         return !rect.isEmpty() && viewport->rect().contains(viewport->mapFrom(editor, rect.topLeft()));
     };
     CHECK(visible() && editor->horizontalScrollBar()->value() > 0);
+    // El IME usa el rectángulo provisional para situar su lista de candidatos.
+    const auto savedCursor = cursor();
+    const auto savedLeft = editor->horizontalScrollBar()->value();
+    const auto savedRevision = window.progress().revision;
+    QInputMethodEvent atEnd(QStringLiteral("東京仮名"), {});
+    QApplication::sendEvent(editor, &atEnd);
+    QApplication::processEvents();
+    const auto shifted = cursor();
+    const int advance = editor->horizontalScrollBar()->value() - savedLeft;
+    CHECK(editor->scrollPosition().left == savedLeft);
+    CHECK(visible() && advance > 0);
+    CHECK(text->cursorPosition() == wideEnd && window.progress().revision == savedRevision);
+    QInputMethodEvent atStart(QStringLiteral("東京仮名"), {{QInputMethodEvent::Cursor, 0, 1, {}}});
+    QApplication::sendEvent(editor, &atStart);
+    CHECK(visible() && cursor().x() == savedCursor.x());
+    QApplication::sendEvent(editor, &atEnd);
+    CHECK(visible());
+    QApplication::sendEvent(editor, &cancel);
+    CHECK(cursor() == savedCursor && editor->horizontalScrollBar()->value() == savedLeft);
+    CHECK(text->text(0, -1) == content && window.progress().revision == savedRevision);
     auto font = editor->font();
     font.setPixelSize(20);
     editor->setFont(font);
@@ -146,7 +166,19 @@ int measure(Window &window, const QString &content, int wideEnd, bool reportScre
     CHECK(!inView(wideEnd - 1) && !inView(last));
     text->scrollToSubstring(wideEnd - 40, wideEnd);
     QApplication::processEvents();
-    CHECK(inView(wideEnd - 40) && inView(wideEnd - 1));
+    CHECK(inView(wideEnd - 40));
+    // En pantallas pequeñas a escala alta, el intervalo puede superar la
+    // página. En ese caso debe verse el inicio y luego el último tramo.
+    const auto firstBox = text->characterRect(wideEnd - 40);
+    const auto lastBox = text->characterRect(wideEnd - 1);
+    CHECK(!firstBox.isEmpty() && !lastBox.isEmpty());
+    const int span = lastBox.right() + 1 - firstBox.left();
+    if (span >= editor->horizontalScrollBar()->pageStep()) {
+        text->scrollToSubstring(wideEnd - 10, wideEnd);
+        QApplication::processEvents();
+        CHECK(inView(wideEnd - 10));
+    }
+    CHECK(inView(wideEnd - 1));
     const int scroll = editor->horizontalScrollBar()->value();
     CHECK(scroll > 0);
     text->scrollToSubstring(0, int(content.size()) + 1);
@@ -183,6 +215,7 @@ int measure(Window &window, const QString &content, int wideEnd, bool reportScre
     QJsonObject result{{"platform", QApplication::platformName()}, {"scale", scale},
         {"logicalWidth", logicalWidth}, {"imageWidth", captured.width()},
         {"offsetErrors", misses}, {"bottomClick", hitFirst}, {"rtlCaret", leading},
+        {"preeditX", shifted.x()}, {"preeditScroll", advance}, {"restoredX", savedCursor.x()},
         {"visibleAfterFontChange", fontVisible}, {"manualScroll", manualScroll},
         {"emojiAdvance", emojiAdvance}, {"mixedErrors", mixedErrors}, {"scrollToSubstring", true}};
     if (reportScreen)

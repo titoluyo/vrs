@@ -155,7 +155,9 @@ void Editor::updateRange(bool keepLeft) {
     horizontalScrollBar()->setPageStep(width);
     // Evitar que Qt recorte el desplazamiento mientras se recompone la fila.
     // El límite provisional no debe sobrevivir a la medición del texto.
-    horizontalScrollBar()->setRange(0, std::max(keepLeft ? offset.left : 0, maxWidth - width));
+    const int extent = preeditLeft && preeditLine
+        ? std::max(maxWidth, qCeil(preeditLine->width())) : maxWidth;
+    horizontalScrollBar()->setRange(0, std::max(keepLeft ? offset.left : 0, extent - width));
 }
 
 // Ampliar la barra horizontal sin componer todas las columnas en una pulsación.
@@ -182,6 +184,7 @@ void Editor::measureWidths() {
 void Editor::resizeEvent(QResizeEvent *event) {
     QAbstractScrollArea::resizeEvent(event);
     updateRange(widthTimer->isActive());
+    revealPreedit();
 }
 
 void Editor::scrollContentsBy(int, int) { viewport()->update(); }
@@ -206,7 +209,9 @@ void Editor::refreshMetrics() {
     if (isVisible()) {
         if (scroll.left)
             restoreScroll(scroll);
-        if (reveal)
+        if (composing())
+            revealPreedit();
+        else if (reveal)
             showCursor();
         viewport()->update();
     }
@@ -346,7 +351,8 @@ void Editor::loadRows(int first, int end) {
 
 EditorScroll Editor::scrollPosition() const {
     const int value = verticalScrollBar()->value();
-    return {horizontalScrollBar()->value(), grid.first(value), grid.clipped(value)};
+    // Al guardar una vista, omitir el desplazamiento provisional del IME.
+    return {preeditLeft.value_or(horizontalScrollBar()->value()), grid.first(value), grid.clipped(value)};
 }
 
 int Editor::rowTop(int row) const {
