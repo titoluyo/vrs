@@ -495,6 +495,17 @@ bool showConfigured(Window &window) {
         QThread::msleep(5);
         QApplication::processEvents();
     }
+    // Hyprland envía otro tamaño al añadir los bordes, ya con la ventana a la vista.
+    QElapsedTimer stable;
+    stable.start();
+    for (auto size = window.size(); stable.elapsed() < 150 && timer.elapsed() < 3000;) {
+        QThread::msleep(5);
+        QApplication::processEvents();
+        if (window.size() != size) {
+            size = window.size();
+            stable.start();
+        }
+    }
     return window.windowHandle()->isExposed();
 }
 
@@ -945,7 +956,8 @@ int groupOrder(Window &window, int focused) {
     for (int i = 0; i < window.groupCount(); ++i) {
         CHECK(order[i] == window.editorAt(i));
         const auto state = QAccessible::queryAccessibleInterface(window.editorAt(i))->state();
-        CHECK(!state.invisible && state.focused == (i == focused));
+        // Sin gestor de ventanas, Xvfb nunca activa la ventana.
+        CHECK(!state.invisible && state.focused == (i == focused && window.isActiveWindow()));
         CHECK(bool(state.offscreen) == window.editorAt(i)->viewport()->visibleRegion().isEmpty());
         away += state.offscreen;
     }
@@ -961,7 +973,8 @@ int manyGroups(const QTemporaryDir &dir) {
     CHECK(showConfigured(window));
     auto *first = window.editorAt(0);
     first->restoreScroll({0, 50, 0});
-    const auto size = window.size();
+    const auto assigned = window.size();
+    auto size = assigned;
     const auto visible = [&window](Editor *editor) {
         // El reparto del espacio y el ajuste de la barra generan eventos sucesivos.
         QElapsedTimer timer;
@@ -981,6 +994,10 @@ int manyGroups(const QTemporaryDir &dir) {
         window.command("workbench.action.splitEditor");
         CHECK(window.groupCount() == i + 1);
         CHECK(visible(window.editorAt(i)));
+        // Un mosaico puede ser menor que el mínimo de dos grupos. Solo la
+        // primera división puede ampliar la ventana, y hasta ese mínimo.
+        if (i == 1)
+            size = assigned.expandedTo(window.minimumSizeHint());
         CHECK(window.size() == size);
     }
     CHECK(groupOrder(window, 14) == 0);
@@ -992,7 +1009,7 @@ int manyGroups(const QTemporaryDir &dir) {
     window.command("workbench.action.focusFirstEditorGroup");
     for (int i = 14; i >= 1; --i) {
         window.command("workbench.action.closeActiveEditor");
-        CHECK(window.groupCount() == i && window.size() == size);
+        CHECK(window.groupCount() == i && (window.size() == size || (i == 1 && window.size() == assigned)));
         CHECK(visible(window.editorAt(0)));
     }
     CHECK(window.close());
