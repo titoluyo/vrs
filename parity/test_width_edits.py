@@ -31,6 +31,24 @@ class WidthEditsTest(unittest.TestCase):
                 self.assertEqual(result["before"]["stable"], 0)
                 self.assertEqual(result["after"]["stable"], 48)
 
+    def test_row_scan_preserves_ranges_before_and_after_undo(self):
+        root = ROOT.parent / "rows/scan"
+        digest = hashlib.sha256(varied()).hexdigest()
+        binaries = json.loads((root / "x11.json").read_bytes())["binaries"]
+        self.assertNotEqual(binaries["before"], binaries["after"])
+        reversed_pair = {"before": binaries["after"], "after": binaries["before"]}
+        for run in range(10):
+            profile = "x11" if run == 0 else "wayland"
+            name = profile if run < 2 else f"{profile}-{run}"
+            with self.subTest(name=name):
+                data = json.loads((root / f"{name}.json").read_bytes())
+                self.assertEqual(data["platform"], profile)
+                self.assertEqual(data["document"], digest)
+                self.assertEqual(data["binaries"], reversed_pair if run >= 6 else binaries)
+                result = summarize(data["rounds"])
+                for build in ("before", "after"):
+                    self.assertEqual(result[build]["stable"], 48)
+
     def test_indented_line_keeps_tab_stop(self):
         data = document(True)
         self.assertEqual(data, b"\t" + varied()[1:])

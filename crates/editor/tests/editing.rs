@@ -295,3 +295,17 @@ fn text_window_does_not_index_the_rest_of_a_long_line() {
     );
     assert_eq!(doc.advance_index(0), indexed);
 }
+
+#[test]
+fn first_separator_matches_the_viewport_on_long_unicode_lines() {
+    let long = "👩🏽‍💻e\u{301}東京".repeat(4096);
+    for eol in ["\r", "\n", "\r\n"] {
+        let editor = Editor::new(Document::new(format!("{long}{eol}終\r\n")));
+        assert_eq!(editor.eol(), eol);
+        assert_eq!(
+            editor.visible_text(0..4).collect::<Vec<_>>(),
+            [(0, long.as_str()), (1, "終"), (2, "")]
+        );
+        assert_eq!(editor.document().advance_index(0), 0);
+    }
+}

@@ -389,6 +389,8 @@ abierto 35 segundos con fragmentos de texto distintos.
 El [ensayo de lectura de filas](rows/README.md) compara el coste de
 obtener el texto con y sin posiciones de cursor. Repite la edición con
 ambas versiones de Qt en X11 y Wayland sobre archivos de 10 MiB.
+La [búsqueda de saltos](rows/scan/README.md) aprovecha el resumen de cada
+bloque y compara el efecto en Rust y en la entrega de teclas de Qt.
 
 La [actualización de una sola fila](single-row/README.md)
 limita las copias entre Rust y Qt al editar texto sin resaltado. Compara

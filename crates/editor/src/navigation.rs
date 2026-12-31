@@ -41,11 +41,14 @@ impl Line<'_> {
     }
 }
 
+/// CR y LF son ASCII y nunca forman parte de otro carácter UTF-8.
+pub(super) fn first_break(text: &str) -> Option<(&str, &str)> {
+    let at = memchr::memchr2(b'\r', b'\n', text.as_bytes())?;
+    text.split_at_checked(at)
+}
+
 fn split_line(rest: &str) -> (&str, Option<&str>) {
-    let Some((text, tail)) = rest
-        .find(['\r', '\n'])
-        .and_then(|i| rest.split_at_checked(i))
-    else {
+    let Some((text, tail)) = first_break(rest) else {
         return (rest, None);
     };
     let suffix = tail

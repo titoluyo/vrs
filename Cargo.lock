@@ -3736,6 +3736,7 @@ dependencies = [
 name = "vrs-editor"
 version = "0.1.0"
 dependencies = [
+ "memchr",
  "tempfile",
  "unicode-segmentation",
  "vrs-core",

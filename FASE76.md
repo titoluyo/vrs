@@ -850,7 +850,9 @@ El [acceso al texto de las filas visibles](parity/phase76g/rows/README.md)
 evita contar los grafemas de toda la ventana para pintar y resaltar en Qt.
 La navegación sigue usando posiciones en grafemas. La comparación separa
 el coste del modelo del tiempo observado desde la pulsación hasta el
-cambio de imagen.
+cambio de imagen. El [ensayo de búsqueda de saltos](parity/phase76g/rows/scan/README.md)
+mide el uso del índice en los límites de bloque y la separación de filas
+en documentos Unicode de 10 MiB.
 
 La [actualización de una sola fila](parity/phase76g/single-row/README.md)
 limita las copias entre Rust y Qt al editar texto sin resaltado. Compara

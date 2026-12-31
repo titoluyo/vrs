@@ -132,15 +132,18 @@ impl Index {
         let mut i = 0;
         while prefix.end.line < row {
             let block = self.blocks.get(i).copied().or_else(|| self.extend(text))?;
-            if prefix.end.line + block.end.line >= row {
+            let last = prefix.end.line + block.end.line;
+            // Al terminar justo en el salto buscado, el resumen ya contiene
+            // los bytes y grafemas del inicio de la siguiente fila.
+            if last < row || (last == row && block.end.character == 0) {
+                prefix.append(block);
+            } else {
                 for g in text.get(prefix.bytes..)?.graphemes(true) {
                     prefix.push(g);
                     if prefix.end.line == row {
                         break;
                     }
                 }
-            } else {
-                prefix.append(block);
             }
             i += 1;
         }

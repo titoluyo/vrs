@@ -60,9 +60,9 @@ impl Editor {
     /// Adopta el documento sin copiar el texto ni reiniciar su historial.
     pub fn new(doc: Document) -> Self {
         let text = doc.text();
-        let eol = match text.find(['\r', '\n']).and_then(|i| text.get(i..)) {
-            Some(tail) if tail.starts_with("\r\n") => "\r\n",
-            Some(tail) if tail.starts_with('\r') => "\r",
+        let eol = match navigation::first_break(text) {
+            Some((_, tail)) if tail.starts_with("\r\n") => "\r\n",
+            Some((_, tail)) if tail.starts_with('\r') => "\r",
             None if cfg!(windows) => "\r\n",
             _ => "\n",
         };

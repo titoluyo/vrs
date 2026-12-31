@@ -299,3 +299,30 @@ fn switching_tab_stops_keeps_progress_across_blocks_and_edits() -> Result {
     }
     Ok(())
 }
+
+#[test]
+fn line_start_distinguishes_final_break_from_partial_row_in_block() -> Result {
+    // El segundo salto queda un byte antes, justo al final o después del bloque.
+    for eol in ["\n", "\r", "\r\n"] {
+        for end in 4095..=4097 {
+            let prefix = "e\u{301}東\n";
+            let padding = end - prefix.len() - eol.len();
+            let text = format!("{prefix}{}{eol}{}", "a".repeat(padding), "🌍".repeat(5000));
+            let mut doc = Document::new(text);
+            let progress = doc.advance_index(2);
+            assert!(progress < doc.text().len());
+            assert_eq!(doc.line_start(1), Some((Position(3), prefix.len())));
+            let start = Position(4 + padding);
+            assert_eq!(doc.line_start(2), Some((start, end)));
+            assert_eq!(doc.advance_index(0), progress);
+            doc.insert(Position(0), "👩🏽‍💻")?;
+            assert_eq!(
+                doc.line_start(2),
+                Some((Position(start.0 + 1), end + "👩🏽‍💻".len()))
+            );
+            assert!(doc.undo());
+            assert_eq!(doc.line_start(2), Some((start, end)));
+        }
+    }
+    Ok(())
+}
