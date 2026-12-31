@@ -218,6 +218,9 @@ El [desplazamiento en grupos de P05](scroll/README.md)
 conserva la fracción de fila visible al cambiar de pestaña y cancelar
 Ctrl+G. Tras el salto a la línea 150 la diferencia del editor bajó
 de 13,690 a 10,215 % en Xvfb y de 14,856 a 11,456 % en Sway anidado.
+La [alineación de los números de línea](scroll/README.md#alineación-de-los-números-de-línea)
+compara las unidades antes y después de pasar a dos cifras y conserva
+el borde izquierdo al saltar a la línea 150.
 
 El [recorrido de posición y selección](status/README.md) verifica las
 columnas, el tamaño de la selección y el retorno del foco al abrir el

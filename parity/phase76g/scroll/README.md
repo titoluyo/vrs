@@ -91,3 +91,80 @@ for profile in x11 wayland; do
   python3 parity/compare.py "$out/diff" "$out" "$refs"/ref{1,2,3}
 done
 ```
+
+## Alineación de los números de línea
+
+En el control `ad2017f` la cifra final de las líneas 2 y 12 se desplazaba
+unos 0,75 píxeles entre filas. El ancho de cada número se redondeaba al
+entero más cercano antes de restarlo del extremo derecho. Con DejaVu Sans
+Mono de 14 píxeles cada cifra ocupa 8,421875 píxeles lógicos en Qt 6.8.2.
+
+El [editor](../../../qt/editor.cpp) conserva el avance fraccionario al
+dibujar los números. Mantiene el origen del texto, las posiciones del
+cursor y el cálculo de columnas al hacer clic. La primera versión del
+ajuste permitía que las etiquetas de tres cifras invadieran el margen
+izquierdo. En P05, al saltar a la línea 150, la diferencia de la región
+del editor subió de 10,207 a 10,271 % en Xvfb y de 11,448 a 11,513 %
+en Sway. La versión final respeta los 19 píxeles de sangría. La columna
+reserva además 26 píxeles entre el final de los números y el texto.
+
+### Medición en Linux x64
+
+La [comprobación de P01/A](../../check_line_numbers.py) usa la captura
+de 1280 × 800 al 100 %. Compara las unidades de las filas 2 a 9 con las
+de las filas 12 a 19. Cada muestra mide 9 × 19 píxeles desde x = 389
+e y = 90 + 19 × (fila − 1). Se excluye la primera línea por el color
+de línea activa. Las ocho cifras deben ser distinguibles. Se cuenta
+cada píxel que cambia en cualquier canal, sin tolerancia.
+
+| Perfil o versión | Píxeles diferentes por par de dígitos |
+|---|---|
+| VS Code 1.151.1, tres referencias por perfil | 0, 0, 0, 0, 0, 0, 0, 0 |
+| Qt anterior en Xvfb y Sway anidado | 46, 57, 50, 50, 63, 35, 68, 66 |
+| Qt actual en Xvfb y Sway anidado | 0, 0, 0, 0, 0, 0, 0, 0 |
+
+En el rectángulo del margen de P01/A, x = 360…419 e y = 109…749,
+la diferencia frente a la primera referencia de cada perfil bajó de
+2866 a 2758 píxeles. La suma de las diferencias absolutas de los tres
+canales pasó de 126128 a 73966. Esta última medida recoge también la
+intensidad de las diferencias de suavizado. Se conserva la comparación
+de la pantalla completa.
+
+Para comprobar las capturas de ambas sesiones desde la raíz, con las
+rutas de salida de los recorridos Qt en las variables de entorno
+
+```sh
+python3 parity/check_line_numbers.py "$CAPTURAS_X11"
+python3 parity/check_line_numbers.py "$CAPTURAS_WAYLAND"
+python3 -m unittest discover -s parity -p test_line_numbers.py
+```
+
+### Resultados de P01 a P06
+
+[Comparación por paso](numbers.csv) con la primera de las tres referencias
+del mismo perfil. El SHA-256 del ejecutable Linux final fue
+`4113dd6700d464883553fd03720cb4c78d74c2f7b948ed33e83fff601e15797c`.
+Las 46 acciones por perfil se verificaron frente a las tres referencias.
+Las seis trazas por sesión coincidieron con el control Qt. En Xvfb y en
+Sway anidado con XWayland desactivado mejoraron 43 capturas de ventana y
+tres quedaron iguales. La reducción mediana fue de 0,01162 puntos
+porcentuales. El margen del segundo grupo en el salto a la línea 150
+volvió a coincidir con el control Qt.
+
+| Región del editor | Xvfb antes → ahora (%) | Sway antes → ahora (%) |
+|---|---:|---:|
+| P01 al abrir A | 4,896 → 4,868 | 6,147 → 6,120 |
+| P01 con 820 píxeles de ancho | 17,787 → 17,691 | 17,787 → 17,691 |
+| P05 al dividir | 9,714 → 9,658 | 10,956 → 10,900 |
+| P05 al saltar | 10,207 → 10,179 | 11,448 → 11,420 |
+
+Pasaron formato, Clippy, arquitectura, actionlint, 265 pruebas Rust
+del workspace con rust-analyzer, una de laboratorio y 469 de Python.
+En Linux pasaron 19 pruebas CTest con Qt 6.8.2 y 19 con el runtime
+6.10.3. Se comprobaron entrada, edición y geometría en Xvfb y Weston
+anidado con Qt 6.8.2. Para geometría se forzaron escalas 1, 1,25,
+1,5 y 2. Se verificó la instalación cruzada con MinGW x64 y pasaron
+ventana, entrada, navegación y edición en Wine. Cargo comprobó el núcleo
+y el modelo de edición para macOS Intel y arm64 y Windows MSVC.
+Faltan las comprobaciones nativas de este cambio en macOS y Windows,
+y las sesiones en equipos físicos.

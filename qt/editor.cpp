@@ -14,6 +14,9 @@
 #include <tuple>
 
 namespace {
+constexpr int numberInset = 19;
+constexpr int numberGap = 26;
+
 int bounded(size_t value) {
     return int(std::min(value, size_t(std::numeric_limits<int>::max())));
 }
@@ -90,7 +93,7 @@ int Editor::tabWidth() const {
 
 int Editor::step() const { return std::max(19, fontMetrics().height()); }
 int Editor::gutter() const {
-    return std::max(70, fontMetrics().horizontalAdvance(QString::number(rows)) + 45);
+    return std::max(70, fontMetrics().horizontalAdvance(QString::number(rows)) + numberInset + numberGap);
 }
 int Editor::pageSize() const { return std::max(1, (viewport()->height() - textTop) / step()); }
 
@@ -471,6 +474,7 @@ void Editor::paintEvent(QPaintEvent *) {
         return;
     }
     const int margin = gutter();
+    const QFontMetricsF metrics(fontMetrics());
     const int left = margin - horizontalScrollBar()->value();
     auto start = anchor, end = head;
     if (location(start) > location(end))
@@ -490,8 +494,10 @@ void Editor::paintEvent(QPaintEvent *) {
         }
         painter.setPen(QColor::fromRgb(current ? colors.active_gutter : colors.gutter));
         const auto number = QString::number(row + 1);
-        painter.drawText(margin - 26 - fontMetrics().horizontalAdvance(number),
-                         y + fontMetrics().ascent(), number);
+        // Alinear las unidades sin redondear cada etiqueta. Si la anchura
+        // entera del margen se queda corta, respetar el borde izquierdo.
+        const auto x = std::max<qreal>(numberInset, margin - numberGap - metrics.horizontalAdvance(number));
+        painter.drawText(QPointF(x, y + fontMetrics().ascent()), number);
         painter.save();
         painter.setClipRect(margin, 0, viewport()->width(), viewport()->height());
         painter.setPen(QColor::fromRgb(colors.foreground));
