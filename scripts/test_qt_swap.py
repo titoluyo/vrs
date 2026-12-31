@@ -8,7 +8,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from check_qt_swap import compare, identity, linux_swap, main, native, wine_sample
+from check_qt_swap import compare, identity, linux_pair, linux_swap, main, native, wine_sample
 from native_recovery import recovery_case
 from test_smoke_install import diagnostic
 
@@ -151,6 +151,65 @@ class LinuxSwapTests(unittest.TestCase):
             self.assertEqual(result["control"]["qpa"], qpa)
             self.assertEqual(result["changed"], ["Core", "Gui", "Widgets"])
             self.assertTrue(result["restored"])
+
+    def pairs(self, profile):
+        # Usar los guardados reales de Debian con los inventarios de las dos versiones.
+        root = Path(__file__).resolve().parents[1] / "parity/phase76g/guided"
+        qpa = "xcb" if profile == "x11" else "wayland"
+        reference = json.loads((root / "clipboard-current.json").read_bytes())[qpa]["clipboard"]
+        traces = [linux_trace(profile, version) for version in ("system", "other", "system")]
+        clips = copy.deepcopy(traces)
+        for report in clips:
+            for row, saved in zip(report, reference, strict=True):
+                for key in ("before", "after", "bytes"):
+                    row[key] = saved[key]
+        return traces, clips
+
+    def test_clipboard_requires_the_same_executables_and_libraries(self):
+        for profile in ("x11", "way"):
+            traces, clips = self.pairs(profile)
+            self.assertTrue(linux_pair(traces, clips)["clipboard"])
+            for report in clips:
+                report[1]["binary"] = "a" * 64
+            with self.assertRaisesRegex(ValueError, "otra instalación"):
+                linux_pair(traces, clips)
+            traces, clips = self.pairs(profile)
+            for index in (0, 2):
+                libs = clips[1][index]["library_sha256"]
+                libs[next(k for k in libs if k.startswith("libQt6Gui."))] = "b" * 64
+            with self.assertRaisesRegex(ValueError, "otra instalación"):
+                linux_pair(traces, clips)
+
+    def test_identical_bad_pastes_and_substituted_traces_fail(self):
+        traces, clips = self.pairs("x11")
+        for report in clips:
+            report[0]["after"] = report[1]["before"] = "0" * 64
+        for bad in (clips, traces):
+            with self.assertRaisesRegex(ValueError, "archivo"):
+                linux_pair(traces, bad)
+
+    def test_cli_pairs_adjacent_files_and_rejects_reused_clipboard(self):
+        with tempfile.TemporaryDirectory() as temp:
+            argv = ["check_qt_swap.py", "linux", "--clipboard"]
+            for i, (ordinary, clip) in enumerate(zip(*self.pairs("x11"), strict=True)):
+                folder = Path(temp) / str(i)
+                folder.mkdir()
+                path = folder / "recovery.json"
+                path.write_text(json.dumps(ordinary), "utf8")
+                (folder / "clipboard.json").write_text(json.dumps(clip), "utf8")
+                argv.append(str(path))
+            with patch("sys.argv", argv), patch("builtins.print") as output:
+                main()
+                self.assertTrue(json.loads(output.call_args.args[0])["clipboard"])
+            duplicate = Path(temp) / "2/clipboard.json"
+            duplicate.unlink()
+            with patch("sys.argv", argv), patch("sys.stderr"), self.assertRaises(SystemExit) as error:
+                main()
+            self.assertEqual(error.exception.code, 2)
+            duplicate.hardlink_to(Path(temp) / "0/clipboard.json")
+            with patch("sys.argv", argv), patch("sys.stderr"), self.assertRaises(SystemExit) as error:
+                main()
+            self.assertEqual(error.exception.code, 2)
 
     def test_cli_rejects_one_file_passed_as_control_and_restoration(self):
         with tempfile.TemporaryDirectory() as root:

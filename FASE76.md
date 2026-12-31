@@ -1348,6 +1348,10 @@ Los [informes de las sesiones guiadas](parity/phase76g/paired-keys/README.md#ent
 distinguen el complemento Qt de los indicios disponibles sobre la sesión
 gráfica del equipo. Hace falta identificar por separado el hardware físico.
 
+La [sustitución de Qt con portapapeles](parity/phase76g/runtime/PORTAPAPELES.md)
+incluye la restauración del entorno inicial y los guardados con la pareja
+actual y con egui de reserva en los dos perfiles Linux.
+
 En P04 y P06, [cerrar el acceso rápido](parity/phase76g/late-input/SELECTOR.md)
 impide que una confirmación tardía del IME anule la secuencia para
 abrir Atajos y provoque un guardado involuntario. También se comprueba

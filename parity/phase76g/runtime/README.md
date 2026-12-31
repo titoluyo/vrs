@@ -55,6 +55,10 @@ Siguen pendientes la instalación en equipos limpios, las bibliotecas
 modificadas por un usuario, macOS y Windows, la selección de una versión
 mantenida y la revisión de licencias y fuentes para distribución.
 
+El [ensayo con portapapeles](PORTAPAPELES.md) repite la sustitución y el
+retorno a la versión de Qt inicial con dos versiones de egui y verifica
+los dos recorridos por instalación.
+
 ## Metadatos de Qt en Linux
 
 La [revisión del lector](../reader-lines/adjacent.md#verificación-de-la-revisión-publicada)

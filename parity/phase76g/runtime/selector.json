@@ -1,0 +1,119 @@
+{
+  "fallback": {
+    "archive": "e66c346a46709adf82c85d3f5a4cb366d69facc36dd1f06b1ade6789962531ce",
+    "binary": "e98b1bb465fb1a3087cd428e75d37386c1f8c182a8549783fd9e9963ed80ef33",
+    "bytes": 7022710,
+    "libraries": [
+      "ld-linux-x86-64.so.2",
+      "libc.so.6",
+      "libgcc_s.so.1",
+      "libm.so.6"
+    ],
+    "manifest": "41275e33facb87c2a160ab0f0f0c024d5531d5374f85fe94d5096d52d58263d5",
+    "missing": [],
+    "notices": 268,
+    "revision": "17f36174db49181b94fedf916c8bfe57083378fa"
+  },
+  "packages": {
+    "vrs-desktop": {
+      "archive": "a19613ba99ef41a8edc1ba2a039b882cacd38d44e51e2fff6ddcf39d66fab331",
+      "binary": "7da826c448293730aa104ef855c7fd99e24b70f2233111d16f7c178101cc8e68",
+      "bytes": 7022194,
+      "libraries": [
+        "ld-linux-x86-64.so.2",
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libm.so.6"
+      ],
+      "manifest": "7e92ff6f1949d38932a92db926eb5e39dabe5b9530db069d2ed7dddefbed8122",
+      "missing": [],
+      "notices": 268,
+      "revision": "93fa2da740bd88bc9c225b9ca654b3acda4e2306"
+    },
+    "vrs-qt": {
+      "archive": "1e3627b756d957a788f1d6768c0b324976a5e56b8dd4bc8f6979a6a6a9db4a15",
+      "binary": "14ee7540783c8ff592e76b4bab07a6566b8872e28bda00ab0c96421220829e49",
+      "bytes": 3017470,
+      "libraries": [
+        "ld-linux-x86-64.so.2",
+        "libGL.so.1",
+        "libQt6Core.so.6",
+        "libQt6Gui.so.6",
+        "libQt6Widgets.so.6",
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libstdc++.so.6"
+      ],
+      "manifest": "e28ec5ddda9928a32a1909b0ac3b83d356c46855b65901cd620325b3efedc6a2",
+      "missing": [],
+      "notices": 67,
+      "revision": "93fa2da740bd88bc9c225b9ca654b3acda4e2306"
+    }
+  },
+  "reports": {
+    "way-fallback": {
+      "other": {
+        "clipboard": "0cb921e79049b37ad0e311845550a196bdebd601bc47ce9bcddd5d04905a9103",
+        "recovery": "dd6823baad69ab1c9d20242f7d4cf243ec9cdf71429d9d38bce104c9a0a6b823"
+      },
+      "restored": {
+        "clipboard": "de206509a189872c4549b4488aef6bc17b23dc2028916c79717652b16069650f",
+        "recovery": "d0a4c98d5cf5b8000b9148404b66b560ae96e04e9ace888293356b2a617b715a"
+      },
+      "system": {
+        "clipboard": "de206509a189872c4549b4488aef6bc17b23dc2028916c79717652b16069650f",
+        "recovery": "d0a4c98d5cf5b8000b9148404b66b560ae96e04e9ace888293356b2a617b715a"
+      }
+    },
+    "way-packages": {
+      "other": {
+        "clipboard": "e1cf119439f213c2f39449fd52f9845ab455468f2ee9f5bce6f1f6b7879864ea",
+        "recovery": "6e9d1ba66e95580210c97a2f6b7ed9787ffb3854b7a01b06fc0658d0ec0d6883"
+      },
+      "restored": {
+        "clipboard": "0c36364e4842139c9f260dbe742b3713a3748f87173513ec61a6d967015f6454",
+        "recovery": "e60d1b18d7a21952482529a8695e547797da2b6dd0ab2f1534b0bf101de3b6a9"
+      },
+      "system": {
+        "clipboard": "0c36364e4842139c9f260dbe742b3713a3748f87173513ec61a6d967015f6454",
+        "recovery": "e60d1b18d7a21952482529a8695e547797da2b6dd0ab2f1534b0bf101de3b6a9"
+      }
+    },
+    "x11-fallback": {
+      "other": {
+        "clipboard": "2e6416ed63e6c63e790b04078ccd0dc055eccb7862f710f37441c05a7fa87f98",
+        "recovery": "5b88f42d9388dd5e18dea8ba6b7e2bf1850873551e88a2ecf76cc1c3231370d7"
+      },
+      "restored": {
+        "clipboard": "992cbcfee56eff45c70eb094f0c1e61ba7096a3b490005d20196633713ea6d1b",
+        "recovery": "c12e4c5fa6c06b66af2057835db2db8952298fc1ba990b9d33cf2518174c7716"
+      },
+      "system": {
+        "clipboard": "992cbcfee56eff45c70eb094f0c1e61ba7096a3b490005d20196633713ea6d1b",
+        "recovery": "c12e4c5fa6c06b66af2057835db2db8952298fc1ba990b9d33cf2518174c7716"
+      }
+    },
+    "x11-packages": {
+      "other": {
+        "clipboard": "7b7904e8e9421b77964660507b0708067b898d2b7144f7234e277124ddcaa652",
+        "recovery": "6dc0403c10d49073114e0260389170c6755aa69b4a9689ebc7d0372fd345c2f3"
+      },
+      "restored": {
+        "clipboard": "51051bd4b07bc6c496b1099acd4468d58285fe54837f942a8e01b5c0e770364a",
+        "recovery": "b52be93fbb60b4a59f185eca4eb277200aa9f211e962938090b7e6e53faf8092"
+      },
+      "system": {
+        "clipboard": "51051bd4b07bc6c496b1099acd4468d58285fe54837f942a8e01b5c0e770364a",
+        "recovery": "b52be93fbb60b4a59f185eca4eb277200aa9f211e962938090b7e6e53faf8092"
+      }
+    }
+  },
+  "rollback": {
+    "previous_index_sha256": "ac797e34919b399532bc378715f11782a31a237c93ea9e5a21127641e2c30b53",
+    "revisions": {
+      "vrs-desktop": "17f36174db49181b94fedf916c8bfe57083378fa",
+      "vrs-qt": "93fa2da740bd88bc9c225b9ca654b3acda4e2306"
+    },
+    "selected_index_sha256": "0a4846a8107780d53ba0043a7950e256dd0a9e7c8a30b4f424c7ef4cc6f59414"
+  }
+}

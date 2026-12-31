@@ -8,7 +8,7 @@ import platform
 
 from check_install import MODULES, digest, layout, qt_modules
 from compare_recovery import fingerprint
-from native_recovery import recovery_case
+from native_cases import clipboard_case, recovery_case
 from qt_runtime import module_names, platform_names
 from smoke_install import run
 
@@ -61,8 +61,8 @@ def native(original, modified):
     return compare(*results)
 
 
-def recovery_steps(*, sizes=False):
-    initial, steps = recovery_case()
+def recovery_steps(*, sizes=False, clipboard=False):
+    initial, steps = clipboard_case() if clipboard else recovery_case()
     expected = []
     before = sha256(initial.encode()).hexdigest()
     for name, _, text in steps:
@@ -76,9 +76,9 @@ def recovery_steps(*, sizes=False):
     return expected
 
 
-def linux_sample(records):
+def linux_sample(records, *, clipboard=False):
     """Validar la traza de check_recovery.py sin abrir los paquetes."""
-    expected = recovery_steps(sizes=True)
+    expected = recovery_steps(sizes=True, clipboard=clipboard)
     if not isinstance(records, list) or len(records) != len(expected):
         raise ValueError("Recorrido incompleto")
     for row, step in zip(records, expected, strict=True):
@@ -119,9 +119,10 @@ def linux_sample(records):
     )
 
 
-def linux_swap(control, modified, restored):
-    before, after = linux_sample(control), linux_sample(modified)
-    if linux_sample(restored) != before or control != restored:
+def linux_swap(control, modified, restored, *, clipboard=False):
+    before = linux_sample(control, clipboard=clipboard)
+    after = linux_sample(modified, clipboard=clipboard)
+    if linux_sample(restored, clipboard=clipboard) != before or control != restored:
         raise ValueError("La restauración difiere del control")
     if before["binary"] != after["binary"] or control[1] != modified[1]:
         raise ValueError("Cambió el ejecutable de VRS o la recuperación con egui")
@@ -131,6 +132,18 @@ def linux_swap(control, modified, restored):
     if not changed:
         raise ValueError("No cambió ningún módulo de Qt")
     return dict(control=before, modified=after, changed=changed, restored=True)
+
+
+def linux_pair(recoveries, clipboards):
+    """Contrastar los dos recorridos de las mismas tres instalaciones."""
+    result = linux_swap(*recoveries)
+    linux_swap(*clipboards, clipboard=True)
+    for recovery, clipboard in zip(recoveries, clipboards, strict=True):
+        for step, paste in zip(recovery, clipboard, strict=True):
+            if any(step[key] != paste[key] for key in ("binary", "library_sha256")):
+                raise ValueError("El portapapeles se probó con otra instalación")
+    result["clipboard"] = True
+    return result
 
 
 def wine_sample(report):
@@ -164,14 +177,25 @@ def main():
     local.add_argument("modified", type=Path)
     wine = modes.add_parser("wine", help="Contrastar tres informes de check_wine.py")
     linux = modes.add_parser("linux", help="Contrastar tres archivos recovery.json de Linux")
+    linux.add_argument("--clipboard", action="store_true",
+                       help="Comprobar también el clipboard.json junto a cada recovery.json")
     for mode in (wine, linux):
         mode.add_argument("reports", nargs=3, type=Path, metavar="REPORT")
     args = parser.parse_args()
     if args.mode != "native":
-        if any(path.samefile(other) for i, path in enumerate(args.reports) for other in args.reports[:i]):
+        paired = args.mode == "linux" and args.clipboard
+        paths = list(args.reports)
+        if paired:
+            paths.extend(path.with_name("clipboard.json") for path in args.reports)
+        for path in paths:
+            if not path.is_file():
+                parser.error(f"Falta el informe · {path}")
+        if any(path.samefile(other) for i, path in enumerate(paths) for other in paths[:i]):
             parser.error("Usar informes separados de control, sustitución y restauración")
-        reports = [json.loads(p.read_text("utf8")) for p in args.reports]
-        if args.mode == "linux":
+        reports = [json.loads(p.read_text("utf8")) for p in paths]
+        if paired:
+            result = linux_pair(reports[:3], reports[3:])
+        elif args.mode == "linux":
             result = linux_swap(*reports)
         else:
             result = compare(*(wine_sample(report) for report in reports))
