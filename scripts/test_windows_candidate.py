@@ -66,6 +66,19 @@ class WindowsCandidateTests(unittest.TestCase):
                 ci_packages.verify_pair(self.qt, self.egui, self.base / "drift", "Windows", "x86_64")
             smoke.assert_called_once()
 
+    def test_ci_diagnostics_include_location_without_file_paths(self):
+        try:
+            ci_packages.verify_pair(self.qt, self.base / "private.exe", self.work, "Windows", "x86_64")
+        except FileNotFoundError as error:
+            message = ci_packages.diagnostic(error)
+        else:
+            self.fail("Se aceptó un ejecutable de recuperación ausente")
+        self.assertIn("FileNotFoundError", message)
+        self.assertIn("ci_packages.py:", message)
+        self.assertIn("(verify_pair)", message)
+        self.assertNotIn("private.exe", message)
+        self.assertNotIn(str(self.base), message)
+
     def test_ci_only_accepts_the_native_msvc_target_for_windows(self):
         with self.assertRaises(ValueError):
             ci_packages.native_target("Windows", "arm64")

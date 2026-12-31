@@ -6,6 +6,7 @@ from pathlib import Path
 import platform
 import subprocess
 import tempfile
+import traceback
 
 from cargo_notices import ROOT
 from check_install import digest
@@ -80,5 +81,25 @@ def main():
               f"SHA-256 de packages.json {result['index']}")
 
 
+def diagnostic(error):
+    # Los registros completos pueden estar restringidos. Publicar solo el tipo,
+    # el código y los puntos de llamada del repositorio, sin rutas ni argumentos.
+    frames = [
+        f"{Path(frame.filename).name}:{frame.lineno} ({frame.name})"
+        for frame in traceback.extract_tb(error.__traceback__)
+        if Path(frame.filename).parent == ROOT / "scripts"
+    ]
+    code = ""
+    if isinstance(error, OSError):
+        code = f" · errno {error.errno} · winerror {getattr(error, 'winerror', None)}"
+    elif isinstance(error, subprocess.CalledProcessError):
+        code = f" · salida {error.returncode}"
+    return f"{type(error).__name__}{code} · " + " → ".join(frames[-6:])
+
+
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except Exception as error:
+        print(f"::error::{diagnostic(error)}", flush=True)
+        raise
