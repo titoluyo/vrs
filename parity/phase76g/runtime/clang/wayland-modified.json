@@ -1,0 +1,80 @@
+[
+  {
+    "after": "16833858976892892291e0bf4df1a5443e421e89534f9928105cba9b3868d5f2",
+    "before": "1c6db160dc55de11f1976c85ddc1c7df7e72c84c6cfdec127978def9f9f97988",
+    "binary": "3493769e30822f8ef9dd123c12c4fab36509d2c8c82aa4f48149e3121b1f81fb",
+    "bytes": 6786,
+    "exit_code": 0,
+    "libraries": [
+      "libQt6Core.so.6",
+      "libQt6DBus.so.6",
+      "libQt6Gui.so.6",
+      "libQt6WaylandClient.so.6",
+      "libQt6Widgets.so.6",
+      "libbradient.so",
+      "libcomposeplatforminputcontextplugin.so",
+      "libqwayland.so",
+      "libwayland-client.so.0.23.1",
+      "libxdg-shell.so"
+    ],
+    "library_sha256": {
+      "libQt6Core.so.6": "e83511f9fa8833a105b0323a730c9006a6b71b0ff55baed76e6afc9c38a03eae",
+      "libQt6DBus.so.6": "6eb2e5a473bcd6169acfc2ce8d86790081e11f3cc3adb16b14ac5be45a4ca5ce",
+      "libQt6Gui.so.6": "7b4d9c1fc1d430c10143e5f177348511c2f04634868a4f0cc4c0b2f835455b9f",
+      "libQt6WaylandClient.so.6": "adbe66ad7ea5a0520a52f6211d485a2fd2087b16a6faa898fb34952c63408052",
+      "libQt6Widgets.so.6": "5e00ebb324b6addf749afa0d92f85385b9aa24e1873e24f4dfd2b5600e6f2712",
+      "libbradient.so": "7e3e6ab8888cddeb186b737cdaf6537a8d25d478436402482d78d0083565e191",
+      "libcomposeplatforminputcontextplugin.so": "0c578dd3e57957f3bb709aa0d69d8559278630f6c0c62f3c85c1a59992b55748",
+      "libqwayland.so": "b303ae3f7bb5da7c88d268f51490a3fdb3e6d5d502424f7075410d5c90b6b999",
+      "libwayland-client.so.0.23.1": "6932364e0e0c77f55b889c344abaeec0c8e0330f8cb9a017e048380937f73e10",
+      "libxdg-shell.so": "a675a8b45bbead2e7ef27ceaab836519c03f85b7f4225616db0d1863f7087a8a"
+    },
+    "product": "vrs-qt"
+  },
+  {
+    "after": "7598cd74248bd9311ff2c2fc341d9cec1a5914c40c6dcf8768e2958e4881f8ac",
+    "before": "16833858976892892291e0bf4df1a5443e421e89534f9928105cba9b3868d5f2",
+    "binary": "50d39c0842496c4bae1db44ca5a8656114a7a6a63af5f35653f0c3969b5776e6",
+    "bytes": 6787,
+    "exit_code": 0,
+    "libraries": [
+      "libwayland-client.so.0.23.1"
+    ],
+    "library_sha256": {
+      "libwayland-client.so.0.23.1": "6932364e0e0c77f55b889c344abaeec0c8e0330f8cb9a017e048380937f73e10"
+    },
+    "product": "vrs-desktop"
+  },
+  {
+    "after": "16833858976892892291e0bf4df1a5443e421e89534f9928105cba9b3868d5f2",
+    "before": "7598cd74248bd9311ff2c2fc341d9cec1a5914c40c6dcf8768e2958e4881f8ac",
+    "binary": "3493769e30822f8ef9dd123c12c4fab36509d2c8c82aa4f48149e3121b1f81fb",
+    "bytes": 6786,
+    "exit_code": 0,
+    "libraries": [
+      "libQt6Core.so.6",
+      "libQt6DBus.so.6",
+      "libQt6Gui.so.6",
+      "libQt6WaylandClient.so.6",
+      "libQt6Widgets.so.6",
+      "libbradient.so",
+      "libcomposeplatforminputcontextplugin.so",
+      "libqwayland.so",
+      "libwayland-client.so.0.23.1",
+      "libxdg-shell.so"
+    ],
+    "library_sha256": {
+      "libQt6Core.so.6": "e83511f9fa8833a105b0323a730c9006a6b71b0ff55baed76e6afc9c38a03eae",
+      "libQt6DBus.so.6": "6eb2e5a473bcd6169acfc2ce8d86790081e11f3cc3adb16b14ac5be45a4ca5ce",
+      "libQt6Gui.so.6": "7b4d9c1fc1d430c10143e5f177348511c2f04634868a4f0cc4c0b2f835455b9f",
+      "libQt6WaylandClient.so.6": "adbe66ad7ea5a0520a52f6211d485a2fd2087b16a6faa898fb34952c63408052",
+      "libQt6Widgets.so.6": "5e00ebb324b6addf749afa0d92f85385b9aa24e1873e24f4dfd2b5600e6f2712",
+      "libbradient.so": "7e3e6ab8888cddeb186b737cdaf6537a8d25d478436402482d78d0083565e191",
+      "libcomposeplatforminputcontextplugin.so": "0c578dd3e57957f3bb709aa0d69d8559278630f6c0c62f3c85c1a59992b55748",
+      "libqwayland.so": "b303ae3f7bb5da7c88d268f51490a3fdb3e6d5d502424f7075410d5c90b6b999",
+      "libwayland-client.so.0.23.1": "6932364e0e0c77f55b889c344abaeec0c8e0330f8cb9a017e048380937f73e10",
+      "libxdg-shell.so": "a675a8b45bbead2e7ef27ceaab836519c03f85b7f4225616db0d1863f7087a8a"
+    },
+    "product": "vrs-qt"
+  }
+]

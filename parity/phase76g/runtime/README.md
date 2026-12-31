@@ -94,7 +94,10 @@ El binario corregido de Linux tiene SHA-256
 Se verificó la instalación y pasaron formato, Clippy, actionlint, grafo,
 258 pruebas del workspace con rust-analyzer, una del laboratorio Rust y
 412 de Python. Esta entrega intermedia omite Actions con `[skip ci]`.
-Se usó GCC. Quedan por comprobar Clang en Linux y los escritorios físicos.
+En este control se usó GCC. La [repetición con Clang](clang/README.md)
+comprueba también la vuelta a las bibliotecas del sistema y las
+diferencias visuales con Qt 6.10.3. Quedan pendientes los escritorios
+físicos.
 
 Para repetir el ensayo con las bibliotecas extraídas y verificadas en
 [Repetición](#repetición), usar un directorio de compilación nuevo con

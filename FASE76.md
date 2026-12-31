@@ -736,6 +736,13 @@ guardados en los doce recorridos de recuperación.
 Al ampliar la [prueba de sustitución](parity/phase76g/runtime/README.md#metadatos-de-qt-en-linux)
 a toda la suite de Qt se corrigieron las copias de metadatos en Linux.
 Pasaron 19 pruebas con cada juego de bibliotecas, incluido el arranque.
+Se repitió con [Clang 19](parity/phase76g/runtime/clang/README.md).
+En Xvfb y Sway anidado, las 92 capturas coincidieron con GCC al mantener
+Qt 6.8.2. Con Qt 6.10.3 cambiaron 40 capturas por perfil, sobre todo
+la tabla de atajos. El [comparador de recuperación](scripts/check_qt_swap.py)
+verificó los 18 guardados en Xvfb y Weston anidado, incluida la vuelta
+a las bibliotecas del sistema. Esta entrega intermedia se valida en el
+workspace y omite Actions con `[skip ci]`.
 
 Se probó también una [compilación modificada de Qt Core](parity/phase76g/swap/README.md)
 con Windows GNU bajo Wine. El diagnóstico registra la versión en uso y

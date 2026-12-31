@@ -1,12 +1,25 @@
 """Inspección del enlace dinámico en los ensayos de recuperación de Linux."""
 
 from pathlib import Path
+import re
 
 from check_install import MODULES, digest
 
 
 def platform_names(wayland):
     return {"libqwayland.so", "libqwayland-generic.so"} if wayland else {"libqxcb.so"}
+
+
+def module_names(libraries):
+    """Identificar los módulos por SONAME, incluido el sufijo de versión de Debian."""
+    result = {}
+    for module in MODULES:
+        names = [name for name in libraries
+                 if re.fullmatch(rf"libQt6{module}\.so\.6(?:\.[0-9]+)*", name)]
+        if len(names) != 1:
+            raise ValueError(f"Módulo Qt ausente o duplicado · {module}")
+        result[module] = names[0]
+    return result
 
 
 def replacement(path, wayland):
@@ -61,12 +74,12 @@ def check_paths(paths, qt, wayland, plugins=None, alternate=None):
         expected = platform_names(wayland)
         if len(platforms) != 1 or not platforms <= expected:
             raise RuntimeError(f"Plataforma Qt inesperada · {sorted(platforms)}")
-        for module in MODULES:
-            soname = f"libQt6{module}.so.6"
-            if not any(
-                name == soname or name.startswith(soname + ".") for name in selected
-            ):
-                raise RuntimeError(f"Módulo Qt ausente · {module}")
+        try:
+            module_names(selected)
+        except ValueError as error:
+            raise RuntimeError(str(error)) from error
+    elif platforms or any(name.startswith("libQt6") for name in selected):
+        raise RuntimeError("El editor de recuperación cargó Qt")
     elif wayland and not any(name.startswith("libwayland-client") for name in selected):
         raise RuntimeError("Cliente Wayland ausente")
     return selected

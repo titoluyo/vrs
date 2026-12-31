@@ -1,4 +1,4 @@
-"""Controles negativos de sustitución de Qt Core, sin depender de un SDK."""
+"""Controles de sustitución de Qt, sin depender de un SDK."""
 
 import copy
 import hashlib
@@ -8,7 +8,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from check_qt_swap import compare, identity, native, wine_sample
+from check_qt_swap import compare, identity, linux_swap, main, native, wine_sample
 from native_recovery import recovery_case
 from test_smoke_install import diagnostic
 
@@ -136,3 +136,60 @@ class SwapTests(unittest.TestCase):
         report["recovery"].pop()
         with self.assertRaises(ValueError):
             wine_sample(report)
+
+
+def linux_trace(profile, version):
+    root = Path(__file__).resolve().parents[1] / "parity/phase76g/runtime"
+    return json.loads((root / f"{profile}-{version}.json").read_text("utf8"))
+
+
+class LinuxSwapTests(unittest.TestCase):
+    def test_both_backends_accept_versioned_and_unversioned_names(self):
+        for profile, qpa in (("x11", "xcb"), ("way", "wayland")):
+            control = linux_trace(profile, "system")
+            result = linux_swap(control, linux_trace(profile, "other"), copy.deepcopy(control))
+            self.assertEqual(result["control"]["qpa"], qpa)
+            self.assertEqual(result["changed"], ["Core", "Gui", "Widgets"])
+            self.assertTrue(result["restored"])
+
+    def test_cli_rejects_one_file_passed_as_control_and_restoration(self):
+        with tempfile.TemporaryDirectory() as root:
+            control = Path(root) / "control.json"
+            control.write_text("[]")
+            trial = Path(root) / "other.json"
+            trial.write_text("[]")
+            alias = Path(root) / "alias.json"
+            alias.hardlink_to(control)
+            argv = ["check_qt_swap.py", "linux", str(control), str(trial), str(alias)]
+            with patch("sys.argv", argv), patch("sys.stderr"), self.assertRaises(SystemExit) as error:
+                main()
+            self.assertEqual(error.exception.code, 2)
+
+    def test_reject_replaced_executables_and_incomplete_recovery(self):
+        control = linux_trace("x11", "system")
+        for index, key, value in (
+            (0, "after", "0" * 64), (1, "bytes", 0), (1, "binary", "0" * 64),
+            (2, "exit_code", False), (2, "binary", "a" * 64), (2, "product", "vrs-desktop"),
+            (0, "libraries", []), (0, "library_sha256", {}),
+        ):
+            with self.subTest(index=index, key=key):
+                trial = linux_trace("x11", "other")
+                trial[index][key] = value
+                with self.assertRaises(ValueError):
+                    linux_swap(control, trial, control)
+
+    def test_reject_mixed_platforms_and_fake_swaps(self):
+        control = linux_trace("way", "system")
+        other = linux_trace("way", "other")
+        with self.assertRaisesRegex(ValueError, "restauración"):
+            linux_swap(control, other, other)
+        with self.assertRaisesRegex(ValueError, "ningún módulo"):
+            linux_swap(control, control, control)
+        with self.assertRaises(ValueError):
+            linux_swap(control, linux_trace("x11", "other"), control)
+        with self.assertRaises(ValueError):
+            linux_swap(control, other[:-1], control)
+        for i in (0, 2):
+            other[i]["binary"] = "a" * 64
+        with self.assertRaisesRegex(ValueError, "ejecutable"):
+            linux_swap(control, other, control)

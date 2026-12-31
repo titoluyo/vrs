@@ -66,6 +66,13 @@ class RuntimeTests(unittest.TestCase):
                     alternate=self.root,
                 )
 
+    def test_reject_two_versions_of_a_module_and_qt_in_recovery_editor(self):
+        duplicate = self.root / "lib/libQt6Core.so.6.8.2"
+        with self.assertRaisesRegex(RuntimeError, "duplicado"):
+            check_paths(self.files | {duplicate}, True, False, alternate=self.root)
+        with self.assertRaisesRegex(RuntimeError, "recuperación"):
+            check_paths({Path("/usr/lib/libQt6Core.so.6")}, False, False)
+
     def test_debian_and_egui_control(self):
         system = Path("/usr/lib")
         modules = {system / (m.name + ".8.2") for m in self.modules}

@@ -1,4 +1,4 @@
-"""Sustitución y restauración de Qt Core en dos paquetes propios de confianza."""
+"""Sustitución y restauración de bibliotecas Qt en paquetes propios de confianza."""
 
 import argparse
 from hashlib import sha256
@@ -7,7 +7,9 @@ from pathlib import Path
 import platform
 
 from check_install import MODULES, digest, layout, qt_modules
+from compare_recovery import fingerprint
 from native_recovery import recovery_case
+from qt_runtime import module_names, platform_names
 from smoke_install import run
 
 
@@ -51,12 +53,84 @@ def native(original, modified):
     expected = [identity(path, system) for path in roots]
     check_pair(*expected[:2])
     results = []
-    for path, fingerprint in zip(roots, expected, strict=True):
+    for path, reference in zip(roots, expected, strict=True):
         sample = run(path, system, qpa)
-        if (sample["binary"], sample["modules"]) != fingerprint:
+        if (sample["binary"], sample["modules"]) != reference:
             raise ValueError("La copia reubicada difiere del paquete")
         results.append(sample)
     return compare(*results)
+
+
+def recovery_steps(*, sizes=False):
+    initial, steps = recovery_case()
+    expected = []
+    before = sha256(initial.encode()).hexdigest()
+    for name, _, text in steps:
+        data = text.encode()
+        after = sha256(data).hexdigest()
+        step = dict(product=name, before=before, after=after, exit_code=0)
+        if sizes:
+            step["bytes"] = len(data)
+        expected.append(step)
+        before = after
+    return expected
+
+
+def linux_sample(records):
+    """Validar la traza de check_recovery.py sin abrir los paquetes."""
+    expected = recovery_steps(sizes=True)
+    if not isinstance(records, list) or len(records) != len(expected):
+        raise ValueError("Recorrido incompleto")
+    for row, step in zip(records, expected, strict=True):
+        if (
+            not isinstance(row, dict)
+            or type(row.get("exit_code")) is not int
+            or type(row.get("bytes")) is not int
+            or any(row.get(k) != v for k, v in step.items())
+        ):
+            raise ValueError("El archivo, el orden o el cierre difieren del recorrido de control")
+        fingerprint(row.get("binary"))
+        hashes = row.get("library_sha256")
+        if not isinstance(hashes, dict) or sorted(hashes) != row.get("libraries"):
+            raise ValueError("El inventario no coincide con las huellas de las bibliotecas")
+        for value in hashes.values():
+            fingerprint(value)
+
+    first, desktop, last = records
+    libraries = first["library_sha256"]
+    if first["binary"] != last["binary"] or libraries != last["library_sha256"]:
+        raise ValueError("Cambió la instalación entre ventanas de Qt")
+    names = module_names(libraries)
+    plugins = set(libraries) & (platform_names(False) | platform_names(True))
+    if len(plugins) != 1:
+        raise ValueError("Se requiere un complemento de plataforma")
+    plugin = plugins.pop()
+    wayland = plugin in platform_names(True)
+    if (
+        desktop["binary"] == first["binary"]
+        or any(name.startswith("libQt6") for name in desktop["libraries"])
+        or any(name.startswith("libwayland-client") for name in desktop["libraries"]) != wayland
+    ):
+        raise ValueError("El entorno de egui no corresponde al perfil")
+    return dict(
+        binary=first["binary"], desktop=desktop["binary"],
+        qpa="wayland" if wayland else "xcb", plugin=plugin,
+        modules={key: libraries[name] for key, name in names.items()},
+    )
+
+
+def linux_swap(control, modified, restored):
+    before, after = linux_sample(control), linux_sample(modified)
+    if linux_sample(restored) != before or control != restored:
+        raise ValueError("La restauración difiere del control")
+    if before["binary"] != after["binary"] or control[1] != modified[1]:
+        raise ValueError("Cambió el ejecutable de VRS o la recuperación con egui")
+    if before["qpa"] != after["qpa"]:
+        raise ValueError("Cambió la plataforma de Qt")
+    changed = [name for name in MODULES if before["modules"][name] != after["modules"][name]]
+    if not changed:
+        raise ValueError("No cambió ningún módulo de Qt")
+    return dict(control=before, modified=after, changed=changed, restored=True)
 
 
 def wine_sample(report):
@@ -68,13 +142,7 @@ def wine_sample(report):
         raise ValueError("Se requieren tres arranques con MinGW x64")
     # Contrastar cada apertura con la secuencia original, incluso si los tres
     # informes reproducen la misma pérdida de datos.
-    initial, steps = recovery_case()
-    expected = []
-    before = sha256(initial.encode()).hexdigest()
-    for name, _, text in steps:
-        after = sha256(text.encode()).hexdigest()
-        expected.append(dict(product=name, before=before, after=after, exit_code=0))
-        before = after
+    expected = recovery_steps()
     if len(report["recovery"]) != 3:
         raise ValueError("Se requieren tres recuperaciones")
     for session in report["recovery"]:
@@ -90,18 +158,23 @@ def wine_sample(report):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    modes = parser.add_subparsers(required=True)
+    modes = parser.add_subparsers(required=True, dest="mode")
     local = modes.add_parser("native", help="Ejecutar en Windows MSVC o macOS")
     local.add_argument("original", type=Path)
     local.add_argument("modified", type=Path)
     wine = modes.add_parser("wine", help="Contrastar tres informes de check_wine.py")
-    wine.add_argument("reports", nargs=3, type=Path, metavar="REPORT")
+    linux = modes.add_parser("linux", help="Contrastar tres archivos recovery.json de Linux")
+    for mode in (wine, linux):
+        mode.add_argument("reports", nargs=3, type=Path, metavar="REPORT")
     args = parser.parse_args()
-    if hasattr(args, "reports"):
-        if len({p.resolve(strict=True) for p in args.reports}) != 3:
+    if args.mode != "native":
+        if any(path.samefile(other) for i, path in enumerate(args.reports) for other in args.reports[:i]):
             parser.error("Usar informes separados de control, sustitución y restauración")
-        samples = [wine_sample(json.loads(p.read_text("utf8"))) for p in args.reports]
-        result = compare(*samples)
+        reports = [json.loads(p.read_text("utf8")) for p in args.reports]
+        if args.mode == "linux":
+            result = linux_swap(*reports)
+        else:
+            result = compare(*(wine_sample(report) for report in reports))
     else:
         result = native(args.original, args.modified)
     print(json.dumps(result, sort_keys=True, indent=2))
