@@ -583,6 +583,13 @@ como interfaz predeterminada y de recuperación.
 
 ## Fase 7.6G en curso
 
+La [repetición de Windows](parity/phase76g/columns/README.md#repetición-nativa-en-windows)
+de `20cba19` pasó tras ajustar los mínimos de las vistas. En Linux,
+los 46 pasos en Xvfb y Sway y la recuperación en Debian sin SDK con dos
+versiones de egui pasaron sus comprobaciones de estado. Las seis
+comparaciones visuales siguen parciales. Los paquetes de macOS se
+comprobaron con [la revisión previa](parity/phase76g/ime-scroll/README.md#primera-matriz-nativa).
+
 El [ensayo de dos monitores](parity/phase76g/ESCALA.md#ida-y-vuelta-entre-dos-monitores)
 verifica la ida y el regreso de la misma ventana sin guardar nombres
 de pantallas. Se comprobó con salidas virtuales de Sway. En la

@@ -123,3 +123,77 @@ mantienen avisos de menú y Bluetooth de Wine. En Xvfb y Weston anidado
 pasaron navegación y extensiones. Pasaron los 17 casos de CTest en Linux,
 las 256 pruebas del workspace con rust-analyzer, una del laboratorio y
 408 de Python. Se verificaron formato, Clippy, arquitectura y actionlint.
+
+## Contraste de la corrección con el control anterior
+
+Con el ejecutable de `20cba19` se repitieron los siete estados de
+[la sonda](after.json). Coincidieron los anchos y el foco en Xvfb y Sway
+anidado. El SHA-256 del editor Linux usado en ambos perfiles fue
+`7f8127904dd2a5b156305cb51e8ca7b96427fa24ce1d7babd1b9881e0a7a12ef`.
+El ensayo se inició antes del commit. La revisión base registrada por el
+arnés era `d99dfb6`.
+
+Se probaron márgenes de 9 y 12 píxeles. Con 9 aumentó ligeramente la
+diferencia en 38 de los 46 pasos de Xvfb. Se eligió 12 y se repitieron
+los dos perfiles. Pasaron las comprobaciones de estado de los 46 pasos
+contra tres referencias de VS Code por perfil. En cada uno de los dos
+perfiles, la [diferencia de imagen](capturas.csv) disminuyó en 38 pasos y
+se mantuvo en los otros ocho. La reducción máxima fue de 0,00082 puntos
+porcentuales en Xvfb y de 0,00081 en Sway. En las 324 regiones de cada
+perfil solo cambió la barra lateral, entre 0,00175 y 0,00293 puntos de
+mejora en las regiones afectadas. Los seis casos siguen parciales. Todas
+las capturas superan la variación observada entre las referencias.
+
+En Wine también pasó navegación con el complemento `windows` y FreeType.
+Las cuatro escalas de geometría pasaron en la pantalla virtual de
+1600 × 1000. El primer intento de forzar las escalas desde el anfitrión
+produjo cuatro lecturas de 1. Se repitió con `set QT_SCALE_FACTOR` en el
+intérprete de Windows y se verificaron 1, 1,25, 1,5 y 2 en los resultados.
+
+## Repetición nativa en Windows
+
+La [repetición específica](https://github.com/titoluyo/vrs/actions/runs/52912732420)
+de `20cba19da863015de232df0d134f16ac481308e9` pasó con
+`retry_package=windows-latest`. En [MSVC x64](https://github.com/titoluyo/vrs/actions/runs/52912732420/job/163814100572)
+pasaron la compilación, CTest con la misma comprobación de anchos, la
+instalación, la inspección, la reubicación y el arranque desde los ZIP.
+Dos empaquetados de los mismos ejecutables Qt y egui dieron el mismo
+índice, con SHA-256
+`5da8dd91b2c65bf2328d556b9c9eca5a448281d3d347b63c1063773ac568dfc2`.
+Falta probar Windows 11 físico, en particular el escalado por monitor,
+el IME y Narrador.
+
+La repetición se limitó al trabajo Qt de Windows, la preparación y el
+resumen. Los cuatro trabajos generales de Rust y los de Qt de Linux y
+ambos Mac pasaron en [la matriz previa](../ime-scroll/README.md#primera-matriz-nativa)
+de `d99dfb6`. El cambio posterior afecta al dibujo de dos vistas y al
+arnés de geometría. No se ha ejecutado de nuevo en macOS.
+
+| Ejecución | Alcance | Minutos redondeados |
+|---|---|---:|
+| 52911046055 | Matriz completa con el fallo de navegación | 34 |
+| 52912732420 | Repetición de Windows con los ZIP | 9 |
+
+El total de `scripts/ci_usage.py` tras finalizar cada ejecución es
+43 minutos y 0 USD de cómputo en runners públicos estándar. Se omite
+el trabajo general de Rust marcado como saltado en la repetición. No hubo
+artefactos publicados ni variación en la consulta de caché del repositorio
+(13 entradas, 3 157 503 083 bytes). El cálculo excluye otros cargos de
+la cuenta. La publicación de los resultados usa `[skip ci]`.
+
+## Recuperación de archivos guardados en Linux
+
+Los [dos paquetes de 20cba19](packages.json) se prepararon dos veces a
+partir de los mismos binarios. Coincidieron los archivos comprimidos
+y el SHA-256 del índice
+`7d19a884bdf154c28f279eaeac9be432fdaf942b46f52ef69b483dda815895e5`.
+Se repitió [la prueba en Debian](../debian13/README.md) con la imagen
+13.8 x64 sin SDK ni red externa y la raíz en modo de solo lectura.
+
+En Xvfb y Weston anidado se verificó el arranque reubicado de Qt.
+En cada perfil, se [cotejaron los guardados](recovery.json) con el egui
+actual y con el de [fce6752](../command-reader/README.md#recuperación-después-de-la-corrección-de-foco).
+Los cuatro recorridos de Qt → egui → Qt produjeron 6 786, 6 787 y 6 786
+bytes. El último archivo coincidió con el primer guardado en cada caso.
+Los doce procesos de edición terminaron con código cero. Quedan fuera de
+este ensayo las ediciones sin guardar y las sesiones físicas independientes.

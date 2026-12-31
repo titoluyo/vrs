@@ -14,6 +14,12 @@ paridad, la accesibilidad y la validación de rendimiento.
 | macOS Apple Silicon | Rust, CTest y [arranque reubicado nativo sin Rosetta](macos/README.md#ejecución-nativa-en-actions), [menú](macos/README.md#menú-global) y [selección en AppKit](LECTORES.md) | Misma matriz en arm64 físico y prueba con dos pantallas |
 | Windows 11 x64 | [MSVC con instalación y arranque en CI](windows/README.md), [selección por UI Automation](LECTORES.md), [compilación cruzada con Qt y CXX usando MinGW](mingw/README.md) y [ejecución bajo Wine](wine/README.md) | Probar en Windows 11 sin SDK, DPI por monitor, AltGr, IME, Narrador y recuperación |
 
+La [prueba de anchos](columns/README.md) registra la corrección de
+Windows, los cambios por captura en Linux y el retorno a egui en Debian
+sin SDK. Para comprobar la geometría con escalas del escritorio, usar
+[dos monitores](ESCALA.md#ida-y-vuelta-entre-dos-monitores) después de
+compilar las pruebas de Qt. Se necesitan escritorios reales para cerrar G.
+
 La [primera matriz pública](https://github.com/titoluyo/vrs/actions/runs/52894832335)
 de `39a12d8` pasó los diez trabajos. En Linux x64, Windows MSVC x64 y
 macOS Intel y Apple Silicon se probaron Rust, rust-analyzer, Qt y la
