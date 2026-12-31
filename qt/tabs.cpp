@@ -3,9 +3,31 @@
 #include <QHoverEvent>
 #include <QMouseEvent>
 #include <QPainter>
+#include <QProxyStyle>
+#include <QStyleOptionTab>
 #include <algorithm>
 
+namespace {
+// El estilo de QTabBar cambia el margen del cierre entre versiones de Qt.
+// Dejar que Qt mueva el botón real al seleccionar y desplazar las pestañas.
+class TabStyle final : public QProxyStyle {
+public:
+    QRect subElementRect(SubElement element, const QStyleOption *option,
+                         const QWidget *widget) const override {
+        if (element == SE_TabBarTabRightButton) {
+            if (const auto *tab = qstyleoption_cast<const QStyleOptionTab *>(option))
+                return alignedRect(tab->direction, Qt::AlignRight | Qt::AlignVCenter,
+                                   tab->rightButtonSize, tab->rect.adjusted(5, 0, -5, 0));
+        }
+        return QProxyStyle::subElementRect(element, option, widget);
+    }
+};
+}
+
 Tabs::Tabs(QWidget *parent, size_t group) : QTabBar(parent), group(group) {
+    auto *style = new TabStyle;
+    style->setParent(this);
+    setStyle(style);
     setAttribute(Qt::WA_Hover);
     setExpanding(false);
     setUsesScrollButtons(true);

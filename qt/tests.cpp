@@ -110,6 +110,16 @@ static int tabHover(const QTemporaryDir &dir) {
     CHECK(tabs && tabs->count() == 2 && tabs->currentIndex() == 1);
     auto *button = tabs->tabButton(0, QTabBar::RightSide);
     CHECK(button && button->isVisible() && tabs->rect().contains(button->geometry()));
+    // La marca de cambios y la × comparten el área de clic, también
+    // en la pestaña inactiva cuando se pasa el puntero sobre ella.
+    for (int i = 0; i < tabs->count(); ++i) {
+        auto *close = tabs->tabButton(i, QTabBar::RightSide);
+        const auto tab = tabs->tabRect(i);
+        CHECK(close && close->size() == QSize(20, 20));
+        CHECK(close->geometry().center().y() == tab.center().y());
+        CHECK(tab.right() - close->geometry().right() == 5);
+        CHECK(tabs->childAt(close->geometry().topRight()) == close);
+    }
     auto *editor = window.editorAt(0);
     auto *focus = window.focusWidget();
     const auto label = tabs->tabRect(0).center();

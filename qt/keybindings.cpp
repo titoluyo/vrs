@@ -248,7 +248,7 @@ Keybindings::Keybindings(QWidget *parent) : QTreeWidget(parent) {
     setItemDelegateForColumn(1, new Keys(this));
     setStyleSheet(R"(
         #keybindings {background:#1f1f1f;alternate-background-color:#252525;border:none;font-size:13px;}
-        #keybindings::item {height:24px;padding-left:2px;}
+        #keybindings::item {height:24px;}
         #keybindings::item:selected {color:white;background:#04395e;}
         QHeaderView::section {background:#252525;color:#ccc;font-weight:bold;font-size:13px;border:none;border-bottom:1px solid #1f1f1f;padding-left:4px;}
         QHeaderView::section:first {padding-left:50px;}

@@ -16,7 +16,6 @@ Group::Group(Window &owner, vrs::Session &session, size_t group)
     strip->setFixedHeight(32);
     strip->setObjectName("tabHeader");
     strip->setStyleSheet("#tabHeader, QTabBar {background:#2b2b2b;}"
-                         "QTabBar::tab {padding:0 7px;}"
                          "QToolButton {background:transparent;}");
     auto tabFont = font();
     tabFont.setPixelSize(13);

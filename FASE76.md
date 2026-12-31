@@ -744,6 +744,13 @@ verificó los 18 guardados en Xvfb y Weston anidado, incluida la vuelta
 a las bibliotecas del sistema. Esta entrega intermedia se valida en el
 workspace y omite Actions con `[skip ci]`.
 
+Se corrigieron los [desplazamientos de los cierres y la tabla de atajos](parity/phase76g/runtime/estilo.md).
+Con el mismo editor y las dos versiones de Qt coincidieron 46 de 46
+imágenes en Sway anidado y 45 de 46 en Xvfb. La diferencia de 14
+píxeles en el cursor de P04 desapareció al repetirlo. Los 16 estados
+del puntero sobre las pestañas coincidieron en ambos perfiles.
+Los seis casos siguen parciales frente a VS Code.
+
 Se probó también una [compilación modificada de Qt Core](parity/phase76g/swap/README.md)
 con Windows GNU bajo Wine. El diagnóstico registra la versión en uso y
 los hashes de los módulos del paquete. Se incorporó la comprobación de
