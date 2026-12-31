@@ -201,3 +201,104 @@ y contrasta el repintado con el espacio horizontal efectivo al cambiar
 a 2000 y 10111 filas. Al fondo exige un repintado con el mismo margen
 y la misma posición de desplazamiento. El cambio se limita a la prueba.
 Pasó tres veces seguidas en Linux y también a escalas de 125 % y 200 %.
+
+En Linux se comprobó la sensibilidad de la prueba con cuatro variantes
+temporales de `editor.cpp` compiladas por separado contra el resto de
+`a9f3657`. Ninguna variante se instaló ni se incorporó al producto.
+
+| Cambio aislado | Resultado de lifecycle |
+|---|---|
+| Solicitar siempre el repintado | Detectó el repintado al repetir 1011 filas |
+| Omitir el cambio de margen en la decisión | Detectó la falta de repintado al cambiar el ancho disponible |
+| Omitir la comprobación de filas visibles | Detectó la falta de repintado al ampliar el índice al fondo |
+| Añadir un píxel al margen solo con 2000 filas | Pasó, incluido el repintado al ganar y perder ese píxel |
+
+## Capturas y trazas
+
+Se conserva el paso con mayor porcentaje de píxeles distintos de cada
+caso y perfil junto con su diferencia RGB y la traza completa del caso.
+La imagen Qt corresponde a ambas revisiones, comprobadas por SHA-256.
+El [inventario](captures.csv) cubre también los demás pasos.
+
+| Perfil | Caso | Paso de mayor diferencia | Referencia | Qt antes y después | Diferencia | Trazas |
+|---|---|---|---|---|---|---|
+| x11 | P01 | 820 | [VS Code](../../../linux/ref1/P01/820.png) | [Qt](x11/P01.png) | [20,77 %](x11/P01-diff.png) | [JSON](x11/P01.json) |
+| x11 | P02 | edited | [VS Code](../../../linux/ref1/P02/edited.png) | [Qt](x11/P02.png) | [10,65 %](x11/P02-diff.png) | [JSON](x11/P02.json) |
+| x11 | P03 | released | [VS Code](../../../linux/ref1/P03/released.png) | [Qt](x11/P03.png) | [11,45 %](x11/P03-diff.png) | [JSON](x11/P03.json) |
+| x11 | P04 | palette | [VS Code](../../../linux/ref1/P04/palette.png) | [Qt](x11/P04.png) | [15,28 %](x11/P04-diff.png) | [JSON](x11/P04.json) |
+| x11 | P05 | jump | [VS Code](../../../linux/ref1/P05/jump.png) | [Qt](x11/P05.png) | [12,92 %](x11/P05-diff.png) | [JSON](x11/P05.json) |
+| x11 | P06 | chord | [VS Code](../../../linux/ref1/P06/chord.png) | [Qt](x11/P06.png) | [19,39 %](x11/P06-diff.png) | [JSON](x11/P06.json) |
+| wayland | P01 | 820 | [VS Code](../../sway/ref1/P01/820.png) | [Qt](wayland/P01.png) | [20,84 %](wayland/P01-diff.png) | [JSON](wayland/P01.json) |
+| wayland | P02 | A | [VS Code](../../sway/ref1/P02/A.png) | [Qt](wayland/P02.png) | [12,61 %](wayland/P02-diff.png) | [JSON](wayland/P02.json) |
+| wayland | P03 | A | [VS Code](../../sway/ref1/P03/A.png) | [Qt](wayland/P03.png) | [12,64 %](wayland/P03-diff.png) | [JSON](wayland/P03.json) |
+| wayland | P04 | palette | [VS Code](../../sway/ref1/P04/palette.png) | [Qt](wayland/P04.png) | [15,34 %](wayland/P04-diff.png) | [JSON](wayland/P04.json) |
+| wayland | P05 | jump | [VS Code](../../sway/ref1/P05/jump.png) | [Qt](wayland/P05.png) | [14,78 %](wayland/P05-diff.png) | [JSON](wayland/P05.json) |
+| wayland | P06 | chord | [VS Code](../../sway/ref1/P06/chord.png) | [Qt](wayland/P06.png) | [19,45 %](wayland/P06-diff.png) | [JSON](wayland/P06.json) |
+
+La zona secundaria produjo la mayor cantidad de píxeles distintos en
+45 de 46 pasos de cada perfil. En la referencia contiene controles de
+chat y de acceso a modelos. VRS indica que el chat está indisponible.
+En el editor también se ve la ausencia del minimapa. El [plan](../../../../PLAN.md)
+sitúa el chat en la fase 14 y el minimapa en la 9. Las cifras siguientes
+abarcan las regiones enteras y suman todos los pasos, incluidos los que
+repiten controles estáticos. Miden el área de las diferencias y no su
+impacto sobre el uso del editor.
+
+| Perfil | Píxeles distintos acumulados | Zona secundaria | Editor | Otras regiones |
+|---|---:|---:|---:|---:|
+| X11 | 5 084 396 | 60,68 % | 19,85 % | 19,47 % |
+| Wayland | 5 590 951 | 61,11 % | 19,76 % | 19,12 % |
+
+Para reproducir el recuento, multiplicar el área de cada rectángulo por
+`different_pct / 100` y redondear al píxel más cercano antes de sumar.
+Excluir de la suma la fila `switcher` de P03 porque se superpone a otros
+rectángulos. Todos sus píxeles siguen contados en las regiones originales.
+La suma coincide en los 92 pasos con el recuento de la imagen completa.
+
+## Instalación y recuperación en Debian
+
+Se empaquetaron dos veces los mismos binarios de `a9f3657` con
+[linux_candidate.py](../../../../scripts/linux_candidate.py). Los dos
+tar.gz de cada producto y los índices coincidieron byte por byte.
+El [índice de paquetes internos](packages.json) registra los tamaños,
+las bibliotecas y los SHA-256. El binario de Qt instalado tiene la misma
+huella que el del recorrido visual. Esta prueba mide la repetibilidad
+del empaquetado a partir de una compilación.
+
+En Debian 13.8 x64 sin SDK, con Qt 6.8.2, se comprobó el arranque
+reubicado sin pantalla, en Xvfb y en Weston anidado. Se usó la imagen
+local de [check.sh](../../../../packaging/debian13/check.sh), sin red,
+con raíz de solo lectura y usuario sin privilegios. Se ejecutaron los
+perfiles X11 y Wayland con [egui de la misma revisión](current.json)
+y con [egui de 17f3617](rollback.json). Para repetir, seguir la
+[preparación de candidatos](../../README.md#repetición-en-debian-13-x64)
+para las dos revisiones y conservar cada par por separado.
+
+```bash
+bash packaging/debian13/check.sh target/candidatos
+bash packaging/debian13/check.sh target/candidatos --fallback target/anteriores
+```
+
+Los cuatro recorridos conservaron el contenido esperado en los doce
+guardados y terminaron con código cero. Qt sustituyó un emoji compuesto
+por `x` (6786 bytes), egui antepuso `r` (6787 bytes) y Qt borró esa
+letra (6786 bytes). En cada recorrido el primer y tercer guardado
+coincidieron por SHA-256. Se preservaron los finales CRLF, las marcas
+combinantes y el resto del texto Unicode. Queda pendiente la recuperación
+en sesiones físicas de los cinco destinos.
+
+## Matriz nativa
+
+La [repetición con a9f3657](https://github.com/titoluyo/vrs/actions/runs/52948999453)
+pasó los diez trabajos. Se ejecutaron Rust y Qt 6.8.2 en Linux x64,
+Windows MSVC x64, macOS Intel y Apple Silicon. Pasaron CTest sin pantalla
+y la instalación en los cuatro runners, además del arranque reubicado
+en Windows y ambos Mac. La compilación del laboratorio de indexación se
+hizo por separado en Linux y con MinGW. Siguen pendientes las pruebas
+gráficas en equipos físicos, incluido Windows 11.
+
+El [cálculo por trabajo](../../../../scripts/ci_usage.py) tras el cierre
+de ambas ejecuciones dio 30 minutos redondeados en el primer intento y
+31 en el segundo. Los 61 minutos de cómputo corresponden a runners
+estándar de un repositorio público (0 USD). El cálculo excluye el
+almacenamiento de cachés y artefactos.
