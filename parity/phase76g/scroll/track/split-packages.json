@@ -1,0 +1,36 @@
+{
+  "vrs-desktop": {
+    "archive": "1d915969cf3f03b454289fadf4335b38a6e21e1e2abc04d7dcfd983fd901c322",
+    "binary": "7da826c448293730aa104ef855c7fd99e24b70f2233111d16f7c178101cc8e68",
+    "bytes": 7022195,
+    "libraries": [
+      "ld-linux-x86-64.so.2",
+      "libc.so.6",
+      "libgcc_s.so.1",
+      "libm.so.6"
+    ],
+    "manifest": "e87ab12b94a7b98fa6fda3d715a0542880a2e8e4876341fd72f9d96539a36a93",
+    "missing": [],
+    "notices": 268,
+    "revision": "9dcced96c5e588c308a5160a88d0932aad2b4678"
+  },
+  "vrs-qt": {
+    "archive": "d77b4c3bca31bfeb3dbfb8722ab5fb7b7fc8d7352a99dc832eaaa9ed349ed76c",
+    "binary": "6a9992eb463c4a28ab57bf21905c7a447c607e85a1385b76feb0809fe30f1e9a",
+    "bytes": 3001482,
+    "libraries": [
+      "ld-linux-x86-64.so.2",
+      "libGL.so.1",
+      "libQt6Core.so.6",
+      "libQt6Gui.so.6",
+      "libQt6Widgets.so.6",
+      "libc.so.6",
+      "libgcc_s.so.1",
+      "libstdc++.so.6"
+    ],
+    "manifest": "fba1ad06bbf571b561dc495a8c24b25baf5b8036e6ad27bf03ba1304ac7f52b7",
+    "missing": [],
+    "notices": 67,
+    "revision": "9dcced96c5e588c308a5160a88d0932aad2b4678"
+  }
+}

@@ -212,3 +212,52 @@ MinGW desde Linux y se ejecutaron las pruebas de ventana, entrada,
 navegación y edición en Wine. Se comprobó el núcleo y el modelo de
 edición con `cargo check` para ambas arquitecturas de macOS y Windows
 MSVC. Sigue pendiente la validación gráfica en los cinco destinos.
+
+También se ejecutó la [secuencia de Omarchy](../../../../packaging/arch/README.md#dividir-el-editor-sin-perder-la-posición-de-lectura)
+con el ejecutable de Linux en Weston anidado a 1280 × 800. Tanto con
+`Ctrl+\` como con el botón, la primera fila completa era la 101 en ambos
+grupos y seguían seleccionados tres caracteres. Tras cuatro pasos de
+rueda en el grupo derecho se veían la 101 y la 113 respectivamente.
+Los dos archivos quedaron intactos. Falta repetirlo en Hyprland físico.
+
+### Instalación y retorno a egui
+
+Para `9dcced9` se generaron dos veces los [paquetes internos](split-packages.json)
+a partir de los mismos ejecutables release. Coincidieron los comprimidos
+y el índice. Se verificó por separado el arranque tras copiar la
+instalación a una ruta nueva. En el anfitrión, el complemento Wayland
+solo estaba en una ruta auxiliar. La recuperación con esa ruta explícita
+pasó, pero el diagnóstico de reubicación elimina las variables de Qt y
+no encontró el complemento. Se mantuvo ese aislamiento.
+
+La [prueba en Debian 13.8 sin SDK](../../../../packaging/debian13/check.sh)
+usa el paquete de sistema `qt6-wayland`. Tras liberar espacio de compilación
+para iniciar el contenedor, el arranque reubicado pasó en Xvfb y Weston
+anidado con raíz de solo lectura, sin red externa y sin privilegios.
+
+Se ensayó el regreso a [egui del mismo commit](split-current.json)
+y a [egui de 17f3617](split-rollback.json). Los doce guardados de los
+cuatro recorridos conservaron los bytes previstos. Qt sustituyó el
+primer grafema, egui añadió una letra al principio y Qt la eliminó.
+Las huellas del primer y tercer guardado coincidieron en cada recorrido.
+Para repetir, [preparar los dos pares por separado](../../README.md#repetición-en-debian-13-x64)
+y ejecutar desde la raíz del repositorio
+
+```sh
+bash packaging/debian13/check.sh target/candidatos
+bash packaging/debian13/check.sh target/candidatos --fallback target/anteriores
+```
+
+### CI nativa
+
+La [ejecución de 9dcced9](https://github.com/titoluyo/vrs/actions/runs/52957649862)
+pasó los diez trabajos al primer intento. Las pruebas de Rust y de
+Qt con CTest se ejecutaron en Linux x64, Windows MSVC x64 y macOS
+Intel y Apple Silicon. Los cuatro trabajos Qt comprobaron la instalación.
+Windows y ambos Mac comprobaron además el arranque reubicado.
+Los runners de CI no acreditan sesiones gráficas físicas ni Windows 11.
+
+Tras el cierre, `python3 scripts/ci_usage.py 52957649862` contabilizó
+27 minutos redondeados por trabajo en total, sin exclusiones. El cómputo
+de los runners estándar en este repositorio público cuesta 0 USD.
+La estimación excluye el almacenamiento.

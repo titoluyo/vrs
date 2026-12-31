@@ -574,6 +574,33 @@ barra si está visible.
    intercepta el atajo, anota qué aplicación se abrió y repite con
    `View → Explorer`.
 
+### Dividir el editor sin perder la posición de lectura
+
+Desde la raíz, reutiliza el paquete [extraído en `$prueba`](#probar-sin-instalar).
+La [prueba P05](../../parity/phase76g/scroll/track/README.md#dividir-con-la-selección-fuera-de-pantalla)
+crea un archivo desechable de 200 líneas numeradas con CRLF.
+
+```bash
+caso=$(mktemp -d "${prueba:?Falta extraer el paquete}/division.XXXXXX") &&
+python3 parity/fixture.py "$caso/p05" &&
+doc="$caso/p05/project/a.txt" &&
+cp "$doc" "$caso/control.txt" &&
+QT_QPA_PLATFORM=wayland "$prueba/usr/bin/vrs-qt" "$doc" &&
+cmp "$caso/control.txt" "$doc" && echo "Archivo intacto"
+```
+
+1. Pulsa Ctrl+Inicio y tres veces Mayús+Derecha para seleccionar `001`.
+   Haz clic hacia la mitad de la pista de la barra vertical. Comprueba
+   que la selección queda fuera de pantalla. Anota la primera fila completa.
+2. Sin volver a pulsar sobre el texto, divide con `Ctrl+\` o el botón
+   de división si el teclado requiere AltGr para escribir la barra inversa.
+   Ambos grupos deben mostrar la misma fila a la misma altura. La barra
+   de estado debe seguir indicando tres caracteres seleccionados.
+3. Gira la rueda sobre el texto del grupo derecho. Solo debe moverse ese
+   grupo. Cierra con Ctrl+Mayús+W y comprueba el resultado de `cmp`.
+   Anota las filas de cada grupo, el método de división y la escala
+   de pantalla. Esta prueba visual es independiente de `report.json`.
+
 ### Editar líneas Unicode largas en Hyprland
 
 Para [medir solo el modelo](../../parity/phase76g/rows/README.md) desde
