@@ -9,11 +9,15 @@ import sys
 from time import sleep
 
 from atspi_keyboard import descendants
+from reader_files import SAMPLES, verify_samples, write_samples
 
-SAMPLES = (
-    ("edición 東京.txt", "uno e\u0301 🌍\r\ndos", "e\u0301 🌍"),
-    ("otro.txt", "a🌍\r\n東京\r\n", "東京"),
-)
+
+def title(file):
+    return f"Editor de texto {file}, grupo 0"
+
+
+FIRST, SECOND = (title(file) + " text." for file, _, _ in SAMPLES)
+ANNOUNCEMENTS = [FIRST, "🌍", SECOND, "東京", FIRST]
 
 
 def reader_events(log):
@@ -40,7 +44,7 @@ def check(record):
     states, events = [], []
     for index in (0, 1, 0):
         file, text, selected = SAMPLES[index]
-        name = f"Editor de texto {file}, grupo 0"
+        name = title(file)
         start = units(text[:text.index(selected)])
         end = start + units(selected)
         states.append(dict(name=name, text=text, editable=True, count=units(text),
@@ -70,15 +74,27 @@ def sample():
     from gi.repository import Atspi
 
     Atspi.init()
+    def send(keys):
+        subprocess.run(["xdotool", "key", "--delay", "90", *keys], check=True, timeout=5)
+
     result = []
+    speech = os.environ.get("VRS_VOICE") == "1"
     for keys in [
         ["ctrl+Home"] + ["Right"] * 4 + ["shift+Right"] * 3,
         ["ctrl+Page_Up", "ctrl+Home", "Down", "Home", "shift+Right", "shift+Right"],
         ["ctrl+w"],
     ]:
         sleep(0.5)
-        subprocess.run(["xdotool", "key", "--delay", "90", *keys], check=True, timeout=5)
-        sleep(0.8)
+        if speech and keys[0] == "ctrl+Page_Up":
+            # Dejar terminar el anuncio del segundo editor antes de mover el cursor.
+            send(keys[:1])
+            sleep(1.5)
+            send(keys[1:4])
+            sleep(1)
+            # Seleccionar ambos ideogramas en un solo gesto de teclado.
+            keys = ["shift+End"]
+        send(keys)
+        sleep(1.5 if speech else 0.8)
         result.append(snapshot(Atspi))
     return result
 
@@ -87,9 +103,7 @@ if __name__ == "__main__":
     if os.environ.get("VRS_FILES") != "unicode":
         raise SystemExit("Ejecutar mediante VRS_FILES=unicode en parity/orca.sh")
     if sys.argv[1:] == ["--fixture"]:
-        for name, text, _ in SAMPLES:
-            with (Path.home() / name).open("xb") as stream:
-                stream.write(text.encode())
+        write_samples(Path.home())
     else:
         states = sample()
         log = (Path.home() / "orca.log").read_text("utf8")
@@ -97,6 +111,4 @@ if __name__ == "__main__":
         print(json.dumps(record, indent=2, ensure_ascii=False))
         if not check(record):
             raise SystemExit("Revisar los rangos, los nombres anunciados y el retorno a la selección")
-        for name, text, _ in SAMPLES:
-            if (Path.home() / name).read_bytes() != text.encode():
-                raise SystemExit("El archivo cambió durante el ensayo")
+        verify_samples(Path.home())

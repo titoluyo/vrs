@@ -3,9 +3,11 @@
 from hashlib import sha256
 import json
 from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 
 from atspi_unicode import check, reader_events
+from reader_files import SAMPLES, verify_samples, write_samples
 
 ROOT = Path(__file__).parent / "phase76g" / "orca" / "unicode"
 
@@ -15,6 +17,20 @@ def record():
 
 
 class UnicodeSelectionTest(unittest.TestCase):
+    def test_fixture_preserves_existing_files_and_detects_newlines(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            write_samples(root)
+            verify_samples(root)
+            sample = root / SAMPLES[0][0]
+            changed = sample.read_bytes().replace(b"\r\n", b"\n")
+            sample.write_bytes(changed)
+            with self.assertRaises(ValueError):
+                verify_samples(root)
+            with self.assertRaises(FileExistsError):
+                write_samples(root)
+            self.assertEqual(sample.read_bytes(), changed)
+
     def test_three_rounds_per_profile(self):
         data = record()
         self.assertTrue(check(data))

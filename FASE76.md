@@ -585,8 +585,10 @@ como interfaz predeterminada y de recuperación.
 
 La [prueba de texto y selección](parity/phase76g/LECTORES.md) contrasta
 el control de Qt con AppKit y UI Automation al cambiar de pestaña y
-volver al documento anterior. La escucha con lectores de pantalla se
-registra por separado.
+volver al documento anterior. En `6d7d626` pasaron los diez trabajos,
+incluidas ambas arquitecturas de macOS y Windows con MSVC. En Linux,
+Orca y eSpeak NG completaron los 30 anuncios previstos en Xvfb y
+Weston anidado. Queda pendiente la escucha en los cinco escritorios.
 
 La [matriz por destino](parity/phase76g/README.md) registra los paquetes de
 prueba, licencias pendientes y recuperación de archivos guardados desde

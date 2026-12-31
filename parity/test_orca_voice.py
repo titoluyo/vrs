@@ -8,6 +8,7 @@ import unittest
 from atspi_cycle import ANNOUNCEMENTS as CYCLE
 from atspi_files import ANNOUNCEMENTS
 from atspi_history import ANNOUNCEMENTS as HISTORY
+from atspi_unicode import ANNOUNCEMENTS as UNICODE
 from orca_voice import analyze
 from orca_wayland import MESSAGES, announcements
 
@@ -40,6 +41,31 @@ class VoiceTest(unittest.TestCase):
         self.assertEqual(cut[1:], records[1:])
         with self.assertRaisesRegex(ValueError, "señal"):
             announcements(log, bytes(len(audio)))
+
+    def test_unicode_titles_and_selection_must_finish(self):
+        log = "".join(BLOCK.format(text) for text in UNICODE)
+        pcm = PULSE * len(UNICODE)
+        records = analyze(log, pcm, mode="unicode")
+        self.assertEqual([record["message"] for record in records], UNICODE)
+        for bad in (log.replace("reporting end.", "detected stop.", 1),
+                    log.replace("otro.txt", "incorrecto.txt"),
+                    log.replace("🌍", "selected")):
+            with self.assertRaises(ValueError):
+                analyze(bad, pcm, mode="unicode")
+
+    def test_unicode_speech_from_each_profile(self):
+        root = ROOT.parent / "orca" / "unicode"
+        data = json.loads((root / "voice.json").read_bytes())
+        state = sha256((root / "unicode.json").read_text("utf8").encode()).hexdigest()
+        self.assertEqual(data["messages"], UNICODE)
+        for profile in ("x11", "wayland"):
+            self.assertEqual(len(data[profile]), 3)
+            for run in data[profile]:
+                self.assertEqual(run["state"], state)
+                for field in ("samples", "peak"):
+                    self.assertEqual(len(run[field]), len(UNICODE))
+                self.assertTrue(all(size >= 200 for size in run["samples"]))
+                self.assertTrue(all(0 < peak <= 32768 for peak in run["peak"]))
 
     def test_skips_key_echo_without_shifting_audio(self):
         results = analyze(BLOCK.format("z") + self.log, bytes(len(PULSE)) + self.pcm)

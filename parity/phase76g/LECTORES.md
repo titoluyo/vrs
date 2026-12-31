@@ -67,6 +67,7 @@ ni la selección en Windows.
 La [primera matriz](https://github.com/titoluyo/vrs/actions/runs/52903108162)
 de `c4dc506` verificó en [Windows MSVC](https://github.com/titoluyo/vrs/actions/runs/52903108162/job/163782518046)
 la selección mediante UI Automation. En [Apple Silicon](https://github.com/titoluyo/vrs/actions/runs/52903108162/job/163782517867)
+y [Mac Intel](https://github.com/titoluyo/vrs/actions/runs/52903108162/job/163782517872)
 fallaron `reader` y `cocoa-reader` al comparar el nombre en Qt, antes de
 la consulta de AppKit. La misma aserción falló en Linux al crear
 `edición 東京.txt` con el acento descompuesto.
@@ -75,6 +76,20 @@ Ahora la prueba crea el nombre en NFD en todos los sistemas y compara el
 nombre accesible en NFC, igual que en las pruebas de arrastre. Se sigue
 exigiendo el documento original, la selección exacta y los bytes en disco
 sin normalizar. La modificación solo afecta a las pruebas.
+
+La [segunda matriz](https://github.com/titoluyo/vrs/actions/runs/52903726736)
+de `6d7d626` completó los diez trabajos. Pasaron las consultas nativas
+de AppKit en [Apple Silicon](https://github.com/titoluyo/vrs/actions/runs/52903726736/job/163784534591)
+e [Intel](https://github.com/titoluyo/vrs/actions/runs/52903726736/job/163784534652)
+y la de [UI Automation con MSVC](https://github.com/titoluyo/vrs/actions/runs/52903726736/job/163784534582).
+Se ejecutaron en máquinas de CI. Windows Server no cubre la comprobación
+de escritorio en Windows 11.
+
+Al consultar ambas ejecuciones terminadas con `scripts/ci_usage.py` se
+midieron 26 minutos redondeados por ejecución, 52 en total. Los runners
+estándar del repositorio público suponen 0 USD de cómputo. La consulta
+de caché devolvió 13 entradas con 3 157 503 083 bytes en conjunto. Estas
+medidas no determinan el importe de la factura de la cuenta.
 
 ## AT-SPI y Orca en Linux
 
@@ -105,12 +120,72 @@ las consultas idénticas consecutivas. Se mantuvo desactivada la conexión
 al sintetizador. El aviso de Qt sobre la suscripción a `Window:Destroy`
 persiste. Se repitió también el control `start-file` en ambos perfiles.
 
+### Síntesis local de voz
+
+Con [Speech Dispatcher y eSpeak NG](quick-reader/VOZ.md) se puede seguir
+cada anuncio hasta la salida PCM de ALSA en un archivo privado. Para
+repetir el ensayo anterior con síntesis, usar un directorio nuevo por
+ejecución y añadir `VRS_VOICE=1`.
+
+```sh
+VRS_FILES=unicode VRS_VOICE=1 sh parity/orca.sh target/qt/vrs-qt target/voz-x11
+VRS_FILES=unicode VRS_VOICE=1 VRS_WESTON="$(command -v weston)" sh parity/orca.sh target/qt/vrs-qt target/voz-wayland
+```
+
+Al ejecutar los gestos seguidos, Speech Dispatcher interrumpió el nombre
+del segundo editor tras 88 202 bytes. En la siguiente prueba, dos pulsaciones
+de Mayús+Derecha hicieron que se anunciaran por separado los dos ideogramas.
+Para obtener una consulta de la línea completa, el modo con voz espera
+1,5 segundos tras cambiar de pestaña y un segundo después de llegar al
+inicio de la línea. Usa Mayús+Fin para seleccionar los dos caracteres.
+Las pausas solo se aplican en el guion del laboratorio.
+
+El [analizador](../orca_voice.py) exige, en este orden, el nombre del
+primer editor, el globo al ampliar la selección, el nombre del segundo
+editor, los dos ideogramas y el nombre del primero al volver. Descarta
+el eco de teclas ajenas a esa secuencia y rechaza interrupciones de
+cualquiera de los cinco mensajes. Comprueba la señal y su duración en
+muestras a 22 050 Hz, un canal y 16 bits con signo. La prueba comprueba
+la emisión de señal para esas órdenes. La pronunciación y la comprensión
+requieren escucha.
+
+Las [seis pruebas de síntesis](orca/unicode/voice.json), tres en Xvfb y
+tres con Weston anidado, completaron los 30 mensajes esperados con señal
+y sin interrupciones. En las seis coincidió el SHA-256 de la traza de
+estados y consultas con el del ensayo sin voz. Se publican las cantidades
+de muestras y los picos de amplitud. No se guardó audio en el repositorio.
+
 ## Comprobación humana
 
-En un equipo de pruebas con Orca, VoiceOver o Narrador, abrir el primer
-archivo, seleccionar el texto de la tabla, abrir el segundo y seleccionar
-los ideogramas. Cerrar la segunda pestaña y pedir al lector que anuncie
-la selección y el nombre del editor. Registrar el sistema, el lector,
-el teclado, el foco visible y lo que se oye en los tres estados. Comprobar
-que ningún anuncio se refiere a la pestaña cerrada. Repetir en X11,
-Wayland, Mac Intel, Mac Apple Silicon y Windows 11.
+Con el lector de pantalla activo, usar un directorio de prueba nuevo.
+El generador se detiene si el directorio ya existe. Desde la raíz, en
+Linux con el editor compilado, ejecutar
+
+```sh
+python3 parity/reader_files.py target/lector
+target/qt/vrs-qt target/lector/otro.txt "target/lector/edición 東京.txt"
+```
+
+En macOS con Ninja usar `target/qt/vrs-qt.app/Contents/MacOS/vrs-qt`.
+En Windows con Visual Studio usar `target/qt/Release/vrs-qt.exe` y
+sustituir `python3` por `python -X utf8` en ambos comandos de Python.
+En los tres sistemas pasar los dos archivos en el orden indicado.
+
+1. En la pestaña activa `edición 東京.txt` seleccionar desde la «e» hasta
+   el globo incluido. En Linux usar Ctrl+Inicio, cuatro veces Derecha
+   y tres veces Mayús+Derecha.
+2. Cambiar a `otro.txt` (Ctrl+RePág en Linux). Seleccionar los dos
+   ideogramas de la segunda línea sin incluir su salto final.
+3. Cerrar esa pestaña y comprobar que la primera conserva su selección.
+   En cada paso pedir a Orca, VoiceOver o Narrador que anuncie la
+   selección y el editor. Anotar el sistema, el lector, el teclado,
+   el foco visible y lo que se oye. Al volver, comprobar que el lector
+   identifica el archivo correcto.
+
+Cerrar el editor y comprobar que se conservaron los bytes de ambos archivos.
+
+```sh
+python3 parity/reader_files.py target/lector --check
+```
+
+Repetir en X11, Wayland, Mac Intel, Mac Apple Silicon y Windows 11.

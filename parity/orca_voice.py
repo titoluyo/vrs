@@ -10,6 +10,7 @@ import sys
 from atspi_cycle import ANNOUNCEMENTS as CYCLE
 from atspi_files import ANNOUNCEMENTS, EMPTY
 from atspi_history import ANNOUNCEMENTS as HISTORY
+from atspi_unicode import ANNOUNCEMENTS as UNICODE
 
 
 def signal(pcm):
@@ -54,14 +55,17 @@ def complete(text, block, audio):
 
 
 def analyze(log, pcm, *, mode="files"):
-    expected = {"cycle": CYCLE, "history": HISTORY}.get(mode, ANNOUNCEMENTS)
+    expected = {"cycle": CYCLE, "history": HISTORY, "unicode": UNICODE}.get(mode, ANNOUNCEMENTS)
     started = mode not in ("history", "cycle")
     records = []
     for text, block, audio in utterances(log, pcm):
         # Para crear el historial antes de la prueba también hay que abrir ambas rutas.
         if text == expected[0]:
             started = True
-        if started and ("/nota.txt" in text or EMPTY in text):
+        if mode == "unicode":
+            if text.startswith("Editor de texto ") or text in expected:
+                records.append(complete(text, block, audio))
+        elif started and ("/nota.txt" in text or EMPTY in text):
             records.append(complete(text, block, audio))
     if [item["message"] for item in records] != expected:
         raise ValueError("Secuencia de anuncios incompleta o incorrecta")
