@@ -1195,6 +1195,7 @@ int main(int argc, char **argv) {
         auto *header = quick->parentWidget();
         header->resize(820, header->height());
         CHECK(quick->width() == 312 && !bar->actions().isEmpty());
+        CHECK(quick->x() == (app.platformName() == "xcb" ? 219 : 280));
         if (!global) {
             CHECK(!bar->isVisible() && compact->isVisible());
             CHECK(compact->menu()->actions() == bar->actions());
@@ -1211,6 +1212,23 @@ int main(int argc, char **argv) {
         if (!global) {
             CHECK(bar->isVisible() && !compact->isVisible());
             CHECK(bar->geometry().right() < quick->x());
+            quick->setFocus(Qt::TabFocusReason);
+            header->resize(820, header->height());
+            CHECK(standalone.focusWidget() == quick);
+            header->resize(1440, header->height());
+            CHECK(standalone.focusWidget() == quick);
+            bar->setFocus(Qt::TabFocusReason);
+            CHECK(standalone.focusWidget() == bar);
+            QList<QWidget *> changes;
+            QObject observer;
+            QObject::connect(&app, &QApplication::focusChanged, &observer,
+                [&changes](QWidget *, QWidget *next) { changes.append(next); });
+            header->resize(820, header->height());
+            CHECK(standalone.focusWidget() == compact);
+            header->resize(1440, header->height());
+            CHECK(standalone.focusWidget() == bar);
+            if (standalone.isActiveWindow())
+                CHECK(changes == QList<QWidget *>({compact, bar}));
         }
     }
 

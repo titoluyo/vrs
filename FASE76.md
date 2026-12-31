@@ -1017,6 +1017,8 @@ guardar. Persisten diferencias visuales en los seis casos.
 El [menú compacto de P01](parity/phase76g/header/README.md) conserva las
 acciones al estrechar la ventana. El botón de proyecto abre la búsqueda
 de archivos. Se revisó el efecto sobre los 46 pasos en X11 y Sway.
+El [foco del menú](parity/phase76g/header/README.md#foco-al-redimensionar)
+se transfiere en ambos sentidos al redimensionar. Se ajustó el buscador en X11.
 Con Cocoa se usa el [menú global por ventana](parity/phase76g/macos/README.md#menú-global).
 AppKit solo se invoca directamente en CTest. La aplicación usa Widgets y
 despacha las acciones al mismo registro en Rust.

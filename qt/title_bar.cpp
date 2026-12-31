@@ -246,13 +246,29 @@ void TitleBar::setProject(const QString &name) {
 void TitleBar::resizeEvent(QResizeEvent *event) {
     QWidget::resizeEvent(event);
     const int field = qRound(width() * 0.38);
-    const int left = (width() - field) / 2 + 26;
+    const int centered = (width() - field) / 2 + 26;
+    int left = centered;
+    // P01 en X11 deja espacio para las acciones y los controles del marco.
+    // La referencia Wayland no incluye esos controles en la barra.
+    constexpr int x11ActionsWidth = 289;
+    if (QGuiApplication::platformName() == "xcb")
+        left = std::min(left, width() - x11ActionsWidth - field);
     if (compact) {
         const auto menu = menus->sizeHint().boundedTo(size());
-        const bool narrow = width() < 900 || left < menuStart + menu.width();
+        const int menuEnd = menuStart + menu.width();
+        const bool narrow = width() < 900 || centered < menuEnd;
+        if (!narrow)
+            left = std::max(left, menuEnd);
         menus->setGeometry(menuStart, (height() - menu.height()) / 2, menu.width(), menu.height());
-        menus->setVisible(!narrow);
-        compact->setVisible(narrow);
+        // Al ocultar el control enfocado Qt avanzaría al siguiente de la cadena.
+        QWidget *shown = menus;
+        QWidget *hidden = compact;
+        if (narrow)
+            std::swap(shown, hidden);
+        shown->show();
+        if (window()->focusWidget() == hidden)
+            shown->setFocus(Qt::OtherFocusReason);
+        hidden->hide();
     }
     const int panelStart = width() - panels->sizeHint().width();
     panels->setGeometry(panelStart, 0, width() - panelStart, height());

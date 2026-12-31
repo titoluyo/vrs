@@ -63,3 +63,41 @@ offscreen, Xvfb y Weston anidado, las 115 pruebas Rust del workspace
 con rust-analyzer, una de Rust del laboratorio, 69 de Python, Clippy,
 formato y arquitectura. Las comprobaciones cruzadas de macOS y Windows
 cubren Rust sin el puente CXX. Falta ejecutar Qt allí.
+
+## Foco al redimensionar
+
+Al pasar de una barra de menús enfocada al botón compacto, Qt enviaba
+el foco al siguiente control visible. En una primera corrección aún emitía
+un cambio intermedio. Ahora el adaptador muestra y enfoca el destino antes
+de ocultar el origen. La [prueba](../../../qt/navigation_test.cpp) comprueba
+el foco de ventana en ambos sentidos y, con ventana activa, la secuencia
+exacta de señales. Si estaba en el buscador, permanece allí. El menú
+global de Cocoa sigue a cargo de Qt.
+
+En X11 el borde derecho del buscador deja 289 puntos para las acciones
+y el marco cuando el espacio limita su posición central. Conservamos
+el ancho del menú y evitamos solaparlo. En Wayland se conserva el centrado.
+Repetimos los 15 anchos del paso 1, tomando los extremos del borde gris
+RGB (60, 60, 60) a la altura y=17. Los [dos extremos](widths.csv) coinciden
+con VS Code en 13 anchos. A 1060 y 1440 difieren en un píxel.
+
+En [P01 a 820](../../linux/ref1/P01/820.png), la [captura Qt](compact.png)
+pasa de x=280 a x=219. En Xvfb, el título pasó de 12,88153 % a 11,12195 %
+de píxeles distintos y la ventana de 20,74939 % a 20,64675 %. El ruido
+máximo entre referencias fue cero. Solo cambiaron 848 píxeles de esa
+captura frente al control de `6f59b08`. Las otras 45 y las 46 de Sway
+coincidieron píxel a píxel. Los 46 pasos de cada perfil superaron las
+comprobaciones de estado contra sus tres referencias. Solo cambió el
+identificador transitorio X11 en tres órdenes de tamaño. P01 sigue
+parcial por los controles del marco, el catálogo de acciones y el chat.
+
+Base `ee03a32`, Linux x64, Qt 6.8.2 Release, SHA-256 del ejecutable
+`751aedeafdb22de1db65d4d4478087eaacf5b86632c806bc76ee27af5bc25036`.
+Pasaron los 19 CTest con Qt 6.8.2 y 6.10.3, 269 pruebas Rust con
+rust-analyzer y una del laboratorio, 524 Python, arquitectura, formato,
+Clippy y actionlint. Navegación pasó con MinGW bajo Wine y en Xvfb a
+100, 125 y 200 %. En Weston anidado pasó a 100 %. Al forzar 125 %
+se observaron cambios de geometría durante la prueba y a 200 %
+el compositor rechazó el ancho solicitado por dos grupos. Queda
+pendiente corregir ambos casos y probar los equipos físicos. Entrega
+local con `[skip ci]` para reservar la matriz nativa.
