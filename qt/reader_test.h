@@ -9,7 +9,12 @@ struct ReaderSample {
     QString text;
     QString selection;
 
-    QString name() const { return QStringLiteral("Editor de texto %1, grupo 0").arg(file); }
+    // Ejercitar en todos los sistemas la separación de acentos que se observó en macOS.
+    QString diskName() const { return file.normalized(QString::NormalizationForm_D); }
+    bool matchesName(const QString &name) const {
+        return name.normalized(QString::NormalizationForm_C)
+            == QStringLiteral("Editor de texto %1, grupo 0").arg(file);
+    }
     int start() const { return int(text.indexOf(selection)); }
     int end() const { return start() + int(selection.size()); }
 };

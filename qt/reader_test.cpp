@@ -38,7 +38,7 @@ int inspect(Window &window, bool second) {
     CHECK_READER(editor && editor->isVisible() && window.focusWidget() == editor);
     auto *node = QAccessible::queryAccessibleInterface(editor);
     CHECK_READER(node && node->role() == QAccessible::EditableText && node->state().multiLine);
-    CHECK_READER(node->text(QAccessible::Name) == sample.name());
+    CHECK_READER(sample.matchesName(node->text(QAccessible::Name)));
     auto *text = node->textInterface();
     CHECK_READER(text && text->text(0, -1) == sample.text && text->selectionCount() == 1);
     int start = -1, end = -1;
@@ -61,7 +61,7 @@ int exercise() {
     Window window;
     for (bool second : {false, true}) {
         const auto sample = sampleFor(second);
-        QFile file(dir.filePath(sample.file));
+        QFile file(dir.filePath(sample.diskName()));
         CHECK_READER(file.open(QIODevice::WriteOnly | QIODevice::NewOnly));
         const auto bytes = sample.text.toUtf8();
         CHECK_READER(file.write(bytes) == bytes.size() && file.flush());
@@ -80,7 +80,7 @@ int exercise() {
     CHECK_READER(window.close());
     for (bool second : {false, true}) {
         const auto sample = sampleFor(second);
-        QFile file(dir.filePath(sample.file));
+        QFile file(dir.filePath(sample.diskName()));
         CHECK_READER(file.open(QIODevice::ReadOnly) && file.readAll() == sample.text.toUtf8());
     }
     return 0;

@@ -62,6 +62,49 @@ reconoció el control de edición y su nombre, pero registró
 el vencimiento del plazo del cliente. Este ensayo no acredita el texto
 ni la selección en Windows.
 
+## Pruebas nativas y nombre de archivo
+
+La [primera matriz](https://github.com/titoluyo/vrs/actions/runs/52903108162)
+de `c4dc506` verificó en [Windows MSVC](https://github.com/titoluyo/vrs/actions/runs/52903108162/job/163782518046)
+la selección mediante UI Automation. En [Apple Silicon](https://github.com/titoluyo/vrs/actions/runs/52903108162/job/163782517867)
+fallaron `reader` y `cocoa-reader` al comparar el nombre en Qt, antes de
+la consulta de AppKit. La misma aserción falló en Linux al crear
+`edición 東京.txt` con el acento descompuesto.
+
+Ahora la prueba crea el nombre en NFD en todos los sistemas y compara el
+nombre accesible en NFC, igual que en las pruebas de arrastre. Se sigue
+exigiendo el documento original, la selección exacta y los bytes en disco
+sin normalizar. La modificación solo afecta a las pruebas.
+
+## AT-SPI y Orca en Linux
+
+Con las [dependencias del ensayo de Orca](../phase76e/README.md#lector-de-pantalla)
+y en una cuenta de prueba, ejecutar desde la raíz. El lanzador crea un
+directorio nuevo por sesión y usa una pantalla y un bus D-Bus privados.
+
+```sh
+VRS_FILES=unicode sh parity/orca.sh target/qt/vrs-qt target/unicode-x11
+VRS_FILES=unicode VRS_WESTON="$(command -v weston)" sh parity/orca.sh target/qt/vrs-qt target/unicode-wayland
+```
+
+El [cliente de AT-SPI](../atspi_unicode.py) abre ambos archivos en el
+editor de producto y selecciona el texto con el teclado. Cambia de
+pestaña con Ctrl+RePág y cierra la segunda con Ctrl+W. Comprueba en
+cada paso el nombre y el contenido del editor enfocado, el cursor,
+el rango de selección y el texto obtenido al consultar ese rango. Los
+desplazamientos que publicó Qt 6.8.2 coinciden con las unidades UTF-16
+de la tabla. No equivalen al recuento de escalares después del emoji.
+
+En Debian 13 x64, Orca 48.1 y AT-SPI 2.56.2, las
+[seis ejecuciones](orca/unicode/unicode-runs.json) produjeron el
+[mismo registro](orca/unicode/unicode.json). Tres usaron xcb en Xvfb y
+tres Wayland en Weston anidado sin DISPLAY en el proceso del editor.
+La traza de Orca muestra el nombre de cada editor preparado para voz y
+la consulta de la selección completa en los tres estados. Se agrupan
+las consultas idénticas consecutivas. Se mantuvo desactivada la conexión
+al sintetizador. El aviso de Qt sobre la suscripción a `Window:Destroy`
+persiste. Se repitió también el control `start-file` en ambos perfiles.
+
 ## Comprobación humana
 
 En un equipo de pruebas con Orca, VoiceOver o Narrador, abrir el primer

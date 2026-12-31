@@ -1,0 +1,69 @@
+{
+  "states": [
+    {
+      "name": "Editor de texto edición 東京.txt, grupo 0",
+      "text": "uno é 🌍\r\ndos",
+      "editable": true,
+      "count": 14,
+      "selection": [
+        4,
+        9
+      ],
+      "caret": 9,
+      "selected": "é 🌍"
+    },
+    {
+      "name": "Editor de texto otro.txt, grupo 0",
+      "text": "a🌍\r\n東京\r\n",
+      "editable": true,
+      "count": 9,
+      "selection": [
+        5,
+        7
+      ],
+      "caret": 7,
+      "selected": "東京"
+    },
+    {
+      "name": "Editor de texto edición 東京.txt, grupo 0",
+      "text": "uno é 🌍\r\ndos",
+      "editable": true,
+      "count": 14,
+      "selection": [
+        4,
+        9
+      ],
+      "caret": 9,
+      "selected": "é 🌍"
+    }
+  ],
+  "orca": [
+    [
+      "Editor de texto edición 東京.txt, grupo 0"
+    ],
+    [
+      "Editor de texto edición 東京.txt, grupo 0",
+      "é 🌍",
+      4,
+      9
+    ],
+    [
+      "Editor de texto otro.txt, grupo 0"
+    ],
+    [
+      "Editor de texto otro.txt, grupo 0",
+      "東京",
+      5,
+      7
+    ],
+    [
+      "Editor de texto edición 東京.txt, grupo 0"
+    ],
+    [
+      "Editor de texto edición 東京.txt, grupo 0",
+      "é 🌍",
+      4,
+      9
+    ]
+  ]
+}

@@ -16,12 +16,15 @@ export QT_QPA_PLATFORM=xcb QT_LINUX_ACCESSIBILITY_ALWAYS_ON=1
 export VRS_SAMPLE="$HOME/reader.txt" VRS_QUICK=0
 case "${VRS_FILES:-}" in
     1|button|history) VRS_QUICK=1 ;;
-    cycle|close|recent|start-file|start-folder)
+    cycle|close|recent|start-file|start-folder|unicode)
         VRS_QUICK=1
         export QT_LOGGING_RULES="qt.accessibility.cache.debug=true"
         ;;
 esac
-if [ "$VRS_QUICK" = 1 ]; then
+if [ "${VRS_FILES:-}" = unicode ]; then
+    /usr/bin/python3 parity/atspi_unicode.py --fixture
+    VRS_SAMPLE="$HOME/edición 東京.txt"
+elif [ "$VRS_QUICK" = 1 ]; then
     export VRS_SAMPLE="$HOME/project" VRS_QUICK=1
     mkdir -p "$VRS_SAMPLE/a" "$VRS_SAMPLE/b"
     printf uno >"$VRS_SAMPLE/a/nota.txt"
@@ -68,6 +71,11 @@ xvfb-run -a -s '-screen 0 1440x960x24 -dpi 96' dbus-run-session -- sh -eu -c '
     reader=$!
     sleep 3
     kill -0 "$reader"
+    if [ "${VRS_FILES:-}" = unicode ]; then
+        set -- "$1" "$HOME/otro.txt" "$VRS_SAMPLE"
+    else
+        set -- "$1" "$VRS_SAMPLE"
+    fi
     if [ -n "${VRS_WESTON:-}" ]; then
         "$VRS_WESTON" --backend=x11 --renderer=pixman --shell=kiosk-shell.so \
             --socket=vrs-orca --no-config --width=1280 --height=800 --idle-time=0 \
@@ -82,7 +90,7 @@ xvfb-run -a -s '-screen 0 1440x960x24 -dpi 96' dbus-run-session -- sh -eu -c '
         done
         env -u DISPLAY -u XAUTHORITY XDG_SESSION_TYPE=wayland QT_QPA_PLATFORM=wayland \
             WAYLAND_DISPLAY=vrs-orca WAYLAND_DEBUG=client \
-            "$1" "$VRS_SAMPLE" >"$HOME/qt.log" 2>&1 &
+            "$@" >"$HOME/qt.log" 2>&1 &
         app=$!
         sleep 1
         n=0
@@ -94,7 +102,7 @@ xvfb-run -a -s '-screen 0 1440x960x24 -dpi 96' dbus-run-session -- sh -eu -c '
         done
         xdotool mousemove 640 400 click 1
     else
-        "$1" "$VRS_SAMPLE" >"$HOME/qt.log" 2>&1 &
+        "$@" >"$HOME/qt.log" 2>&1 &
         app=$!
         sleep 1
         n=0
@@ -128,6 +136,7 @@ xvfb-run -a -s '-screen 0 1440x960x24 -dpi 96' dbus-run-session -- sh -eu -c '
             history) probe=atspi_history ;;
             close) probe=atspi_close ;;
             cycle) probe=atspi_cycle ;;
+            unicode) probe=atspi_unicode ;;
             recent) probe=atspi_recent ;;
             start-file|start-folder) probe=atspi_start ;;
             *) probe=atspi_files ;;

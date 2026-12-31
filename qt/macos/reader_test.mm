@@ -6,7 +6,7 @@ int readCocoa(quintptr handle, const ReaderSample &sample) {
     auto *view = reinterpret_cast<NSView *>(handle);
     id element = [view accessibilityFocusedUIElement];
     CHECK_READER(element && [[element accessibilityRole] isEqualToString:NSAccessibilityTextAreaRole]);
-    CHECK_READER([[element accessibilityTitle] isEqualToString:sample.name().toNSString()]);
+    CHECK_READER(sample.matchesName(QString::fromNSString([element accessibilityTitle])));
     CHECK_READER([element accessibilityNumberOfCharacters] == sample.text.size());
     CHECK_READER([[element accessibilityValue] isEqualToString:sample.text.toNSString()]);
     const auto range = [element accessibilitySelectedTextRange];

@@ -58,7 +58,7 @@ int inspectWindow(HWND handle, const ReaderSample &sample) {
             continue;
         BSTR name = nullptr;
         CHECK_READER(SUCCEEDED(item->get_CurrentName(&name)));
-        if (takeString(name) == sample.name()) {
+        if (sample.matchesName(takeString(name))) {
             CHECK_READER(inspectText(item.Get(), sample) == 0);
             ++matches;
         }
