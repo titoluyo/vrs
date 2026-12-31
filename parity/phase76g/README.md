@@ -21,6 +21,13 @@ instalación. En Windows y ambos Mac también pasó el arranque reubicado.
 Los trabajos sumaron 43 minutos redondeados de cómputo estándar gratuito.
 El ensayo de Windows en Actions no acredita una sesión de Windows 11.
 
+Las [pruebas nativas de distribución](diagnostic/packages.md)
+verificaron los dos tar.gz en cada arquitectura de macOS y ambos ZIP
+en Windows MSVC, incluida la repetición tras corregir la compatibilidad
+con Python 3.15. En el [ensayo de Arch](arch/README.md#revisión-pública-de-76g)
+coincidieron los 124 archivos instalados y se comprobaron 52 guardados
+con dos versiones de egui en Xvfb y Weston anidado.
+
 El [recorrido ampliado](guided/README.md#recorrido-ampliado) permite
 comprobar los 13 guardados de palabras, pestañas, ratón y recuperación
 en una sola sesión. Pasaron los dos perfiles en Debian 13 sin SDK con

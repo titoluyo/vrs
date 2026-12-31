@@ -1,6 +1,7 @@
 """Comparación local de informes, incluidas incompatibilidades entre destinos."""
 
 from copy import deepcopy
+from hashlib import sha256
 import json
 from pathlib import Path
 import unittest
@@ -119,6 +120,28 @@ class ComparisonTests(unittest.TestCase):
         del self.control["words"]
         self.assertEqual(recovery.compare(self.control, self.trial)["saved_bytes"],
                          {"recovery": [6786, 6787, 6786]})
+
+    def test_public_arch_packages_saved_the_expected_bytes_across_both_versions(self):
+        data = json.loads((ROOT.parent / "arch/public.json").read_bytes())
+        prior = json.loads((ROOT / "arch-return/xcb-fallback.json").read_bytes())
+        self.assertEqual(data["previous_desktop_sha256"], prior["binaries"]["vrs-desktop"])
+        self.assertNotEqual(data["desktop_sha256"], data["previous_desktop_sha256"])
+        self.assertTrue(data["runtime"]["same_pair_rejected"])
+        self.assertEqual(data["metadata_changed"], [".BUILDINFO", ".MTREE"])
+        cases = recovery.recovery_cases(True, full_input=True)
+        expected = {
+            case: [
+                dict(product=product, after=sha256(saved.encode()).hexdigest(),
+                     bytes=len(saved.encode()), exit_code=0)
+                for product, _, saved in steps
+            ]
+            for case, (_, steps) in cases.items()
+        }
+        for qpa in ("xcb", "wayland"):
+            sessions = data["profiles"][qpa]["cases"]
+            for mode in ("control", "fallback"):
+                with self.subTest(qpa=qpa, mode=mode):
+                    self.assertEqual(sessions[mode], expected)
 
     def test_full_input_evidence_checks_each_save_on_both_linux_backends(self):
         samples = json.loads((ROOT.parent / "guided/full-input.json").read_bytes())

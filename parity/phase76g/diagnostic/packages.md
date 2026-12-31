@@ -64,3 +64,33 @@ separadores, rutas relativas y duplicados sin distinguir mayúsculas.
 Pasaron las 17 pruebas en Wine con los intérpretes x64 de Windows 3.12.10
 y 3.15.1. Actions repite las pruebas de ZIP con el intérprete activo
 después de instalar Qt y antes de compilar el paquete.
+
+## Verificación de la corrección en MSVC
+
+En `9816ca9` la [repetición de Windows](https://github.com/titoluyo/vrs/actions/runs/52899285577)
+terminó correctamente. Pasaron la preparación, el trabajo de Qt y
+el resumen. La selección manual omitió el trabajo general de Rust.
+El [runner MSVC x64](https://github.com/titoluyo/vrs/actions/runs/52899285577/job/163770124251)
+ejecutó las pruebas de ZIP después de instalar el SDK. Pasaron la
+compilación, CTest, la instalación, el arranque reubicado y la creación
+de dos pares idénticos. La copia procedente del ZIP arrancó con Qt 6.8.2.
+La huella SHA-256 de `packages.json` fue
+`8eba553fb22332cb989420680776cf2efda992b1328182ac08184487fcf06e1a`.
+
+La revisión solo cambió el empaquetador, la CI, sus pruebas y documentación.
+La evidencia de los Mac procede de `15c105f`. Los resultados combinados
+cubren los mismos archivos fuente de Rust y Qt, sin validar una sesión física
+de Windows 11 ni una instalación independiente de macOS.
+
+| Ejecución | SHA | Minutos redondeados | Resultado |
+|---|---|---:|---|
+| [52894832335](https://github.com/titoluyo/vrs/actions/runs/52894832335) | `39a12d8` | 43 | Primera matriz pública completa, sin la prueba adicional de paquetes |
+| [52895619580](https://github.com/titoluyo/vrs/actions/runs/52895619580) | `a4931d6` | 36 | Falló el empaquetado de Windows |
+| [52897748255](https://github.com/titoluyo/vrs/actions/runs/52897748255) | `15c105f` | 39 | Se localizó el fallo del ZIP |
+| [52899285577](https://github.com/titoluyo/vrs/actions/runs/52899285577) | `9816ca9` | 9 | Pasó la repetición específica de Windows |
+
+Los 127 minutos redondeados se calcularon con los trabajos terminados,
+incluidos los resúmenes. El cómputo en runners estándar de este repositorio
+público es gratuito. La estimación de 4,614 USD corresponde a las tarifas
+brutas de un repositorio privado. El informe excluye almacenamiento y
+cargos de otras ejecuciones. No se publicaron paquetes.

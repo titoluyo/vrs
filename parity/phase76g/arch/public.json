@@ -1,0 +1,390 @@
+{
+  "binary": "238424d290860bf2c547e7d999cda53a568814f090386177b15d6bb150e42414",
+  "installed_files": 124,
+  "metadata_changed": [
+    ".BUILDINFO",
+    ".MTREE"
+  ],
+  "archives": [
+    "85c9d8dfca3900127e33e414cff21557a4dcc903379944850615aae12194d12e",
+    "85ef32b601e228f833a5fa0c43d5f4f67a3c837817031a3e09308d4648fd232e"
+  ],
+  "revision": "15c105fcf47e4a3a8859fab47fcc66d2d7537b7c",
+  "source_sha256": "3ae5264630fd16d5929c8c731bf68e57ef1ac9e72f754dc938028464ca779698",
+  "desktop_sha256": "14bcaf2a964946b9a124c700da789f7592e07a5628a928b47d102f41ea342456",
+  "previous_desktop_sha256": "8116bdbfd705e73644fe06786133f52caf0187d053eee7a08a806611e838e7f3",
+  "runtime": {
+    "debian": "13.8",
+    "read_only_root": true,
+    "interfaces": [
+      "lo"
+    ],
+    "host": "x86_64",
+    "uid": 65534,
+    "same_pair_rejected": true
+  },
+  "profiles": {
+    "xcb": {
+      "qt": "6.8.2",
+      "cases": {
+        "control": {
+          "words": [
+            {
+              "product": "vrs-qt",
+              "bytes": 39,
+              "after": "e7a1ec089b32d6ae09667c9eb2c1d0ef2dc5e556e95d4a3d3e82a5889df5d073",
+              "exit_code": 0
+            },
+            {
+              "product": "vrs-qt",
+              "bytes": 39,
+              "after": "8e135e489b965c76c58685bf9bc246539641bfe3580e622f16684cbd8794e9ae",
+              "exit_code": 0
+            },
+            {
+              "product": "vrs-qt",
+              "bytes": 25,
+              "after": "21776193810b1888f3d99e2d4a93da20fc1f327daf21257a82d8e9925f0cc369",
+              "exit_code": 0
+            }
+          ],
+          "tabs": [
+            {
+              "product": "vrs-qt",
+              "bytes": 28,
+              "after": "86df351fdb0818f912c037f93ff33b818b0e09590ec396d55b1375f786177872",
+              "exit_code": 0
+            },
+            {
+              "product": "vrs-qt",
+              "bytes": 29,
+              "after": "d6dced59868952cb23372592b9e7d90f2233aa3a2e1fc97b1839423d996b7daf",
+              "exit_code": 0
+            }
+          ],
+          "mouse": [
+            {
+              "product": "vrs-qt",
+              "bytes": 92,
+              "after": "74ea31ca76f63336e252e9dc9dcc6e1d1453d12658e655b9fd3d2128b4ed42c1",
+              "exit_code": 0
+            },
+            {
+              "product": "vrs-qt",
+              "bytes": 80,
+              "after": "1856ea88e1a5e9c063ea457e67feba52d6f5226f7390103dc8609ebaa96e5ff6",
+              "exit_code": 0
+            },
+            {
+              "product": "vrs-qt",
+              "bytes": 68,
+              "after": "1df9e292aef9606661ecce3dbdabfd03b86184a759f26a59b56ff63113b96e40",
+              "exit_code": 0
+            },
+            {
+              "product": "vrs-qt",
+              "bytes": 54,
+              "after": "00500b80c324123255a582efdcfd474b131acaabd0259fb57b141a19e90c904b",
+              "exit_code": 0
+            },
+            {
+              "product": "vrs-qt",
+              "bytes": 46,
+              "after": "4e18e14262568d0a9f1f0054771734fc9436fc731bb5d1465c9b7e1dd6c60210",
+              "exit_code": 0
+            }
+          ],
+          "recovery": [
+            {
+              "product": "vrs-qt",
+              "bytes": 6786,
+              "after": "16833858976892892291e0bf4df1a5443e421e89534f9928105cba9b3868d5f2",
+              "exit_code": 0
+            },
+            {
+              "product": "vrs-desktop",
+              "bytes": 6787,
+              "after": "7598cd74248bd9311ff2c2fc341d9cec1a5914c40c6dcf8768e2958e4881f8ac",
+              "exit_code": 0
+            },
+            {
+              "product": "vrs-qt",
+              "bytes": 6786,
+              "after": "16833858976892892291e0bf4df1a5443e421e89534f9928105cba9b3868d5f2",
+              "exit_code": 0
+            }
+          ]
+        },
+        "fallback": {
+          "words": [
+            {
+              "product": "vrs-qt",
+              "bytes": 39,
+              "after": "e7a1ec089b32d6ae09667c9eb2c1d0ef2dc5e556e95d4a3d3e82a5889df5d073",
+              "exit_code": 0
+            },
+            {
+              "product": "vrs-qt",
+              "bytes": 39,
+              "after": "8e135e489b965c76c58685bf9bc246539641bfe3580e622f16684cbd8794e9ae",
+              "exit_code": 0
+            },
+            {
+              "product": "vrs-qt",
+              "bytes": 25,
+              "after": "21776193810b1888f3d99e2d4a93da20fc1f327daf21257a82d8e9925f0cc369",
+              "exit_code": 0
+            }
+          ],
+          "tabs": [
+            {
+              "product": "vrs-qt",
+              "bytes": 28,
+              "after": "86df351fdb0818f912c037f93ff33b818b0e09590ec396d55b1375f786177872",
+              "exit_code": 0
+            },
+            {
+              "product": "vrs-qt",
+              "bytes": 29,
+              "after": "d6dced59868952cb23372592b9e7d90f2233aa3a2e1fc97b1839423d996b7daf",
+              "exit_code": 0
+            }
+          ],
+          "mouse": [
+            {
+              "product": "vrs-qt",
+              "bytes": 92,
+              "after": "74ea31ca76f63336e252e9dc9dcc6e1d1453d12658e655b9fd3d2128b4ed42c1",
+              "exit_code": 0
+            },
+            {
+              "product": "vrs-qt",
+              "bytes": 80,
+              "after": "1856ea88e1a5e9c063ea457e67feba52d6f5226f7390103dc8609ebaa96e5ff6",
+              "exit_code": 0
+            },
+            {
+              "product": "vrs-qt",
+              "bytes": 68,
+              "after": "1df9e292aef9606661ecce3dbdabfd03b86184a759f26a59b56ff63113b96e40",
+              "exit_code": 0
+            },
+            {
+              "product": "vrs-qt",
+              "bytes": 54,
+              "after": "00500b80c324123255a582efdcfd474b131acaabd0259fb57b141a19e90c904b",
+              "exit_code": 0
+            },
+            {
+              "product": "vrs-qt",
+              "bytes": 46,
+              "after": "4e18e14262568d0a9f1f0054771734fc9436fc731bb5d1465c9b7e1dd6c60210",
+              "exit_code": 0
+            }
+          ],
+          "recovery": [
+            {
+              "product": "vrs-qt",
+              "bytes": 6786,
+              "after": "16833858976892892291e0bf4df1a5443e421e89534f9928105cba9b3868d5f2",
+              "exit_code": 0
+            },
+            {
+              "product": "vrs-desktop",
+              "bytes": 6787,
+              "after": "7598cd74248bd9311ff2c2fc341d9cec1a5914c40c6dcf8768e2958e4881f8ac",
+              "exit_code": 0
+            },
+            {
+              "product": "vrs-qt",
+              "bytes": 6786,
+              "after": "16833858976892892291e0bf4df1a5443e421e89534f9928105cba9b3868d5f2",
+              "exit_code": 0
+            }
+          ]
+        }
+      }
+    },
+    "wayland": {
+      "qt": "6.8.2",
+      "cases": {
+        "control": {
+          "words": [
+            {
+              "product": "vrs-qt",
+              "bytes": 39,
+              "after": "e7a1ec089b32d6ae09667c9eb2c1d0ef2dc5e556e95d4a3d3e82a5889df5d073",
+              "exit_code": 0
+            },
+            {
+              "product": "vrs-qt",
+              "bytes": 39,
+              "after": "8e135e489b965c76c58685bf9bc246539641bfe3580e622f16684cbd8794e9ae",
+              "exit_code": 0
+            },
+            {
+              "product": "vrs-qt",
+              "bytes": 25,
+              "after": "21776193810b1888f3d99e2d4a93da20fc1f327daf21257a82d8e9925f0cc369",
+              "exit_code": 0
+            }
+          ],
+          "tabs": [
+            {
+              "product": "vrs-qt",
+              "bytes": 28,
+              "after": "86df351fdb0818f912c037f93ff33b818b0e09590ec396d55b1375f786177872",
+              "exit_code": 0
+            },
+            {
+              "product": "vrs-qt",
+              "bytes": 29,
+              "after": "d6dced59868952cb23372592b9e7d90f2233aa3a2e1fc97b1839423d996b7daf",
+              "exit_code": 0
+            }
+          ],
+          "mouse": [
+            {
+              "product": "vrs-qt",
+              "bytes": 92,
+              "after": "74ea31ca76f63336e252e9dc9dcc6e1d1453d12658e655b9fd3d2128b4ed42c1",
+              "exit_code": 0
+            },
+            {
+              "product": "vrs-qt",
+              "bytes": 80,
+              "after": "1856ea88e1a5e9c063ea457e67feba52d6f5226f7390103dc8609ebaa96e5ff6",
+              "exit_code": 0
+            },
+            {
+              "product": "vrs-qt",
+              "bytes": 68,
+              "after": "1df9e292aef9606661ecce3dbdabfd03b86184a759f26a59b56ff63113b96e40",
+              "exit_code": 0
+            },
+            {
+              "product": "vrs-qt",
+              "bytes": 54,
+              "after": "00500b80c324123255a582efdcfd474b131acaabd0259fb57b141a19e90c904b",
+              "exit_code": 0
+            },
+            {
+              "product": "vrs-qt",
+              "bytes": 46,
+              "after": "4e18e14262568d0a9f1f0054771734fc9436fc731bb5d1465c9b7e1dd6c60210",
+              "exit_code": 0
+            }
+          ],
+          "recovery": [
+            {
+              "product": "vrs-qt",
+              "bytes": 6786,
+              "after": "16833858976892892291e0bf4df1a5443e421e89534f9928105cba9b3868d5f2",
+              "exit_code": 0
+            },
+            {
+              "product": "vrs-desktop",
+              "bytes": 6787,
+              "after": "7598cd74248bd9311ff2c2fc341d9cec1a5914c40c6dcf8768e2958e4881f8ac",
+              "exit_code": 0
+            },
+            {
+              "product": "vrs-qt",
+              "bytes": 6786,
+              "after": "16833858976892892291e0bf4df1a5443e421e89534f9928105cba9b3868d5f2",
+              "exit_code": 0
+            }
+          ]
+        },
+        "fallback": {
+          "words": [
+            {
+              "product": "vrs-qt",
+              "bytes": 39,
+              "after": "e7a1ec089b32d6ae09667c9eb2c1d0ef2dc5e556e95d4a3d3e82a5889df5d073",
+              "exit_code": 0
+            },
+            {
+              "product": "vrs-qt",
+              "bytes": 39,
+              "after": "8e135e489b965c76c58685bf9bc246539641bfe3580e622f16684cbd8794e9ae",
+              "exit_code": 0
+            },
+            {
+              "product": "vrs-qt",
+              "bytes": 25,
+              "after": "21776193810b1888f3d99e2d4a93da20fc1f327daf21257a82d8e9925f0cc369",
+              "exit_code": 0
+            }
+          ],
+          "tabs": [
+            {
+              "product": "vrs-qt",
+              "bytes": 28,
+              "after": "86df351fdb0818f912c037f93ff33b818b0e09590ec396d55b1375f786177872",
+              "exit_code": 0
+            },
+            {
+              "product": "vrs-qt",
+              "bytes": 29,
+              "after": "d6dced59868952cb23372592b9e7d90f2233aa3a2e1fc97b1839423d996b7daf",
+              "exit_code": 0
+            }
+          ],
+          "mouse": [
+            {
+              "product": "vrs-qt",
+              "bytes": 92,
+              "after": "74ea31ca76f63336e252e9dc9dcc6e1d1453d12658e655b9fd3d2128b4ed42c1",
+              "exit_code": 0
+            },
+            {
+              "product": "vrs-qt",
+              "bytes": 80,
+              "after": "1856ea88e1a5e9c063ea457e67feba52d6f5226f7390103dc8609ebaa96e5ff6",
+              "exit_code": 0
+            },
+            {
+              "product": "vrs-qt",
+              "bytes": 68,
+              "after": "1df9e292aef9606661ecce3dbdabfd03b86184a759f26a59b56ff63113b96e40",
+              "exit_code": 0
+            },
+            {
+              "product": "vrs-qt",
+              "bytes": 54,
+              "after": "00500b80c324123255a582efdcfd474b131acaabd0259fb57b141a19e90c904b",
+              "exit_code": 0
+            },
+            {
+              "product": "vrs-qt",
+              "bytes": 46,
+              "after": "4e18e14262568d0a9f1f0054771734fc9436fc731bb5d1465c9b7e1dd6c60210",
+              "exit_code": 0
+            }
+          ],
+          "recovery": [
+            {
+              "product": "vrs-qt",
+              "bytes": 6786,
+              "after": "16833858976892892291e0bf4df1a5443e421e89534f9928105cba9b3868d5f2",
+              "exit_code": 0
+            },
+            {
+              "product": "vrs-desktop",
+              "bytes": 6787,
+              "after": "7598cd74248bd9311ff2c2fc341d9cec1a5914c40c6dcf8768e2958e4881f8ac",
+              "exit_code": 0
+            },
+            {
+              "product": "vrs-qt",
+              "bytes": 6786,
+              "after": "16833858976892892291e0bf4df1a5443e421e89534f9928105cba9b3868d5f2",
+              "exit_code": 0
+            }
+          ]
+        }
+      }
+    }
+  }
+}

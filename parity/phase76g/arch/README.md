@@ -67,3 +67,33 @@ Quedan pendientes la instalación y retirada en Arch con resolución de
 dependencias, [Hyprland en Omarchy](../../../packaging/arch/README.md#comprobar-la-recuperación-en-hyprland),
 las compilaciones en equipos independientes y el resto de la matriz de
 escritorios reales. La recuperación comprobada requiere archivos guardados.
+
+## Revisión pública de 7.6G
+
+En `15c105f` se repitió la construcción desde dos archivos fuente de
+la misma revisión, sin reutilizar los directorios de compilación. La
+[comparación](public.json) verificó 124 archivos instalados idénticos,
+incluido el ejecutable. Los dos paquetes comprimidos difieren en
+`.BUILDINFO` y `.MTREE` por las rutas registradas por makepkg. En las
+dos compilaciones pasaron las 14 pruebas de CTest de la receta y la
+inspección de la instalación. Se usó el laboratorio Debian con makepkg,
+sin comprobación de dependencias contra la base de pacman. En Arch se
+mantiene el control de dependencias.
+
+El primer paquete y egui se compilaron por separado a partir del mismo
+archivo fuente. Para preparar la sesión se reutilizó ese ejecutable de
+egui ya compilado. Se ejecutó `arch_session.py --repeat` con
+[`--full-input`](../guided/README.md#recorrido-ampliado) en la imagen
+Debian sin SDK. Se usaron Xvfb y un cliente Wayland en Weston anidado.
+Un controlador externo envió las entradas en la pantalla privada.
+Cada perfil repitió la prueba con `--fallback` y el binario de egui
+conservado en el [ensayo anterior](../paired-keys/arch-return/xcb-fallback.json).
+
+El comparador cotejó los informes originales antes de resumir los
+resultados. El registro identifica el binario anterior por su huella y
+omite las rutas y la revisión del archivo privado. Se rechazó el intento
+de usar la misma compilación como versión anterior. Las cuatro sesiones
+completaron 13 guardados cada una con el contenido esperado, incluidos
+los cambios entre Qt y egui. Este ensayo deja pendientes la instalación
+en un equipo Arch independiente, la sesión de Omarchy, los lectores
+de pantalla y el rendimiento con GPU física.
