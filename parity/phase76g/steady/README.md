@@ -12,6 +12,9 @@ de los desplazamientos posteriores.
 Para recorrer solo páginas nuevas usar [`--forward`](forward/README.md).
 Se puede probar una única compilación con doce aperturas.
 
+El [primer tramo de una línea larga](first-span/README.md) se evalúa
+con el mismo protocolo de avance consecutivo.
+
 ## Repetición en un equipo de prueba
 
 Usar Python 3.12 con `psutil`, Git y las

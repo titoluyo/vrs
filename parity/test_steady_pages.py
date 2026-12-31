@@ -20,6 +20,9 @@ class PageTests(unittest.TestCase):
     def test_sequential_pages_match_index_and_viewport(self):
         self.check_series("forward")
 
+    def test_first_segment_uses_same_control_and_route(self):
+        self.check_series("first-span")
+
     def check_series(self, name):
         binaries = set()
         for qpa in ("xcb", "wayland"):
@@ -28,6 +31,11 @@ class PageTests(unittest.TestCase):
             info = data["metadata"]
             if name == "pages":
                 self.assertEqual(info["control"], control["metadata"])
+            if name == "first-span":
+                baseline = json.loads((ROOT / "forward" / f"{qpa}.json").read_bytes())
+                self.assertEqual(info["control"], baseline["metadata"]["candidate"])
+                for row, old in zip(data["rows"], baseline["rows"], strict=True):
+                    self.assertEqual(page_positions(row), page_positions(old))
             self.assertEqual(info["control"]["qpa"], qpa)
             self.assertEqual(info["control"]["scope"], "process")
             positions = {}
@@ -43,7 +51,7 @@ class PageTests(unittest.TestCase):
                 for field in ("line_bytes", "kib", "document", "aurora", "qpa", "qt", "arch", "scale", "width", "height"):
                     self.assertEqual(row[field], original[field])
                 check_samples(row["samples"], row["kib"] * 1024)
-                if name == "forward":
+                if name != "pages":
                     path = page_positions(row)
                     self.assertEqual(positions.setdefault(width, path), path)
                     self.assertEqual(len(path[1]), 20 if width == 128 else 3)

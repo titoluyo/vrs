@@ -1364,6 +1364,10 @@ de las ya visitadas y comprueba el coste en memoria.
 El [avance consecutivo](parity/phase76g/steady/forward/README.md) mide
 la paginación sin retroceder y registra las filas alcanzadas.
 
+La [primera composición de las filas largas](parity/phase76g/steady/first-span/README.md)
+aplaza parte de la medición horizontal al avanzar por páginas nuevas
+sin cambiar los límites del documento.
+
 Las [consultas de accesibilidad desde el cursor](parity/phase76g/reader-lines/paragraphs.md)
 usan el extremo activo de la selección. Se comprueban las seis unidades
 de Qt y el coste de leer párrafos sin copiar el documento completo.

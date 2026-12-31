@@ -8,7 +8,7 @@
 #include <algorithm>
 
 namespace {
-constexpr int minimumFirst = 256;
+constexpr int minimumTailStart = 256;
 constexpr int shortRowLimit = 512;
 
 // Solo cortar texto de izquierda a derecha sin controles de dirección.
@@ -46,10 +46,21 @@ std::vector<int> boundaries(const QString &text, bool plain) {
         // exacto de la distancia de Qt. Solo después del último tabulador
         // es independiente de la cuadrícula un corte entre palabras.
         const auto lastTab = text.lastIndexOf('\t');
-        for (int i = length - 512; i >= minimumFirst; --i) {
+        for (int i = length - 512; i >= minimumTailStart; --i) {
             if (text.at(i - 1) == '\t' || (i > lastTab && breakAfterSpace(text, i))) {
                 result.push_back(i);
                 i -= 511;
+            }
+        }
+        // Componer solo el comienzo de una fila recién visible. Conservar
+        // los cortes del sufijo para poder reutilizar anchos tras una edición.
+        // En filas con tabulaciones se conserva la cuadrícula completa.
+        if (result.size() > 1 && lastTab < 0) {
+            for (int i = 160; i >= 96; --i) {
+                if (breakAfterSpace(text, i)) {
+                    result.push_back(i);
+                    break;
+                }
             }
         }
     }

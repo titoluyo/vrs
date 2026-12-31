@@ -233,6 +233,20 @@ int main(int argc, char **argv) {
     // La referencia y la fila deben usar la misma cadena de fuentes del editor.
     const auto production = editorFont();
     LineLayout variedRow(varied, production, &canvas, 32, {}, bounded);
+    // La primera composición debe dejar las columnas lejanas para después.
+    CHECK(bounded.size() == 1);
+    const int firstCut = int(bounded.keys().front().first.size());
+    CHECK(firstCut >= 96 && firstCut <= 160);
+    CHECK(varied.at(firstCut - 1) == ' ' && varied.at(firstCut).isLetterOrNumber());
+    CHECK(variedRow.measuredThrough(firstCut) && !variedRow.measuredThrough(firstCut + 1));
+    // Una marca después de un espacio puede pertenecer al mismo grafema.
+    // Tampoco separar una palabra larga ni alterar una tabla con tabulaciones.
+    for (const auto &prefix : {QString(170, 'x'), QString(126, 'x') + QStringLiteral(" \u0301") + QString(45, 'y'),
+                               QStringLiteral("\t")}) {
+        SegmentCache isolated(65536);
+        LineLayout unsplit(prefix + varied, production, &canvas, 32, {}, isolated);
+        CHECK(!unsplit.complete() && unsplit.measuredThrough(161));
+    }
     QTextLayout whole(varied, production, &canvas);
     whole.setTextOption(option);
     whole.setCacheEnabled(true);
@@ -253,6 +267,9 @@ int main(int argc, char **argv) {
         const auto x = wholeLine.cursorToX(i);
         CHECK(variedRow.xToCursor(x) == wholeLine.xToCursor(x));
     }
+    const auto across = 200 - wholeLine.cursorToX(firstCut);
+    CHECK(paintSelection(variedRow, across, firstCut - 12, 32, firstCut) ==
+          paintSelection(whole, across, firstCut - 12, 32, firstCut));
     const int center = int(varied.size() / 2);
     const auto left = 190 - wholeLine.cursorToX(center);
     CHECK(paintSelection(variedRow, left, center - 12, 38, center) ==

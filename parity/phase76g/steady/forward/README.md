@@ -94,6 +94,10 @@ Conviene medir la composición inicial de los caracteres fuera de la
 zona visible. Estos ensayos usan pantallas virtuales y terminan en el
 evento de pintura de Qt.
 
+La [comparación de tramos iniciales](../first-span/README.md)
+repite esta medición con una composición más corta al mostrar una fila
+por primera vez.
+
 ## Verificación
 
 Pasaron formato, Clippy, arquitectura y actionlint, 267 pruebas del
