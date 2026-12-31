@@ -1,0 +1,116 @@
+#include "reader_test.h"
+#include "window.h"
+#include "editor.h"
+#include <QAccessible>
+#include <QApplication>
+#include <QEventLoop>
+#include <QFile>
+#include <QTemporaryDir>
+#include <QTimer>
+#ifdef Q_OS_WIN
+#include <QProcess>
+#endif
+
+namespace {
+#ifdef Q_OS_WIN
+int client(Window &window, bool second) {
+    // Las llamadas del proveedor de UI Automation necesitan el hilo de Widgets libre.
+    QProcess process;
+    QEventLoop loop;
+    process.setProcessChannelMode(QProcess::ForwardedChannels);
+    QObject::connect(&process, &QProcess::finished, &loop, &QEventLoop::quit);
+    QTimer::singleShot(12000, &loop, &QEventLoop::quit);
+    process.start(QCoreApplication::applicationFilePath(),
+                  {"--uia-reader", QString::number(window.winId()), QString::number(int(second))});
+    CHECK_READER(process.waitForStarted(3000));
+    if (process.state() != QProcess::NotRunning)
+        loop.exec();
+    CHECK_READER(process.state() == QProcess::NotRunning);
+    CHECK_READER(process.exitStatus() == QProcess::NormalExit && process.exitCode() == 0);
+    return 0;
+}
+#endif
+
+int inspect(Window &window, bool second) {
+    QApplication::processEvents();
+    const auto sample = sampleFor(second);
+    auto *editor = window.editorAt(0);
+    CHECK_READER(editor && editor->isVisible() && window.focusWidget() == editor);
+    auto *node = QAccessible::queryAccessibleInterface(editor);
+    CHECK_READER(node && node->role() == QAccessible::EditableText && node->state().multiLine);
+    CHECK_READER(node->text(QAccessible::Name) == sample.name());
+    auto *text = node->textInterface();
+    CHECK_READER(text && text->text(0, -1) == sample.text && text->selectionCount() == 1);
+    int start = -1, end = -1;
+    text->selection(0, &start, &end);
+    CHECK_READER(start == sample.start() && end == sample.end());
+    CHECK_READER(text->text(start, end) == sample.selection);
+#ifdef Q_OS_MACOS
+    if (QApplication::platformName() == "cocoa")
+        return readCocoa(window.winId(), sample);
+#elif defined(Q_OS_WIN)
+    if (QApplication::platformName() == "windows")
+        return client(window, second);
+#endif
+    return 0;
+}
+
+int exercise() {
+    QTemporaryDir dir;
+    CHECK_READER(dir.isValid());
+    Window window;
+    for (bool second : {false, true}) {
+        const auto sample = sampleFor(second);
+        QFile file(dir.filePath(sample.file));
+        CHECK_READER(file.open(QIODevice::WriteOnly | QIODevice::NewOnly));
+        const auto bytes = sample.text.toUtf8();
+        CHECK_READER(file.write(bytes) == bytes.size() && file.flush());
+        file.close();
+        CHECK_READER(window.openFile(file.fileName()));
+        if (!second) {
+            window.show();
+            window.activateWindow();
+        }
+        window.apply(window.editorAt(0)->token(), sample.start(), sample.end(), false);
+        CHECK_READER(inspect(window, second) == 0);
+    }
+    // La primera vista se reconstruye a partir de la selección guardada en Rust.
+    window.command("workbench.action.closeActiveEditor");
+    CHECK_READER(inspect(window, false) == 0);
+    CHECK_READER(window.close());
+    for (bool second : {false, true}) {
+        const auto sample = sampleFor(second);
+        QFile file(dir.filePath(sample.file));
+        CHECK_READER(file.open(QIODevice::ReadOnly) && file.readAll() == sample.text.toUtf8());
+    }
+    return 0;
+}
+}
+
+int main(int argc, char **argv) {
+#ifdef Q_OS_WIN
+    if (argc == 4 && QByteArray(argv[1]) == "--uia-reader") {
+        const auto handle = QByteArray(argv[2]).toULongLong();
+        CHECK_READER(handle && (QByteArray(argv[3]) == "0" || QByteArray(argv[3]) == "1"));
+        return readWindows(handle, sampleFor(QByteArray(argv[3]) == "1"));
+    }
+#endif
+    QApplication app(argc, argv);
+    if (app.arguments().contains("--native")) {
+#ifdef Q_OS_MACOS
+        CHECK_READER(app.platformName() == "cocoa");
+#elif defined(Q_OS_WIN)
+        CHECK_READER(app.platformName() == "windows");
+#else
+        return 2;
+#endif
+    }
+    app.setQuitOnLastWindowClosed(false);
+    int result = 1;
+    QTimer::singleShot(0, &app, [&] {
+        result = exercise();
+        app.quit();
+    });
+    app.exec();
+    return result;
+}

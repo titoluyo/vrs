@@ -583,6 +583,11 @@ como interfaz predeterminada y de recuperación.
 
 ## Fase 7.6G en curso
 
+La [prueba de texto y selección](parity/phase76g/LECTORES.md) contrasta
+el control de Qt con AppKit y UI Automation al cambiar de pestaña y
+volver al documento anterior. La escucha con lectores de pantalla se
+registra por separado.
+
 La [matriz por destino](parity/phase76g/README.md) registra los paquetes de
 prueba, licencias pendientes y recuperación de archivos guardados desde
 Qt mediante egui y viceversa. Se comprobó la integridad en X11 sobre Xvfb

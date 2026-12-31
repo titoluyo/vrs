@@ -272,6 +272,9 @@ ctest --test-dir target/qt -C Release --output-on-failure
 target/qt/vrs-qt README.md
 ```
 
+CTest comprueba la [selección accesible al cambiar de pestaña](../parity/phase76g/LECTORES.md).
+En macOS y Windows activa ventanas de prueba en la sesión gráfica.
+
 Con un generador de múltiples configuraciones, buscar el ejecutable
 dentro de `target/qt/Release`. En Windows se llama `vrs-qt.exe`.
 
