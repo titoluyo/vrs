@@ -33,6 +33,8 @@ Editor::Editor(Window &window, vrs::Session &session, size_t token)
     setFocusPolicy(Qt::StrongFocus);
     setAttribute(Qt::WA_InputMethodEnabled);
     setFrameShape(QFrame::NoFrame);
+    // paintEvent cubre también el margen y el documento vacío con un fondo opaco.
+    viewport()->setAttribute(Qt::WA_OpaquePaintEvent);
     // El margen cero alinea la pista con el control. De otro modo Qt
     // reserva espacio para flechas ocultas al calcular el arrastre.
     for (auto *bar : {verticalScrollBar(), horizontalScrollBar()})

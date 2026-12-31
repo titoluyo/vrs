@@ -4,6 +4,7 @@
 #include <QAccessible>
 #include <QInputMethodEvent>
 #include <QHoverEvent>
+#include <QImage>
 #include <QKeyEvent>
 #include <QPointer>
 #include <QApplication>
@@ -361,6 +362,21 @@ static int retiredGroup(const QTemporaryDir &dir) {
     return 0;
 }
 
+// El área de texto debe cubrir el fondo por sí misma, incluso sin documento.
+static bool opaqueViewport(Editor *editor) {
+    auto *area = editor->viewport();
+    if (!area->testAttribute(Qt::WA_OpaquePaintEvent) || area->size().isEmpty())
+        return false;
+    QImage image(area->size(), QImage::Format_ARGB32_Premultiplied);
+    image.fill(Qt::transparent);
+    area->render(&image, QPoint(), QRegion(), QWidget::RenderFlags{});
+    for (int y = 0; y < image.height(); ++y)
+        for (int x = 0; x < image.width(); ++x)
+            if (qAlpha(image.pixel(x, y)) != 255)
+                return false;
+    return true;
+}
+
 static int initialView(const QTemporaryDir &dir) {
     Window window;
     CHECK(window.openProject(dir.path()));
@@ -374,6 +390,8 @@ static int initialView(const QTemporaryDir &dir) {
     CHECK(empty && window.focusWidget() == empty && !empty->accessibleName().contains("Untitled"));
     for (auto *button : tabs->findChildren<QToolButton *>())
         CHECK(!button->accessibleName().contains("Untitled"));
+
+    CHECK(opaqueViewport(empty));
 
     // Un nuevo documento explícito sí tiene pestaña, aunque todavía mida cero bytes.
     window.command("workbench.action.files.newUntitledFile");
@@ -389,7 +407,7 @@ static int initialView(const QTemporaryDir &dir) {
     Window direct;
     CHECK(direct.openFile(dir.filePath("primera.txt")));
     direct.show();
-    CHECK(direct.editorAt(0));
+    CHECK(direct.editorAt(0) && opaqueViewport(direct.editorAt(0)));
     for (auto *area : direct.findChildren<QAbstractScrollArea *>())
         CHECK(!area->objectName().startsWith("editor-") || area == direct.editorAt(0));
     CHECK(direct.windowTitle().contains("primera.txt") && direct.focusWidget() == direct.editorAt(0));

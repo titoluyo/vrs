@@ -491,7 +491,8 @@ el progreso y las barras. Se vuelve a pintar el editor si cambia el margen
 o si aparecen filas visibles. Para medirlo durante la escritura en un equipo
 real, usar [index-bench](../parity/phase76g/rows/paint/README.md#prueba-en-un-escritorio-real). Para
 medir el tiempo desde la tecla hasta el final del dibujo en Qt, usar
-[el modo latency](../parity/phase76g/rows/latency/README.md). Las
+[el modo latency](../parity/phase76g/rows/latency/README.md). En Linux se puede
+[medir la CPU del hilo de Qt](../parity/phase76g/rows/thread/README.md). Las
 [pruebas del puente](../crates/qt-bridge/src/lib.rs) cubren además UTF-8
 inválido, texto combinado y emoji con ZWJ, líneas parciales y límites
 del rango solicitado.

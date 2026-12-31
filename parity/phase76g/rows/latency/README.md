@@ -108,6 +108,8 @@ Los picos aparecen en distintos tramos. Se conservan todas las muestras.
 Queda abierta la investigación de la variación en X11 y del coste
 después de completar el índice antes de dar por cumplido el criterio
 de rendimiento de 7.6G.
+La [repetición en X11](../thread/README.md) distingue la CPU del hilo de la
+latencia total y evalúa el efecto de declarar el área de texto opaca.
 
 ## Reproducir la comparación
 

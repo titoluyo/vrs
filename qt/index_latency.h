@@ -1,5 +1,6 @@
 #pragma once
 
+#include "index_thread.h"
 #include <QApplication>
 #include <QElapsedTimer>
 #include <QJsonArray>
@@ -18,6 +19,7 @@ public:
         delivery = -1;
         progress = indexed;
         clock.start();
+        usage.start();
         QApplication::sendEvent(editor, event);
         delivery = clock.nsecsElapsed();
     }
@@ -35,17 +37,22 @@ public:
             overlap = true;
             return handled;
         }
+        QJsonObject sample;
+        usage.finish(sample);
         const auto end = clock.nsecsElapsed();
         clock.invalidate();
-        records.append(QJsonObject{{"indexed", progress}, {"key_ns", delivery},
-                                   {"wait_ns", start - delivery},
-                                   {"paint_ns", end - start}});
+        sample.insert("indexed", progress);
+        sample.insert("key_ns", delivery);
+        sample.insert("wait_ns", start - delivery);
+        sample.insert("paint_ns", end - start);
+        records.append(sample);
         return handled;
     }
 
 private:
     QPointer<QWidget> target;
     QElapsedTimer clock;
+    IndexThread usage;
     qint64 progress = 0;
     qint64 delivery = -1;
     QJsonArray records;

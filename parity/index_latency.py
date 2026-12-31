@@ -24,19 +24,33 @@ def phases(run):
         yield "durante" if i < 20 else "después", parts
 
 
-def summary(runs):
+def thread_time(sample, elapsed):
+    values = [sample.get(k) for k in ("thread_ns", "voluntary", "involuntary")]
+    if any(type(v) is not int or v < 0 for v in values) or values[0] > elapsed:
+        raise ValueError("Se requiere la medición de CPU del hilo de Qt en Linux")
+    return tuple(values)
+
+
+def summary(runs, *, thread=False):
     groups = defaultdict(list)
     for run in runs:
         key = (run["qpa"], run["qt"], run["width"], run.get("build", "local"))
-        for phase, times in phases(run):
-            groups[(*key, phase)].append(times)
+        for i, (phase, times) in enumerate(phases(run)):
+            parts = thread_time(run["samples"][i], sum(times)) if thread else times
+            groups[(*key, phase)].append((sum(times), parts))
     if not groups:
         raise ValueError("Faltan las muestras de index-bench")
     for key, samples in groups.items():
-        total = sorted(sum(s) for s in samples)
-        parts = [median(part) for part in zip(*samples)]
-        p95 = total[ceil(len(total) * 0.95) - 1]
-        yield (*key, len(total), *[round(x / 1e6, 3) for x in (*parts, median(total), p95)])
+        total, parts = zip(*sorted(samples))
+        rank = ceil(len(total) * 0.95) - 1
+        if thread:
+            cpu, voluntary, involuntary = zip(*parts)
+            times = median(cpu), sorted(cpu)[rank], median(total), total[rank]
+            extra = sum(v > 0 for v in voluntary), sum(v > 0 for v in involuntary)
+        else:
+            times = [median(part) for part in zip(*parts)] + [median(total), total[rank]]
+            extra = ()
+        yield (*key, len(total), *(round(x / 1e6, 3) for x in times), *extra)
 
 
 def read(stream):
@@ -50,8 +64,12 @@ def read(stream):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("files", nargs="*", type=Path)
+    parser.add_argument("--thread", action="store_true", help="CPU y cambios de contexto del hilo en Linux")
     args = parser.parse_args()
-    print("Perfil Qt Bytes Versión Fase N Tecla_ms Espera_ms Pintura_ms Total_p50_ms Total_p95_ms")
+    columns = ("CPU_p50_ms CPU_p95_ms Total_p50_ms Total_p95_ms Con_cesión Con_desalojo"
+               if args.thread else "Tecla_ms Espera_ms Pintura_ms Total_p50_ms Total_p95_ms")
+    print("Perfil Qt Bytes Versión Fase N", columns)
     streams = (p.read_text(encoding="utf8").splitlines() for p in args.files) if args.files else [sys.stdin]
-    for row in summary(run for stream in streams for run in read(stream)):
+    runs = (run for stream in streams for run in read(stream))
+    for row in summary(runs, thread=args.thread):
         print(*row)

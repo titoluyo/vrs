@@ -399,6 +399,8 @@ La [comparación visual](rows/paint/README.md#regresión-visual-del-repintado)
 conserva los resultados por paso y región de X11 y Wayland.
 La [medición con carga fija](rows/latency/README.md) registra el p50 y
 el p95 de tecla a pintura durante la indexación y después de completarla.
+La [comparación del fondo opaco](rows/thread/README.md) distingue el
+tiempo de CPU del hilo de Qt y el tiempo transcurrido por tecla.
 
 La [actualización de una sola fila](single-row/README.md)
 limita las copias entre Rust y Qt al editar texto sin resaltado. Compara
