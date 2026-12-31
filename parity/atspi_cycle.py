@@ -45,14 +45,11 @@ def selection(atspi):
     return [item.get_name() for item in rows], selected
 
 
-def sample():
-    import gi
-    gi.require_version("Atspi", "2.0")
-    from gi.repository import Atspi
+def send(*args):
+    subprocess.run(["xdotool", *args], check=True)
 
-    def send(*args):
-        subprocess.run(["xdotool", *args], check=True)
 
+def prepare_pair():
     for folder in ("a", "b"):
         send("key", "--delay", "80", "ctrl+p", folder, "slash", "n")
         sleep(1)
@@ -60,6 +57,14 @@ def sample():
         sleep(1)
     send("key", "ctrl+Home", "x")
     sleep(1)
+
+
+def sample():
+    import gi
+    gi.require_version("Atspi", "2.0")
+    from gi.repository import Atspi
+
+    prepare_pair()
     initial = snapshot(Atspi, editor=True)
     log = Path.home() / "orca.log"
     start = log.stat().st_size

@@ -68,8 +68,18 @@ void Editor::retire() {
         primaryTimer->stop();
     context.reset();
     clearPreedit();
+    previewRow = -1;
+    editedRow = {};
     layouts.clear();
     cache.clear();
+    maxWidth = 0;
+    verifyText = false;
+}
+
+void Editor::resume() {
+    retired = false;
+    synchronizedOnce = false;
+    setEnabled(true);
 }
 
 int Editor::tabWidth() const {

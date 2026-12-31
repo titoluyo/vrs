@@ -64,7 +64,10 @@ int main(int argc, char **argv) {
     CHECK(until([&] { return rows->count() == 2 && editor->cursor().column == 4; }));
     CHECK(editor->cursor().row == 0);
     key(query, Qt::Key_Return, Qt::ShiftModifier);
-    CHECK(editor->cursor().row == 1);
+    // Los resultados y la señal de fin pueden llegar en sondeos distintos.
+    // El salto hacia atrás desde la primera fila necesita conocer la última.
+    CHECK(until([&] { return rows->currentRow() == 1 && editor->cursor().row == 1; }));
+    CHECK(editor->cursor().column == 4 && window.focusWidget() == query);
     key(query, Qt::Key_F, Qt::ControlModifier | Qt::ShiftModifier);
     CHECK(rows->isVisible() && window.focusWidget() == query);
     CHECK(until([&] { return rows->count() == 3; }));
@@ -100,6 +103,16 @@ int main(int argc, char **argv) {
     CHECK(query->isVisible());
     key(query, Qt::Key_Escape);
     CHECK(!query->isVisible());
+    // Tres lotes de búsqueda. Solicitar el último resultado desde el campo
+    // antes de que el panel haya podido recoger las 257 coincidencias.
+    editor = window.editorAt(0);
+    window.commit(editor->token(), QStringLiteral("z\r\n").repeated(257));
+    key(editor, Qt::Key_F, Qt::ControlModifier);
+    key(query, Qt::Key_Z, {}, "z");
+    key(query, Qt::Key_Return, Qt::ShiftModifier);
+    CHECK(until([&] { return rows->count() == 257 && rows->currentRow() == 256; }));
+    CHECK(editor->cursor().row == 256 && editor->cursor().column == 1);
+    CHECK(window.focusWidget() == query);
     CHECK(a.open(QIODevice::ReadOnly) && a.readAll() == "original");
     CHECK(b.open(QIODevice::ReadOnly) && b.readAll() == other);
     return 0;

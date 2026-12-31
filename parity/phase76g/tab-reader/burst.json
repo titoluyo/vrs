@@ -1,0 +1,156 @@
+{
+  "before": {
+    "binary": "b4ddd0c50b7b22fe2cc9898efece0e1b09e3150b625bd33565bbf3662f82d7d5",
+    "runs": {
+      "x11-1": {
+        "created": [
+          16,
+          16,
+          16
+        ],
+        "missing": {
+          "Client": 1354,
+          "EditableText": 11617,
+          "ScrollBar": 2687,
+          "Viewport": 2532
+        },
+        "defunct": 0,
+        "order": "babababababababababababababababababababababababab"
+      },
+      "wayland-1": {
+        "created": [
+          16,
+          16,
+          16
+        ],
+        "missing": {
+          "Client": 1020,
+          "EditableText": 9114,
+          "ScrollBar": 1998,
+          "Viewport": 2174
+        },
+        "defunct": 0,
+        "order": "babababababababababababababababababababababababab"
+      }
+    }
+  },
+  "after": {
+    "binary": "7efe6129d502c8e94f5e6c14744e15c96fdcbfb591175004e7ae49d4e92c3d26",
+    "runs": {
+      "x11-1": {
+        "created": [
+          0,
+          0,
+          0
+        ],
+        "missing": {},
+        "defunct": 0,
+        "order": "babababababababababababababababababababababababab"
+      },
+      "x11-2": {
+        "created": [
+          0,
+          0,
+          0
+        ],
+        "missing": {},
+        "defunct": 0,
+        "order": "babababababababababababababababababababababababab"
+      },
+      "x11-3": {
+        "created": [
+          0,
+          0,
+          0
+        ],
+        "missing": {},
+        "defunct": 0,
+        "order": "babababababababababababababababababababababababab"
+      },
+      "wayland-1": {
+        "created": [
+          0,
+          0,
+          0
+        ],
+        "missing": {},
+        "defunct": 0,
+        "order": "babababababababababababababababababababababababab"
+      },
+      "wayland-2": {
+        "created": [
+          0,
+          0,
+          0
+        ],
+        "missing": {},
+        "defunct": 0,
+        "order": "babababababababababababababababababababababababab"
+      },
+      "wayland-3": {
+        "created": [
+          0,
+          0,
+          0
+        ],
+        "missing": {},
+        "defunct": 0,
+        "order": "babababababababababababababababababababababababab"
+      }
+    }
+  },
+  "sample": {
+    "initial": [
+      "Editor de texto nota.txt b, grupo 0",
+      "xdos"
+    ],
+    "cases": [
+      {
+        "delay_ms": 100,
+        "switches": 16,
+        "first": [
+          "Editor de texto nota.txt a, grupo 0",
+          "uno"
+        ],
+        "last": [
+          "Editor de texto nota.txt b, grupo 0",
+          "xdos"
+        ],
+        "created": 0
+      },
+      {
+        "delay_ms": 30,
+        "switches": 16,
+        "first": [
+          "Editor de texto nota.txt a, grupo 0",
+          "uno"
+        ],
+        "last": [
+          "Editor de texto nota.txt b, grupo 0",
+          "xdos"
+        ],
+        "created": 0
+      },
+      {
+        "delay_ms": 10,
+        "switches": 16,
+        "first": [
+          "Editor de texto nota.txt a, grupo 0",
+          "uno"
+        ],
+        "last": [
+          "Editor de texto nota.txt b, grupo 0",
+          "xdos"
+        ],
+        "created": 0
+      }
+    ],
+    "saved": [
+      "uno",
+      "dos"
+    ],
+    "missing": {},
+    "defunct": 0,
+    "order": "babababababababababababababababababababababababab"
+  }
+}

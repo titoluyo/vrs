@@ -16,7 +16,7 @@ export QT_QPA_PLATFORM=xcb QT_LINUX_ACCESSIBILITY_ALWAYS_ON=1
 export VRS_SAMPLE="$HOME/reader.txt" VRS_QUICK=0
 case "${VRS_FILES:-}" in
     1|button|history) VRS_QUICK=1 ;;
-    cycle|close|recent|start-file|start-folder|unicode)
+    burst|cycle|close|recent|start-file|start-folder|unicode)
         VRS_QUICK=1
         export QT_LOGGING_RULES="qt.accessibility.cache.debug=true"
         ;;
@@ -135,6 +135,7 @@ xvfb-run -a -s '-screen 0 1440x960x24 -dpi 96' dbus-run-session -- sh -eu -c '
         case "$VRS_FILES" in
             history) probe=atspi_history ;;
             close) probe=atspi_close ;;
+            burst) probe=atspi_burst ;;
             cycle) probe=atspi_cycle ;;
             unicode) probe=atspi_unicode ;;
             recent) probe=atspi_recent ;;

@@ -60,13 +60,28 @@ static int switchTabs(const QTemporaryDir &dir) {
     CHECK(QAccessible::queryAccessibleInterface(current)->textInterface()->text(0, -1) == "dos");
 
     const bool reader = QAccessible::isActive();
+    QPointer<Editor> secondView = current;
     QApplication::sendPostedEvents(nullptr, QEvent::DeferredDelete);
     CHECK(bool(previous) == reader);
     CHECK(window.openFile(first));
     QApplication::sendPostedEvents(nullptr, QEvent::DeferredDelete);
-    CHECK(!previous);
+    if (reader) {
+        CHECK(previous && previous == window.editorAt(0));
+        CHECK(previous->isVisible() && previous->isEnabled() && previous->activeView());
+        CHECK(QAccessible::queryAccessibleInterface(previous) == iface);
+        CHECK(iface->textInterface() == text && iface->editableTextInterface() == editable);
+    }
     auto *restored = QAccessible::queryAccessibleInterface(window.editorAt(0))->textInterface();
     CHECK(restored->text(0, -1) == "uno" && restored->selectionCount() == 0);
+    CHECK(bool(secondView) == reader);
+    // Una tercera vista desplaza a la segunda del único lugar reservado.
+    window.command("workbench.action.files.newUntitledFile");
+    QApplication::sendPostedEvents(nullptr, QEvent::DeferredDelete);
+    CHECK(!secondView && bool(previous) == reader);
+    CHECK(window.openFile(second));
+    QApplication::sendPostedEvents(nullptr, QEvent::DeferredDelete);
+    CHECK(!previous);
+    CHECK(QAccessible::queryAccessibleInterface(window.editorAt(0))->textInterface()->text(0, -1) == "dos");
     CHECK(window.close());
     return 0;
 }

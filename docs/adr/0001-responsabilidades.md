@@ -290,9 +290,12 @@ Medir el coste al validar la interfaz completa.
 interfaz anterior después de recibir el evento de ocultación de Qt. Si la
 accesibilidad está activa, el grupo conserva la última área de edición
 retirada hasta el siguiente cambio de vista o hasta destruir el grupo.
-El resto se libera con `deleteLater`. Sin accesibilidad se programa la
+Si se regresa a esa vista, se reactiva la misma interfaz solo cuando
+coincide el identificador inmutable de Rust y se vuelve a sincronizar
+con el modelo. Al activar una tercera vista, la anterior que ya estaba
+oculta se libera con `deleteLater`. Sin accesibilidad se programa la
 destrucción de inmediato. Una consulta tardía puede identificar un objeto
-oculto, pero pierde acceso a texto, selección y entrada desde la retirada.
+oculto y pierde acceso a texto, selección y entrada mientras siga oculto.
 El adaptador libera la composición, el contexto de entrada y las cachés.
 El identificador de cada widget sigue siendo inmutable para que una acción
 tardía nunca se redirija al documento que pasó a primer plano.
@@ -300,8 +303,8 @@ tardía nunca se redirija al documento que pasó a primer plano.
 La alternativa de retener un widget por pestaña haría crecer el coste
 con el número de documentos. Un plazo fijo dependería de la velocidad
 del lector. La retención elegida se limita a una vista adicional por
-grupo tras procesar los borrados pendientes. Un lector que acumule más de
-una transición puede consultar una referencia que ya caducó. Se conservan
+grupo tras procesar los borrados pendientes. Un lector que acumule cambios
+entre tres vistas puede consultar una referencia que ya caducó. Se conservan
 la [prueba de ciclo de vida](../../qt/tests.cpp) y las
 [mediciones con Orca](../../parity/phase76g/tab-reader/README.md).
 

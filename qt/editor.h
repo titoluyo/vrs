@@ -18,6 +18,7 @@ public:
     Editor(Window &window, vrs::Session &session, size_t token);
     void sync(const vrs::Pane &pane, bool reveal);
     void retire();
+    void resume();
     EditorScroll scrollPosition() const;
     void restoreScroll(EditorScroll offset);
     void previewLine(vrs::Point target);

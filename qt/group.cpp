@@ -98,19 +98,24 @@ void Group::retire(QWidget *container) {
 void Group::sync(const vrs::Pane &pane, bool reveal, bool tick) {
     const bool changed = !current || current->token() != pane.token;
     if (changed) {
+        // Al volver a la misma vista, Orca aún puede estar consultando su interfaz.
+        // El identificador de Rust permanece ligado a ese widget durante toda su vida.
+        auto *resume = previous && previous->token() == pane.token ? previous : nullptr;
         if (current) {
             offsets.insert(current->token(), current->scrollPosition());
             layout()->removeWidget(current);
             // El lector puede consultar la vista que acaba de recibir ObjectHide.
             // Conservar como máximo una por grupo, sin texto ni entrada.
             current->retire();
-            if (previous)
+            if (previous && !resume)
                 previous->deleteLater();
             previous = QAccessible::isActive() ? current : nullptr;
             if (!previous)
                 current->deleteLater();
         }
-        current = new Editor(window, model, pane.token);
+        current = resume ? resume : new Editor(window, model, pane.token);
+        if (resume)
+            current->resume();
         layout()->addWidget(current);
         current->show();
     }

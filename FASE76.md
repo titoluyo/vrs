@@ -1253,8 +1253,10 @@ Se verifica el anuncio de la lista vacía y la vuelta al editor modificado.
 El [ensayo de cambio de pestaña](parity/phase76g/tab-reader/README.md)
 mide las referencias caducadas mientras Orca procesa la ocultación del
 editor anterior. Se mantiene como máximo una vista retirada por grupo una
-vez procesados los borrados pendientes. Falta comprobar lectores lentos
-durante cambios consecutivos.
+vez procesados los borrados pendientes. Al [volver a la misma vista](parity/phase76g/tab-reader/README.md#regreso-inmediato-a-la-misma-vista)
+se mantiene la identidad del editor. Con dos pestañas, Orca recibió los
+288 cambios de las seis repeticiones sin consultas a rutas inexistentes.
+Falta comprobar lectores lentos con más vistas y al cerrar grupos.
 
 La [prueba de identidad al cerrar pestañas](parity/phase76g/close-identity/README.md)
 comprueba que una acción tardía de accesibilidad no cierre la pestaña
