@@ -1272,6 +1272,12 @@ En las cuatro líneas seleccionadas la diferencia RGB con el foco en la
 barra lateral bajó de 83,20 % a 17,59 % en Xvfb y Sway anidado. Sigue
 abierta la diferencia de color para la palabra `001` de P06.
 
+El [filtro de Extensiones](parity/phase76g/resources-filter/README.md)
+reutiliza las filas del catálogo local. Se impide que una selección tardía
+aplique un tema o inserte un fragmento oculto. El recuento de paquetes
+se conserva al filtrar y plegar la sección. El catálogo remoto queda fuera
+de esta prueba.
+
 El [guardado entre pestañas](parity/phase76g/conflicts/README.md#ruta-reservada-tras-el-borrado-externo)
 reserva la ruta del documento abierto tras un borrado externo. Se probó
 el reintento en otra ruta con Qt en Xvfb y Sway anidado y la conservación

@@ -179,6 +179,10 @@ no inicia sesiones ni establece conexiones externas.
   usar ⌘ para la secuencia y el cierre.
 - Ctrl+Mayús+X abre Extensiones y enfoca su filtro. Ctrl+1 vuelve al
   primer grupo sin alterar la selección. El botón + permite importar una carpeta.
+  La sección [Installed](../parity/phase76g/resources-filter/README.md)
+  cuenta los paquetes importados. Se puede plegar sin borrar la búsqueda.
+  Flecha abajo desde el filtro enfoca el primer recurso disponible.
+  Intro aplica el tema o inserta el fragmento seleccionado.
   Al dejar el editor, la [selección](../parity/phase76g/selection-focus/README.md)
   usa el color inactivo del tema aunque el mismo grupo permanezca activo.
 - Tab aplica [sangría](../parity/phase76g/indent/README.md) a un bloque

@@ -1,0 +1,13 @@
+profile,case,step,before_pct,after_pct,noise_max_pct
+x11,P06,extensions,6.59555,3.48379,0.65116
+x11,P06,return,6.59151,3.47033,0.00314
+x11,P06,cut,6.59151,3.47033,0.00135
+x11,P06,undo,6.59151,3.47033,0.00135
+x11,P06,chord,19.76377,18.06832,0.00987
+x11,P06,compose,6.59151,3.47033,0.0
+wayland,P06,extensions,6.596,3.48424,0.0
+wayland,P06,return,6.59196,3.47078,0.0
+wayland,P06,cut,6.59017,3.46898,0.0
+wayland,P06,undo,6.59017,3.46898,0.00314
+wayland,P06,chord,19.76377,18.06832,0.00135
+wayland,P06,compose,6.58972,3.46853,0.0018

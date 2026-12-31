@@ -4,8 +4,11 @@
 #include <QApplication>
 #include <QFile>
 #include <QKeyEvent>
+#include <QLabel>
+#include <QLineEdit>
 #include <QListWidget>
 #include <QTemporaryDir>
+#include <QPushButton>
 #include <cstdio>
 
 #define CHECK(test) do { if (!(test)) { std::fprintf(stderr, "Fallo en %d: %s\n", __LINE__, #test); return 1; } } while (false)
@@ -70,6 +73,15 @@ int main(int argc, char **argv) {
     window.command("workbench.view.extensions");
     auto *resources = window.findChild<QListWidget *>("resources");
     CHECK(resources && resources->isVisible());
+    auto *filter = window.findChild<QLineEdit *>("extensions");
+    auto *installed = window.findChild<QPushButton *>("installed");
+    auto *count = window.findChild<QLabel *>("installedCount");
+    auto *empty = window.findChild<QLabel *>("emptyResources");
+    auto *text = QAccessible::queryAccessibleInterface(editor)->textInterface();
+    CHECK(filter && text && installed && installed->isChecked() && count && empty);
+    CHECK(count->text() == "1" && !empty->isVisible());
+    const auto first = QPersistentModelIndex(resources->model()->index(0, 0));
+    const auto revision = window.progress().revision;
     auto activate = [resources](const QString &label) {
         const auto matches = resources->findItems(label, Qt::MatchContains);
         if (matches.size() != 1)
@@ -80,8 +92,41 @@ int main(int argc, char **argv) {
         QApplication::processEvents();
         return true;
     };
+    QKeyEvent down(QEvent::KeyPress, Qt::Key_Down, Qt::NoModifier);
+    filter->setText("no existe");
+    QApplication::sendEvent(filter, &down);
+    CHECK(empty->isVisible() && !resources->isVisible() && window.focusWidget() == filter);
+    filter->setText("vrs.aurora");
+    QApplication::sendEvent(filter, &down);
+    CHECK(resources->isVisible() && window.focusWidget() == filter);
+    CHECK(!resources->item(0)->isHidden() && resources->item(0)->flags() == Qt::NoItemFlags);
+    filter->setText("HOLA");
+    CHECK(first.isValid() && !empty->isVisible() && resources->isVisible());
+    // Una selección tardía puede señalar una fila excluida por el filtro.
     CHECK(activate("Prueba unitaria"));
-    auto *text = QAccessible::queryAccessibleInterface(editor)->textInterface();
+    CHECK(text->text(0, -1) == QString::fromUtf8(initial) && window.progress().revision == revision);
+    CHECK(activate("Restaurar tema"));
+    CHECK(background() == QColor("#10152c"));
+    installed->click();
+    CHECK(!resources->isVisible() && !empty->isVisible());
+    CHECK(activate("Saludo"));
+    CHECK(window.progress().revision == revision);
+    installed->click();
+    CHECK(resources->isVisible() && filter->text() == "HOLA");
+    filter->setText("testfn");
+    QApplication::sendEvent(filter, &down);
+    CHECK(window.focusWidget() == resources && resources->currentItem());
+    CHECK(resources->currentItem()->text().contains("Prueba unitaria"));
+    QKeyEvent repeated(QEvent::KeyPress, Qt::Key_Return, Qt::NoModifier, {}, true);
+    QKeyEvent modified(QEvent::KeyPress, Qt::Key_Return, Qt::ControlModifier);
+    QApplication::sendEvent(resources, &repeated);
+    QApplication::sendEvent(resources, &modified);
+    CHECK(window.progress().revision == revision);
+    QKeyEvent enter(QEvent::KeyPress, Qt::Key_Enter, Qt::KeypadModifier);
+    QApplication::sendEvent(resources, &enter);
+    app.processEvents();
+    CHECK(window.progress().revision == revision + 1);
+    filter->clear();
     CHECK(text && text->selectionCount() == 1);
     int begin = 0, end = 0;
     text->selection(0, &begin, &end);
