@@ -90,6 +90,23 @@ def verify_vertical(records):
         raise ValueError("El cursor debe volver a quedar fuera de la vista")
 
 
+def switch_tabs(app, ime, screen):
+    """Consultar el IME tras cada cambio de pestaña, sin teclas que lo reactiven."""
+    records = {}
+    for name, key, title in (("first", "ctrl+n", "Untitled-1"), ("second", "ctrl+n", "Untitled-2"),
+                             ("back", "ctrl+Next", "a.txt")):
+        xd("key", "--delay", 80, key)
+        wait(app, lambda: title in screen.title(), title, 0.05)
+        sleep(0.25)
+        records[name] = ask(ime)["active"]
+    return records
+
+
+def verify_tabs(records):
+    if records != dict(first=True, second=True, back=True):
+        raise ValueError(f"El método de entrada quedó inactivo al cambiar de pestaña · {records}")
+
+
 def exercise(app, ime, path, first, *, edge=False, vertical=False):
     records = {}
 
@@ -193,7 +210,8 @@ def measure(args, runtime):
                     wait(app, lambda: "a.txt" in screen.title() and screen.focused(), "editor", 0.1)
                     wait(app, lambda: ask(ime)["active"], "activación del IME", 0.1)
                     sleep(0.5)
-                    records = exercise(app, ime, path, first, edge=args.edge, vertical=args.vertical)
+                    records = (switch_tabs(app, ime, screen) if args.tabs else
+                               exercise(app, ime, path, first, edge=args.edge, vertical=args.vertical))
                     if args.vertical:
                         # La respuesta de la sonda precede a la entrega de Qt.
                         # No terminar el cliente con la cancelación en tránsito.
@@ -239,7 +257,10 @@ def measure(args, runtime):
     (out / "result.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", "utf8")
     if args.ideograph and result["stationary"]["moved"]:
         raise ValueError("Los caracteres tienen distinto ancho en este perfil")
-    if not args.control and args.vertical:
+    if args.tabs:
+        if not args.control:
+            verify_tabs(records)
+    elif not args.control and args.vertical:
         verify_vertical(records)
     elif not args.control:
         verify_commits(records, first)
@@ -255,6 +276,8 @@ if __name__ == "__main__":
     parser.add_argument("--qt", type=Path)
     parser.add_argument("--vertical", action="store_true",
                         help="Componer tras desplazar la selección fuera de la pantalla")
+    parser.add_argument("--tabs", action="store_true",
+                        help="Comprobar que el método de entrada sigue activo al cambiar de pestaña")
     parser.add_argument("--edge", action="store_true",
                         help="Verificar el cursor provisional al final de una línea larga")
     parser.add_argument("--ideograph", action="store_true",
@@ -264,6 +287,8 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if args.vertical and (args.edge or args.ideograph):
         parser.error("--vertical usa su propio documento de 200 filas")
+    if args.tabs and (args.vertical or args.edge or args.ideograph):
+        parser.error("--tabs es un recorrido independiente")
     if os.environ.get("VRS_PRIVATE_XVFB") != "1" or not os.environ.get("XAUTHORITY"):
         parser.error("Se requiere Xvfb privado")
     with TemporaryDirectory() as temp:

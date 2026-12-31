@@ -1,0 +1,18 @@
+{
+  "contexts": [
+    "(\"foo café 🌍\", 0, 0)",
+    "(\"\", 0, 0)",
+    "(\"foo café 🌍\", 0, 0)"
+  ],
+  "editor": "f095d4f422247d283a13e94b311321b5f06d8d226a987fe53d2be6ba4148e0c9",
+  "ime": "0543f43b8a30230ba4fe8dffcc54d6564dbed8f641ef7fe86c8bf3c525fcfb32",
+  "library": "libQt6WaylandClient.so.6.12.1",
+  "library_hash": "261fc38278d6590900a2c1e90e6ef6f00220db96459f14e19316689eeb273125",
+  "sway": "sway version 1.12",
+  "records": {
+    "first": true,
+    "second": false,
+    "back": false
+  },
+  "protocol": []
+}

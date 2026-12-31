@@ -46,6 +46,8 @@ tamaño. La prueba aislada de arrastre a 1280 usa WA_DontShowOnScreen.
 - `7057f47` corrige el orden de lectura de los grupos y deja de declarar a
   la vista los que quedan recortados. [Ensayo con 15 grupos](parity/phase76g/tab-reader/GRUPOS.md#quince-grupos-abiertos-a-la-vez).
 - `98c0ae8` hace que la prueba de grupos espere el tamaño que asigna Hyprland.
+- El método de entrada sigue activo al cambiar de pestaña en Wayland. Antes la
+  primera tecla se guardaba sin componer. [Causa y prueba](parity/phase76g/ime-tabs/README.md).
 
 Los [resultados en Omarchy](parity/phase76g/omarchy/README.md) separan lo
 ejecutado en la sesión física de lo simulado y enumeran lo que falta.

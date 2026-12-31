@@ -36,6 +36,7 @@ Editor::Editor(Window &window, vrs::Session &session, size_t token)
     setFont(editorFont());
     setFocusPolicy(Qt::StrongFocus);
     setAttribute(Qt::WA_InputMethodEnabled);
+    connect(qGuiApp, &QGuiApplication::focusObjectChanged, this, &Editor::publishInputFocus);
     setFrameShape(QFrame::NoFrame);
     // paintEvent cubre también el margen y el documento vacío con un fondo opaco.
     viewport()->setAttribute(Qt::WA_OpaquePaintEvent);

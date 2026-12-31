@@ -9,7 +9,7 @@ from PIL import Image
 
 from wayland_ime import (
     FIRST, IDEOGRAPH, LONG, edge_rectangles, file_hash, short_context, verify_commits, verify_edge,
-    verify_vertical,
+    verify_tabs, verify_vertical,
 )
 
 ROOT = Path(__file__).parent / "phase76g" / "textv3"
@@ -20,6 +20,17 @@ def read(profile):
 
 
 class TestWaylandIme(unittest.TestCase):
+    def test_input_method_stays_active_across_tabs(self):
+        control, new, other = [read(f"../ime-tabs/{name}") for name in ("control", "new", "other")]
+        with self.assertRaisesRegex(ValueError, "inactivo"):
+            verify_tabs(control["records"])
+        for sample in (new, other):
+            verify_tabs(sample["records"])
+            self.assertEqual(sample["ime"], control["ime"])
+            self.assertNotEqual(sample["editor"], control["editor"])
+        self.assertEqual(control["library_hash"], new["library_hash"])
+        self.assertNotEqual(new["library_hash"], other["library_hash"])
+
     def test_preedit_returns_to_hidden_selection(self):
         control, current, other = [
             read(f"../ime-scroll/vertical-{name}") for name in ("before", "after", "other")

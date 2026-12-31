@@ -39,6 +39,16 @@ No acredita el paquete de Arch ni el recorrido guiado.
 - `commandHistory` falló una vez con factor 1 y pasó en los 12 intentos
   siguientes. No se identificó la causa.
 
+- **Corregido.** Tras cambiar de pestaña el método de entrada quedaba inactivo
+  hasta la siguiente edición. [Causa y prueba](../ime-tabs/README.md).
+- **Recorrido guiado incompleto.** Con teclado físico pasaron los tres pasos de
+  palabras. El de pestañas se detuvo en cuatro sesiones con el archivo
+  intacto y sin escribir `report.json`. En la última, con registro del
+  protocolo, el primer paso pasó y en el segundo VRS no recibió la letra `y`
+  entre soltar Ctrl y guardar. La guía mostraba «→ y →», que se puede leer
+  como conjunción, y ahora nombra la letra. No hay registro de las sesiones
+  anteriores, por lo que su causa no está confirmada.
+
 ## Rendimiento de Qt
 
 Ventana de 1512 × 910 puntos, impuesta por el mosaico. El protocolo pide

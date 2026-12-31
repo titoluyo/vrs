@@ -36,6 +36,7 @@ private:
     void clearPreedit();
     void revealPreedit();
     void updateInputContext(bool replaced = false);
+    void publishInputFocus(QObject *object);
     const vrs::InputContext &inputContext() const;
     int preeditStart() const;
     LineLayout &preview(LineLayout &source);

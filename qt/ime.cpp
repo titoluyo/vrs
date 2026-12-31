@@ -33,6 +33,15 @@ void Editor::updateInputContext(bool replaced) {
         method->commit();
 }
 
+void Editor::publishInputFocus(QObject *object) {
+    // Qt Wayland v3 activa el IME al recibir el foco, pero solo confirma si
+    // cambia el rectángulo del cursor. Dos pestañas pueden compartirlo y la
+    // primera tecla llegaría sin componer. Qt avisa tras preparar el contexto.
+    if (object == this && active && !composing()
+        && QGuiApplication::platformName().startsWith("wayland"))
+        QGuiApplication::inputMethod()->commit();
+}
+
 void Editor::clearPreedit() {
     preedit.clear();
     preeditLine.reset();
