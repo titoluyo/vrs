@@ -51,6 +51,7 @@ struct Open {
     revision: u64,
     version: u64,
     diagnostics: Vec<Diagnostic>,
+    epoch: u64,
 }
 pub struct Client {
     epoch: u64,
@@ -113,7 +114,6 @@ impl Client {
         }
         for id in closed {
             self.files.remove(&id);
-            self.epoch += 1;
         }
         for (id, editor) in tabs.documents() {
             let Some(path) = editor
@@ -142,6 +142,7 @@ impl Client {
                     version: self.version,
                     revision: editor.revision(),
                     diagnostics: Vec::new(),
+                    epoch: self.epoch,
                 },
             );
         }
@@ -174,8 +175,12 @@ impl Client {
                 && (params["version"].is_null() || params["version"] == file.version)
                 && let Value::Array(list) = msg["params"]["diagnostics"].take()
             {
-                file.diagnostics = list.into_iter().take(500).map(Diagnostic).collect();
-                self.epoch += 1;
+                let diagnostics: Vec<_> = list.into_iter().take(500).map(Diagnostic).collect();
+                if file.diagnostics != diagnostics {
+                    self.epoch += 1;
+                    file.epoch = self.epoch;
+                    file.diagnostics = diagnostics;
+                }
             }
         } else if msg["id"] == 1 {
             if !msg["result"]["capabilities"].is_object() {
@@ -210,16 +215,21 @@ impl Client {
         self.pipe.terminate()
     }
 
-    /// Invalida las filas presentadas al cambiar la versión o recibir otro lote.
-    pub fn diagnostics_epoch(&self) -> u64 {
-        self.epoch
-    }
-
-    pub fn diagnostics(&self, tabs: &Workspace) -> &[Diagnostic] {
+    fn active_file(&self, tabs: &Workspace) -> Option<&Open> {
         let editor = tabs.current();
         self.files
             .get(&tabs.active().document())
             .filter(|file| file.revision == editor.revision() && editor.path() == Some(&file.path))
+    }
+
+    /// Una publicación repetida o de otro archivo conserva las filas activas.
+    /// El cero identifica un documento sin versión sincronizada.
+    pub fn diagnostics_epoch(&self, tabs: &Workspace) -> u64 {
+        self.active_file(tabs).map_or(0, |file| file.epoch)
+    }
+
+    pub fn diagnostics(&self, tabs: &Workspace) -> &[Diagnostic] {
+        self.active_file(tabs)
             .map_or(&[], |file| file.diagnostics.as_slice())
     }
 
@@ -265,7 +275,7 @@ pub struct Update {
     pub next_poll: Option<Duration>,
 }
 
-#[derive(Debug)]
+#[derive(Debug, PartialEq, Eq)]
 pub struct Diagnostic(Value);
 
 #[derive(Debug, PartialEq, Eq)]

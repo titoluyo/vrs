@@ -107,7 +107,7 @@ En las primeras ejecuciones falló la navegación de Problemas en
 `language`. El fallo se repitió una de tres veces al aislarlo. En el
 documento breve de esa prueba, un segundo lote de diagnósticos con las
 mismas etiquetas dejó la lista enfocada sin fila actual. Este hallazgo
-se trata por separado.
+se corrigió en el [servicio de diagnósticos](../../late-input/DIAGNOSTICOS.md).
 
 Tras compilar para MinGW x64 pasaron composición, edición, entrada y
 ambos avances de página en Wine con FreeType. Wine avisó de problemas

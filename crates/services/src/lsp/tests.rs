@@ -92,7 +92,12 @@ fn diagnostics_and_polling_are_bounded_and_versioned() -> Result {
     publish(1)?;
     client.poll(&tabs, false)?;
     assert_eq!(client.diagnostics(&tabs).len(), 500);
+    let published = client.diagnostics_epoch(&tabs);
+    publish(1)?;
+    client.poll(&tabs, false)?;
+    assert_eq!(client.diagnostics_epoch(&tabs), published);
     tabs.execute(Command::Insert("nuevo".into()))?;
+    assert_eq!(client.diagnostics_epoch(&tabs), 0);
     assert!(client.diagnostics(&tabs).is_empty());
     client.poll(&tabs, false)?;
     publish(1)?;
@@ -167,5 +172,83 @@ fn completion_and_notification_in_one_batch_are_both_delivered() -> Result {
     assert!(update.next_poll.is_none());
     assert!(items.current(&client, &tabs));
     assert!(client.poll(&tabs, false)?.response.is_none());
+    Ok(())
+}
+
+#[test]
+fn duplicate_diagnostics_keep_the_selected_batch_but_new_ranges_invalidate_it() -> Result {
+    let dir = tempfile::tempdir()?;
+    let root = dir.path().canonicalize()?;
+    let mut tabs = Workspace::default();
+    tabs.execute(Command::Insert("🌍abc".into()))?;
+    tabs.save(&root.join("lib.rs"))?;
+    let (pipe, _outgoing, incoming) = Transport::pair();
+    let mut client = Client::connect(&root, pipe)?;
+    incoming.send(Ok(json!({"id":1,"result":{"capabilities":{}}})))?;
+    client.poll(&tabs, false)?;
+    let url = uri(tabs.current().path().ok_or("sin ruta")?)?;
+    let publish = |end| {
+        incoming.send(Ok(json!({
+            "method": "textDocument/publishDiagnostics",
+            "params": {"uri":url, "version":1, "diagnostics":[{
+                "message":"error", "severity":1,
+                "range":{"start":{"line":0,"character":2},"end":{"line":0,"character":end}}
+            }]}
+        })))
+    };
+    publish(3)?;
+    client.poll(&tabs, true)?;
+    let original = client.diagnostics_epoch(&tabs);
+    publish(3)?;
+    client.poll(&tabs, true)?;
+    assert_eq!(original, client.diagnostics_epoch(&tabs));
+    publish(4)?;
+    client.poll(&tabs, true)?;
+    assert_ne!(original, client.diagnostics_epoch(&tabs));
+    let selection = client.diagnostics(&tabs)[0]
+        .selection(tabs.current())
+        .ok_or("rango")?;
+    assert_eq!(selection.head, Position(3));
+    Ok(())
+}
+
+#[test]
+fn inactive_file_diagnostics_do_not_replace_active_rows() -> Result {
+    let dir = tempfile::tempdir()?;
+    let root = dir.path().canonicalize()?;
+    let mut tabs = Workspace::default();
+    let first = tabs.active();
+    tabs.save(&root.join("lib.rs"))?;
+    let (pipe, _outgoing, incoming) = Transport::pair();
+    let mut client = Client::connect(&root, pipe)?;
+    incoming.send(Ok(json!({"id":1,"result":{"capabilities":{}}})))?;
+    client.poll(&tabs, false)?;
+    let publish = |name: &str, items: Value| -> Result {
+        incoming.send(Ok(json!({
+            "method":"textDocument/publishDiagnostics",
+            "params":{"uri":uri(&root.join(name))?, "diagnostics":items}
+        })))?;
+        Ok(())
+    };
+    publish("lib.rs", json!([{"message":"activo"}]))?;
+    client.poll(&tabs, true)?;
+    let initial = client.diagnostics_epoch(&tabs);
+    let other = tabs.new_document();
+    tabs.save(&root.join("other.rs"))?;
+    assert!(tabs.focus(first));
+    client.poll(&tabs, true)?;
+    assert_eq!(initial, client.diagnostics_epoch(&tabs));
+    publish("other.rs", json!([{"message":"otro"}]))?;
+    client.poll(&tabs, true)?;
+    assert_eq!(initial, client.diagnostics_epoch(&tabs));
+    assert_eq!(client.diagnostics(&tabs)[0].message(), "activo");
+    assert!(tabs.focus(other));
+    assert_ne!(initial, client.diagnostics_epoch(&tabs));
+    assert_eq!(client.diagnostics(&tabs)[0].message(), "otro");
+    assert!(tabs.focus(first));
+    publish("lib.rs", json!([]))?;
+    client.poll(&tabs, true)?;
+    assert_ne!(initial, client.diagnostics_epoch(&tabs));
+    assert!(client.diagnostics(&tabs).is_empty());
     Ok(())
 }

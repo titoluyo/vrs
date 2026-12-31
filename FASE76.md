@@ -1390,6 +1390,10 @@ se comprueba que al volver al editor los eventos pendientes no cambien
 la barra secundaria, el filtro ni la posición de edición. La prueba
 con rust-analyzer verifica también la navegación con la lista enfocada.
 
+En [Problemas](parity/phase76g/late-input/DIAGNOSTICOS.md) una publicación
+idéntica de rust-analyzer o un cambio de otro documento conserva la fila
+seleccionada. Se rechazan acciones de una versión o un lote obsoletos.
+
 El [ensayo de búsqueda](parity/phase76g/BUSQUEDA.md) comprueba que un
 resultado tardío no cambie el archivo ni el foco del editor. Recorre
 257 coincidencias por lotes, la cancelación con Escape y la llegada de

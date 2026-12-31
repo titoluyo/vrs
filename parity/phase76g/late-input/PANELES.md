@@ -54,6 +54,9 @@ Cada ejecutable debe salir con código cero. Conservar la versión de Qt,
 la distribución del teclado y el método de entrada para cotejar el
 resultado con el [recorrido guiado](../guided/README.md).
 
+La [prueba de publicaciones repetidas](DIAGNOSTICOS.md) cubre la
+selección del diagnóstico mientras el servidor sigue enviando respuestas.
+
 ## Comparación de los recorridos
 
 Se verificaron los 46 pasos P01 a P06 contra las tres referencias de

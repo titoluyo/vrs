@@ -22,7 +22,7 @@ fn identity(client: &Client, tabs: &Workspace) -> (ViewId, u64, u64) {
     (
         tabs.active(),
         tabs.current().revision(),
-        client.diagnostics_epoch(),
+        client.diagnostics_epoch(tabs),
     )
 }
 
