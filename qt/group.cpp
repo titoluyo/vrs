@@ -7,6 +7,7 @@
 #include <QAccessible>
 #include <QLabel>
 #include <QDir>
+#include <algorithm>
 
 Group::Group(Window &owner, vrs::Session &session, size_t group)
     : window(owner), model(session), identity(group), strip(new QWidget(this)),
@@ -95,30 +96,38 @@ void Group::retire(QWidget *container) {
     deleteLater();
 }
 
+void Group::switchEditor(size_t token) {
+    // El lector puede consultar una vista después de recibir ObjectHide.
+    // Recuperar solo su identidad de Rust, incluso entre archivos homónimos.
+    const auto found = std::find_if(inactive.begin(), inactive.end(),
+        [token](const Editor *editor) { return editor->token() == token; });
+    Editor *resume = nullptr;
+    if (found != inactive.end()) {
+        resume = *found;
+        inactive.erase(found);
+    }
+    if (current) {
+        offsets.insert(current->token(), current->scrollPosition());
+        layout()->removeWidget(current);
+        current->retire();
+        inactive.append(current);
+    }
+    // Se descarta primero la menos reciente, sin conservar texto ni diseños.
+    const int limit = QAccessible::isActive() ? 7 : 0;
+    while (inactive.size() > limit)
+        inactive.takeFirst()->deleteLater();
+
+    current = resume ? resume : new Editor(window, model, token);
+    if (resume)
+        current->resume();
+    layout()->addWidget(current);
+    current->show();
+}
+
 void Group::sync(const vrs::Pane &pane, bool reveal, bool tick) {
     const bool changed = !current || current->token() != pane.token;
-    if (changed) {
-        // Al volver a la misma vista, Orca aún puede estar consultando su interfaz.
-        // El identificador de Rust permanece ligado a ese widget durante toda su vida.
-        auto *resume = previous && previous->token() == pane.token ? previous : nullptr;
-        if (current) {
-            offsets.insert(current->token(), current->scrollPosition());
-            layout()->removeWidget(current);
-            // El lector puede consultar la vista que acaba de recibir ObjectHide.
-            // Conservar como máximo una por grupo, sin texto ni entrada.
-            current->retire();
-            if (previous && !resume)
-                previous->deleteLater();
-            previous = QAccessible::isActive() ? current : nullptr;
-            if (!previous)
-                current->deleteLater();
-        }
-        current = resume ? resume : new Editor(window, model, pane.token);
-        if (resume)
-            current->resume();
-        layout()->addWidget(current);
-        current->show();
-    }
+    if (changed)
+        switchEditor(pane.token);
     if (!tick || changed) {
         strip->setVisible(!pane.blank);
         crumb->setVisible(!pane.blank);

@@ -49,8 +49,8 @@ def send(*args):
     subprocess.run(["xdotool", *args], check=True)
 
 
-def prepare_pair():
-    for folder in ("a", "b"):
+def prepare_tabs(folders):
+    for folder in folders:
         send("key", "--delay", "80", "ctrl+p", folder, "slash", "n")
         sleep(1)
         send("key", "Return")
@@ -64,7 +64,7 @@ def sample():
     gi.require_version("Atspi", "2.0")
     from gi.repository import Atspi
 
-    prepare_pair()
+    prepare_tabs(("a", "b"))
     initial = snapshot(Atspi, editor=True)
     log = Path.home() / "orca.log"
     start = log.stat().st_size

@@ -286,27 +286,32 @@ y [recorrido P05](../../parity/phase76c/README.md). Una fila larga visible
 todavía se transfiere entera para conservar la disposición bidireccional.
 Medir el coste al validar la interfaz completa.
 
-**Vida de la vista accesible en 7.6G.** Un lector puede consultar la
-interfaz anterior después de recibir el evento de ocultación de Qt. Si la
-accesibilidad está activa, el grupo conserva la última área de edición
-retirada hasta el siguiente cambio de vista o hasta destruir el grupo.
-Si se regresa a esa vista, se reactiva la misma interfaz solo cuando
-coincide el identificador inmutable de Rust y se vuelve a sincronizar
-con el modelo. Al activar una tercera vista, la anterior que ya estaba
-oculta se libera con `deleteLater`. Sin accesibilidad se programa la
-destrucción de inmediato. Una consulta tardía puede identificar un objeto
-oculto y pierde acceso a texto, selección y entrada mientras siga oculto.
-El adaptador libera la composición, el contexto de entrada y las cachés.
-El identificador de cada widget sigue siendo inmutable para que una acción
-tardía nunca se redirija al documento que pasó a primer plano.
+**Vida de la vista accesible en 7.6G.** Al procesar el evento de
+ocultación, un lector puede consultar todavía la vista anterior. Con la
+accesibilidad activa, cada grupo conserva hasta siete editores ocultos,
+ordenados por uso reciente. Se reactiva un widget solo si vuelve la misma
+vista, identificada por el número de serie inmutable y único de Rust. Se
+vuelve a sincronizar con el modelo. Reabrir la misma ruta tras cerrar una
+vista genera otro número. Una acción tardía no puede pasar al documento
+que ocupa la posición anterior.
 
-La alternativa de retener un widget por pestaña haría crecer el coste
-con el número de documentos. Un plazo fijo dependería de la velocidad
-del lector. La retención elegida se limita a una vista adicional por
-grupo tras procesar los borrados pendientes. Un lector que acumule cambios
-entre tres vistas puede consultar una referencia que ya caducó. Se conservan
-la [prueba de ciclo de vida](../../qt/tests.cpp) y las
-[mediciones con Orca](../../parity/phase76g/tab-reader/README.md).
+Mientras está oculto, el editor pierde acceso a texto, selección y entrada.
+Se liberan la composición, el contexto de entrada y las cachés de líneas y
+segmentos. El grupo destruye con `deleteLater` la vista menos reciente
+cuando rebasa el límite. Sin accesibilidad activa, en cada transición se
+programa la destrucción de todos los editores que quedan ocultos. Al
+destruir el grupo se liberan todos sus widgets antes de cerrar la sesión.
+
+Reservar una vista por pestaña haría crecer el coste con los documentos.
+Un plazo fijo dependería del ritmo del lector. Retener una sola vista
+adicional resolvió la alternancia entre dos pestañas, pero reproducía
+consultas caducadas con tres y cuatro. Se [compararon límites de una,
+tres y siete](../../parity/phase76g/tab-reader/MULTIPLES.md). Siete
+permite alternar ocho pestañas con identidad estable y limita el número
+de widgets una vez procesados los borrados. La [prueba de ciclo de
+vida](../../qt/tests.cpp) comprueba el descarte al pasar a nueve.
+Un lector puede consultar una referencia caducada tras superar esta
+capacidad o cerrar un grupo.
 
 La [identidad de los botones de cierre](../../parity/phase76g/close-identity/README.md)
 sigue a la vista. Reutilizar el botón por posición permitía cerrar otra

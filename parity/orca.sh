@@ -29,6 +29,7 @@ elif [ "$VRS_QUICK" = 1 ]; then
     mkdir -p "$VRS_SAMPLE/a" "$VRS_SAMPLE/b"
     printf uno >"$VRS_SAMPLE/a/nota.txt"
     printf dos >"$VRS_SAMPLE/b/nota.txt"
+    if [ "$VRS_FILES" = burst ]; then /usr/bin/python3 parity/atspi_burst.py --fixture; fi
     if [ "$VRS_FILES" = start-file ]; then VRS_SAMPLE="$VRS_SAMPLE/a/nota.txt"; fi
 elif [ "${VRS_SCROLL:-}" = 1 ]; then
     /usr/bin/python3 parity/atspi_scroll.py --fixture >"$HOME/reader.txt"

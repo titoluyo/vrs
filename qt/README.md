@@ -215,6 +215,9 @@ no inicia sesiones ni establece conexiones externas.
   cambia al confirmar. Si el [cursor provisional](../parity/phase76g/ime-scroll/README.md)
   queda fuera del ancho visible, el editor se desplaza temporalmente.
   Cancelar recupera el desplazamiento horizontal de la vista.
+- Con accesibilidad activa, cada grupo [conserva hasta siete vistas ocultas](../parity/phase76g/tab-reader/MULTIPLES.md)
+  para atender las consultas pendientes al alternar pestañas. Las vistas
+  ocultas no permiten leer ni editar texto.
   Cada grupo expone un editor de texto accesible, con
   contenido, geometría, cursor y selección propios. El ratón elige la posición
   de inserción más cercana. La [consulta accesible](../parity/phase76g/ESCALA.md)

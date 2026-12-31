@@ -1,6 +1,7 @@
 #pragma once
 #include "vertical_grid.h"
 #include <QWidget>
+#include <QList>
 #include <QSet>
 #include <QHash>
 #include "vrs-qt-bridge/src/lib.rs.h"
@@ -22,6 +23,7 @@ public:
 
 private:
     void updateTabs();
+    void switchEditor(size_t token);
     Window &window;
     vrs::Session &model;
     const size_t identity;
@@ -29,7 +31,7 @@ private:
     Tabs *tabs;
     QLabel *crumb;
     Editor *current = nullptr;
-    Editor *previous = nullptr;
+    QList<Editor *> inactive;
     QString currentPath;
     QHash<qulonglong, EditorScroll> offsets;
 };

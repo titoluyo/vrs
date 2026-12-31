@@ -74,13 +74,29 @@ static int switchTabs(const QTemporaryDir &dir) {
     auto *restored = QAccessible::queryAccessibleInterface(window.editorAt(0))->textInterface();
     CHECK(restored->text(0, -1) == "uno" && restored->selectionCount() == 0);
     CHECK(bool(secondView) == reader);
-    // Una tercera vista desplaza a la segunda del único lugar reservado.
+    // La primera y la segunda conservan su identidad entre ocho vistas.
+    for (int i = 3; i <= 8; ++i) {
+        window.command("workbench.action.files.newUntitledFile");
+        QApplication::sendPostedEvents(nullptr, QEvent::DeferredDelete);
+        CHECK(bool(secondView) == reader && bool(previous) == reader);
+    }
+    auto *tabs = window.findChild<QTabBar *>();
+    CHECK(tabs && tabs->count() == 8);
+    if (reader) {
+        CHECK(!previous->isVisible() && !secondView->isEnabled());
+        CHECK(!iface->textInterface() && text->characterCount() == 0);
+        editable->replaceText(0, 3, "error");
+    }
+    // Reactivar la segunda la protege del descarte al añadir la novena.
+    CHECK(window.openFile(second));
+    if (reader)
+        CHECK(window.editorAt(0) == secondView);
     window.command("workbench.action.files.newUntitledFile");
     QApplication::sendPostedEvents(nullptr, QEvent::DeferredDelete);
-    CHECK(!secondView && bool(previous) == reader);
+    CHECK(tabs->count() == 9 && !previous && bool(secondView) == reader);
+    CHECK(window.openFile(first));
+    CHECK(QAccessible::queryAccessibleInterface(window.editorAt(0))->textInterface()->text(0, -1) == "uno");
     CHECK(window.openFile(second));
-    QApplication::sendPostedEvents(nullptr, QEvent::DeferredDelete);
-    CHECK(!previous);
     CHECK(QAccessible::queryAccessibleInterface(window.editorAt(0))->textInterface()->text(0, -1) == "dos");
     CHECK(window.close());
     return 0;

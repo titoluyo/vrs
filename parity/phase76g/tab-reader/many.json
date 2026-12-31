@@ -1,0 +1,709 @@
+{
+  "before": {
+    "binary": "7efe6129d502c8e94f5e6c14744e15c96fdcbfb591175004e7ae49d4e92c3d26",
+    "runs": {
+      "x11-3": {
+        "initial": [
+          "Editor de texto nota.txt c, grupo 0",
+          "xtres"
+        ],
+        "cases": [
+          {
+            "delay_ms": 100,
+            "switches": 15,
+            "first": [
+              "Editor de texto nota.txt a, grupo 0",
+              "uno"
+            ],
+            "last": [
+              "Editor de texto nota.txt c, grupo 0",
+              "xtres"
+            ],
+            "created": 15
+          },
+          {
+            "delay_ms": 30,
+            "switches": 15,
+            "first": [
+              "Editor de texto nota.txt a, grupo 0",
+              "uno"
+            ],
+            "last": [
+              "Editor de texto nota.txt c, grupo 0",
+              "xtres"
+            ],
+            "created": 15
+          },
+          {
+            "delay_ms": 10,
+            "switches": 15,
+            "first": [
+              "Editor de texto nota.txt a, grupo 0",
+              "uno"
+            ],
+            "last": [
+              "Editor de texto nota.txt c, grupo 0",
+              "xtres"
+            ],
+            "created": 15
+          }
+        ],
+        "saved": [
+          "uno",
+          "dos",
+          "tres"
+        ],
+        "missing": {
+          "Client": 906,
+          "EditableText": 7455,
+          "ScrollBar": 1766,
+          "Viewport": 2587
+        },
+        "defunct": 0,
+        "order": "bcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc"
+      },
+      "wayland-3": {
+        "initial": [
+          "Editor de texto nota.txt c, grupo 0",
+          "xtres"
+        ],
+        "cases": [
+          {
+            "delay_ms": 100,
+            "switches": 15,
+            "first": [
+              "Editor de texto nota.txt a, grupo 0",
+              "uno"
+            ],
+            "last": [
+              "Editor de texto nota.txt c, grupo 0",
+              "xtres"
+            ],
+            "created": 15
+          },
+          {
+            "delay_ms": 30,
+            "switches": 15,
+            "first": [
+              "Editor de texto nota.txt a, grupo 0",
+              "uno"
+            ],
+            "last": [
+              "Editor de texto nota.txt c, grupo 0",
+              "xtres"
+            ],
+            "created": 15
+          },
+          {
+            "delay_ms": 10,
+            "switches": 15,
+            "first": [
+              "Editor de texto nota.txt a, grupo 0",
+              "uno"
+            ],
+            "last": [
+              "Editor de texto nota.txt c, grupo 0",
+              "xtres"
+            ],
+            "created": 15
+          }
+        ],
+        "saved": [
+          "uno",
+          "dos",
+          "tres"
+        ],
+        "missing": {
+          "Client": 902,
+          "EditableText": 10867,
+          "ScrollBar": 1768,
+          "Viewport": 2518
+        },
+        "defunct": 0,
+        "order": "bcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc"
+      },
+      "x11-4": {
+        "initial": [
+          "Editor de texto nota.txt d, grupo 0",
+          "xcuatro"
+        ],
+        "cases": [
+          {
+            "delay_ms": 100,
+            "switches": 16,
+            "first": [
+              "Editor de texto nota.txt a, grupo 0",
+              "uno"
+            ],
+            "last": [
+              "Editor de texto nota.txt d, grupo 0",
+              "xcuatro"
+            ],
+            "created": 16
+          },
+          {
+            "delay_ms": 30,
+            "switches": 16,
+            "first": [
+              "Editor de texto nota.txt a, grupo 0",
+              "uno"
+            ],
+            "last": [
+              "Editor de texto nota.txt d, grupo 0",
+              "xcuatro"
+            ],
+            "created": 16
+          },
+          {
+            "delay_ms": 10,
+            "switches": 16,
+            "first": [
+              "Editor de texto nota.txt a, grupo 0",
+              "uno"
+            ],
+            "last": [
+              "Editor de texto nota.txt d, grupo 0",
+              "xcuatro"
+            ],
+            "created": 16
+          }
+        ],
+        "saved": [
+          "uno",
+          "dos",
+          "tres",
+          "cuatro"
+        ],
+        "missing": {
+          "Client": 952,
+          "EditableText": 7708,
+          "ScrollBar": 1840,
+          "Viewport": 2753
+        },
+        "defunct": 0,
+        "order": "bcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcd"
+      },
+      "wayland-4": {
+        "initial": [
+          "Editor de texto nota.txt d, grupo 0",
+          "xcuatro"
+        ],
+        "cases": [
+          {
+            "delay_ms": 100,
+            "switches": 16,
+            "first": [
+              "Editor de texto nota.txt a, grupo 0",
+              "uno"
+            ],
+            "last": [
+              "Editor de texto nota.txt d, grupo 0",
+              "xcuatro"
+            ],
+            "created": 16
+          },
+          {
+            "delay_ms": 30,
+            "switches": 16,
+            "first": [
+              "Editor de texto nota.txt a, grupo 0",
+              "uno"
+            ],
+            "last": [
+              "Editor de texto nota.txt d, grupo 0",
+              "xcuatro"
+            ],
+            "created": 16
+          },
+          {
+            "delay_ms": 10,
+            "switches": 16,
+            "first": [
+              "Editor de texto nota.txt a, grupo 0",
+              "uno"
+            ],
+            "last": [
+              "Editor de texto nota.txt d, grupo 0",
+              "xcuatro"
+            ],
+            "created": 16
+          }
+        ],
+        "saved": [
+          "uno",
+          "dos",
+          "tres",
+          "cuatro"
+        ],
+        "missing": {
+          "Client": 986,
+          "EditableText": 8245,
+          "ScrollBar": 1918,
+          "Viewport": 2722
+        },
+        "defunct": 0,
+        "order": "bcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcd"
+      }
+    }
+  },
+  "after": {
+    "binary": "f569ce77f1be5c121671ee4ffa28952792d49ca3cbe952ba2731f01b90194561",
+    "runs": {
+      "x11-2": {
+        "initial": [
+          "Editor de texto nota.txt b, grupo 0",
+          "xdos"
+        ],
+        "cases": [
+          {
+            "delay_ms": 100,
+            "switches": 16,
+            "first": [
+              "Editor de texto nota.txt a, grupo 0",
+              "uno"
+            ],
+            "last": [
+              "Editor de texto nota.txt b, grupo 0",
+              "xdos"
+            ],
+            "created": 0
+          },
+          {
+            "delay_ms": 30,
+            "switches": 16,
+            "first": [
+              "Editor de texto nota.txt a, grupo 0",
+              "uno"
+            ],
+            "last": [
+              "Editor de texto nota.txt b, grupo 0",
+              "xdos"
+            ],
+            "created": 0
+          },
+          {
+            "delay_ms": 10,
+            "switches": 16,
+            "first": [
+              "Editor de texto nota.txt a, grupo 0",
+              "uno"
+            ],
+            "last": [
+              "Editor de texto nota.txt b, grupo 0",
+              "xdos"
+            ],
+            "created": 0
+          }
+        ],
+        "saved": [
+          "uno",
+          "dos"
+        ],
+        "missing": {},
+        "defunct": 0,
+        "order": "babababababababababababababababababababababababab"
+      },
+      "wayland-2": {
+        "initial": [
+          "Editor de texto nota.txt b, grupo 0",
+          "xdos"
+        ],
+        "cases": [
+          {
+            "delay_ms": 100,
+            "switches": 16,
+            "first": [
+              "Editor de texto nota.txt a, grupo 0",
+              "uno"
+            ],
+            "last": [
+              "Editor de texto nota.txt b, grupo 0",
+              "xdos"
+            ],
+            "created": 0
+          },
+          {
+            "delay_ms": 30,
+            "switches": 16,
+            "first": [
+              "Editor de texto nota.txt a, grupo 0",
+              "uno"
+            ],
+            "last": [
+              "Editor de texto nota.txt b, grupo 0",
+              "xdos"
+            ],
+            "created": 0
+          },
+          {
+            "delay_ms": 10,
+            "switches": 16,
+            "first": [
+              "Editor de texto nota.txt a, grupo 0",
+              "uno"
+            ],
+            "last": [
+              "Editor de texto nota.txt b, grupo 0",
+              "xdos"
+            ],
+            "created": 0
+          }
+        ],
+        "saved": [
+          "uno",
+          "dos"
+        ],
+        "missing": {},
+        "defunct": 0,
+        "order": "babababababababababababababababababababababababab"
+      },
+      "x11-3": {
+        "initial": [
+          "Editor de texto nota.txt c, grupo 0",
+          "xtres"
+        ],
+        "cases": [
+          {
+            "delay_ms": 100,
+            "switches": 15,
+            "first": [
+              "Editor de texto nota.txt a, grupo 0",
+              "uno"
+            ],
+            "last": [
+              "Editor de texto nota.txt c, grupo 0",
+              "xtres"
+            ],
+            "created": 0
+          },
+          {
+            "delay_ms": 30,
+            "switches": 15,
+            "first": [
+              "Editor de texto nota.txt a, grupo 0",
+              "uno"
+            ],
+            "last": [
+              "Editor de texto nota.txt c, grupo 0",
+              "xtres"
+            ],
+            "created": 0
+          },
+          {
+            "delay_ms": 10,
+            "switches": 15,
+            "first": [
+              "Editor de texto nota.txt a, grupo 0",
+              "uno"
+            ],
+            "last": [
+              "Editor de texto nota.txt c, grupo 0",
+              "xtres"
+            ],
+            "created": 0
+          }
+        ],
+        "saved": [
+          "uno",
+          "dos",
+          "tres"
+        ],
+        "missing": {},
+        "defunct": 0,
+        "order": "bcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc"
+      },
+      "wayland-3": {
+        "initial": [
+          "Editor de texto nota.txt c, grupo 0",
+          "xtres"
+        ],
+        "cases": [
+          {
+            "delay_ms": 100,
+            "switches": 15,
+            "first": [
+              "Editor de texto nota.txt a, grupo 0",
+              "uno"
+            ],
+            "last": [
+              "Editor de texto nota.txt c, grupo 0",
+              "xtres"
+            ],
+            "created": 0
+          },
+          {
+            "delay_ms": 30,
+            "switches": 15,
+            "first": [
+              "Editor de texto nota.txt a, grupo 0",
+              "uno"
+            ],
+            "last": [
+              "Editor de texto nota.txt c, grupo 0",
+              "xtres"
+            ],
+            "created": 0
+          },
+          {
+            "delay_ms": 10,
+            "switches": 15,
+            "first": [
+              "Editor de texto nota.txt a, grupo 0",
+              "uno"
+            ],
+            "last": [
+              "Editor de texto nota.txt c, grupo 0",
+              "xtres"
+            ],
+            "created": 0
+          }
+        ],
+        "saved": [
+          "uno",
+          "dos",
+          "tres"
+        ],
+        "missing": {},
+        "defunct": 0,
+        "order": "bcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc"
+      },
+      "x11-4": {
+        "initial": [
+          "Editor de texto nota.txt d, grupo 0",
+          "xcuatro"
+        ],
+        "cases": [
+          {
+            "delay_ms": 100,
+            "switches": 16,
+            "first": [
+              "Editor de texto nota.txt a, grupo 0",
+              "uno"
+            ],
+            "last": [
+              "Editor de texto nota.txt d, grupo 0",
+              "xcuatro"
+            ],
+            "created": 0
+          },
+          {
+            "delay_ms": 30,
+            "switches": 16,
+            "first": [
+              "Editor de texto nota.txt a, grupo 0",
+              "uno"
+            ],
+            "last": [
+              "Editor de texto nota.txt d, grupo 0",
+              "xcuatro"
+            ],
+            "created": 0
+          },
+          {
+            "delay_ms": 10,
+            "switches": 16,
+            "first": [
+              "Editor de texto nota.txt a, grupo 0",
+              "uno"
+            ],
+            "last": [
+              "Editor de texto nota.txt d, grupo 0",
+              "xcuatro"
+            ],
+            "created": 0
+          }
+        ],
+        "saved": [
+          "uno",
+          "dos",
+          "tres",
+          "cuatro"
+        ],
+        "missing": {},
+        "defunct": 0,
+        "order": "bcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcd"
+      },
+      "wayland-4": {
+        "initial": [
+          "Editor de texto nota.txt d, grupo 0",
+          "xcuatro"
+        ],
+        "cases": [
+          {
+            "delay_ms": 100,
+            "switches": 16,
+            "first": [
+              "Editor de texto nota.txt a, grupo 0",
+              "uno"
+            ],
+            "last": [
+              "Editor de texto nota.txt d, grupo 0",
+              "xcuatro"
+            ],
+            "created": 0
+          },
+          {
+            "delay_ms": 30,
+            "switches": 16,
+            "first": [
+              "Editor de texto nota.txt a, grupo 0",
+              "uno"
+            ],
+            "last": [
+              "Editor de texto nota.txt d, grupo 0",
+              "xcuatro"
+            ],
+            "created": 0
+          },
+          {
+            "delay_ms": 10,
+            "switches": 16,
+            "first": [
+              "Editor de texto nota.txt a, grupo 0",
+              "uno"
+            ],
+            "last": [
+              "Editor de texto nota.txt d, grupo 0",
+              "xcuatro"
+            ],
+            "created": 0
+          }
+        ],
+        "saved": [
+          "uno",
+          "dos",
+          "tres",
+          "cuatro"
+        ],
+        "missing": {},
+        "defunct": 0,
+        "order": "bcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcd"
+      },
+      "x11-8": {
+        "initial": [
+          "Editor de texto nota.txt h, grupo 0",
+          "xocho"
+        ],
+        "cases": [
+          {
+            "delay_ms": 100,
+            "switches": 16,
+            "first": [
+              "Editor de texto nota.txt a, grupo 0",
+              "uno"
+            ],
+            "last": [
+              "Editor de texto nota.txt h, grupo 0",
+              "xocho"
+            ],
+            "created": 0
+          },
+          {
+            "delay_ms": 30,
+            "switches": 16,
+            "first": [
+              "Editor de texto nota.txt a, grupo 0",
+              "uno"
+            ],
+            "last": [
+              "Editor de texto nota.txt h, grupo 0",
+              "xocho"
+            ],
+            "created": 0
+          },
+          {
+            "delay_ms": 10,
+            "switches": 16,
+            "first": [
+              "Editor de texto nota.txt a, grupo 0",
+              "uno"
+            ],
+            "last": [
+              "Editor de texto nota.txt h, grupo 0",
+              "xocho"
+            ],
+            "created": 0
+          }
+        ],
+        "saved": [
+          "uno",
+          "dos",
+          "tres",
+          "cuatro",
+          "cinco",
+          "seis",
+          "siete",
+          "ocho"
+        ],
+        "missing": {},
+        "defunct": 0,
+        "order": "bcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefgh"
+      },
+      "wayland-8": {
+        "initial": [
+          "Editor de texto nota.txt h, grupo 0",
+          "xocho"
+        ],
+        "cases": [
+          {
+            "delay_ms": 100,
+            "switches": 16,
+            "first": [
+              "Editor de texto nota.txt a, grupo 0",
+              "uno"
+            ],
+            "last": [
+              "Editor de texto nota.txt h, grupo 0",
+              "xocho"
+            ],
+            "created": 0
+          },
+          {
+            "delay_ms": 30,
+            "switches": 16,
+            "first": [
+              "Editor de texto nota.txt a, grupo 0",
+              "uno"
+            ],
+            "last": [
+              "Editor de texto nota.txt h, grupo 0",
+              "xocho"
+            ],
+            "created": 0
+          },
+          {
+            "delay_ms": 10,
+            "switches": 16,
+            "first": [
+              "Editor de texto nota.txt a, grupo 0",
+              "uno"
+            ],
+            "last": [
+              "Editor de texto nota.txt h, grupo 0",
+              "xocho"
+            ],
+            "created": 0
+          }
+        ],
+        "saved": [
+          "uno",
+          "dos",
+          "tres",
+          "cuatro",
+          "cinco",
+          "seis",
+          "siete",
+          "ocho"
+        ],
+        "missing": {},
+        "defunct": 0,
+        "order": "bcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefgh"
+      }
+    }
+  },
+  "benchmarks": {
+    "base": "1f27f66dcf7f3d1dd0e8e71d19546d5a48d829d2d35b13b1d9856b0a14fd0b0f",
+    "three": "77d7fb70e9c169b7191a679e984f7eb2b863e1f6cc5a3024bebf729c57d5ffc2",
+    "seven": "7ceab9bc56c03e8458bcdc9e5813d570ec3255050f1632f0496ce89d58e375e4"
+  }
+}

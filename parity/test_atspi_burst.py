@@ -42,3 +42,25 @@ class BurstTests(unittest.TestCase):
             cases = list(sample["cases"])
             cases[1] = dict(cases[1], **{field: value})
             self.assertFalse(check(dict(sample, cases=cases)))
+
+    def test_same_names_and_unsaved_content_across_eight_views(self):
+        data = json.loads(DATA.with_name("many.json").read_bytes())
+        self.assertNotEqual(data["before"]["binary"], data["after"]["binary"])
+        for count in (2, 3, 4, 8):
+            for profile in ("x11", "wayland"):
+                key = f"{profile}-{count}"
+                after = data["after"]["runs"][key]
+                self.assertTrue(check(after, count))
+                self.assertFalse(check(dict(after, saved=after["saved"][:-1]), count))
+                if count in (3, 4):
+                    before = data["before"]["runs"][key]
+                    self.assertGreater(before["missing"]["EditableText"], 0)
+                    self.assertEqual(before["order"], after["order"])
+                    self.assertEqual(before["saved"], after["saved"])
+                    for burst in before["cases"]:
+                        self.assertEqual(burst["created"], burst["switches"])
+
+    def test_bad_tab_count(self):
+        for count in (0, 1, 9):
+            with self.assertRaises(ValueError):
+                check({}, count)

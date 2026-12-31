@@ -8,7 +8,10 @@ con la [caché de accesibilidad](../../atspi_cache.py) se identificaron 42
 consultas a editores y 33 a áreas de desplazamiento que ya habían
 desaparecido. El recuento incluye la preparación de las pestañas.
 
-## Cambio y límites
+El [ensayo con varias pestañas](MULTIPLES.md) amplía el límite inicial
+que se documenta a continuación.
+
+## Cambio y límites iniciales
 
 El [grupo](../../../qt/group.cpp) mantiene el identificador original de
 cada widget. Al retirarlo se desactiva la entrada y se liberan el texto
