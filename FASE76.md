@@ -854,6 +854,11 @@ cambio de imagen. El [ensayo de búsqueda de saltos](parity/phase76g/rows/scan/R
 mide el uso del índice en los límites de bloque y la separación de filas
 en documentos Unicode de 10 MiB.
 
+La [medición de edición y Fin](parity/phase76g/rows/keys/README.md) separa
+el avance periódico del índice del trabajo necesario para cada tecla. Las
+vistas de un mismo documento comparten un único turno y el modelo usa las
+posiciones en grafemas del índice para Inicio y Fin.
+
 La [actualización de una sola fila](parity/phase76g/single-row/README.md)
 limita las copias entre Rust y Qt al editar texto sin resaltado. Compara
 dos versiones con archivos Unicode de 10 MiB y comprueba la edición y

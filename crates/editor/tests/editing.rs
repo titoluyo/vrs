@@ -309,3 +309,31 @@ fn first_separator_matches_the_viewport_on_long_unicode_lines() {
         assert_eq!(editor.document().advance_index(0), 0);
     }
 }
+
+#[test]
+fn home_and_end_stop_at_grapheme_boundaries_in_partial_documents() -> Result {
+    let long = "👩🏽‍💻e\u{301}".repeat(4096);
+    for eol in ["\r", "\n", "\r\n"] {
+        let mut editor = Editor::new(Document::new(format!("先{eol}{long}{eol}{eol}{long}")));
+        editor.execute(movement(Target::At(Position(3)), false))?;
+        editor.execute(movement(Target::End, true))?;
+        assert_eq!(editor.selection(), selection(3, 8194));
+        assert_eq!(editor.cursor()?, (1, 8192));
+        let progress = editor.document().advance_index(0);
+        assert!(progress < editor.document().text().len());
+        editor.execute(movement(Target::Home, true))?;
+        assert_eq!(editor.selection(), selection(3, 2));
+        editor.execute(movement(Target::End, false))?;
+        assert_eq!(editor.selection(), selection(8194, 8194));
+        assert_eq!(editor.document().advance_index(0), progress);
+        editor.execute(movement(Target::Right, false))?;
+        editor.execute(movement(Target::End, false))?;
+        assert_eq!(editor.cursor()?, (2, 0));
+        editor.execute(movement(Target::Right, false))?;
+        editor.execute(movement(Target::End, true))?;
+        assert_eq!(editor.selected()?, long);
+        editor.execute(movement(Target::Home, false))?;
+        assert_eq!(editor.cursor()?, (3, 0));
+    }
+    Ok(())
+}

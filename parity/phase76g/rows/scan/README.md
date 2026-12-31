@@ -19,6 +19,9 @@ también utiliza esta función. Se declara en el editor la dependencia
 `memchr` 2.8.4 ya presente en los dos productos. Se mantienen los
 límites de las crates, la API del puente y los contadores en grafemas.
 
+El [ensayo posterior de Fin](../keys/README.md) investiga la diferencia
+de latencia observada aquí con la indexación en curso.
+
 ## Coste del modelo
 
 Linux x64, Xeon Platinum 8573C, Rust 1.101.0 en release. El

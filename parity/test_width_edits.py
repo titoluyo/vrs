@@ -49,6 +49,28 @@ class WidthEditsTest(unittest.TestCase):
                 for build in ("before", "after"):
                     self.assertEqual(result[build]["stable"], 48)
 
+    def test_index_ticks_and_line_navigation_use_the_same_control(self):
+        root = ROOT.parent / "rows"
+        control = json.loads((root / "scan/wayland.json").read_bytes())["binaries"]["after"]
+        timer = json.loads((root / "keys/timer.json").read_bytes())["binaries"]["after"]
+        candidate = json.loads((root / "keys/end.json").read_bytes())["binaries"]["after"]
+        self.assertEqual(len({control, timer, candidate}), 3)
+        for name, first, second in [
+            ("timer", control, timer), ("end", timer, candidate),
+            ("wayland", control, candidate), ("reverse", candidate, control),
+            ("x11", control, candidate), ("table", control, candidate),
+        ]:
+            with self.subTest(name=name):
+                record = json.loads((root / "keys" / f"{name}.json").read_bytes())
+                self.assertEqual(record["binaries"], dict(before=first, after=second))
+                self.assertEqual(record["platform"], "x11" if name == "x11" else "wayland")
+                table = name == "table"
+                data = document(False, table=table)
+                self.assertEqual(record["document"], hashlib.sha256(data).hexdigest())
+                result = summarize(record["rounds"], indented=table)
+                for build in ("before", "after"):
+                    self.assertEqual(result[build]["stable"], 48)
+
     def test_indented_line_keeps_tab_stop(self):
         data = document(True)
         self.assertEqual(data, b"\t" + varied()[1:])

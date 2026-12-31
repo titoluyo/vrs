@@ -480,7 +480,11 @@ Puede repetirse con los mismos complementos de plataforma que `window-test`.
 secuencia y prueba ruta inexistente, ruta Unicode, directorio, archivo de
 50 000 líneas con CRLF, dos tamaños, captura, desplazamiento y cierre
 durante y después de la indexación. Al final compara todos los bytes con
-el original. El temporizador de la ventana solicita ocho bloques por turno.
+el original. Al mostrar un documento nuevo, el puente prepara los primeros
+ocho bloques. El temporizador solicita otros ocho por turno y por documento
+visible. Las teclas locales dejan ese trabajo al temporizador. Saltar fuera
+del tramo conocido puede ampliar el índice bajo demanda. Ver las
+[mediciones de Inicio y Fin](../parity/phase76g/rows/keys/README.md).
 La lectura inicial del archivo sigue siendo síncrona. Las
 [pruebas del puente](../crates/qt-bridge/src/lib.rs) cubren además UTF-8
 inválido, texto combinado y emoji con ZWJ, líneas parciales y límites

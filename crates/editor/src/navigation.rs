@@ -160,13 +160,20 @@ impl Editor {
                     Position(head.0 + 1)
                 }
             }
-            Target::Home | Target::End => {
-                let (row, _) = self.cursor()?;
-                let line = self.line(row).ok_or(Error::InvalidPosition(head))?;
-                if target == Target::Home {
-                    line.start
-                } else {
-                    line.at(usize::MAX)
+            Target::Home => {
+                let row = self.doc.utf16_position(head)?.line;
+                self.doc
+                    .line_start(row)
+                    .ok_or(Error::InvalidPosition(head))?
+                    .0
+            }
+            Target::End => {
+                let row = self.doc.utf16_position(head)?.line;
+                // Cada separador, incluido CRLF, ocupa un solo grafema.
+                // El índice ya conoce los recuentos de los bloques completos.
+                match self.doc.line_start(row + 1) {
+                    Some((next, _)) => Position(next.0 - 1),
+                    None => self.last()?,
                 }
             }
             Target::Rows(n) => {

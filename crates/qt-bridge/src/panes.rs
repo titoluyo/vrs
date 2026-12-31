@@ -61,6 +61,9 @@ impl Session {
             .map(|group| {
                 let view = group.current();
                 let editor = self.tabs.editor(view.document()).ok_or(Closed)?;
+                // Preparar el primer tramo al mostrar el documento, incluso si
+                // otra vista ya tiene un temporizador de indexación en marcha.
+                let advance = advance || editor.document().advance_index(0) == 0;
                 let selection = editor.selection_for(view.token()).ok_or(Closed)?;
                 let indentation = editor.indentation();
                 let coordinate = |position: Position| -> Result<_, Error> {

@@ -1892,3 +1892,35 @@ fn indentation_picker_checks_view_generation_and_mode() -> Result {
     assert!(s.indentation_picker(token).is_err());
     Ok(())
 }
+
+#[test]
+fn new_panes_start_once_and_ticks_advance_each_document_once() -> Result {
+    let dir = tempfile::tempdir()?;
+    let mut model = session();
+    let text = "東京 e\u{301} 🌍\r\n".repeat(30000);
+    let first = dir.path().join("first.txt");
+    let second = dir.path().join("second.txt");
+    fs::write(&first, &text)?;
+    fs::write(&second, &text)?;
+    model.open_file(first.to_str().ok_or("ruta inválida")?)?;
+    let start = model.panes(false)?[0].state.indexed;
+    assert!(start > 0 && start < text.len());
+    model.command("workbench.action.splitEditor")?;
+    let split = model.panes(false)?;
+    assert_eq!(split.len(), 2);
+    assert!(split.iter().all(|p| p.state.indexed == start));
+    let tick = model.panes(true)?;
+    let next = tick[0].state.indexed;
+    assert!(next > start && next < text.len());
+    assert_eq!(tick[1].state.indexed, next);
+    assert_eq!(model.progress(false).indexed, next);
+
+    model.open_file(second.to_str().ok_or("ruta inválida")?)?;
+    let panes = model.panes(false)?;
+    assert_eq!(panes[0].state.indexed, next);
+    assert_eq!(panes[1].state.indexed, start);
+    let tick = model.panes(true)?;
+    assert!(tick[0].state.indexed > next);
+    assert_eq!(tick[1].state.indexed, next);
+    Ok(())
+}

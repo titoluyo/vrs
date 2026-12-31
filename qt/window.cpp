@@ -83,7 +83,9 @@ bool Window::openFile(const QString &path) {
 void Window::refresh(bool reveal, bool tick) {
     if (reveal)
         shell->restorePanel();
-    auto panes = session->panes(true);
+    // El temporizador avanza el índice. Una tecla solo necesita las filas
+    // iniciales de un documento nuevo y las posiciones que haya solicitado.
+    auto panes = session->panes(tick);
     if (session->finish_location()) {
         panes = session->panes(false);
         reveal = true;

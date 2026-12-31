@@ -452,6 +452,18 @@ int main(int argc, char **argv) {
         const auto start = window.progress();
         CHECK(start.bytes == size_t(bytes.size()));
         CHECK(start.indexed > 0 && start.indexed < start.bytes);
+        // Sin volver al bucle de eventos, el movimiento local no debe
+        // gastar otro lote de indexación por cada pulsación.
+        auto *pane = window.editorAt(0);
+        const auto moveCursor = [pane](Qt::Key code) {
+            QKeyEvent key(QEvent::KeyPress, code, Qt::NoModifier);
+            QApplication::sendEvent(pane, &key);
+            return pane->cursor().column;
+        };
+        CHECK(moveCursor(Qt::Key_Right) == 2);
+        CHECK(moveCursor(Qt::Key_End) == size_t(line.size() - 2));
+        CHECK(moveCursor(Qt::Key_Home) == 0);
+        CHECK(window.progress().indexed == start.indexed);
         auto *node = QAccessible::queryAccessibleInterface(window.editorAt(0));
         CHECK(node && node->textInterface());
         auto *reader = node->textInterface();
@@ -478,6 +490,11 @@ int main(int argc, char **argv) {
             QElapsedTimer deadline;
             deadline.start();
             while (window.progress().indexed < start.bytes && deadline.elapsed() < 5000) {
+                if (i == 0) {
+                    // La entrada continua tampoco debe posponer el temporizador.
+                    CHECK(moveCursor(Qt::Key_Right) == 2);
+                    CHECK(moveCursor(Qt::Key_Left) == 0);
+                }
                 app.processEvents();
                 QThread::msleep(1);
             }
