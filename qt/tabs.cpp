@@ -10,6 +10,7 @@
 #include <algorithm>
 
 namespace {
+constexpr int minimumTabWidth = 85;
 // El estilo de QTabBar cambia el margen del cierre entre versiones de Qt.
 // Dejar que Qt mueva el botón real al seleccionar y desplazar las pestañas.
 class TabStyle final : public QProxyStyle {
@@ -44,6 +45,9 @@ Tabs::Tabs(QWidget *parent, size_t group) : QTabBar(parent), group(group) {
     setAttribute(Qt::WA_Hover);
     setExpanding(false);
     setUsesScrollButtons(true);
+    // Con cero Qt vuelve a usar el mínimo del estilo en cada grupo.
+    // Reservar una pestaña corta y desplazar los títulos que no caben.
+    setMinimumWidth(minimumTabWidth);
     // Aquí solo existen los controles de desplazamiento de QTabBar.
     // Evitar recorrer todos los cierres en cada consulta del lector.
     for (auto *button : findChildren<QToolButton *>(Qt::FindDirectChildrenOnly))
@@ -150,7 +154,7 @@ QString Tabs::editorName(int index) const {
 }
 
 QSize Tabs::tabSizeHint(int i) const {
-    return {std::clamp(fontMetrics().horizontalAdvance(label(i)) + 58, 85, 240), 32};
+    return {std::clamp(fontMetrics().horizontalAdvance(label(i)) + 58, minimumTabWidth, 240), 32};
 }
 
 void Tabs::paintEvent(QPaintEvent *) {

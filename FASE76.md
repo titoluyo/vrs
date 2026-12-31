@@ -935,6 +935,8 @@ el cursor, el ratón y las coordenadas accesibles en cuatro escalas con
 Xvfb y Weston anidado. La [prueba de escala del compositor](parity/phase76g/ESCALA.md#escalado-del-compositor)
 mueve una misma ventana entre cuatro salidas de Sway sin servidor X.
 Faltan las transiciones entre pantallas físicas.
+Se corrigió el ancho mínimo con [dos grupos a 640 puntos](parity/phase76g/ESCALA.md#dos-grupos-a-640-puntos)
+al abrir Buscar en archivos en Wayland.
 
 En P01 se verificaron los [botones de distribución](parity/phase76g/panel-buttons/README.md)
 con el ratón, atajos y acciones de AT-SPI. Quedan diferencias en el marco

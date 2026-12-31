@@ -23,6 +23,7 @@
 #include <QStatusBar>
 #include <QTabBar>
 #include <QTemporaryDir>
+#include <QWindow>
 #include <algorithm>
 #include <cstdio>
 #include <utility>
@@ -482,6 +483,21 @@ int convertIndentation() {
     return 0;
 }
 
+// El primer evento de configuración de Wayland puede sustituir el tamaño solicitado.
+bool showConfigured(Window &window) {
+    window.show();
+    QApplication::processEvents();
+    if (!QGuiApplication::platformName().startsWith("wayland"))
+        return true;
+    QElapsedTimer timer;
+    timer.start();
+    while (!window.windowHandle()->isExposed() && timer.elapsed() < 3000) {
+        QThread::msleep(5);
+        QApplication::processEvents();
+    }
+    return window.windowHandle()->isExposed();
+}
+
 int statusPosition() {
     QTemporaryDir dir;
     QFile file(dir.filePath("test.txt"));
@@ -491,8 +507,9 @@ int statusPosition() {
     file.close();
 
     Window window;
-    window.show();
-    QApplication::processEvents();
+    CHECK(showConfigured(window));
+    // Dejar sitio para toda la línea, incluso en 640 puntos con tabuladores de ocho.
+    window.command("workbench.action.toggleAuxiliaryBar");
     auto *button = window.findChild<QToolButton *>("cursorStatus");
     auto *query = window.findChild<QLineEdit *>("query");
     CHECK(button && query && !button->isVisible());
@@ -640,8 +657,7 @@ int commandHistory(const QTemporaryDir &dir) {
 int quickPrefixes(const QTemporaryDir &dir) {
     Window window;
     CHECK(window.openProject(dir.path()) && window.openFile(dir.filePath("a.txt")));
-    window.show();
-    QApplication::processEvents();
+    CHECK(showConfigured(window));
     auto *panel = window.findChild<QWidget *>("panel");
     auto *sidebar = window.findChild<QListView *>("files");
     auto *query = window.findChild<QLineEdit *>("query");
@@ -824,8 +840,7 @@ int restoredSide(const QTemporaryDir &dir) {
         QSettings preferences(file, QSettings::IniFormat);
         Window window(&preferences);
         CHECK(window.openProject(dir.path()) && window.openFile(dir.filePath("a.txt")));
-        window.show();
-        QApplication::processEvents();
+        CHECK(showConfigured(window));
         auto *tree = window.findChild<QListView *>("files");
         auto *activity = window.findChild<QToolButton *>("activityFiles");
         auto *primary = window.findChild<QToolButton *>("togglePrimary");
@@ -868,9 +883,47 @@ int restoredSide(const QTemporaryDir &dir) {
     return 0;
 }
 
+int narrowSplit() {
+    QTemporaryDir dir;
+    CHECK(dir.isValid());
+    const auto path = dir.filePath("test.txt");
+    {
+        QFile file(path);
+        CHECK(file.open(QIODevice::WriteOnly) && file.write("abc") == 3);
+    }
+    Window window;
+    CHECK(window.openProject(dir.path()) && window.openFile(path));
+    window.resize(640, 400);
+    CHECK(showConfigured(window));
+    window.command("workbench.action.splitEditor");
+    QApplication::processEvents();
+    CHECK(window.groupCount() == 2);
+    window.command("workbench.action.findInFiles");
+    QApplication::processEvents();
+    auto *query = window.findChild<QLineEdit *>("searchText");
+    CHECK(query && query->isVisible() && window.focusWidget() == query);
+    CHECK(window.minimumSizeHint().width() <= 640);
+    CHECK(window.editorAt(0)->viewport()->width() > 70);
+    CHECK(window.editorAt(1)->viewport()->width() > 70);
+    window.command("workbench.view.explorer");
+    window.command("workbench.action.focusSecondEditorGroup");
+    CHECK(window.focusWidget() == window.editorAt(1));
+    QKeyEvent insert(QEvent::KeyPress, Qt::Key_unknown, {}, QStringLiteral("東京"));
+    QApplication::sendEvent(window.editorAt(1), &insert);
+    window.command("workbench.action.focusFirstEditorGroup");
+    CHECK(window.focusWidget() == window.editorAt(0));
+    window.command("workbench.action.files.save");
+    CHECK(window.close());
+    QFile saved(path);
+    CHECK(saved.open(QIODevice::ReadOnly) && saved.readAll() == QStringLiteral("東京abc").toUtf8());
+    return 0;
+}
+
 int narrowColumns(const QTemporaryDir &dir, bool right) {
     Window window;
     CHECK(window.openProject(dir.path()) && window.openFile(dir.filePath("a.txt")));
+    // Esta secuencia parte de 1280 sin que el compositor reduzca antes las barras.
+    window.setAttribute(Qt::WA_DontShowOnScreen);
     window.show();
     QApplication::processEvents();
     if (right)
@@ -918,8 +971,7 @@ int primarySide(const QTemporaryDir &dir) {
     Window window;
     CHECK(window.openProject(dir.path()) && window.openFile(dir.filePath("a.txt")));
     window.resize(1280, 800);
-    window.show();
-    QApplication::processEvents();
+    CHECK(showConfigured(window));
     auto *files = window.findChild<QToolButton *>("activityFiles");
     auto *tree = window.findChild<QListView *>("files");
     auto *primary = window.findChild<QToolButton *>("togglePrimary");
@@ -1151,6 +1203,7 @@ int main(int argc, char **argv) {
         CHECK(file.write(lines) == lines.size());
     }
     CHECK(panelButtons(dir) == 0);
+    CHECK(narrowSplit() == 0);
     CHECK(activityViews(dir) == 0);
     CHECK(narrowColumns(dir, false) == 0);
     CHECK(narrowColumns(dir, true) == 0);
@@ -1165,8 +1218,7 @@ int main(int argc, char **argv) {
         Window standalone;
         CHECK(standalone.openFile(dir.filePath("a.txt")));
         CHECK(standalone.openFile(dir.filePath("b.txt")));
-        standalone.show();
-        app.processEvents();
+        CHECK(showConfigured(standalone));
         auto *files = standalone.findChild<QListView *>("files");
         CHECK(files && !files->isVisible());
         const auto full = standalone.editorAt(0)->width();
@@ -1279,8 +1331,7 @@ int main(int argc, char **argv) {
 
     Window window;
     CHECK(window.openProject(dir.path()));
-    window.show();
-    app.processEvents();
+    CHECK(showConfigured(window));
     auto *tree = window.findChild<QListView *>("files");
     auto *tabs = window.findChild<QTabBar *>();
     auto *recent = window.findChild<QListWidget *>("recents");
@@ -1359,6 +1410,13 @@ int main(int argc, char **argv) {
     CHECK(recentActions(window, recent, tabs, original, ctrl, release) == 0);
     auto *close = tabs->tabButton(2, QTabBar::RightSide);
     CHECK(close);
+    // La tercera pestaña está inactiva. Desplazar la barra antes de pulsar su cierre.
+    const auto visible = [=] { return tabs->childAt(close->geometry().center()) == close; };
+    for (auto *arrow : tabs->findChildren<QToolButton *>(Qt::FindDirectChildrenOnly)) {
+        if (!visible() && arrow->isVisible() && arrow->arrowType() == Qt::RightArrow)
+            arrow->click();
+    }
+    CHECK(visible() && tabs->currentIndex() == 1);
     click(close, close->rect().center());
     CHECK(tabs->count() == 2);
     key(window, Qt::Key_Tab, ctrl);

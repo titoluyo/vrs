@@ -23,7 +23,6 @@ Group::Group(Window &owner, vrs::Session &session, size_t group)
     tabFont.setPixelSize(13);
     tabs->setFont(tabFont);
     tabs->setFixedHeight(strip->height());
-    tabs->setMinimumWidth(0);
     bar->addWidget(tabs, 1);
     auto *split = tool(strip, "◫", tr("Dividir el editor"), 56);
     bar->addWidget(split);

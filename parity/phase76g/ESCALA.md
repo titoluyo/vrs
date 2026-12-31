@@ -245,3 +245,52 @@ espera 150 ms de estabilidad tras recibir la escala solicitada. Se
 repitieron los siete estados tres veces con éxito, además de las cuatro
 escalas forzadas en Xvfb y las cuatro de Weston. El arnés rechaza una
 recompilación entre muestras. Estos ensayos usan pantallas virtuales.
+
+## Dos grupos a 640 puntos
+
+Con Qt 6.8.2 en Linux x64, Weston anidado con kiosk-shell, salida de
+1280 × 800 y `QT_SCALE_FACTOR=2`, abrir un proyecto y un archivo, dividir
+el editor y abrir Buscar en archivos. Con ambas barras laterales visibles,
+la revisión `0d62be2` podía solicitar 1336 × 800 en pantalla completa.
+Weston abortaba la conexión al exceder el ancho de la salida. Existe riesgo
+de perder ediciones pendientes si se corta la conexión.
+
+Cada barra de pestañas pedía 125 puntos. El ancho mínimo explícito de cero
+dejaba a Qt usar la medida del estilo. Ahora [Tabs](../../qt/tabs.cpp)
+reserva el ancho de una pestaña corta (85 puntos) y conserva las flechas
+para acceder a las demás. En Weston el ancho
+mínimo del conjunto era 668. Tras el cambio el control offscreen midió 588.
+A 640 cada editor conservó 140
+puntos de ancho de área visible. En una prueba adicional tres grupos
+todavía pidieron 729 puntos. El alcance de esta corrección es de dos grupos.
+
+La [prueba de navegación](../../qt/navigation_test.cpp) reproduce el
+ancho insuficiente sin compositor. Comprueba que el usuario pueda enfocar
+la búsqueda, volver al segundo grupo, insertar «東京», guardar desde el
+primero y recuperar los bytes de «東京abc». Para probarlo con el mismo
+cliente en una sesión propia, desde la raíz del proyecto compilado usar
+
+```sh
+QT_SCALE_FACTOR=2 target/qt/navigation-test -platform wayland
+```
+
+Al 125 % la primera configuración de Wayland podía llegar entre dos
+lecturas de geometría. Las pruebas que comparan tamaños esperan a que
+la ventana esté expuesta. El ensayo de arrastre que necesita empezar con
+1280 puntos usa una ventana fuera de pantalla para que el compositor no
+estreche las barras antes del primer paso. El ensayo de sangría deja
+espacio para la línea completa y la prueba de recientes desplaza la barra
+hasta comprobar que el cierre recibe el clic.
+
+Pasó navegación a 100, 125 y 200 % en Xvfb y Weston anidado. En Weston
+se repitió dos veces más a 125 y 200 %. Los 19 CTest pasaron con Qt
+6.8.2 y el runtime 6.10.3. Pasaron MinGW y navegación bajo Wine con
+FreeType, 269 pruebas Rust con rust-analyzer, una del laboratorio,
+524 de Python, Clippy, formato, arquitectura y actionlint. Faltan los
+equipos físicos y el escalado real por monitor. Se reservó la CI nativa
+para agrupar cambios con `[skip ci]` en esta entrega.
+
+Se repitieron los 46 pasos de X11 y Sway contra los tres controles de
+cada perfil. Pasaron los controles de estado y las 92 capturas y las
+12 trazas coincidieron con `0d62be2`. El binario Release medido tiene
+SHA-256 `0b53e793d678150782091037fc08d18121e5a269ac954d73f09f6d931e2a57a7`.
