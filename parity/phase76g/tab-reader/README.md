@@ -162,3 +162,41 @@ Mayús+Intro al enviar una consulta con 257 coincidencias. El servicio
 procesa como máximo 128 mensajes por sondeo. Se mantuvo el comportamiento
 del producto. Pasaron 30 repeticiones con Qt 6.8.2, 30 con 6.10.3 en
 Linux y diez con MinGW en Wine.
+
+### Verificación de 8566448
+
+Se repitió la prueba inicial con el observador AT-SPI persistente en
+Xvfb y Weston anidado. Se recuperaron el foco y el contenido tras cada
+serie sin agotar la espera. Se comprobó además el recorrido con clientes
+nuevos en ambos perfiles con Qt 6.10.3. Se observaron los 48 cambios
+en orden en cada sesión sin altas de editores ni rutas caducadas.
+Persisten avisos de Qt sobre `Window:Destroy` y, en 6.10.3, sobre
+`GetApplicationBusAddress`.
+
+Pasaron formato, Clippy, arquitectura, actionlint, 261 pruebas Rust
+del workspace con rust-analyzer, una del laboratorio, 441 pruebas de
+Python y 19 de CTest con cada una de las dos versiones de Qt.
+Los 46 pasos de estado se comprobaron contra tres referencias por perfil
+con cada versión en Xvfb y Sway anidado. En las 184 comparaciones con el
+ejecutable anterior de VRS coincidieron las capturas RGB y los informes
+de regiones. P01 a P06 siguen abiertos frente a VS Code.
+
+Se prepararon dos veces los mismos binarios con el
+[empaquetador de Linux](../../../scripts/linux_candidate.py).
+Los archivos comprimidos y el índice fueron idénticos. La huella SHA-256
+de `packages.json` fue
+`69f07b6f075db85a4ed3a8f0d8934df8d10c479236f207b2304f5c669d8b6fa2`.
+En la [imagen de Debian 13.8](../debian13/README.md) sin SDK ni red
+exterior, se probaron ambos perfiles gráficos con egui de esta revisión
+y de `c6fa4dc`. Los doce procesos salieron con código cero. Las huellas
+y los tamaños de los doce guardados coincidieron con los del
+[control](../indent-width/recovery.json).
+
+La [matriz de 8566448](https://github.com/titoluyo/vrs/actions/runs/52936751700)
+pasó los diez trabajos. Se verificaron Rust, el puente CXX y Qt en
+Linux x64, Windows x64 con MSVC y macOS Intel y Apple Silicon. Pasaron
+CTest, la instalación en los cuatro runners y el arranque reubicado
+en Windows y ambos Mac. Se midieron 28 minutos redondeados, 55 al
+sumar el intento anterior. El coste de cómputo con runners estándar
+públicos fue de 0 USD. Se excluye el almacenamiento. Sigue pendiente la
+validación de los cinco escritorios físicos.
