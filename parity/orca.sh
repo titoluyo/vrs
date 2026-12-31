@@ -12,7 +12,12 @@ export HOME
 export XDG_CONFIG_HOME="$HOME/config" XDG_CACHE_HOME="$HOME/cache"
 export XDG_RUNTIME_DIR="$HOME/runtime" GSETTINGS_BACKEND=memory
 mkdir -m 700 "$XDG_RUNTIME_DIR"
-export QT_QPA_PLATFORM=xcb QT_LINUX_ACCESSIBILITY_ALWAYS_ON=1
+# El escritorio puede fijar Wayland para las aplicaciones que se inician aquí.
+unset WAYLAND_DISPLAY WAYLAND_SOCKET SWAYSOCK I3SOCK AT_SPI_BUS_ADDRESS GDK_BACKEND
+export XDG_SESSION_TYPE=x11 QT_QPA_PLATFORM=xcb QT_LINUX_ACCESSIBILITY_ALWAYS_ON=1
+# dbus-broker necesita systemd, ausente en este bus. Con journald, Qt omite
+# stderr al redirigirlo y los avisos que se cuentan abajo no llegarían a qt.log.
+export ATSPI_DBUS_IMPLEMENTATION=dbus-daemon QT_FORCE_STDERR_LOGGING=1
 export VRS_SAMPLE="$HOME/reader.txt" VRS_QUICK=0
 case "${VRS_FILES:-}" in
     1|button|history) VRS_QUICK=1 ;;
@@ -68,14 +73,26 @@ xvfb-run -a -s '-screen 0 1440x960x24 -dpi 96' dbus-run-session -- sh -eu -c '
         fi
         speech=-e
     fi
-    orca "$speech" speech -d braille --debug-file "$HOME/orca.log" >"$HOME/reader.log" 2>&1 &
+    # Orca 51 retiró -e y -d. La voz queda activa y se desconecta del usuario
+    # mediante SPEECHD_ADDRESS.
+    if orca --help | grep -q -- "--disable"; then
+        set -- "$1" "$speech" speech -d braille
+    else
+        if [ -z "${SPEECHD_ADDRESS:-}" ]; then
+            export SPEECHD_ADDRESS="unix:$XDG_RUNTIME_DIR/disabled.sock"
+        fi
+        set -- "$1"
+    fi
+    binary=$1
+    shift
+    orca "$@" --debug-file "$HOME/orca.log" >"$HOME/reader.log" 2>&1 &
     reader=$!
     sleep 3
     kill -0 "$reader"
     if [ "${VRS_FILES:-}" = unicode ]; then
-        set -- "$1" "$HOME/otro.txt" "$VRS_SAMPLE"
+        set -- "$binary" "$HOME/otro.txt" "$VRS_SAMPLE"
     else
-        set -- "$1" "$VRS_SAMPLE"
+        set -- "$binary" "$VRS_SAMPLE"
     fi
     if [ -n "${VRS_WESTON:-}" ]; then
         "$VRS_WESTON" --backend=x11 --renderer=pixman --shell=kiosk-shell.so \

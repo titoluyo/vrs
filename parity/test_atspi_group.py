@@ -31,6 +31,9 @@ class GroupTests(unittest.TestCase):
         events = [line, line.replace("(1, 0,", "(0, 0,"), line.replace("Dequeued", "Queueing"),
                   line.replace(" b, grupo 0", ", grupo 4")]
         self.assertEqual(focus_order("\n".join(events)), [0, 4])
+        # Orca 51 añade una dirección, distinta en cada consulta, tras el nombre.
+        orca51 = [event.replace("'] in", "' (0x7fae34575a40)] in") for event in events]
+        self.assertEqual(focus_order("\n".join(orca51)), [0, 4])
 
     def test_detached_button(self):
         trial = self.data["intermediate"]["wayland"]

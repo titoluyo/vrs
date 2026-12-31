@@ -159,3 +159,6 @@ class UnicodeSelectionTest(unittest.TestCase):
         selected = f"AXText: Selected text of [text: '{name}'] '東京' (5-7)"
         log = "\n".join([title, selected, selected, "SPEECH OUTPUT: 'selected'", title, selected])
         self.assertEqual(reader_events(log), [[name], [name, "東京", 5, 7]] * 2)
+        orca51 = (log.replace(" text.'", " text'").replace("'] '東京' (5-7)", "' (0x7fee7f480480)]'東京' (5 - 7)"))
+        self.assertNotEqual(orca51, log)
+        self.assertEqual(reader_events(orca51), reader_events(log))

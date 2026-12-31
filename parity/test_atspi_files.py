@@ -80,4 +80,6 @@ class QuickReaderTest(unittest.TestCase):
 """
         expected = dict(messages=["2 of 2, b/nota.txt"], announcements=1, content=True)
         self.assertEqual(observe(log), expected)
+        orca51 = log.replace("name']", "name' (0x7f78b519bc40)]").replace("'dos.'", "'dos'")
+        self.assertEqual(observe(orca51), expected)
         self.assertFalse(observe(log.replace("SPEECH OUTPUT", "DESCRIPTION"))["messages"])

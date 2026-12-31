@@ -9,6 +9,7 @@ from time import sleep
 
 from atspi_files import HINT, snapshot
 from atspi_keyboard import descendants, press
+from orca_log import plain
 
 
 ANNOUNCEMENTS = [
@@ -83,7 +84,7 @@ def sample():
     restored = snapshot(Atspi, editor=True)
     with log.open("rb") as stream:
         stream.seek(start)
-        events = stream.read().decode("utf8")
+        events = plain(stream.read().decode("utf8"))
     spoken = re.findall(r"SPEECH OUTPUT: '([^']*)'", events)
     messages = [line for line in spoken if "/nota.txt" in line or line.startswith("Selection unavailable")]
     count = events.count("Dequeued object:announcement for [text: 'Search files by name']")

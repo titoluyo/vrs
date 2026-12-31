@@ -15,6 +15,8 @@ export XDG_RUNTIME_DIR="$HOME/runtime" GSETTINGS_BACKEND=memory
 mkdir -m 700 "$XDG_RUNTIME_DIR"
 export XDG_SESSION_TYPE=wayland GDK_BACKEND=wayland QT_QPA_PLATFORM=wayland
 export QT_LINUX_ACCESSIBILITY_ALWAYS_ON=1 LC_ALL=C.UTF-8
+# Mismos motivos que en orca.sh.
+export ATSPI_DBUS_IMPLEMENTATION=dbus-daemon QT_FORCE_STDERR_LOGGING=1
 printf 'one two\nhola café\ntres\n' >"$HOME/reader.txt"
 printf 'xwayland disable\ndefault_border none\noutput * mode 1280x800\n' >"$HOME/sway.conf"
 dbus-run-session -- sh -eu -c '

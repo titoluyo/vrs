@@ -60,3 +60,17 @@ for n in 1 2 3; do
 done
 python3 -m unittest discover -s parity -p test_orca.py
 ```
+
+## Orca 51
+
+El arnés admite también Orca 51.x, que retiró `-e` y `-d`, añade una
+dirección tras el nombre de cada objeto y no termina en punto las líneas
+leídas. [orca_log.py](../../orca_log.py) retira esa dirección antes de
+analizar el registro. Sin VRS_VOICE la voz queda activa y se dirige a un
+socket inexistente.
+
+En Arch, con Qt 6.8.2, pasaron todos los modos de VRS_FILES en Xvfb y Weston
+y el recorrido de [orca_wayland.sh](../../orca_wayland.sh) en Sway anidado.
+El modo `group` pasó además con Qt 6.12.1. Orca 51 rechaza una segunda
+instancia del mismo usuario. Para ejecutar varios ensayos a la vez hay que
+separar sus espacios de procesos con `unshare`.

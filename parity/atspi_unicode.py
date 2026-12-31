@@ -9,6 +9,7 @@ import sys
 from time import sleep
 
 from atspi_keyboard import descendants
+from orca_log import plain
 from reader_files import SAMPLES, verify_samples, write_samples
 
 
@@ -24,9 +25,9 @@ def reader_events(log):
     # Registrar el nombre preparado para voz y las consultas completas de
     # selección. Orca puede repetir la misma consulta al mover el cursor.
     events = []
-    for line in log.splitlines():
+    for line in plain(log).splitlines():
         title = re.search(r"SPEECH OUTPUT: '(Editor de texto .*?, grupo [0-9]+) text\.?'", line)
-        selected = re.search(r"Selected text of \[text: '(.*?)'\] '(.*?)' \((\d+)-(\d+)\)", line)
+        selected = re.search(r"Selected text of \[text: '(.*?)'\] ?'(.*?)' \((\d+) ?- ?(\d+)\)", line)
         if title:
             events.append([title[1]])
         elif selected and selected[2] in {s[2] for s in SAMPLES}:

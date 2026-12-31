@@ -11,6 +11,7 @@ from time import sleep
 from atspi_cache import summarize
 from atspi_cycle import prepare_tabs, send
 from atspi_files import snapshot
+from orca_log import plain
 
 
 DELAYS = (100, 30, 10)
@@ -33,7 +34,7 @@ def fixture(count):
 def selection_order(log):
     pattern = (r"Queueing object:state-changed:selected for "
                r"\[page tab: 'Editor de texto nota\.txt ([a-h]), grupo 0'\]")
-    return "".join(re.findall(pattern, log))
+    return "".join(re.findall(pattern, plain(log)))
 
 
 def check(result, count=2):

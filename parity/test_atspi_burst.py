@@ -16,6 +16,8 @@ class BurstTests(unittest.TestCase):
                  "[page tab: 'Editor de texto nota.txt a, grupo 0'] in vrs-qt")
         lines = [event, event.replace("page tab", "list item"), event.replace(" a,", " b,")]
         self.assertEqual(selection_order("\n".join(lines)), "ab")
+        orca51 = [line.replace("'] in", "' (0x7fae345f8f80)] in") for line in lines]
+        self.assertEqual(selection_order("\n".join(orca51)), "ab")
 
     def test_orca_runs(self):
         data = json.loads(DATA.read_bytes())

@@ -8,6 +8,7 @@ import subprocess
 from time import sleep
 
 from atspi_keyboard import descendants, press
+from orca_log import plain
 
 
 FIRST = "1 of 2, a/nota.txt"
@@ -18,11 +19,13 @@ HINT = "Open to the Side (Ctrl+Return)"
 
 
 def observe(log):
+    log = plain(log)
     output = re.findall(r"SPEECH OUTPUT: '([^']*)'", log)
     return {
         "messages": [line for line in output if "/nota.txt" in line or EMPTY in line],
         "announcements": log.count("Dequeued object:announcement for [text: 'Search files by name']"),
-        "content": "dos." in output,
+        # Orca 48 terminaba la línea leída con un punto.
+        "content": "dos" in output or "dos." in output,
     }
 
 

@@ -7,12 +7,13 @@ import re
 from atspi_burst import focused
 from atspi_cache import summarize
 from atspi_cycle import prepare_tabs, send
+from orca_log import plain
 
 
 def focus_order(log):
     pattern = (r"Dequeued object:state-changed:focused for "
                r"\[text: 'Editor de texto nota\.txt(?: b)?, grupo (\d+)'\] in vrs-qt .*?\(1, 0,")
-    return [int(group) for group in re.findall(pattern, log)]
+    return [int(group) for group in re.findall(pattern, plain(log))]
 
 
 def check(result):
