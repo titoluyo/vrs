@@ -10,7 +10,7 @@ import sys
 import tarfile
 from time import monotonic, sleep
 
-from native_recovery import recovery_case
+from native_cases import recovery_cases
 from qt_runtime import libraries, replacement
 from check_install import digest
 from linux_candidate import PRODUCTS, verify, write_json
@@ -144,14 +144,23 @@ def check_relocation(out, env):
 
 
 def sequence(args, runtime, wayland):
+    for label, case in recovery_cases(False, clipboard=args.clipboard).items():
+        run_case(args, runtime, wayland, label, case)
+
+
+def run_case(args, runtime, wayland, label, case):
     out = args.output.resolve()
-    path = out / "sesión 東京.txt"
-    initial, steps = recovery_case()
+    folder = out
+    if label == "clipboard":
+        folder = out / label
+        folder.mkdir()
+    path = folder / "sesión 東京.txt"
+    initial, steps = case
     path.write_bytes(initial.encode())
     expected = initial
     records = []
     for index, (name, keys, result) in enumerate(steps):
-        home = out / f"home{index}"
+        home = folder / f"home{index}"
         home.mkdir()
         binary = out / name / "bin" / name
         env = dict(
@@ -181,12 +190,12 @@ def sequence(args, runtime, wayland):
             )
         elif plugins:
             env["QT_PLUGIN_PATH"] = str(plugins)
-        if index == 0 and args.relocate:
+        if label == "recovery" and index == 0 and args.relocate:
             check_relocation(out, env)
         if path.read_bytes() != expected.encode():
             raise ValueError("El archivo cambió entre ventanas")
         before = digest(path)
-        with running([binary, path], home, env, out / f"window{index}.log") as child:
+        with running([binary, path], home, env, folder / f"window{index}.log") as child:
             focus(child, wayland)
             edit_and_save(keys)
             wait(child, lambda: path.exists() and path.read_bytes() == result.encode())
@@ -206,12 +215,12 @@ def sequence(args, runtime, wayland):
             )
             expected = result
         sleep(0.3)
-    if (
-        path.read_bytes() != steps[0][2].encode()
-        or records[0]["after"] != records[2]["after"]
-    ):
-        raise ValueError("Falló el recorrido de recuperación")
-    write_json(out / "recovery.json", records)
+    restore_original = label == "clipboard"
+    target = initial if restore_original else steps[0][2]
+    first_hash = records[0]["before" if restore_original else "after"]
+    if path.read_bytes() != target.encode() or first_hash != records[-1]["after"]:
+        raise ValueError(f"Falló el recorrido · {label}")
+    write_json(out / f"{label}.json", records)
 
 
 def exercise(args):
@@ -245,6 +254,9 @@ def main():
     parser.add_argument("--weston", type=Path)
     parser.add_argument(
         "--relocate", action="store_true", help="Probar una copia con Qt del sistema"
+    )
+    parser.add_argument(
+        "--clipboard", action="store_true", help="Probar corte y pegado en el display privado"
     )
     source = parser.add_mutually_exclusive_group()
     source.add_argument("--plugins", type=Path)

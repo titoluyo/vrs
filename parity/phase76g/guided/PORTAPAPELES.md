@@ -86,11 +86,74 @@ recalcula las huellas de cada paso a partir del [caso](../../../scripts/native_c
 Rechaza una variante ausente en un informe o dos resultados que coinciden
 entre sí pero contienen un pegado incorrecto.
 
-Docker agotó el espacio al preparar la capa temporal. Los ensayos se
-ejecutaron en Debian 13 del workspace con Qt 6.8.2, copias reubicadas y
-perfiles separados. Para Wayland se añadieron a la copia local los
-complementos `libqwayland-generic.so` y `libxdg-shell.so`. Un controlador
-externo utilizó xdotool en Xvfb privado, con Weston anidado para Wayland.
-Respondió por tubería al ensayo de conflicto, de ahí `terminal: false`.
-Quedan pendientes la instalación limpia de esta revisión, la comprobación
-de los avisos y las sesiones físicas en los cinco destinos.
+En el primer ensayo se usó Debian 13 del workspace con Qt 6.8.2, copias
+reubicadas y perfiles separados. Para Wayland se añadieron a la copia
+local los complementos `libqwayland-generic.so` y `libxdg-shell.so`.
+Un controlador externo utilizó xdotool en Xvfb privado, con Weston
+anidado para Wayland. Respondió por tubería al ensayo de conflicto,
+de ahí `terminal: false`.
+
+## Paquetes instalados sin SDK
+
+Se empaquetaron dos veces los mismos ejecutables con el árbol de
+`f81c113`. Los dos tar.gz y el [índice](clipboard-packages.json)
+coincidieron byte por byte con `cmp`. Los ejecutables conservan las
+huellas de `d1adcf0`. El cambio entre esas revisiones afectó al ensayo
+y su documentación. Esta comparación solo mide el empaquetado.
+
+Una vez recuperado espacio para la capa temporal de Docker, se repitieron
+los cuatro recorridos con `--clipboard --conflict` en Debian 13.8 x64
+sin SDK, compiladores ni acceso a la red externa. Se usaron la raíz
+de solo lectura, UID 65534 y los complementos Qt 6.8.2 de la distribución.
+Los cuatro informes JSON deserializados coincidieron íntegramente con
+los del [ensayo inicial](clipboard.json), incluidos los dos guardados
+externos. Se comprobaron los manifiestos antes y después del ensayo.
+
+### Repetir automáticamente en Linux x64
+
+Con Docker y dos parejas de [paquetes internos de confianza](../debian13/README.md),
+desde la raíz del repositorio
+
+```bash
+bash packaging/debian13/check.sh actual --clipboard > actual.json
+bash packaging/debian13/check.sh actual --clipboard --fallback anterior > anterior.json
+```
+
+Cada directorio de entrada contiene `packages.json`, `vrs-qt.tar.gz` y
+`vrs-desktop.tar.gz`. Se conserva el Qt actual en las dos ejecuciones.
+El [verificador](../../../scripts/check_recovery.py) abre una pantalla
+privada para cada perfil y crea un archivo y directorios de usuario
+independientes para cada caso. Comprueba las bibliotecas cargadas, el
+contenido en disco antes y después del cierre y la salida de cada editor.
+El ensayo automático incluye la recuperación ordinaria. El conflicto
+simultáneo se comprueba por separado con el lanzador guiado.
+
+En esta ejecución se reutilizó la imagen local `590cb898c17a` de
+[Debian 13](../../../packaging/debian13/Dockerfile), omitiendo el paso
+de construcción de la imagen. Se inició un contenedor nuevo por comando.
+Los informes de la [pareja actual](clipboard-current.json) y de
+[Qt con egui anterior](clipboard-fallback.json) detallan las bibliotecas
+y sus huellas. Qt cargó `libqxcb.so` y `libqwayland-generic.so` en sus
+respectivos perfiles. Bajo Weston, egui también cargó el cliente Wayland.
+El [control de resultados](../../../scripts/test_debian_runtime.py)
+coteja las 24 escrituras de los dos casos contra los informes guiados,
+con el ejecutable, la salida, el tamaño y las dos huellas de cada paso.
+
+La imagen incluye las bibliotecas de ejecución de Qt. Quedan pendientes
+la revisión de licencias, la observación de los avisos y la validación
+gráfica en los cinco destinos físicos.
+
+## Matriz nativa
+
+La [ejecución 52978556518](https://github.com/titoluyo/vrs/actions/runs/52978556518)
+agrupó los cambios de foco, entrada de texto y Extensiones hasta
+`f81c11381fea7ec15ab72566bdf671eee8a6629e`. Pasaron los diez trabajos,
+incluidos Rust y Qt en Linux x64, Windows MSVC x64, macOS Intel y
+macOS Apple Silicon. Tras el cierre, `python3 scripts/ci_usage.py 52978556518`
+contabilizó 29 minutos redondeados y 0 USD de cómputo en runners estándar
+del repositorio público. El empaquetado opcional de Actions quedó desactivado.
+
+La ampliación de `check.sh` y los informes de Debian son posteriores a
+esa matriz. Se verificaron en el laboratorio, con la suite de AGENTS.md
+y las 19 pruebas de CTest. La ejecución de Actions no interactuó con
+el portapapeles de un escritorio físico.

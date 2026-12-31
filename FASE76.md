@@ -1353,7 +1353,12 @@ el foco de Extensiones, la cancelación de una secuencia de atajos y
 el corte de un grafema. Qt deshace, pega y guarda. egui vuelve a abrir
 el documento y Qt recupera los bytes originales tras la segunda edición.
 En Xvfb y Weston anidado se comprobaron los tres guardados con egui
-de `d1adcf0` y con el de `17f3617`.
+de `d1adcf0` y con el de `17f3617`. Los cuatro informes coincidieron
+al repetir la prueba con los paquetes de `f81c113` y el mismo egui de
+reserva en [Debian sin SDK](parity/phase76g/guided/PORTAPAPELES.md#paquetes-instalados-sin-sdk).
+Para repetir el corte y la recuperación en una pantalla privada, usar
+`bash packaging/debian13/check.sh actual --clipboard` y después añadir
+`--fallback anterior` con la pareja de paquetes de otra revisión.
 
 Con [`--conflict`](parity/phase76g/guided/CONFLICTO.md) egui escribe
 mientras Qt conserva una edición sin guardar. El ensayo verifica los bytes

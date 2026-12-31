@@ -86,15 +86,17 @@ def rollback(current, previous, dest, old_hash):
     return selected, info
 
 
-def profile(qpa, source, index):
+def profile(qpa, source, index, *, clipboard=False):
     output = Path(qpa).resolve()
     cmd = [sys.executable, "scripts/check_recovery.py", source, qpa, "--relocate"]
+    if clipboard:
+        cmd.append("--clipboard")
     if qpa == "wayland":
         cmd.extend(["--weston", "/usr/bin/weston"])
     try:
         subprocess.run(cmd, timeout=150, check=True)
     except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
-        for log in sorted(output.glob("*.log")):
+        for log in sorted(output.rglob("*.log")):
             print(log.name, log.read_text(errors="replace")[-2000:], file=sys.stderr)
         raise
     for name in PRODUCTS:
@@ -102,15 +104,19 @@ def profile(qpa, source, index):
     smoke = json.loads((output / "relocation.json").read_text())
     if smoke["binary"] != index["vrs-qt"]["binary"] or smoke["qpa"] != qpa:
         raise ValueError("La instalación reubicada difiere del candidato")
-    return dict(
+    report = dict(
         relocation=smoke,
         recovery=json.loads((output / "recovery.json").read_text()),
     )
+    if clipboard:
+        report["clipboard"] = json.loads((output / "clipboard.json").read_text())
+    return report
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--fallback", action="store_true")
+    parser.add_argument("--clipboard", action="store_true")
     args = parser.parse_args()
     report = inspect()
     with tempfile.TemporaryDirectory() as work:
@@ -123,7 +129,7 @@ def main():
             packages, report["rollback"] = rollback(packages, previous, source, old_hash)
         report["offscreen"] = relocate(root / "current/vrs-qt", "Linux", "offscreen")
         for qpa in ("xcb", "wayland"):
-            report[qpa] = profile(qpa, source, packages)
+            report[qpa] = profile(qpa, source, packages, clipboard=args.clipboard)
     print(json.dumps(report, indent=2, sort_keys=True))
 
 
