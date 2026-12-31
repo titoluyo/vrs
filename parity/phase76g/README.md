@@ -63,6 +63,8 @@ El [menú compacto](header/README.md#foco-al-redimensionar) conserva el foco
 al cambiar de tamaño. En P01 a 820 puntos se alineó el buscador de X11.
 La [división a 640 puntos](ESCALA.md#dos-grupos-a-640-puntos) permite abrir
 la búsqueda y guardar desde el otro grupo en Weston al 200 %.
+El [relevo de 7.6G](../../RELEVO.md) describe la prueba de 15 grupos y los
+pendientes de validación en equipos reales.
 
 La [barra principal](primary/README.md) puede cambiar de lado. Ctrl+0
 enfoca la vista lateral actual y la acción de cierre solo aparece

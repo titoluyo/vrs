@@ -919,6 +919,49 @@ int narrowSplit() {
     return 0;
 }
 
+int manyGroups(const QTemporaryDir &dir) {
+    Window window;
+    CHECK(window.openProject(dir.path()) && window.openFile(dir.filePath("a.txt")));
+    window.resize(640, 400);
+    CHECK(showConfigured(window));
+    auto *first = window.editorAt(0);
+    first->restoreScroll({0, 50, 0});
+    const auto size = window.size();
+    const auto visible = [&window](Editor *editor) {
+        // El reparto del espacio y el ajuste de la barra generan eventos sucesivos.
+        QElapsedTimer timer;
+        timer.start();
+        auto *text = editor->viewport();
+        do {
+            QApplication::processEvents();
+            const int y = text->height() / 2;
+            if (window.focusWidget() == editor && text->visibleRegion().contains(QPoint(3, y))
+                && text->visibleRegion().contains(QPoint(text->width() - 4, y)))
+                return true;
+            QThread::msleep(5);
+        } while (timer.elapsed() < 1000);
+        return false;
+    };
+    for (int i = 1; i < 15; ++i) {
+        window.command("workbench.action.splitEditor");
+        CHECK(window.groupCount() == i + 1);
+        CHECK(visible(window.editorAt(i)));
+        CHECK(window.size() == size);
+    }
+    window.command("workbench.action.focusFirstEditorGroup");
+    CHECK(visible(first) && first->scrollPosition().row == 50);
+    window.command("workbench.action.focusSecondEditorGroup");
+    CHECK(visible(window.editorAt(1)));
+    window.command("workbench.action.focusFirstEditorGroup");
+    for (int i = 14; i >= 1; --i) {
+        window.command("workbench.action.closeActiveEditor");
+        CHECK(window.groupCount() == i && window.size() == size);
+        CHECK(visible(window.editorAt(0)));
+    }
+    CHECK(window.close());
+    return 0;
+}
+
 int narrowColumns(const QTemporaryDir &dir, bool right) {
     Window window;
     CHECK(window.openProject(dir.path()) && window.openFile(dir.filePath("a.txt")));
@@ -1204,6 +1247,7 @@ int main(int argc, char **argv) {
     }
     CHECK(panelButtons(dir) == 0);
     CHECK(narrowSplit() == 0);
+    CHECK(manyGroups(dir) == 0);
     CHECK(activityViews(dir) == 0);
     CHECK(narrowColumns(dir, false) == 0);
     CHECK(narrowColumns(dir, true) == 0);

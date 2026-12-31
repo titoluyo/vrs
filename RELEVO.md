@@ -1,0 +1,125 @@
+# Relevo de VRS · 7.6G en curso
+
+El propietario pidió cerrar el paso de grupos y detener el trabajo por
+cuota. Para retomar, usar el repositorio público `titoluyo/vrs`, rama
+`main`. El respaldo privado y su historial se quedan separados. Leer
+[AGENTS.md](AGENTS.md), [PLAN.md](PLAN.md), [FASE76.md](FASE76.md#matriz-de-validación),
+[PARIDAD.md](PARIDAD.md), las [ADR](docs/adr/) y la
+[matriz de resultados](parity/phase76g/README.md) antes de modificar nada.
+
+**Estado del producto.** El objetivo es reproducir la apariencia y la
+interacción de VS Code con lógica y servicios en Rust y Qt 6 Widgets
+mediante CXX. Las entregas E y F y los avances de G están en main.
+egui sigue siendo la interfaz predeterminada y la vía de recuperación.
+G está abierta. No retirar egui en H hasta validar los cinco destinos.
+
+## Últimos cambios y fallos reproducidos
+
+- `ee03a32` conserva la selección de Problemas al recibir de nuevo los
+  mismos diagnósticos. La [evidencia de lenguaje](parity/phase76g/late-input/DIAGNOSTICOS.md)
+  y los ensayos previos de líneas Unicode están vinculados en FASE76.md.
+- `0d62be2` corrige la pérdida de foco al alternar menú y botón compacto.
+  Ocultar antes de enfocar emitía una señal intermedia. En X11 a 820 puntos
+  el buscador pasó de x=280 a 219. [Medidas y captura](parity/phase76g/header/README.md#foco-al-redimensionar).
+- `935317c` evita que dos grupos con Buscar en archivos pidan 668 puntos
+  en una pantalla de 640. Weston cerraba la conexión con riesgo para cambios
+  sin guardar. [Reproducción y ajustes de las pruebas](parity/phase76g/ESCALA.md#dos-grupos-a-640-puntos).
+  Con tres grupos aún se pedían 729 puntos y con quince, 2421.
+- El commit que introduce este archivo contiene el paso siguiente.
+  [GroupScroll](qt/group_scroll.h) limita el desplazamiento al centro y
+  reserva ancho para dos grupos. [Shell](qt/shell.cpp) muestra el grupo
+  enfocado. La primera versión desplazaba al grupo anterior porque Qt aún
+  estaba actualizando la barra. La conexión en cola consulta el grupo
+  vigente mediante QPointer y comprueba su padre al procesar el evento.
+  No mantener referencias a vistas cerradas ni mover el cursor como
+  sustituto del desplazamiento del grupo.
+
+[La prueba manyGroups](qt/navigation_test.cpp) solicita 640 × 400, divide
+hasta 15 grupos, comprueba el tamaño de la ventana y ambos extremos visibles
+del editor enfocado, vuelve al primero en la fila 50, cambia al segundo y
+cierra hasta dejar uno. La prueba narrowSplit busca en el proyecto y
+guarda «東京abc» desde el grupo opuesto. Un compositor puede imponer otro
+tamaño. La prueba aislada de arrastre a 1280 usa WA_DontShowOnScreen.
+
+## Repetir en una copia limpia
+
+Usar Rust estable con Clippy, rustfmt, rust-analyzer y rust-src, Python
+3.12 y Qt dinámico según [qt/README.md](qt/README.md#construcción-nativa).
+Ejecutar también los controles de AGENTS.md, incluidos los de Rust con
+todas las características y pruebas ignoradas.
+
+```sh
+git status -sb
+git rev-parse HEAD
+git ls-remote origin refs/heads/main
+cmake -S qt -B target/qt -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON
+cmake --build target/qt --config Release --parallel 2
+ctest --test-dir target/qt -C Release --output-on-failure
+```
+
+En Omarchy con Wayland, dentro de la sesión gráfica, desde la raíz
+
+```sh
+QT_SCALE_FACTOR=2 target/qt/navigation-test -platform wayland
+python3 scripts/arch_session.py --linux wayland
+```
+
+Seguir la [guía de Arch](packaging/arch/README.md) para las dependencias
+y el informe de recuperación. Para probar en una sesión X11 real usar
+`-platform xcb` y `--linux x11`. Conservar el informe y anotar revisión,
+resolución, escala y compositor. Evitar capturas con datos personales.
+El workspace de esta entrega tenía menos de 0,5 GiB libres. Comprobar
+`df -h .` antes de recompilar. Los archivos de target son locales y los
+registros bajo target/g76/overflow no estarán en otro clon.
+
+## Siguiente paso al reanudar
+
+1. Probar el desplazamiento manual y por teclado con varios grupos en
+   Omarchy. En un proyecto temporal abrir un archivo largo, dividir con
+   Ctrl+\\, abrir Buscar en archivos y repetir las divisiones hasta ver
+   la barra horizontal. Cambiar de grupo con Ctrl+1 y Ctrl+2, estrechar
+   y ampliar la ventana, cerrar un grupo, guardar y volver a abrir.
+   Comprobar foco, visibilidad, posición de lectura y bytes. Repetir con
+   Orca y una transición entre monitores con escalas distintas. Comprobar
+   también el árbol accesible cuando una vista queda fuera de pantalla.
+2. Agrupar la próxima validación nativa importante de pestañas, menús y
+   grupos en la matriz completa de Actions. Revisar antes el presupuesto
+   y el SHA. No cambiar facturación. La última matriz antes de este paso
+   fue [52989653701](https://github.com/titoluyo/vrs/actions/runs/52989653701)
+   en `a3521a9`, diez trabajos correctos, 29 minutos redondeados y 0 USD
+   de cómputo estándar público según `python3 scripts/ci_usage.py 52989653701`.
+   No incluye almacenamiento. Las entregas locales posteriores usan
+   `[skip ci]`. Verificar siempre autor y confirmador noreply, hacer
+   commit y push por etapa y cotejar el SHA de main.
+3. Completar la matriz de G. Los 46 pasos de Linux no certifican paridad
+   visual de P01–P06. Siguen pendientes sesiones físicas de Linux X11 y
+   Wayland, macOS Intel y Apple Silicon y Windows 11. Registrar por destino
+   referencias, foco, IME, accesibilidad con lector, rendimiento frente a
+   egui y VS Code, instalación limpia sin SDK y recuperación con el paquete
+   anterior. Separar compilación cruzada, ejecución nativa y sesión física.
+   Solo después aplicar los [criterios de H](FASE76.md#paso-a-la-fase-8),
+   actualizar grafo y CI, y comprobar que el producto solo distribuya Qt.
+
+## Evidencia del último paso
+
+Base `935317c`, Linux x64, Qt 6.8.2 Release. El SHA-256 del ejecutable
+medido es `4e97a1626b565a61c5d20fd72503d02f7ef047e59f7d3e67e86d8491e53e300f`.
+
+- Pasaron 269 pruebas Rust del workspace incluidas las de rust-analyzer,
+  una de laboratorio y 524 de Python. Pasaron formato, Clippy, arquitectura
+  y actionlint.
+- Pasaron 19 de 19 CTest con Qt 6.8.2 y de nuevo con el runtime 6.10.3.
+  Navegación pasó en Xvfb y Weston anidado con QT_SCALE_FACTOR 1, 1.25 y 2.
+  El ensayo de 15 grupos comprueba la navegación y el tamaño en Qt.
+- El ensayo independiente de Orca y AT-SPI en Xvfb y Weston anidado
+  (`VRS_FILES=group` con [orca.sh](parity/orca.sh)) verificó los cambios
+  de foco 0 → 4 → 0 → 5 → 0 → 6 → 0. Este ensayo abre y cierra grupos
+  sucesivamente. Falta probar la lectura de 15 grupos simultáneos.
+- MinGW compiló la prueba de navegación y pasó bajo Wine con FreeType.
+  Hubo avisos de winemenubuilder y winebth. Falta ejecución nativa en
+  Windows 11 con MSVC y en ambos macOS para esta revisión.
+- Los 46 pasos en Xvfb y los 46 en Sway anidado pasaron los controles de
+  estado contra las tres referencias de cada perfil. Las 92 capturas y las
+  12 trazas coincidieron con `935317c`. Reproducción en la [guía X11](parity/README.md)
+  y la [guía Sway](parity/phase76g/sway/README.md). Este resultado compara
+  versiones de VRS y no certifica igualdad visual con VS Code.

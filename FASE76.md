@@ -937,6 +937,8 @@ mueve una misma ventana entre cuatro salidas de Sway sin servidor X.
 Faltan las transiciones entre pantallas físicas.
 Se corrigió el ancho mínimo con [dos grupos a 640 puntos](parity/phase76g/ESCALA.md#dos-grupos-a-640-puntos)
 al abrir Buscar en archivos en Wayland.
+El [desplazamiento entre grupos](RELEVO.md#evidencia-del-último-paso)
+mantiene el tamaño de la ventana y la posición del texto al trabajar con hasta 15 grupos en la prueba.
 
 En P01 se verificaron los [botones de distribución](parity/phase76g/panel-buttons/README.md)
 con el ratón, atajos y acciones de AT-SPI. Quedan diferencias en el marco

@@ -1,4 +1,5 @@
 #include "shell.h"
+#include "group_scroll.h"
 #include "window.h"
 #include "controls.h"
 #include "explorer.h"
@@ -40,7 +41,8 @@ QToolButton *closeButton(QHBoxLayout *row) {
 
 Shell::Shell(Window &window, vrs::Session &session, QSettings *settings)
     : preferences(settings), explorer(new Explorer(window)), columns(new QSplitter(this)),
-      editors(new QSplitter(this)), recent(new RecentEditors(window, this)), title(new TitleBar(window, *this)) {
+      editors(new QSplitter(this)), strip(new GroupScroll(editors)),
+      recent(new RecentEditors(window, this)), title(new TitleBar(window, *this)) {
     setObjectName("shell");
     auto uiFont = font();
     uiFont.setPixelSize(13);
@@ -81,7 +83,7 @@ Shell::Shell(Window &window, vrs::Session &session, QSettings *settings)
     syncActivity();
     columns->addWidget(sideViews);
     columns->addWidget(center);
-    center->addWidget(editors);
+    center->addWidget(strip);
     QVBoxLayout *body;
     QHBoxLayout *tools;
     panel = section(this, "Problems", body, tools);
@@ -330,8 +332,10 @@ void Shell::focusActive(QWidget &editor) {
     // Escape en la paleta debe devolver el teclado a una superficie visible.
     if (columns->isHidden())
         panel->setFocus();
-    else
+    else {
         editor.setFocus();
+        strip->reveal(editor);
+    }
 }
 
 void Shell::togglePanel() {

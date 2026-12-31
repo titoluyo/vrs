@@ -10,6 +10,7 @@ class QStackedWidget;
 class Extensions;
 class Window;
 class QSplitter;
+class GroupScroll;
 class QSettings;
 class QHBoxLayout;
 class QLabel;
@@ -59,6 +60,7 @@ private:
     Extensions *extensions;
     QSplitter *columns;
     QSplitter *editors;
+    GroupScroll *strip;
     QSplitter *center;
     QWidget *panel;
     QHBoxLayout *mainRow;
