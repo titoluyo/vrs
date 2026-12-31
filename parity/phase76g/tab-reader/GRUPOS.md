@@ -52,6 +52,36 @@ comprueba también que la × retirada no cierre otra pestaña y que su
 referencia expire al retirar la siguiente. Ambas pruebas se ejecutaron
 con AT-SPI activo en Xvfb con Qt 6.8.2 y 6.10.3.
 
+## Quince grupos abiertos a la vez
+
+La [sonda de grupos simultáneos](../../atspi_overflow.py) divide un archivo
+hasta 15 grupos con Orca activo y consulta todo el árbol desde otro proceso
+en cinco momentos. Se ejecuta con `VRS_FILES=overflow`. Con `eae247b` el
+foco, el texto y el guardado eran correctos, pero aparecieron dos defectos.
+
+- Los 15 grupos se declaraban a la vista (`SHOWING`) aunque el área central
+  solo mostraba cinco. Ahora el editor, sus pestañas y la × se declaran
+  fuera de la vista cuando el contenedor recorta la zona de texto.
+- Los grupos se leían del último al primero. QSplitter envía al fondo cada
+  vista que inserta y Qt recorre los hijos en ese orden. También afectaba a
+  la barra lateral, el centro y la barra secundaria.
+  [readInOrder](../../../qt/reading.h) restablece el orden de las columnas.
+
+Tras el cambio pasaron Xvfb y Weston anidado con Qt 6.8.2 y 6.12.1. Orca 51
+recibió los 31 cambios de foco en orden y no hubo consultas perdidas. Los
+[resultados](overflow.json) incluyen el control anterior. `manyGroups`
+comprueba lo mismo dentro del proceso y falla sin la corrección.
+
+De las 46 capturas de Xvfb, 45 coinciden píxel a píxel con las anteriores.
+En la primera de P01 varían 198 píxeles del borde de la «V» de fondo, como
+máximo en 2 niveles de 255. El botón de dividir y la ruta de los grupos
+recortados siguen declarándose a la vista. Un lector que conserve en caché
+el estado de un grupo no recibe un aviso cuando este entra o sale de la vista.
+
+El modo `burst` a 10 ms por tecla falla de forma intermitente en este
+equipo con seis ensayos en paralelo, en 5 de 9 ejecuciones con el binario
+anterior y en 4 de 9 con el nuevo. No se atribuye a este cambio.
+
 ## Repetición
 
 En la [sesión aislada para Orca](../orca/README.md#reproducción),

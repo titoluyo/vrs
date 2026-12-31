@@ -212,5 +212,7 @@ recortarse. El mínimo en ese mismo ensayo bajó a 520. `wideFont` repite la
 prueba con más espacio entre letras y falla sin el cambio también en Linux.
 
 Las 46 capturas de Xvfb son idénticas píxel a píxel a las del ejecutable
-anterior. Pasaron los 19 casos de CTest con Qt 6.8.2 y con 6.12.1. Falta
-repetir el trabajo nativo de Windows.
+anterior. Pasaron los 19 casos de CTest con Qt 6.8.2 y con 6.12.1. En
+[Windows MSVC](https://github.com/titoluyo/vrs/actions/runs/53017796174)
+pasaron después los 15 casos con `eae247b`, incluidos `narrowSplit` y
+`wideFont`. Es un runner de Actions y no una sesión física de Windows 11.

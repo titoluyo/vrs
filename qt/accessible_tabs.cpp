@@ -1,5 +1,6 @@
 #include "tabs.h"
 #include "tab_close.h"
+#include "reading.h"
 #include <QAccessibleWidget>
 
 // El objeto que Qt registra debe seguir a la vista, incluso si se cierra
@@ -108,7 +109,7 @@ public:
         result.selected = tabs()->currentIndex() == index();
         result.disabled = !tabs()->isEnabled() || !tabs()->isTabEnabled(index());
         result.invisible = !tabs()->isVisible() || !tabs()->isTabVisible(index());
-        result.offscreen = !result.invisible && rect().isEmpty();
+        result.offscreen = !result.invisible && (rect().isEmpty() || scrolledAway(tabs()));
         return result;
     }
     QString text(QAccessible::Text kind) const override {
@@ -162,7 +163,7 @@ public:
     }
     QAccessible::State state() const override {
         auto result = QAccessibleWidget::state();
-        result.offscreen = !result.invisible && rect().isEmpty();
+        result.offscreen = !result.invisible && (rect().isEmpty() || scrolledAway(widget()));
         result.pressed = button()->isDown();
         return result;
     }

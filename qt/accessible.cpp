@@ -1,5 +1,6 @@
 #include "editor.h"
 #include "controls.h"
+#include "reading.h"
 #include "window.h"
 #include <QAccessibleWidget>
 #include <QTextBoundaryFinder>
@@ -70,6 +71,8 @@ public:
         state.editable = true;
         state.multiLine = true;
         state.selectableText = true;
+        // De una vista recortada puede asomar solo su barra de desplazamiento.
+        state.offscreen = !state.invisible && scrolledAway(view()->viewport());
         return state;
     }
 

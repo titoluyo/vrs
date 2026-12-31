@@ -21,7 +21,7 @@ export ATSPI_DBUS_IMPLEMENTATION=dbus-daemon QT_FORCE_STDERR_LOGGING=1
 export VRS_SAMPLE="$HOME/reader.txt" VRS_QUICK=0
 case "${VRS_FILES:-}" in
     1|button|history) VRS_QUICK=1 ;;
-    conflict|group|burst|cycle|close|recent|start-file|start-folder|unicode)
+    conflict|group|overflow|burst|cycle|close|recent|start-file|start-folder|unicode)
         VRS_QUICK=1
         export QT_LOGGING_RULES="qt.accessibility.cache.debug=true"
         ;;
@@ -155,6 +155,7 @@ xvfb-run -a -s '-screen 0 1440x960x24 -dpi 96' dbus-run-session -- sh -eu -c '
             close) probe=atspi_close ;;
             conflict) probe=atspi_conflict ;;
             group) probe=atspi_group ;;
+            overflow) probe=atspi_overflow ;;
             burst) probe=atspi_burst ;;
             cycle) probe=atspi_cycle ;;
             unicode) probe=atspi_unicode ;;

@@ -9,6 +9,7 @@
 #include "language.h"
 #include "group.h"
 #include "controls.h"
+#include "reading.h"
 #include <QAccessible>
 #include <QKeyEvent>
 #include <QLabel>
@@ -125,6 +126,7 @@ void Window::refresh(bool reveal, bool tick, std::optional<size_t> splitFrom) {
         if (added) {
             group = new Group(*this, *session, pane.group);
             groups->insertWidget(index, group);
+            readInOrder(groups);
             group->show();
             groups->setSizes(QList<int>(groups->count(), width()));
         }

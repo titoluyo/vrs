@@ -931,6 +931,29 @@ int wideFont() {
     return result;
 }
 
+int groupOrder(Window &window, int focused) {
+    auto *groups = QAccessible::queryAccessibleInterface(window.editorAt(0)->parentWidget()->parentWidget());
+    CHECK(groups);
+    QList<QObject *> order;
+    for (int i = 0; i < groups->childCount(); ++i) {
+        for (int j = 0; j < window.groupCount(); ++j)
+            if (groups->child(i)->object() == window.editorAt(j)->parentWidget())
+                order.append(window.editorAt(j));
+    }
+    CHECK(order.size() == window.groupCount());
+    int away = 0;
+    for (int i = 0; i < window.groupCount(); ++i) {
+        CHECK(order[i] == window.editorAt(i));
+        const auto state = QAccessible::queryAccessibleInterface(window.editorAt(i))->state();
+        CHECK(!state.invisible && state.focused == (i == focused));
+        CHECK(bool(state.offscreen) == window.editorAt(i)->viewport()->visibleRegion().isEmpty());
+        away += state.offscreen;
+    }
+    // Un compositor puede imponer una ventana en la que quepan todos.
+    CHECK(window.width() > 640 || (away > 0) == (window.groupCount() > 4));
+    return 0;
+}
+
 int manyGroups(const QTemporaryDir &dir) {
     Window window;
     CHECK(window.openProject(dir.path()) && window.openFile(dir.filePath("a.txt")));
@@ -960,8 +983,10 @@ int manyGroups(const QTemporaryDir &dir) {
         CHECK(visible(window.editorAt(i)));
         CHECK(window.size() == size);
     }
+    CHECK(groupOrder(window, 14) == 0);
     window.command("workbench.action.focusFirstEditorGroup");
     CHECK(visible(first) && first->scrollPosition().row == 50);
+    CHECK(groupOrder(window, 0) == 0);
     window.command("workbench.action.focusSecondEditorGroup");
     CHECK(visible(window.editorAt(1)));
     window.command("workbench.action.focusFirstEditorGroup");

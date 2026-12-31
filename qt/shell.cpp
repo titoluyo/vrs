@@ -1,5 +1,6 @@
 #include "shell.h"
 #include "group_scroll.h"
+#include "reading.h"
 #include "window.h"
 #include "controls.h"
 #include "explorer.h"
@@ -129,6 +130,7 @@ Shell::Shell(Window &window, vrs::Session &session, QSettings *settings)
     });
     editors->setContentsMargins(1, 0, 1, 0);
     for (auto *splitter : {columns, center, editors}) {
+        readInOrder(splitter);
         splitter->setChildrenCollapsible(false);
         splitter->setHandleWidth(splitter == editors ? 0 : 4);
     }
@@ -310,6 +312,7 @@ void Shell::positionSide(bool toRight) {
     // el ancho elegido por el usuario. No invertir la dirección del texto.
     columns->insertWidget(0, toRight ? secondary : sideViews);
     columns->insertWidget(1, center);
+    readInOrder(columns);
     mainRow->setDirection(toRight ? QBoxLayout::RightToLeft : QBoxLayout::LeftToRight);
     title->swapSides(toRight);
     sideMargins();
