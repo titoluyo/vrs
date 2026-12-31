@@ -16,6 +16,7 @@
 #include <QMouseEvent>
 #include <QTabBar>
 #include <QToolButton>
+#include <algorithm>
 #include <cstdio>
 
 #define CHECK(test) do { if (!(test)) { std::fprintf(stderr, "Fallo en %d: %s\n", __LINE__, #test); return 1; } } while (false)
@@ -422,10 +423,63 @@ static int initialView(const QTemporaryDir &dir) {
     return 0;
 }
 
+// Controlar el número de filas descubiertas sin depender de los plazos del temporizador.
+static int indexPaints(const QTemporaryDir &dir) {
+    const auto path = dir.filePath("filas.txt");
+    QFile file(path);
+    CHECK(file.open(QIODevice::WriteOnly));
+    CHECK(file.write(QByteArray("a\n").repeated(12000)) == 24000);
+    file.close();
+
+    Window owner;
+    auto session = vrs::session();
+    const auto encoded = path.toUtf8();
+    session->open_file(rust::Str(encoded.constData(), size_t(encoded.size())));
+    auto panes = session->panes(false);
+    auto &pane = panes.at(0);
+    CHECK(pane.state.lines == 12001);
+    Editor editor(owner, *session, pane.token);
+    editor.resize(640, 240);
+    pane.state.lines = 1000;
+    editor.sync(pane, false, false);
+    editor.show();
+    QApplication::processEvents();
+    struct Observer final : QObject {
+        bool painted = false;
+        bool eventFilter(QObject *, QEvent *event) override {
+            painted |= event->type() == QEvent::Paint;
+            return false;
+        }
+    } observer;
+    editor.viewport()->installEventFilter(&observer);
+    const auto tick = [&](size_t lines) {
+        observer.painted = false;
+        pane.state.lines = lines;
+        editor.sync(pane, false, true);
+        QApplication::sendPostedEvents(nullptr, QEvent::UpdateRequest);
+        return observer.painted;
+    };
+    CHECK(!tick(1000));
+    CHECK(!tick(2000));
+    // Una cifra adicional puede ensanchar el margen.
+    const auto metrics = editor.fontMetrics();
+    if (metrics.horizontalAdvance("10000") > std::max(25, metrics.horizontalAdvance("2000")))
+        CHECK(tick(10000));
+    editor.verticalScrollBar()->triggerAction(QAbstractSlider::SliderToMaximum);
+    QApplication::processEvents();
+    const auto row = editor.scrollPosition().row;
+    CHECK(row > 0);
+    CHECK(tick(pane.state.lines + 1));
+    CHECK(editor.scrollPosition().row == row);
+    return 0;
+}
+
 int main(int argc, char **argv) {
     QApplication app(argc, argv);
     QTemporaryDir dir;
     CHECK(dir.isValid());
+    if (app.platformName() == "offscreen")
+        CHECK(indexPaints(dir) == 0);
     CHECK(switchTabs(dir) == 0);
     CHECK(initialView(dir) == 0);
     CHECK(insertAfterActive(dir) == 0);

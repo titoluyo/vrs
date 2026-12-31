@@ -35,6 +35,8 @@ include(deploy.cmake)
 
 include(CTest)
 if(BUILD_TESTING)
+    add_executable(index-bench EXCLUDE_FROM_ALL index_bench.cpp)
+    target_link_libraries(index-bench PRIVATE vrs-window)
     add_executable(width-bench EXCLUDE_FROM_ALL width_bench.cpp)
     target_link_libraries(width-bench PRIVATE vrs-window)
     add_executable(scroll-bench EXCLUDE_FROM_ALL scroll_bench.cpp)

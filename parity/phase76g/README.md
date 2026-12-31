@@ -393,6 +393,8 @@ La [búsqueda de saltos](rows/scan/README.md) aprovecha el resumen de cada
 bloque y compara el efecto en Rust y en la entrega de teclas de Qt.
 El [seguimiento del p95 de insertar y pulsar Fin](rows/keys/README.md)
 distingue el temporizador de indexación de la navegación por fila.
+La [medición del índice completo](rows/paint/README.md) abarca el coste
+de repintar al descubrir filas que quedan fuera del área visible.
 
 La [actualización de una sola fila](single-row/README.md)
 limita las copias entre Rust y Qt al editar texto sin resaltado. Compara

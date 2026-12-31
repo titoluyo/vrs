@@ -73,6 +73,8 @@ mediana de un núcleo pasó de 6,22 a 9,22 %. No se puede atribuir a
 este cambio una mejora general del repintado o del consumo de CPU.
 Faltan la prueba en monitores físicos y una medición específica del
 tiempo hasta completar todo el índice bajo carga de entrada.
+La [prueba posterior](../paint/README.md) cubre este último punto
+en Linux con teclas periódicas y desplazamiento durante el indexado.
 
 ## Reproducción
 

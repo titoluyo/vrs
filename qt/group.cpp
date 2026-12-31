@@ -155,7 +155,7 @@ void Group::sync(const vrs::Pane &pane, bool reveal, bool tick) {
     const auto accessible = tabs->editorName(tabs->currentIndex());
     if (accessible != current->accessibleName())
         current->setAccessibleName(accessible);
-    current->sync(pane, reveal);
+    current->sync(pane, reveal, tick);
     if (changed && !reveal && offsets.contains(pane.token))
         current->restoreScroll(offsets.value(pane.token));
 }

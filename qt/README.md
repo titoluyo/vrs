@@ -485,7 +485,11 @@ ocho bloques. El temporizador solicita otros ocho por turno y por documento
 visible. Las teclas locales dejan ese trabajo al temporizador. Saltar fuera
 del tramo conocido puede ampliar el índice bajo demanda. Ver las
 [mediciones de Inicio y Fin](../parity/phase76g/rows/keys/README.md).
-La lectura inicial del archivo sigue siendo síncrona. Las
+La lectura inicial del archivo sigue siendo síncrona.
+Cuando el temporizador descubre filas fuera del área visible se actualizan
+el progreso y las barras. Se vuelve a pintar el editor si cambia el margen
+o si aparecen filas visibles. Para medirlo durante la escritura en un equipo
+real, usar [index-bench](../parity/phase76g/rows/paint/README.md#prueba-en-un-escritorio-real). Las
 [pruebas del puente](../crates/qt-bridge/src/lib.rs) cubren además UTF-8
 inválido, texto combinado y emoji con ZWJ, líneas parciales y límites
 del rango solicitado.

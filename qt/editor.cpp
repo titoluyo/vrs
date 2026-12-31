@@ -92,7 +92,7 @@ int Editor::gutter() const {
 }
 int Editor::pageSize() const { return std::max(1, (viewport()->height() - textTop) / step()); }
 
-void Editor::sync(const vrs::Pane &pane, bool reveal) {
+void Editor::sync(const vrs::Pane &pane, bool reveal, bool tick) {
     const auto &state = pane.state;
     const auto previous = revision;
     const bool changed = previous != state.revision;
@@ -144,17 +144,24 @@ void Editor::sync(const vrs::Pane &pane, bool reveal) {
         if (active && pane.active && location(anchor) != location(head))
             primaryTimer->start(100);
     }
+    const bool initial = !synchronizedOnce;
+    const bool redraw = !tick || initial || reveal || changed || moved || styleChanged ||
+                        active != pane.active || blank != pane.blank;
     active = pane.active;
     blank = pane.blank;
     const int oldRows = rows;
+    const int oldMargin = gutter();
     rows = bounded(state.lines);
     if (oldRows != rows && !layouts.empty() && layouts.rbegin()->first >= rows)
         layouts.erase(layouts.lower_bound(rows), layouts.end());
     updateRange(!widthChanged);
     if (active && reveal)
         showCursor();
-    viewport()->update();
-    const bool initial = !synchronizedOnce;
+    // El índice puede crecer sin cambiar el texto visible. Incluir las
+    // filas parciales de ambos extremos y los cambios de ancho del margen.
+    if (redraw || rows < oldRows || (rows > oldRows &&
+            (oldRows - scrollPosition().row <= pageSize() + 1 || gutter() != oldMargin)))
+        viewport()->update();
     synchronizedOnce = true;
     notifyAccessibility(initial ? revision : previous, moved);
     if ((changed || moved || widthChanged) && !applyingIme)

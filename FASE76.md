@@ -858,6 +858,9 @@ La [medición de edición y Fin](parity/phase76g/rows/keys/README.md) separa
 el avance periódico del índice del trabajo necesario para cada tecla. Las
 vistas de un mismo documento comparten un único turno y el modelo usa las
 posiciones en grafemas del índice para Inicio y Fin.
+El [ensayo de repintado durante la indexación](parity/phase76g/rows/paint/README.md)
+mide el tiempo hasta descubrir todas las filas, la CPU y el desplazamiento
+antes de terminar, con y sin escritura.
 
 La [actualización de una sola fila](parity/phase76g/single-row/README.md)
 limita las copias entre Rust y Qt al editar texto sin resaltado. Compara

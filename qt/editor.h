@@ -16,7 +16,7 @@ class Editor final : public QAbstractScrollArea {
 public:
     static void installAccessibility();
     Editor(Window &window, vrs::Session &session, size_t token);
-    void sync(const vrs::Pane &pane, bool reveal);
+    void sync(const vrs::Pane &pane, bool reveal, bool tick);
     void retire();
     void resume();
     EditorScroll scrollPosition() const;
