@@ -129,7 +129,9 @@ Probar del mismo modo el acceso autorizado a servicios antes de depender de él.
 - Mantener Linux X11 y Wayland, macOS Intel y Apple Silicon y Windows 11.
   Validar cada cierre de etapa en Linux, macOS x64, macOS arm64 y Windows
   según la [política de CI](FASE76.md#integración-continua). Comprobar en sesiones gráficas reales
-  teclado, IME, lectores de pantalla, escalado, portapapeles y menús. Registrar
+  teclado, IME, lectores de pantalla, escalado, portapapeles y menús. En Windows
+  y macOS se admite el recorrido automatizado de la
+  [ADR 0002](docs/adr/0002-acreditacion-automatizada.md). Registrar
   por separado las combinaciones sin máquina de prueba.
 - Seguir [AGENTS.md](AGENTS.md). Conservar pruebas de seguridad de datos y
   reemplazar las expectativas propias del prototipo cuando contradigan la

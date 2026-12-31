@@ -1477,8 +1477,10 @@ mantenida antes de distribuir.
   rust-analyzer. Ejecutar las suites Python de `parity` y `lab75`. Añadir
   pruebas del puente y pruebas de eventos de Qt al incorporar cada capa.
   Mantener una tarea de CI con SDK Qt separada de las pruebas sin Qt.
-  Documentar destinos sin ejecución y el motivo. Un runner de CI genérico
-  no acredita una sesión gráfica real de Windows 11 o macOS.
+  Documentar destinos sin ejecución y el motivo. Compilar o pasar CTest en un
+  runner no acredita una sesión gráfica de Windows o macOS. Sí la acredita
+  el recorrido con entrada del sistema de la
+  [ADR 0002](docs/adr/0002-acreditacion-automatizada.md), con los riesgos que enumera.
 
 ## Paso a la fase 8
 

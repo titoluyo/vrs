@@ -143,10 +143,12 @@ def main():
     parser.add_argument("output", type=Path, help="Directorio nuevo")
     parser.add_argument("--linux", choices=("xcb",), help="Depurar en un Xvfb privado")
     parser.add_argument("--only", action="append", choices=tuple(session_cases()))
+    parser.add_argument("--graphics", type=Path, help="OpenGL por software para egui en Windows sin GPU")
     args = parser.parse_args()
     system = platform.system()
     report = run(args.prefix.resolve(strict=True), args.desktop.resolve(strict=True), args.output.resolve(),
-                 system, backend(system, args.linux), args.only)
+                 system, backend(system, args.linux), args.only,
+                 args.graphics.resolve(strict=True) if args.graphics else None)
     text = json.dumps(report, ensure_ascii=False, sort_keys=True)
     (args.output / "report.json").write_text(text + "\n", "utf8")
     print("INFORME", text)

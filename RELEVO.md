@@ -49,6 +49,11 @@ tamaño. La prueba aislada de arrastre a 1280 usa WA_DontShowOnScreen.
 - El método de entrada sigue activo al cambiar de pestaña en Wayland. Antes la
   primera tecla se guardaba sin componer. [Causa y prueba](parity/phase76g/ime-tabs/README.md).
 
+- Ctrl+Tab no llegaba al editor en macOS. Lo encontró el
+  [recorrido con entrada del sistema](parity/phase76g/sessions/README.md), que se
+  ejecuta con `retry_package` o `packages=true` en Actions. Con él se validan
+  Windows y macOS según la [ADR 0002](docs/adr/0002-acreditacion-automatizada.md).
+
 Los [resultados en Omarchy](parity/phase76g/omarchy/README.md) separan lo
 ejecutado en la sesión física de lo simulado y enumeran lo que falta.
 
@@ -114,8 +119,9 @@ registros bajo target/g76/overflow no estarán en otro clon.
    `[skip ci]`. Verificar siempre autor y confirmador noreply, hacer
    commit y push por etapa y cotejar el SHA de main.
 3. Completar la matriz de G. Los 46 pasos de Linux no certifican paridad
-   visual de P01–P06. Siguen pendientes sesiones físicas de Linux X11 y
-   Wayland, macOS Intel y Apple Silicon y Windows 11. Registrar por destino
+   visual de P01–P06. Siguen pendientes las sesiones físicas de Linux X11 y
+   Wayland y el recorrido automatizado en Windows 11, que necesita publicar un
+   flujo nuevo con permiso `workflow`. Registrar por destino
    referencias, foco, IME, accesibilidad con lector, rendimiento frente a
    egui y VS Code, instalación limpia sin SDK y recuperación con el paquete
    anterior. Separar compilación cruzada, ejecución nativa y sesión física.

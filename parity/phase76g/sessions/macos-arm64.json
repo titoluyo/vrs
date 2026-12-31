@@ -1,0 +1,291 @@
+{
+ "revision": "4d0345116544454fa051ba787c8942465356ca86",
+ "run": 53045672491,
+ "host": "arm64",
+ "input": "system",
+ "mode": "automated",
+ "qpa": "cocoa",
+ "software_graphics": false,
+ "system": "Darwin",
+ "runtime": {
+  "kernel": "24.6.0",
+  "product": "macos",
+  "qpa": "cocoa",
+  "qt": "6.8.2",
+  "qt_arch": "arm64",
+  "qt_build": "6.8.2",
+  "system_arch": "arm64",
+  "translated": false,
+  "version": "15.8"
+ },
+ "binaries": {
+  "vrs-desktop": "213b8becd459a6a1011a6d21256cd88d5c5a60fe89c55b7fe4e5a50810411b2b",
+  "vrs-qt": "c8553f7f08e2e67e87e7259075efad7f88638e55719f39195b7a788daf5c11a0"
+ },
+ "cases": {
+  "clipboard": {
+   "passed": true,
+   "steps": [
+    {
+     "after": "84321419c904e6d35d335ca7ce26baa1c6211ba480e9cb5dde06dd9fa9c84bea",
+     "before": "0dda8c51b23966f0982c73472a1e8a490784570a819ce7fe83c934a9b3422267",
+     "bytes": 51,
+     "exit_code": 0,
+     "instructions": [
+      "Cmd+Arriba",
+      "Mayús+Derecha",
+      "Cmd+Mayús+X",
+      "q",
+      "Cmd+1",
+      "Cmd+K",
+      "Escape",
+      "Cmd+X",
+      "Cmd+Z",
+      "Cmd+Arriba",
+      "Cmd+V",
+      "Cmd+S",
+      "Cmd+Mayús+W"
+     ],
+     "product": "vrs-qt"
+    },
+    {
+     "after": "098e941b446c56656e692dd79b6fcb1a5f7e14c19256255cc10fdd51b319cfc9",
+     "before": "84321419c904e6d35d335ca7ce26baa1c6211ba480e9cb5dde06dd9fa9c84bea",
+     "bytes": 37,
+     "exit_code": 0,
+     "instructions": [
+      "Cmd+Arriba",
+      "Fn+Retroceso",
+      "r",
+      "Cmd+S",
+      "Cmd+Mayús+W"
+     ],
+     "product": "vrs-desktop"
+    },
+    {
+     "after": "0dda8c51b23966f0982c73472a1e8a490784570a819ce7fe83c934a9b3422267",
+     "before": "098e941b446c56656e692dd79b6fcb1a5f7e14c19256255cc10fdd51b319cfc9",
+     "bytes": 36,
+     "exit_code": 0,
+     "instructions": [
+      "Cmd+Arriba",
+      "Fn+Retroceso",
+      "Cmd+S",
+      "Cmd+Mayús+W"
+     ],
+     "product": "vrs-qt"
+    }
+   ]
+  },
+  "mouse": {
+   "passed": true,
+   "steps": [
+    {
+     "after": "74ea31ca76f63336e252e9dc9dcc6e1d1453d12658e655b9fd3d2128b4ed42c1",
+     "before": "267a72b393f439decacc2aad79fe70f5b2e9f226f1a55e69a4efc7c7d9d8bdf3",
+     "bytes": 92,
+     "exit_code": 0,
+     "instructions": [
+      "Cmd+Arriba",
+      "Fila 1 · doble clic en foo_bar",
+      "x",
+      "Cmd+S",
+      "Cmd+Mayús+W"
+     ],
+     "product": "vrs-qt"
+    },
+    {
+     "after": "1856ea88e1a5e9c063ea457e67feba52d6f5226f7390103dc8609ebaa96e5ff6",
+     "before": "74ea31ca76f63336e252e9dc9dcc6e1d1453d12658e655b9fd3d2128b4ed42c1",
+     "bytes": 80,
+     "exit_code": 0,
+     "instructions": [
+      "Cmd+Arriba",
+      "Fila 2 · doble clic en café y arrastra hasta el centro de foo_bar",
+      "y",
+      "Cmd+S",
+      "Cmd+Mayús+W"
+     ],
+     "product": "vrs-qt"
+    },
+    {
+     "after": "1df9e292aef9606661ecce3dbdabfd03b86184a759f26a59b56ff63113b96e40",
+     "before": "1856ea88e1a5e9c063ea457e67feba52d6f5226f7390103dc8609ebaa96e5ff6",
+     "bytes": 68,
+     "exit_code": 0,
+     "instructions": [
+      "Cmd+Arriba",
+      "Fila 3 · doble clic en foo_bar y arrastra hasta el centro de café",
+      "z",
+      "Cmd+S",
+      "Cmd+Mayús+W"
+     ],
+     "product": "vrs-qt"
+    },
+    {
+     "after": "00500b80c324123255a582efdcfd474b131acaabd0259fb57b141a19e90c904b",
+     "before": "1df9e292aef9606661ecce3dbdabfd03b86184a759f26a59b56ff63113b96e40",
+     "bytes": 54,
+     "exit_code": 0,
+     "instructions": [
+      "Cmd+Arriba",
+      "Fila 4 · doble clic en 👩🏽‍💻",
+      "w",
+      "Cmd+S",
+      "Cmd+Mayús+W"
+     ],
+     "product": "vrs-qt"
+    },
+    {
+     "after": "4e18e14262568d0a9f1f0054771734fc9436fc731bb5d1465c9b7e1dd6c60210",
+     "before": "00500b80c324123255a582efdcfd474b131acaabd0259fb57b141a19e90c904b",
+     "bytes": 46,
+     "exit_code": 0,
+     "instructions": [
+      "Cmd+Arriba",
+      "Fila 2 · triple clic en dos",
+      "Fn+Retroceso",
+      "Cmd+S",
+      "Cmd+Mayús+W"
+     ],
+     "product": "vrs-qt"
+    }
+   ]
+  },
+  "recovery": {
+   "passed": true,
+   "steps": [
+    {
+     "after": "16833858976892892291e0bf4df1a5443e421e89534f9928105cba9b3868d5f2",
+     "before": "1c6db160dc55de11f1976c85ddc1c7df7e72c84c6cfdec127978def9f9f97988",
+     "bytes": 6786,
+     "exit_code": 0,
+     "instructions": [
+      "Cmd+Arriba",
+      "Mayús+Derecha",
+      "x",
+      "Cmd+S",
+      "Cmd+Mayús+W"
+     ],
+     "product": "vrs-qt"
+    },
+    {
+     "after": "7598cd74248bd9311ff2c2fc341d9cec1a5914c40c6dcf8768e2958e4881f8ac",
+     "before": "16833858976892892291e0bf4df1a5443e421e89534f9928105cba9b3868d5f2",
+     "bytes": 6787,
+     "exit_code": 0,
+     "instructions": [
+      "Cmd+Arriba",
+      "r",
+      "Cmd+S",
+      "Cmd+Mayús+W"
+     ],
+     "product": "vrs-desktop"
+    },
+    {
+     "after": "16833858976892892291e0bf4df1a5443e421e89534f9928105cba9b3868d5f2",
+     "before": "7598cd74248bd9311ff2c2fc341d9cec1a5914c40c6dcf8768e2958e4881f8ac",
+     "bytes": 6786,
+     "exit_code": 0,
+     "instructions": [
+      "Cmd+Arriba",
+      "Fn+Retroceso",
+      "Cmd+S",
+      "Cmd+Mayús+W"
+     ],
+     "product": "vrs-qt"
+    }
+   ]
+  },
+  "tabs": {
+   "passed": true,
+   "steps": [
+    {
+     "after": "86df351fdb0818f912c037f93ff33b818b0e09590ec396d55b1375f786177872",
+     "before": "d29b9022c9f3aca3853d8452bbf4c781e9aa145b14664dce11a06eb1a2fa4843",
+     "bytes": 28,
+     "exit_code": 0,
+     "instructions": [
+      "Cmd+Arriba",
+      "Cmd+N",
+      "Cmd+N",
+      "Cmd+Mayús+]",
+      "x",
+      "Cmd+S",
+      "Cmd+Mayús+W"
+     ],
+     "product": "vrs-qt"
+    },
+    {
+     "after": "d6dced59868952cb23372592b9e7d90f2233aa3a2e1fc97b1839423d996b7daf",
+     "before": "86df351fdb0818f912c037f93ff33b818b0e09590ec396d55b1375f786177872",
+     "bytes": 29,
+     "exit_code": 0,
+     "instructions": [
+      "Cmd+Arriba",
+      "Cmd+N",
+      "Cmd+N",
+      "Ctrl+Tab (soltar Ctrl)",
+      "Cmd+Mayús+[",
+      "y",
+      "Cmd+S",
+      "Cmd+Mayús+W"
+     ],
+     "product": "vrs-qt"
+    }
+   ]
+  },
+  "words": {
+   "passed": true,
+   "steps": [
+    {
+     "after": "e7a1ec089b32d6ae09667c9eb2c1d0ef2dc5e556e95d4a3d3e82a5889df5d073",
+     "before": "22b45ba1ed9244bff4e136a3599ac7d1d44b37e23d2157e992eff0bb6f027288",
+     "bytes": 39,
+     "exit_code": 0,
+     "instructions": [
+      "Cmd+Arriba",
+      "Opción+Mayús+Derecha",
+      "Opción+Mayús+Derecha",
+      "Opción+Retroceso",
+      "Cmd+S",
+      "Cmd+Mayús+W"
+     ],
+     "product": "vrs-qt"
+    },
+    {
+     "after": "8e135e489b965c76c58685bf9bc246539641bfe3580e622f16684cbd8794e9ae",
+     "before": "e7a1ec089b32d6ae09667c9eb2c1d0ef2dc5e556e95d4a3d3e82a5889df5d073",
+     "bytes": 39,
+     "exit_code": 0,
+     "instructions": [
+      "Cmd+Arriba",
+      "Opción+Fn+Retroceso",
+      "Cmd+Z",
+      "x",
+      "Opción+Fn+Retroceso",
+      "Cmd+S",
+      "Cmd+Mayús+W"
+     ],
+     "product": "vrs-qt"
+    },
+    {
+     "after": "21776193810b1888f3d99e2d4a93da20fc1f327daf21257a82d8e9925f0cc369",
+     "before": "8e135e489b965c76c58685bf9bc246539641bfe3580e622f16684cbd8794e9ae",
+     "bytes": 25,
+     "exit_code": 0,
+     "instructions": [
+      "Cmd+Arriba",
+      "Abajo",
+      "Cmd+Derecha",
+      "Opción+Mayús+Izquierda",
+      "x",
+      "Cmd+S",
+      "Cmd+Mayús+W"
+     ],
+     "product": "vrs-qt"
+    }
+   ]
+  }
+ }
+}
