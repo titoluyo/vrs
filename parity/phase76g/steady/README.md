@@ -9,6 +9,8 @@ archivos en directorios temporales y recoge las mediciones en otro proceso.
 La [comparación de páginas ya visitadas](pages/README.md) mide el efecto
 de reutilizar la composición de líneas breves y separa la primera visita
 de los desplazamientos posteriores.
+Para recorrer solo páginas nuevas usar [`--forward`](forward/README.md).
+Se puede probar una única compilación con doce aperturas.
 
 ## Repetición en un equipo de prueba
 

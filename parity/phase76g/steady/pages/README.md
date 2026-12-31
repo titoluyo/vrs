@@ -87,6 +87,9 @@ los intervalos mínimo y máximo de tiempo total de la primera visita
 entre ambas versiones. Hace falta un recorrido de páginas nuevas
 consecutivas para comprobar si el coste persiste al llenar la caché.
 
+El [ensayo de avance consecutivo](../forward/README.md) permite
+comprobar el coste al seguir bajando por el archivo.
+
 ## Comprobaciones
 
 Pasaron 267 pruebas de Rust del workspace con rust-analyzer, una del

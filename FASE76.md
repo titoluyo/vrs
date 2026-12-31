@@ -1361,6 +1361,8 @@ La [paginación de documentos Unicode](parity/phase76g/steady/pages/README.md)
 reutiliza la composición de líneas cortas sin estilos en la caché
 de cada vista. El ensayo de ida y vuelta distingue una página nueva
 de las ya visitadas y comprueba el coste en memoria.
+El [avance consecutivo](parity/phase76g/steady/forward/README.md) mide
+la paginación sin retroceder y registra las filas alcanzadas.
 
 Las [consultas de accesibilidad desde el cursor](parity/phase76g/reader-lines/paragraphs.md)
 usan el extremo activo de la selección. Se comprueban las seis unidades

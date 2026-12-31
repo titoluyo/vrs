@@ -11,6 +11,7 @@
 #include <QSysInfo>
 #include <QTimer>
 #include <QWindow>
+#include <algorithm>
 #include <cstdio>
 
 namespace {
@@ -23,9 +24,9 @@ bool announce(const char *message) {
 constexpr int editCount = 22;
 constexpr int pageCount = 20;
 
-bool sendStep(IndexProbe &app, Editor &pane, int step, qint64 indexed) {
-    const bool back = step % 2;
+bool sendStep(IndexProbe &app, Editor &pane, int step, qint64 indexed, bool forward) {
     const bool page = step >= editCount;
+    const bool back = step % 2 && !(page && forward);
     const auto key = page ? (back ? Qt::Key_PageUp : Qt::Key_PageDown)
                           : (back ? Qt::Key_Z : Qt::Key_X);
     QKeyEvent event(QEvent::KeyPress, key, back && !page ? Qt::ControlModifier : Qt::NoModifier,
@@ -45,6 +46,9 @@ int main(int argc, char **argv) {
     const bool isolated = args.value(1) == "--isolated";
     if (isolated)
         args.removeAt(1);
+    const bool forward = args.value(1) == "--forward";
+    if (forward)
+        args.removeAt(1);
     if (args.size() != 2 && args.size() != 3)
         return 2;
     const auto receipt = args[1] + ".done";
@@ -57,6 +61,9 @@ int main(int argc, char **argv) {
     auto *pane = window.editorAt(0);
     window.show();
     int step = 0;
+    int pageRows = 0;
+    int pages = 0;
+    QJsonArray positions;
     bool idle = false;
     bool firstReported = false;
     QElapsedTimer clock;
@@ -122,14 +129,37 @@ int main(int argc, char **argv) {
         }
         if (step >= 2 && state.indexed != state.bytes)
             return;
-        if (step == editCount + (state.lines > 40 ? pageCount : 0)) {
+        if (step == editCount) {
+            pages = state.lines > 40 ? pageCount : 0;
+            if (forward) {
+                // Dejar espacio para una pantalla completa después del último avance.
+                pageRows = pane->pageSize();
+                const auto whole = state.lines > 0 ? (state.lines - 1) / size_t(pageRows) : 0;
+                if (whole < 2) {
+                    app.exit(1);
+                    return;
+                }
+                pages = int(std::min<size_t>(whole - 1, pageCount));
+            }
+        }
+        if (now < next && step != editCount + pages)
+            return;
+        if (forward && step > editCount) {
+            const auto row = pane->scrollPosition().row;
+            const auto cursor = pane->cursor();
+            if (pane->pageSize() != pageRows || cursor.row != size_t(step - editCount) * size_t(pageRows)
+                || cursor.column != 0 || (!positions.isEmpty() && row <= positions.last().toInt())) {
+                app.exit(1);
+                return;
+            }
+            positions.append(row);
+        }
+        if (step == editCount + pages) {
             poll.stop();
             QTimer::singleShot(400, &app, measureIdle);
             return;
         }
-        if (now < next)
-            return;
-        if (!sendStep(app, *pane, step, qint64(state.indexed))) {
+        if (!sendStep(app, *pane, step, qint64(state.indexed), forward)) {
             app.exit(1);
             return;
         }
@@ -152,6 +182,10 @@ int main(int argc, char **argv) {
         {"scale", window.devicePixelRatioF()}, {"width", window.width()}, {"height", window.height()},
         {"document", QString::fromLatin1(hash)}, {"samples", app.samples()}
     };
+    if (forward) {
+        result.insert("page_rows", pageRows);
+        result.insert("first_rows", positions);
+    }
     if (isolated)
         result.insert("process", usage);
     if (!window.close())

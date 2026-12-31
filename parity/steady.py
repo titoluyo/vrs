@@ -56,7 +56,7 @@ def observe(cmd, env, receipt, *, monitor=True):
                     process.wait()
 
 
-def measure(binary, qpa, width, kib, aurora, *, isolated=False):
+def measure(binary, qpa, width, kib, aurora, *, isolated=False, forward=False):
     env = dict(os.environ, QT_QPA_PLATFORM=qpa)
     if qpa == "wayland":
         env.pop("DISPLAY", None)
@@ -67,11 +67,13 @@ def measure(binary, qpa, width, kib, aurora, *, isolated=False):
         cmd = [binary]
         if isolated:
             cmd.append("--isolated")
+        if forward:
+            cmd.append("--forward")
         cmd.append(path)
         if aurora:
             cmd.append(AURORA)
         row = observe(cmd, env, path.with_suffix(".txt.done"), monitor=not isolated)
-        if ("process" in row) != isolated:
+        if ("process" in row) != isolated or ("first_rows" in row) != forward:
             raise ValueError("La sonda no devolvió el modo solicitado")
         if path.read_bytes() != content or row["document"] != hashlib.sha256(content).hexdigest():
             raise ValueError("El texto en memoria o el archivo de prueba cambió")

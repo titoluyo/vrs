@@ -74,14 +74,18 @@ def check(data):
         size = kib * 1024
         if len(row["samples"]) != (42 if size // width > 40 else 22):
             raise ValueError("Faltan repintados de edición o desplazamiento")
-        for i, sample in enumerate(row["samples"]):
-            indexed = sample["indexed"]
-            limit = size + (i % 2 if i < 22 else 0)
-            if type(indexed) is not int or not 0 < indexed <= limit or (i >= 2 and indexed != limit):
-                raise ValueError("Fase de indexación incorrecta")
-            parts = [sample[k] for k in ("key_ns", "wait_ns", "paint_ns")]
-            if any(type(t) is not int or t < 0 for t in parts) or not sum(parts):
-                raise ValueError("Duración de repintado inválida")
+        check_samples(row["samples"], size)
+
+
+def check_samples(samples, size):
+    for i, sample in enumerate(samples):
+        indexed = sample["indexed"]
+        limit = size + (i % 2 if i < 22 else 0)
+        if type(indexed) is not int or not 0 < indexed <= limit or (i >= 2 and indexed != limit):
+            raise ValueError("Fase de indexación incorrecta")
+        parts = [sample[k] for k in ("key_ns", "wait_ns", "paint_ns")]
+        if any(type(t) is not int or t < 0 for t in parts) or not sum(parts):
+            raise ValueError("Duración de repintado inválida")
 
 
 def latency(samples):
