@@ -5,6 +5,7 @@
 #include <QLabel>
 #include <QListView>
 #include <QStyledItemDelegate>
+#include <QStyleOptionToolButton>
 #include <QPainter>
 #include <QKeyEvent>
 
@@ -40,6 +41,20 @@ private:
 };
 
 namespace {
+// El tamaño del proyecto no debe imponer el ancho mínimo del explorador.
+// Acortar solo el dibujo conserva el nombre completo para el lector.
+class ProjectButton final : public QToolButton {
+public:
+    using QToolButton::QToolButton;
+
+private:
+    void initStyleOption(QStyleOptionToolButton *option) const override {
+        QToolButton::initStyleOption(option);
+        option->text = option->fontMetrics.elidedText(text(), Qt::ElideRight, width() - 8);
+        option->text.replace("&", "&&");
+    }
+};
+
 class EntryPainter final : public QStyledItemDelegate {
 public:
     using QStyledItemDelegate::QStyledItemDelegate;
@@ -91,7 +106,7 @@ public:
 }
 
 Explorer::Explorer(Window &window)
-    : owner(window), rows(new Rows(this)), list(new QListView(this)), project(new QToolButton(this)) {
+    : owner(window), rows(new Rows(this)), list(new QListView(this)), project(new ProjectButton(this)) {
     setObjectName("explorer");
     auto *layout = arrange<QVBoxLayout>(this);
     layout->setContentsMargins(5, 0, 5, 0);
@@ -104,7 +119,7 @@ Explorer::Explorer(Window &window)
     bar->addWidget(refresh);
     layout->addWidget(header);
     project->setFixedHeight(27);
-    project->setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Fixed);
+    project->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Fixed);
     project->setStyleSheet("QToolButton {text-align:left; font-weight:bold;}"
                           "QToolButton:focus {border:1px solid #0078d4; border-radius:3px;}");
     project->setObjectName("projectHeader");
@@ -230,6 +245,8 @@ void Explorer::reset(vrs::Tree tree) {
     rows->replace(std::move(tree));
     space->hide();
     list->show();
+    project->setAccessibleName(root());
+    project->setToolTip(root().isEmpty() ? QString() : "<qt>" + root().toHtmlEscaped() + "</qt>");
     project->setText(root().isEmpty() ? tr("Open Folder…") : "  ⌄  " + root());
 }
 

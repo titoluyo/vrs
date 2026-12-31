@@ -20,9 +20,11 @@
 #include <QToolButton>
 #include <QScrollBar>
 #include <QSettings>
+#include <QSplitter>
 #include <QStatusBar>
 #include <QTabBar>
 #include <QTemporaryDir>
+#include <algorithm>
 #include <cstdio>
 #include <utility>
 
@@ -828,6 +830,52 @@ int restoredSide(const QTemporaryDir &dir) {
     return 0;
 }
 
+int narrowColumns(const QTemporaryDir &dir, bool right) {
+    Window window;
+    CHECK(window.openProject(dir.path()) && window.openFile(dir.filePath("a.txt")));
+    window.show();
+    QApplication::processEvents();
+    if (right)
+        window.command("workbench.action.toggleSidebarPosition");
+    auto *columns = window.findChild<QSplitter *>("workbenchColumns");
+    CHECK(columns && columns->count() == 3);
+    auto *shell = window.centralWidget();
+    // El compositor puede imponer otro tamaño a la ventana nativa.
+    const auto widths = [=](int width) {
+        shell->resize(width, 600);
+        auto sizes = columns->sizes();
+        if (right)
+            std::swap(sizes.first(), sizes.last());
+        return sizes;
+    };
+    auto *header = window.findChild<QToolButton *>("projectHeader");
+    CHECK(header && header->accessibleName() == QDir(dir.path()).dirName());
+    CHECK(widths(1280) == QList<int>({300, 628, 292}));
+    const auto revision = window.progress().revision;
+    auto *focus = window.focusWidget();
+    auto *handle = columns->handle(right ? 1 : 2);
+    const auto start = handle->rect().center();
+    const auto end = start + QPoint(right ? 50 : -50, 0);
+    const auto drag = [handle](QPoint pos, QEvent::Type type) {
+        const auto button = type == QEvent::MouseMove ? Qt::NoButton : Qt::LeftButton;
+        const auto buttons = type == QEvent::MouseButtonRelease ? Qt::NoButton : Qt::LeftButton;
+        QMouseEvent event(type, pos, handle->mapToGlobal(pos), button, buttons, {});
+        QApplication::sendEvent(handle, &event);
+    };
+    drag(start, QEvent::MouseButtonPress);
+    drag(end, QEvent::MouseMove);
+    drag(start, QEvent::MouseButtonRelease);
+    CHECK(widths(900) == QList<int>({282, 216, 342}));
+    CHECK(widths(820) == QList<int>({202, 216, 342}));
+    CHECK(widths(1280) == QList<int>({202, 676, 342}));
+    const int minimum = std::max(170, columns->widget(right ? 2 : 0)->minimumSizeHint().width());
+    CHECK(widths(700) == QList<int>({minimum, 216, 424 - minimum}));
+    CHECK(widths(1280) == QList<int>({minimum, 796, 424 - minimum}));
+    CHECK(window.focusWidget() == focus && window.progress().revision == revision);
+    CHECK(window.close());
+    return 0;
+}
+
 int primarySide(const QTemporaryDir &dir) {
     Window window;
     CHECK(window.openProject(dir.path()) && window.openFile(dir.filePath("a.txt")));
@@ -1066,6 +1114,8 @@ int main(int argc, char **argv) {
     }
     CHECK(panelButtons(dir) == 0);
     CHECK(activityViews(dir) == 0);
+    CHECK(narrowColumns(dir, false) == 0);
+    CHECK(narrowColumns(dir, true) == 0);
     CHECK(primarySide(dir) == 0);
     CHECK(restoredSide(dir) == 0);
     CHECK(explorerKeys(dir) == 0);

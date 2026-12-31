@@ -47,6 +47,7 @@ private:
     QToolButton *activeButton() const;
     void syncActivity();
     void sideMargins();
+    void fitColumns();
     void positionSide(bool toRight);
     QPointer<QSettings> preferences;
     QToolButton *filesButton;
@@ -69,5 +70,7 @@ private:
     RecentEditors *recent;
     TitleBar *title;
     bool panelSized = false;
+    int primaryWidth = 300;
+    int secondaryWidth = 292;
     bool initialized = false;
 };

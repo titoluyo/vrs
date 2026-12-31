@@ -117,8 +117,13 @@ Shell::Shell(Window &window, vrs::Session &session, QSettings *settings)
     body->addWidget(message, 1);
     columns->addWidget(secondary);
     title->observePanels(sideViews, panel, secondary);
-    sideViews->resize(300, 400);
-    secondary->resize(292, 400);
+    columns->setObjectName("workbenchColumns");
+    connect(columns, &QSplitter::splitterMoved, this, [this] {
+        if (!sideViews->isHidden())
+            primaryWidth = sideViews->width();
+        if (!secondary->isHidden())
+            secondaryWidth = secondary->width();
+    });
     editors->setContentsMargins(1, 0, 1, 0);
     for (auto *splitter : {columns, center, editors}) {
         splitter->setChildrenCollapsible(false);
@@ -134,6 +139,7 @@ void Shell::toggleSecondary() {
     const bool show = columns->isHidden() || secondary->isHidden();
     restorePanel();
     secondary->setVisible(show);
+    fitColumns();
 #if QT_VERSION >= QT_VERSION_CHECK(6, 8, 0)
     if (QAccessible::isActive()) {
         QAccessibleAnnouncementEvent event(this, show ? tr("Barra lateral secundaria visible")
@@ -145,22 +151,37 @@ void Shell::toggleSecondary() {
 
 void Shell::resizeEvent(QResizeEvent *event) {
     QWidget::resizeEvent(event);
-    if (!initialized) {
-        QList<int> sizes{300, std::max(1, width() - 652), 292};
-        if (columns->indexOf(sideViews) != 0)
-            std::swap(sizes.first(), sizes.last());
-        columns->setSizes(sizes);
-        initialized = true;
-    } else if (width() < 868 && !sideViews->isHidden() && !secondary->isHidden()) {
-        const int primary = std::max(120, width() - 568);
-        if (sideViews->width() > primary) {
-            QList<int> sizes{primary, 170, 292};
-            if (columns->indexOf(sideViews) != 0)
-                std::swap(sizes.first(), sizes.last());
-            columns->setSizes(sizes);
-        }
-    }
+    initialized = true;
+    fitColumns();
     recent->move((width() - recent->width()) / 2, 6);
+}
+
+void Shell::fitColumns() {
+    if (!initialized || columns->isHidden())
+        return;
+    const bool primary = !sideViews->isHidden();
+    const bool auxiliary = !secondary->isHidden();
+    const int available = columns->contentsRect().width()
+                          - columns->handleWidth() * (int(primary) + int(auxiliary));
+    // Al estrechar, cede primero el editor, después el explorador y por
+    // último la barra secundaria. Al ampliar, solo crece el centro.
+    const int reserve = std::max(216, center->minimumSizeHint().width());
+    int remaining = available;
+    const auto fit = [&](QWidget *view, int &width, int minimum, int other) {
+        if (view->isHidden())
+            return;
+        // Si se arrastró por debajo del umbral, conservar el ancho elegido.
+        const int limit = remaining - reserve - other;
+        const int preferred = std::clamp(limit, std::min(minimum, width), width);
+        width = std::max(view->minimumSizeHint().width(), preferred);
+        remaining -= width;
+    };
+    fit(sideViews, primaryWidth, 170, auxiliary ? secondaryWidth : 0);
+    fit(secondary, secondaryWidth, 162, 0);
+    QList<int> sizes{primaryWidth, std::max(1, remaining), secondaryWidth};
+    if (columns->indexOf(sideViews) != 0)
+        std::swap(sizes.first(), sizes.last());
+    columns->setSizes(sizes);
 }
 
 void Shell::project(vrs::Tree tree) {
@@ -240,6 +261,7 @@ void Shell::sideMargins() {
     const int margin = sideViews->isHidden() ? 4 : 0;
     const bool left = columns->indexOf(sideViews) == 0;
     columns->setContentsMargins(left ? margin : 0, 0, left ? 0 : margin, 0);
+    fitColumns();
 }
 
 bool Shell::primaryVisible() const {
@@ -348,6 +370,7 @@ void Shell::restorePanel() {
     mainRow->removeWidget(panel);
     center->addWidget(panel);
     columns->show();
+    fitColumns();
     syncActivity();
     panel->show();
     center->setSizes({std::max(1, center->height() - panelHeight - center->handleWidth()), panelHeight});

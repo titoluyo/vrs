@@ -209,6 +209,10 @@ La [consulta de línea](reader-lines/README.md) compara 1536 lecturas
 directas de la interfaz de accesibilidad con el mismo conjunto de
 archivos en ambas versiones.
 
+En P01, el [arrastre de los separadores](columns/README.md) seguido de
+una reducción a 820 píxeles conserva el ancho de la barra secundaria
+y la selección. Se midieron los extremos del editor en siete estados.
+
 En P06, [maximizar y restaurar los atajos](shortcut-size/README.md) conserva
 la consulta y el foco. La diferencia visual de la tabla completa bajó
 de 22,36 % a 17,52 % en ambos perfiles virtuales de Linux.

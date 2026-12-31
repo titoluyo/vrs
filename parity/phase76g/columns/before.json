@@ -1,0 +1,73 @@
+[
+  {
+    "step": "initial",
+    "edges": [
+      1280,
+      353,
+      979
+    ],
+    "focus": true,
+    "title": "a.txt — VRS"
+  },
+  {
+    "step": "drag",
+    "edges": [
+      1280,
+      353,
+      929
+    ],
+    "focus": true,
+    "title": "a.txt — VRS"
+  },
+  {
+    "step": "wide",
+    "edges": [
+      900,
+      353,
+      549
+    ],
+    "focus": true,
+    "title": "a.txt — VRS"
+  },
+  {
+    "step": "narrow",
+    "edges": [
+      820,
+      305,
+      519
+    ],
+    "focus": true,
+    "title": "a.txt — VRS"
+  },
+  {
+    "step": "minimum",
+    "edges": [
+      760,
+      245,
+      459
+    ],
+    "focus": true,
+    "title": "a.txt — VRS"
+  },
+  {
+    "step": "shrink",
+    "edges": [
+      625,
+      217,
+      396
+    ],
+    "focus": true,
+    "title": "a.txt — VRS"
+  },
+  {
+    "step": "restore",
+    "edges": [
+      1280,
+      217,
+      979
+    ],
+    "focus": true,
+    "title": "a.txt — VRS",
+    "copy": "001"
+  }
+]

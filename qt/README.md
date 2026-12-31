@@ -58,6 +58,12 @@ la barra cambia de lado en la ventana actual y aparece un aviso en la
 barra de estado. La paleta agrupa las sugerencias bajo
 `similar commands` después de las coincidencias directas.
 
+Al mover los separadores se conservan los anchos elegidos en la ventana.
+Si falta espacio se estrechan primero el editor, luego la barra principal
+y después la secundaria. Al ampliar la ventana, el editor recupera el
+espacio disponible. Los nombres de proyecto largos se abrevian en pantalla
+y se conservan completos en la ayuda y en el nombre accesible.
+
 Cuando dos pestañas del mismo grupo tienen el mismo nombre se muestra
 también la carpeta. El editor y los botones de cierre incluyen esa
 distinción en su nombre accesible.

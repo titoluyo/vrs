@@ -583,6 +583,11 @@ como interfaz predeterminada y de recuperación.
 
 ## Fase 7.6G en curso
 
+En [P01](parity/phase76g/columns/README.md) se corrigió el reparto
+de espacio al redimensionar después de arrastrar un separador. Coinciden
+los límites del editor en siete estados con Xvfb y Sway anidado.
+En ventanas muy pequeñas siguen influyendo los mínimos de Qt.
+
 En [P06](parity/phase76g/shortcut-size/README.md) la tabla de atajos
 admite maximizar y restaurar con el botón y con doble clic en la cabecera.
 Se contrastaron siete estados en Xvfb y Sway anidado. Siguen abiertos

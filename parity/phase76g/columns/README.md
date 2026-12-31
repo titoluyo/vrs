@@ -1,0 +1,101 @@
+# P01 · Anchos tras arrastrar el separador
+
+En la [versión anterior](before.json) de Qt, al reducir la ventana por debajo
+de 868 píxeles se podía perder el ancho elegido para la barra secundaria.
+En la [candidata](after.json), [Shell](../../../qt/shell.cpp) conserva los
+anchos por ventana y distribuye el espacio entre las columnas visibles.
+La posición de la barra principal puede cambiar de izquierda a derecha.
+El [explorador](../../../qt/explorer.cpp) abrevia el nombre largo del
+proyecto al dibujar. El lector puede consultar el nombre completo.
+
+## Prueba de escritorio virtual
+
+La [sonda](../../column_widths.py) abre el proyecto de P01 y selecciona
+`001` al principio de `a.txt`. Arrastra el separador derecho de x=982 a
+x=932 y redimensiona hasta 625 × 600. Por último vuelve a 1280 × 600 y
+copia la selección. En cada paso comprueba el foco de ventana, el título
+y los límites de la franja de color `#1f1f1f` bajo las pestañas en y=70.
+Se comprueban también los bytes de los tres archivos al finalizar.
+
+Los intervalos indican píxeles lógicos de la franja, sin incluir el
+extremo derecho. Con Qt 6.8.2 en Linux x64, a escala 1, se obtuvo la misma
+secuencia en Xvfb y Sway anidado sin XWayland. El control usa `59847d1`.
+
+| Paso | Ventana | Antes | Ahora y [VS Code 1.151.1](ref.json) |
+|---|---|---|---|
+| Abrir | 1280 × 800 | [353, 979) | [353, 979) |
+| Arrastrar | 1280 × 800 | [353, 929) | [353, 929) |
+| Reducir | 900 × 600 | [353, 549) | [335, 549) |
+| Mantener la barra de 342 px | 820 × 600 | [305, 519) | [255, 469) |
+| Reducir el explorador a 170 px | 760 × 600 | [245, 459) | [223, 437) |
+| Reducir la barra secundaria | 625 × 600 | [217, 396) | [223, 437) |
+| Ampliar | 1280 × 600 | [217, 979) | [223, 1092) |
+
+La [prueba de navegación Qt](../../../qt/navigation_test.cpp) envía
+eventos de ratón al separador con el explorador en ambos lados. Verifica
+los tres anchos, el foco, el nombre accesible del proyecto y la revisión.
+Los mínimos de los controles y de los grupos pueden ocupar más espacio
+que en VS Code. En una exploración a 550 píxeles con una versión intermedia
+de Qt, la franja medía 179 píxeles frente a 156 de la referencia.
+
+## Comparación a 820 × 600
+
+Los [resultados](results.csv) muestran el porcentaje de píxeles RGB
+distintos frente a la primera referencia, sin máscaras ni alineación.
+La región central abarca el grupo de pestañas y el editor desde y=35
+hasta la barra de estado, con un píxel de borde a cada lado de la franja
+medida en la referencia.
+
+| Pantalla | Ventana antes → ahora | Región central antes → ahora | Capturas |
+|---|---:|---:|---|
+| Xvfb | 32,94 → 22,40 % | 44,85 → 17,09 % | [Antes](x11/before.png) · [Ahora](x11/after.png) · [Referencia](x11/ref.png) · [Diferencia](x11/diff.png) |
+| Sway | 33,18 → 24,22 % | 46,78 → 19,70 % | [Antes](wayland/before.png) · [Ahora](wayland/after.png) · [Referencia](wayland/ref.png) · [Diferencia](wayland/diff.png) |
+
+Las tres repeticiones de referencia en cada perfil dieron los mismos
+límites, foco, título y copia. En un intento adicional, X11 devolvió
+el fotograma de 1280 recortado a 900 antes del repintado. Se repitió
+la secuencia completa tras añadir una espera acotada que comprueba que
+la franja termina antes del borde de la ventana.
+
+La variación máxima de la región central entre controles a 820 fue del
+5,58 % en Xvfb y del 5,59 % en Sway. En la ventana completa alcanzó
+16,18 % y 11,07 %, respectivamente. La mejora del grupo central supera
+esa variación local. La comparación global queda afectada por avisos
+temporales.
+
+P01 sigue parcial. La referencia muestra un aviso de Git en la captura
+de Sway. Quedan diferencias en el minimapa, las pestañas, el marco,
+el texto y el contenido de la barra secundaria. El chat sigue sin servicio.
+
+## Verificación
+
+- En el recorrido habitual P01 a P06, sin este arrastre, se comprobaron
+  los 46 pasos contra tres referencias de cada perfil. Las 46 capturas
+  de cada perfil coincidieron píxel por píxel con Qt en `59847d1`. En
+  particular, P01 a 820 mantiene su diferencia global frente a VS Code
+  en 20,78 % para Xvfb y 20,85 % para Sway.
+- Pasaron 256 pruebas de Rust con rust-analyzer, una del laboratorio,
+  405 de Python, formato, Clippy, arquitectura y actionlint. Pasaron 17 pruebas CTest
+  en Linux y las de ventana, entrada y navegación en Xvfb y Weston anidado.
+- La compilación cruzada con MinGW para Windows x64 incluyó Qt, CXX y
+  la verificación de la instalación. Navegación pasó en Wine con avisos
+  del menú y de Bluetooth. Faltan la ejecución nativa en Windows 11 y
+  ambos macOS, y las sesiones físicas en los cinco destinos.
+  Esta entrega intermedia omite Actions.
+
+## Repetición
+
+Usar el [entorno de Linux](../../README.md) y una ruta nueva por ejecución.
+
+```sh
+VRS_PRIVATE_XVFB=1 xvfb-run -a -s '-screen 0 1440x960x24 -dpi 96' \
+    python3 parity/quick_files.py --columns qt target/qt/vrs-qt target/columnas-x11
+VRS_PRIVATE_XVFB=1 xvfb-run -a -s '-screen 0 1440x960x24 -dpi 96' \
+    python3 parity/quick_files.py --columns qt target/qt/vrs-qt target/columnas-sway --wayland
+```
+
+Sustituir `qt target/qt/vrs-qt` por `code "$CODE"` para la referencia.
+La sonda guarda las imágenes y `states.json` antes de validar la secuencia.
+El ejecutable anterior debe fallar al comprobar el ancho de 900.
+El SHA-256 del ejecutable Linux medido es
+`d68c8d1c7c8d96291184a5d58af6aadc84d666e585df38324f249b0373ca3c82`.

@@ -1,0 +1,73 @@
+[
+  {
+    "step": "initial",
+    "edges": [
+      1280,
+      353,
+      979
+    ],
+    "focus": true,
+    "title": "a.txt - project - Visual Studio Code"
+  },
+  {
+    "step": "drag",
+    "edges": [
+      1280,
+      353,
+      929
+    ],
+    "focus": true,
+    "title": "a.txt - project - Visual Studio Code"
+  },
+  {
+    "step": "wide",
+    "edges": [
+      900,
+      335,
+      549
+    ],
+    "focus": true,
+    "title": "a.txt - project - Visual Studio Code"
+  },
+  {
+    "step": "narrow",
+    "edges": [
+      820,
+      255,
+      469
+    ],
+    "focus": true,
+    "title": "a.txt - project - Visual Studio Code"
+  },
+  {
+    "step": "minimum",
+    "edges": [
+      760,
+      223,
+      437
+    ],
+    "focus": true,
+    "title": "a.txt - project - Visual Studio Code"
+  },
+  {
+    "step": "shrink",
+    "edges": [
+      625,
+      223,
+      437
+    ],
+    "focus": true,
+    "title": "a.txt - project - Visual Studio Code"
+  },
+  {
+    "step": "restore",
+    "edges": [
+      1280,
+      223,
+      1092
+    ],
+    "focus": true,
+    "title": "a.txt - project - Visual Studio Code",
+    "copy": "001"
+  }
+]
