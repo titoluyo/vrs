@@ -9,6 +9,7 @@ from PIL import Image
 
 from wayland_ime import (
     FIRST, IDEOGRAPH, LONG, edge_rectangles, file_hash, short_context, verify_commits, verify_edge,
+    verify_vertical,
 )
 
 ROOT = Path(__file__).parent / "phase76g" / "textv3"
@@ -19,6 +20,24 @@ def read(profile):
 
 
 class TestWaylandIme(unittest.TestCase):
+    def test_preedit_returns_to_hidden_selection(self):
+        control, current, other = [
+            read(f"../ime-scroll/vertical-{name}") for name in ("before", "after", "other")
+        ]
+        with self.assertRaisesRegex(ValueError, "Cursor provisional"):
+            verify_vertical(control["records"])
+        for sample in (current, other):
+            verify_vertical(sample["records"])
+            self.assertEqual(sample["ime"], control["ime"])
+            self.assertEqual(sample["editor"], current["editor"])
+            self.assertEqual(sample["records"], current["records"])
+        self.assertNotEqual(control["editor"], current["editor"])
+        self.assertNotEqual(current["library_hash"], other["library_hash"])
+        self.assertEqual(control["library_hash"], current["library_hash"])
+        for key, value in (("cancel-rect", None), ("scrolled", [FIRST, 0, 0])):
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                verify_vertical({**current["records"], key: value})
+
     def test_preedit_beside_scrollbar(self):
         previous, current, other = [read(f"../ime-scroll/{name}") for name in ("before", "after", "other")]
         self.assertNotEqual(previous["editor"], current["editor"])

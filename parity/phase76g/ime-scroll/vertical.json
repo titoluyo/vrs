@@ -1,0 +1,161 @@
+{
+  "before": {
+    "app": "qt",
+    "binary": "6a9992eb463c4a28ab57bf21905c7a447c607e85a1385b76feb0809fe30f1e9a",
+    "profile": "x11",
+    "engine": "table:cangjie5",
+    "files": {
+      "selected": "e2bfe02351834309f76f8d6fd096a839388b33129075cf682f140638e59f91db",
+      "scrolled": "e2bfe02351834309f76f8d6fd096a839388b33129075cf682f140638e59f91db",
+      "candidates": "e2bfe02351834309f76f8d6fd096a839388b33129075cf682f140638e59f91db",
+      "cancel": "e2bfe02351834309f76f8d6fd096a839388b33129075cf682f140638e59f91db",
+      "again": "e2bfe02351834309f76f8d6fd096a839388b33129075cf682f140638e59f91db",
+      "commit": "876e93e3ed9d779f017e94f4138a0ae113a82934c9c07c002f6995f2dabec733",
+      "undo": "e2bfe02351834309f76f8d6fd096a839388b33129075cf682f140638e59f91db"
+    },
+    "measurements": [
+      {
+        "scroll": 18.85085,
+        "candidate": 18.85085,
+        "cancel": 0.0,
+        "again": 18.85085,
+        "suffix": 32.51852
+      }
+    ]
+  },
+  "beforewayland": {
+    "app": "qt",
+    "binary": "6a9992eb463c4a28ab57bf21905c7a447c607e85a1385b76feb0809fe30f1e9a",
+    "profile": "wayland",
+    "engine": "table:cangjie5",
+    "files": {
+      "selected": "e2bfe02351834309f76f8d6fd096a839388b33129075cf682f140638e59f91db",
+      "scrolled": "e2bfe02351834309f76f8d6fd096a839388b33129075cf682f140638e59f91db",
+      "candidates": "e2bfe02351834309f76f8d6fd096a839388b33129075cf682f140638e59f91db",
+      "cancel": "e2bfe02351834309f76f8d6fd096a839388b33129075cf682f140638e59f91db",
+      "again": "e2bfe02351834309f76f8d6fd096a839388b33129075cf682f140638e59f91db",
+      "commit": "876e93e3ed9d779f017e94f4138a0ae113a82934c9c07c002f6995f2dabec733",
+      "undo": "e2bfe02351834309f76f8d6fd096a839388b33129075cf682f140638e59f91db"
+    },
+    "measurements": [
+      {
+        "scroll": 18.85085,
+        "candidate": 18.85085,
+        "cancel": 0.0,
+        "again": 18.85085,
+        "suffix": 32.51852
+      }
+    ]
+  },
+  "qt": {
+    "app": "qt",
+    "binary": "95d9c07e0a5f31ac88f3bd456b75f7c2f4dbdeccfff7db314197ac771f055906",
+    "profile": "x11",
+    "engine": "table:cangjie5",
+    "files": {
+      "selected": "e2bfe02351834309f76f8d6fd096a839388b33129075cf682f140638e59f91db",
+      "scrolled": "e2bfe02351834309f76f8d6fd096a839388b33129075cf682f140638e59f91db",
+      "candidates": "e2bfe02351834309f76f8d6fd096a839388b33129075cf682f140638e59f91db",
+      "cancel": "e2bfe02351834309f76f8d6fd096a839388b33129075cf682f140638e59f91db",
+      "again": "e2bfe02351834309f76f8d6fd096a839388b33129075cf682f140638e59f91db",
+      "commit": "876e93e3ed9d779f017e94f4138a0ae113a82934c9c07c002f6995f2dabec733",
+      "undo": "e2bfe02351834309f76f8d6fd096a839388b33129075cf682f140638e59f91db"
+    },
+    "measurements": [
+      {
+        "scroll": 18.85085,
+        "candidate": 0.0,
+        "cancel": 0.0,
+        "again": 18.85085,
+        "suffix": 0.0
+      },
+      {
+        "scroll": 18.85085,
+        "candidate": 0.0,
+        "cancel": 0.0,
+        "again": 18.85085,
+        "suffix": 0.0
+      },
+      {
+        "scroll": 18.85085,
+        "candidate": 0.0,
+        "cancel": 0.0,
+        "again": 18.85085,
+        "suffix": 0.0
+      }
+    ]
+  },
+  "wayland": {
+    "app": "qt",
+    "binary": "95d9c07e0a5f31ac88f3bd456b75f7c2f4dbdeccfff7db314197ac771f055906",
+    "profile": "wayland",
+    "engine": "table:cangjie5",
+    "files": {
+      "selected": "e2bfe02351834309f76f8d6fd096a839388b33129075cf682f140638e59f91db",
+      "scrolled": "e2bfe02351834309f76f8d6fd096a839388b33129075cf682f140638e59f91db",
+      "candidates": "e2bfe02351834309f76f8d6fd096a839388b33129075cf682f140638e59f91db",
+      "cancel": "e2bfe02351834309f76f8d6fd096a839388b33129075cf682f140638e59f91db",
+      "again": "e2bfe02351834309f76f8d6fd096a839388b33129075cf682f140638e59f91db",
+      "commit": "876e93e3ed9d779f017e94f4138a0ae113a82934c9c07c002f6995f2dabec733",
+      "undo": "e2bfe02351834309f76f8d6fd096a839388b33129075cf682f140638e59f91db"
+    },
+    "measurements": [
+      {
+        "scroll": 18.85085,
+        "candidate": 0.0,
+        "cancel": 0.0,
+        "again": 18.85085,
+        "suffix": 0.0
+      },
+      {
+        "scroll": 18.85085,
+        "candidate": 0.0,
+        "cancel": 0.0,
+        "again": 18.85085,
+        "suffix": 0.0
+      },
+      {
+        "scroll": 18.85085,
+        "candidate": 0.0,
+        "cancel": 0.0,
+        "again": 18.85085,
+        "suffix": 0.0
+      }
+    ]
+  },
+  "code": {
+    "app": "code",
+    "binary": "1211cf04b2b83bd76856e971817272d6a2da79458b8eb6702261762e656b2bae",
+    "profile": "x11",
+    "engine": "table:cangjie5",
+    "files": {
+      "selected": "e2bfe02351834309f76f8d6fd096a839388b33129075cf682f140638e59f91db",
+      "scrolled": "e2bfe02351834309f76f8d6fd096a839388b33129075cf682f140638e59f91db",
+      "candidates": "e2bfe02351834309f76f8d6fd096a839388b33129075cf682f140638e59f91db",
+      "cancel": "411f3c7969703b281201e7ac6f6bc8f1d088dd4c49c022b2d137849e8ece7835",
+      "again": "e2bfe02351834309f76f8d6fd096a839388b33129075cf682f140638e59f91db",
+      "commit": "876e93e3ed9d779f017e94f4138a0ae113a82934c9c07c002f6995f2dabec733",
+      "undo": "e2bfe02351834309f76f8d6fd096a839388b33129075cf682f140638e59f91db"
+    },
+    "measurements": [
+      {
+        "scroll": 24.39984,
+        "candidate": 0.0,
+        "cancel": 24.39984,
+        "again": 24.39984
+      },
+      {
+        "scroll": 24.39984,
+        "candidate": 0.0,
+        "cancel": 24.39984,
+        "again": 24.39984
+      },
+      {
+        "scroll": 24.39984,
+        "candidate": 0.0,
+        "cancel": 24.39984,
+        "again": 24.39984
+      }
+    ]
+  }
+}

@@ -242,6 +242,9 @@ El [ensayo de composición al final de una línea](ime-scroll/README.md)
 verifica el cursor provisional a cuatro escalas y la restauración del
 desplazamiento al cancelar. Incluye las trazas de Wayland y el ensayo de
 geometría en Wine con dos resoluciones.
+Al [componer tras desplazar la selección](ime-scroll/VERTICAL.md), la
+vista recupera la fila de escritura y comunica al compositor un cursor
+visible. La cancelación restaura la posición de lectura.
 
 En P01, el [arrastre de los separadores](columns/README.md) seguido de
 una reducción a 820 píxeles conserva el ancho de la barra secundaria

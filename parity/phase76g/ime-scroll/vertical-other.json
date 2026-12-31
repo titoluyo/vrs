@@ -1,0 +1,60 @@
+{
+  "contexts": [
+    "(\"foo café 🌍\", 0, 0)",
+    "(\"foo café 🌍\", 3, 0)"
+  ],
+  "editor": "95d9c07e0a5f31ac88f3bd456b75f7c2f4dbdeccfff7db314197ac771f055906",
+  "ime": "8d497c141043fb66e235d991c567274ba196e4f61b7998013f1e28dca600a8bb",
+  "library": "libQt6WaylandClient.so.6",
+  "library_hash": "adbe66ad7ea5a0520a52f6211d485a2fd2087b16a6faa898fb34952c63408052",
+  "sway": "sway version 1.10.1",
+  "records": {
+    "initial": [
+      "foo café 🌍",
+      0,
+      0
+    ],
+    "selected": [
+      "foo café 🌍",
+      3,
+      0
+    ],
+    "scrolled": [
+      "foo café 🌍",
+      3,
+      0
+    ],
+    "preview": [
+      "foo café 🌍",
+      3,
+      0
+    ],
+    "cancelled": [
+      "foo café 🌍",
+      3,
+      0
+    ],
+    "edge-rect": [
+      148,
+      91,
+      2,
+      19
+    ],
+    "candidate-rect": [
+      137,
+      91,
+      1,
+      19
+    ],
+    "cancel-rect": [
+      53,
+      89,
+      0,
+      0
+    ]
+  },
+  "protocol": [
+    "preedit_string(\"日\", 3, 3)",
+    "preedit_string(\"\", 0, 0)"
+  ]
+}

@@ -36,16 +36,27 @@ void Editor::updateInputContext(bool replaced) {
 void Editor::clearPreedit() {
     preedit.clear();
     preeditLine.reset();
-    if (preeditLeft) {
-        horizontalScrollBar()->setValue(*preeditLeft);
-        preeditLeft.reset();
+    if (preeditOrigin) {
+        const auto origin = *preeditOrigin;
+        preeditOrigin.reset();
+        verticalScrollBar()->setValue(grid.position(origin.row, origin.clipped));
+        horizontalScrollBar()->setValue(origin.left);
         updateRange();
     }
 }
 
 void Editor::revealPreedit() {
-    if (!composing())
+    if (!composing() || head.row >= size_t(rows))
         return;
+    // Preparar solo las filas visibles después de revelar la de composición.
+    const auto origin = scrollPosition();
+    auto *vertical = verticalScrollBar();
+    const int row = int(head.row);
+    const int top = grid.reveal(vertical->value(), row, row, viewport()->height() - textTop, false);
+    if (top != vertical->value()) {
+        preeditOrigin = origin;
+        vertical->setValue(top);
+    }
     prepare();
     const auto found = layouts.find(int(head.row));
     if (found == layouts.end())
@@ -55,10 +66,10 @@ void Editor::revealPreedit() {
     auto *bar = horizontalScrollBar();
     // El candidato y su cursor cambian sin mover la selección de Rust.
     // Partir del encuadre original evita acumular desplazamiento entre candidatos.
-    const int left = preeditLeft.value_or(bar->value());
+    const int left = origin.left;
     const int next = std::clamp(left, x - bar->pageStep(), x);
-    if (next != left || preeditLeft) {
-        preeditLeft = left;
+    if (next != left || preeditOrigin) {
+        preeditOrigin = origin;
         updateRange();
         bar->setValue(next);
     }

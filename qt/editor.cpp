@@ -165,7 +165,7 @@ void Editor::sync(const vrs::Pane &pane, bool reveal, bool tick) {
     // El índice puede crecer sin cambiar el texto visible. Incluir las
     // filas parciales de ambos extremos y los cambios de ancho del margen.
     if (redraw || rows < oldRows || (rows > oldRows &&
-            (oldRows - scrollPosition().row <= pageSize() + 1 || gutter() != oldMargin)))
+            (oldRows - viewportScroll().row <= pageSize() + 1 || gutter() != oldMargin)))
         viewport()->update();
     synchronizedOnce = true;
     notifyAccessibility(initial ? revision : previous, moved);
@@ -174,7 +174,7 @@ void Editor::sync(const vrs::Pane &pane, bool reveal, bool tick) {
 }
 
 void Editor::updateRange(bool keepLeft) {
-    const auto offset = scrollPosition();
+    const auto offset = viewportScroll();
     grid = VerticalGrid(rows, step());
     auto *bar = verticalScrollBar();
     bar->setSingleStep(grid.singleStep());
@@ -185,7 +185,7 @@ void Editor::updateRange(bool keepLeft) {
     horizontalScrollBar()->setPageStep(width);
     // Evitar que Qt recorte el desplazamiento mientras se recompone la fila.
     // El límite provisional no debe sobrevivir a la medición del texto.
-    const int extent = preeditLeft && preeditLine
+    const int extent = preeditOrigin && preeditLine
         ? std::max(maxWidth, qCeil(preeditLine->width())) : maxWidth;
     horizontalScrollBar()->setRange(0, std::max(keepLeft ? offset.left : 0, extent - width));
 }
@@ -220,7 +220,7 @@ void Editor::resizeEvent(QResizeEvent *event) {
 void Editor::scrollContentsBy(int, int) { viewport()->update(); }
 
 void Editor::refreshMetrics() {
-    const auto scroll = scrollPosition();
+    const auto scroll = viewportScroll();
     const int row = bounded(head.row);
     const auto line = layouts.find(row);
     const int column = bounded(head.column);
@@ -296,7 +296,7 @@ bool Editor::event(QEvent *event) {
 void Editor::prepare() {
     if (retired)
         return;
-    const auto offset = scrollPosition();
+    const auto offset = viewportScroll();
     const int first = offset.row;
     const int visible = (viewport()->height() - textTop + offset.clipped + step() - 1) / step();
     const int end = first + std::min(rows - first, std::max(1, visible));
@@ -380,14 +380,18 @@ void Editor::loadRows(int first, int end) {
     }
 }
 
-EditorScroll Editor::scrollPosition() const {
+EditorScroll Editor::viewportScroll() const {
     const int value = verticalScrollBar()->value();
+    return {horizontalScrollBar()->value(), grid.first(value), grid.clipped(value)};
+}
+
+EditorScroll Editor::scrollPosition() const {
     // Al guardar una vista, omitir el desplazamiento provisional del IME.
-    return {preeditLeft.value_or(horizontalScrollBar()->value()), grid.first(value), grid.clipped(value)};
+    return preeditOrigin.value_or(viewportScroll());
 }
 
 int Editor::rowTop(int row) const {
-    const auto offset = scrollPosition();
+    const auto offset = viewportScroll();
     return (row - offset.row) * step() + textTop - offset.clipped;
 }
 
@@ -531,7 +535,7 @@ void Editor::paintEvent(QPaintEvent *) {
 
 vrs::Point Editor::hit(QPoint position, QTextLine::CursorPosition mode) {
     prepare();
-    const auto offset = scrollPosition();
+    const auto offset = viewportScroll();
     const int y = std::clamp(position.y(), 0, std::max(0, viewport()->height() - 1));
     const int delta = std::max(0, y - textTop + offset.clipped) / step();
     if (delta >= rows - offset.row) {

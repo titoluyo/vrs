@@ -160,9 +160,71 @@ static int bracketKeys() {
     return 0;
 }
 
+static int hiddenComposition() {
+    QTemporaryDir dir;
+    CHECK(dir.isValid());
+    QFile file(dir.filePath("ime.txt"));
+    const auto line = QStringLiteral("foo café 🌍\r\n");
+    const auto contents = line.repeated(200);
+    CHECK(file.open(QIODevice::WriteOnly));
+    CHECK(file.write(contents.toUtf8()) == contents.toUtf8().size());
+    file.close();
+    Window window;
+    CHECK(window.openFile(file.fileName()));
+    window.show();
+    QApplication::processEvents();
+    auto *editor = window.editorAt(0);
+    auto *iface = QAccessible::queryAccessibleInterface(editor);
+    CHECK(iface && iface->textInterface());
+    auto *text = iface->textInterface();
+    auto *bar = editor->verticalScrollBar();
+    const auto visible = [&] {
+        const auto cursor = editor->inputMethodQuery(Qt::ImCursorRectangle).toRect();
+        return !cursor.isEmpty() && editor->viewport()->geometry().contains(cursor);
+    };
+    const auto clean = window.progress().revision;
+    QInputMethodEvent start("日", {}), next("曰", {}), cancel;
+    // Componer por encima, por debajo y en una fila parcialmente visible.
+    for (int row : {0, 180, 70}) {
+        const int offset = row * int(line.size());
+        text->setSelection(0, offset, offset + 3);
+        editor->restoreScroll({0, 70, 7});
+        const int initial = bar->value();
+        CHECK(!visible());
+        QApplication::sendEvent(editor, &start);
+        CHECK(visible() && bar->value() != initial);
+        CHECK(editor->scrollPosition().row == 70 && editor->scrollPosition().clipped == 7);
+        const int during = bar->value();
+        QApplication::sendEvent(editor, &next);
+        CHECK(visible() && bar->value() == during);
+        QApplication::sendEvent(editor, &cancel);
+        CHECK(!editor->composing() && bar->value() == initial);
+        CHECK(text->cursorPosition() == offset + 3 && text->selectionCount() == 1);
+        CHECK(editor->inputMethodQuery(Qt::ImCurrentSelection).toString() == "foo");
+        CHECK(window.progress().revision == clean);
+    }
+    text->setSelection(0, 3, 0);
+    editor->restoreScroll({0, 70, 7});
+    QApplication::sendEvent(editor, &start);
+    CHECK(visible());
+    key(editor, Qt::Key_Escape);
+    CHECK(editor->scrollPosition().row == 70 && editor->scrollPosition().clipped == 7);
+    QApplication::sendEvent(editor, &start);
+    QInputMethodEvent commit;
+    commit.setCommitString("曰");
+    QApplication::sendEvent(editor, &commit);
+    CHECK(visible() && !editor->composing() && editor->scrollPosition().row == 0);
+    CHECK(window.progress().revision == clean + 1 && text->text(0, -1) == "曰" + contents.mid(3));
+    key(editor, Qt::Key_Z, Qt::ControlModifier);
+    CHECK(text->text(0, -1) == contents);
+    CHECK(window.close() && file.open(QIODevice::ReadOnly) && file.readAll() == contents.toUtf8());
+    return 0;
+}
+
 int main(int argc, char **argv) {
     QApplication app(argc, argv);
     CHECK(bracketKeys() == 0);
+    CHECK(hiddenComposition() == 0);
     QTemporaryDir dir;
     CHECK(dir.isValid());
     QFile file(dir.filePath("one.txt"));

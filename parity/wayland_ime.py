@@ -44,15 +44,18 @@ def short_context(context):
     return context
 
 
-def edge_rectangles(trace):
+def edge_rectangles(trace, *, hidden=False):
     # El proceso puede responder después de consultar el contexto. Leer la
     # secuencia completa de text-input-v3 en el orden del cliente.
     before, begin, rest = trace.rpartition('.preedit_string("日", 3, 3)')
     preview, end, after = rest.partition('.preedit_string("", 0, 0)')
     if not begin or not end:
         raise ValueError("No se encontró la composición final y su cancelación")
+    # Si el cliente ya informó un rectángulo vacío al componer, puede
+    # omitir el envío del mismo rectángulo al cancelar.
+    missing = hidden and ".set_cursor_rectangle(" not in after
     return {"edge-rect": cursor_rect(before), "candidate-rect": cursor_rect(preview),
-            "cancel-rect": cursor_rect(after, 0)}
+            "cancel-rect": None if missing else cursor_rect(after, 0)}
 
 
 def cursor_rect(trace, index=-1):
@@ -75,7 +78,19 @@ def verify_edge(records):
         raise ValueError("Cambió el contexto durante la composición")
 
 
-def exercise(app, ime, path, first, *, edge=False):
+def verify_vertical(records):
+    if any(records[key] != [FIRST, 3, 0] for key in ("selected", "scrolled", "preview", "cancelled")):
+        raise ValueError("La composición cambió la selección o el texto")
+    start_x, start_y, _, line_height = records["edge-rect"]
+    x, y, width, height = records["candidate-rect"]
+    if not (0 < x <= start_x and y == start_y and width == 1 and height == line_height > 0):
+        raise ValueError(f"Cursor provisional fuera de la primera fila · {x, y, width, height}")
+    rect = records["cancel-rect"]
+    if not rect or rect[2:] != [0, 0]:
+        raise ValueError("El cursor debe volver a quedar fuera de la vista")
+
+
+def exercise(app, ime, path, first, *, edge=False, vertical=False):
     records = {}
 
     def step(name, *commands):
@@ -98,8 +113,14 @@ def exercise(app, ime, path, first, *, edge=False):
 
     step("initial", "ctrl+Home")
     step("selected", "ctrl+shift+Right")
+    if vertical:
+        xd("mousemove", 380, 295, "click", "--repeat", 12, "--delay", 45, 5)
+        sleep(0.5)
+        step("scrolled")
     step("preview", "preedit")
     step("cancelled", "cancel")
+    if vertical:
+        return records
     save("cancel-file", first)
     step("committed", "preedit", "commit")
     step("following", "commit")
@@ -149,7 +170,9 @@ def measure(args, runtime):
     out = args.output.resolve()
     path, cmd, env = configure(out, "qt", args.binary.resolve(), "base", False)
     first = IDEOGRAPH if args.ideograph else FIRST
-    path.write_bytes((first + "\r\n" + LONG + "\r\n").encode())
+    tail = "\r\n".join(f"{i:03} texto" for i in range(2, 201)) if args.vertical else LONG
+    original = (first + "\r\n" + tail + "\r\n").encode()
+    path.write_bytes(original)
     for key in ("QT_IM_MODULE", "QT_IM_MODULES", "WAYLAND_SOCKET"):
         env.pop(key, None)
     (out / "initial.json").write_text(json.dumps(files(path.parent)))
@@ -170,7 +193,18 @@ def measure(args, runtime):
                     wait(app, lambda: "a.txt" in screen.title() and screen.focused(), "editor", 0.1)
                     wait(app, lambda: ask(ime)["active"], "activación del IME", 0.1)
                     sleep(0.5)
-                    records = exercise(app, ime, path, first, edge=args.edge)
+                    records = exercise(app, ime, path, first, edge=args.edge, vertical=args.vertical)
+                    if args.vertical:
+                        # La respuesta de la sonda precede a la entrega de Qt.
+                        # No terminar el cliente con la cancelación en tránsito.
+                        def cancelled():
+                            trace = (out / "app.log").read_text(errors="replace")
+                            _, event, rest = trace.partition('.preedit_string("", 0, 0)')
+                            return event and (args.control or ".set_cursor_rectangle(" in rest)
+
+                        wait(app, cancelled, "cancelación del IME", 0.05)
+                        if path.read_bytes() != original:
+                            raise ValueError("El archivo cambió durante la composición")
                     mapped = Path(f"/proc/{app.pid}/maps").read_text()
                     libs = {Path(line.split()[-1]) for line in mapped.splitlines()
                             if "libQt6WaylandClient.so." in line}
@@ -182,8 +216,8 @@ def measure(args, runtime):
                 if ime.wait(timeout=5):
                     raise RuntimeError("Error de la sonda")
     trace = (out / "app.log").read_text()
-    if args.edge:
-        records.update(edge_rectangles(trace))
+    if args.edge or args.vertical:
+        records.update(edge_rectangles(trace, hidden=args.vertical))
     evidence = re.findall(
         r'zwp_text_input_v3#\d+\.((?:preedit_string|commit_string|delete_surrounding_text)\(.*?\))',
         trace,
@@ -205,7 +239,9 @@ def measure(args, runtime):
     (out / "result.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", "utf8")
     if args.ideograph and result["stationary"]["moved"]:
         raise ValueError("Los caracteres tienen distinto ancho en este perfil")
-    if not args.control:
+    if not args.control and args.vertical:
+        verify_vertical(records)
+    elif not args.control:
         verify_commits(records, first)
         if args.edge:
             verify_edge(records)
@@ -217,6 +253,8 @@ if __name__ == "__main__":
     parser.add_argument("probe", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--qt", type=Path)
+    parser.add_argument("--vertical", action="store_true",
+                        help="Componer tras desplazar la selección fuera de la pantalla")
     parser.add_argument("--edge", action="store_true",
                         help="Verificar el cursor provisional al final de una línea larga")
     parser.add_argument("--ideograph", action="store_true",
@@ -224,6 +262,8 @@ if __name__ == "__main__":
     parser.add_argument("--control", action="store_true",
                         help="Permitir los contextos atrasados del binario de referencia")
     args = parser.parse_args()
+    if args.vertical and (args.edge or args.ideograph):
+        parser.error("--vertical usa su propio documento de 200 filas")
     if os.environ.get("VRS_PRIVATE_XVFB") != "1" or not os.environ.get("XAUTHORITY"):
         parser.error("Se requiere Xvfb privado")
     with TemporaryDirectory() as temp:

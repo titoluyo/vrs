@@ -70,6 +70,7 @@ private:
     };
     std::optional<MouseSelection> mouseSelection;
     int step() const;
+    EditorScroll viewportScroll() const;
     int rowTop(int row) const;
     int tabWidth() const;
     int gutter() const;
@@ -93,7 +94,7 @@ private:
     mutable std::optional<vrs::InputContext> context;
     QString preedit;
     int preeditCursor = 0;
-    std::optional<int> preeditLeft;
+    std::optional<EditorScroll> preeditOrigin;
     bool showPreeditCursor = true;
     bool applyingIme = false;
     mutable QRect imeCursor;

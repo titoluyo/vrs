@@ -220,7 +220,10 @@ no inicia sesiones ni establece conexiones externas.
   ocuparía tras confirmar. Cancelar conserva la selección. El documento
   cambia al confirmar. Si el [cursor provisional](../parity/phase76g/ime-scroll/README.md)
   queda fuera del ancho visible, el editor se desplaza temporalmente.
-  Cancelar recupera el desplazamiento horizontal de la vista.
+  Si la [fila de composición](../parity/phase76g/ime-scroll/VERTICAL.md)
+  está oculta o cortada, se muestra antes de calcular la posición del
+  candidato. Cancelar recupera la primera fila, el recorte de la parte
+  superior y el desplazamiento horizontal de la vista.
 - Con accesibilidad activa, cada grupo [conserva hasta siete vistas ocultas](../parity/phase76g/tab-reader/MULTIPLES.md)
   para atender las consultas pendientes al alternar pestañas. Las vistas
   ocultas no permiten leer ni editar texto.

@@ -1,6 +1,7 @@
 """Ensayo de Cangjie 5 con IBus y perfiles privados de Xvfb."""
 
 import argparse
+import hashlib
 from contextlib import ExitStack
 import json
 import os
@@ -10,8 +11,9 @@ import sys
 from tempfile import TemporaryDirectory
 from time import sleep
 
-from PIL import ImageGrab
+from PIL import Image, ImageGrab
 
+from compare import difference
 from fixture import digest, verify
 from scale import compositor
 from transition import configure, launch, wait, window
@@ -20,6 +22,39 @@ from x11 import xd
 
 ORIGINAL = "foo café 🌍\r\nsegunda\r\n"
 ENGINE = "table:cangjie5"
+
+
+def scrolled_metrics(output, app):
+    # El panel de candidatos de IBus puede cubrir la primera línea de Code.
+    # Comparar la numeración inferior, fuera de las dos posiciones del panel.
+    def crop(name, rect=(70, 258, 103, 335)):
+        with Image.open(output / f"{name}.png") as image:
+            return image.convert("RGB").crop(rect)
+
+    scrolled = crop("scrolled")
+    committed = crop("commit")
+    metrics = {
+        "scroll": difference(crop("selected"), scrolled),
+        "candidate": difference(crop("candidates"), committed),
+        "cancel": difference(scrolled, crop("cancel")),
+        "again": difference(crop("again"), committed),
+    }
+    if app == "qt":
+        suffix = (141, 92, 231, 107)
+        metrics["suffix"] = difference(crop("candidates", suffix), crop("commit", suffix))
+    return metrics
+
+
+def verify_scrolled(report):
+    metrics = report["difference_percent"]
+    if not metrics["scroll"] or not metrics["again"]:
+        raise ValueError("El ensayo no desplazó ambas selecciones")
+    if metrics["candidate"]:
+        raise ValueError("La fila de composición no coincide con la confirmada")
+    if report["app"] == "qt" and metrics["suffix"]:
+        raise ValueError("El texto posterior al candidato cambió de posición")
+    if report["app"] == "qt" and metrics["cancel"]:
+        raise ValueError("No se recuperó el desplazamiento al cancelar")
 
 
 def start_ibus(stack, env, runtime):
@@ -51,7 +86,10 @@ def run(args, base):
     path, cmd, env = configure(
         base / "work", args.app, args.binary.resolve(), "base", args.container
     )
-    path.write_bytes(ORIGINAL.encode())
+    original = ORIGINAL
+    if args.scrolled:
+        original += "".join(f"{i:03} texto\r\n" for i in range(3, 201))
+    path.write_bytes(original.encode())
     runtime = base / "runtime"
     runtime.mkdir(mode=0o700)
     env.update(
@@ -97,6 +135,14 @@ def run(args, base):
             xd("windowsize", w, 1280, 800, "windowmove", w, 0, 0, "mousemove", 640, 400)
             focus(w)
             sleep(3 if args.app == "code" else 0.5)
+            if args.app == "code" and args.scrolled:
+                # El perfil de referencia cambia el color del margen al cargar
+                # el tema. Esperar al fondo definitivo antes de medir píxeles.
+                def theme_loaded():
+                    patch = ImageGrab.grab(xdisplay=os.environ["DISPLAY"], bbox=(400, 300, 405, 305))
+                    return patch.getcolors() == [(25, (31, 31, 31))]
+
+                wait(proc, theme_loaded, "tema de referencia", 0.2)
         sp.run(["ibus", "engine", ENGINE], env=env, check=True, timeout=8)
         sleep(0.6)
         if (
@@ -116,34 +162,44 @@ def run(args, base):
                 dict(step=step, file=path.read_bytes().decode("utf8"))
             )
 
-        keys("ctrl+Home", "ctrl+shift+Right")
-        snap("selected")
+        def select_word(step):
+            keys("ctrl+Home", "ctrl+shift+Right")
+            if step == "scrolled":
+                snap("selected")
+            if args.scrolled:
+                xd("mousemove", 380, 295, "click", "--repeat", 12, "--delay", 45, 5)
+                sleep(0.6)
+                snap(step)
+
+        select_word("scrolled")
         keys("a")
+        if args.scrolled:
+            # El panel de IBus puede aparecer antes del repintado del editor.
+            sleep(1.5)
         snap("candidates")
         keys("Escape")
         keys("ctrl+s")
+        if args.app == "code" and args.scrolled:
+            sleep(1.5)
         snap("cancel")
-        removed = ORIGINAL.removeprefix("foo")
+        removed = original.removeprefix("foo")
         canceled = report["steps"][-1]["file"]
-        if canceled != ORIGINAL:
+        if canceled != original:
             if args.app != "code" or canceled != removed:
                 raise ValueError("Cancelación inesperada")
             keys("ctrl+z")
             keys("ctrl+s")
-        if path.read_bytes() != ORIGINAL.encode():
-            raise ValueError("No se pudo restaurar la selección original")
-        keys("ctrl+Home", "ctrl+shift+Right")
+            wait(proc, lambda: path.read_bytes() == original.encode(), "restauración", 0.1)
+        select_word("again")
         keys("a")
         keys("2")
         keys("ctrl+s")
+        wait(proc, lambda: path.read_bytes() == ("曰" + removed).encode(), "guardar", 0.1)
         snap("commit")
-        if path.read_bytes() != ("曰" + removed).encode():
-            raise ValueError("No se guardó el segundo candidato")
         keys("ctrl+z")
         keys("ctrl+s")
+        wait(proc, lambda: path.read_bytes() == original.encode(), "deshacer", 0.1)
         snap("undo")
-        if path.read_bytes() != ORIGINAL.encode():
-            raise ValueError("Deshacer no restauró los bytes")
         if args.weston:
             if "wl_keyboard" not in log.read_text("utf8", errors="replace"):
                 raise ValueError("Sin entrada de Wayland")
@@ -157,6 +213,8 @@ def main():
     parser.add_argument("binary", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--weston", type=Path)
+    parser.add_argument("--scrolled", action="store_true",
+                        help="Ocultar la selección antes de componer")
     parser.add_argument(
         "--container", action="store_true", help="Solo dentro de un contenedor aislado"
     )
@@ -170,9 +228,17 @@ def main():
     ):
         with TemporaryDirectory() as tmp:
             record = run(args, Path(tmp))
+        if args.scrolled:
+            record["difference_percent"] = scrolled_metrics(args.output, args.app)
+            record["files"] = {
+                step["step"]: hashlib.sha256(step["file"].encode()).hexdigest()
+                for step in record.pop("steps")
+            }
         (args.output / "run.json").write_text(
             json.dumps(record, ensure_ascii=False, indent=2) + "\n", "utf8"
         )
+        if args.scrolled:
+            verify_scrolled(record)
         return
     if args.app == "code" and verify(
         args.binary.parent / "resources/app"
@@ -191,7 +257,7 @@ def main():
             *sys.argv,
         ],
         env=dict(os.environ, VRS_PRIVATE_IME="1"),
-        timeout=90,
+        timeout=150 if args.scrolled and args.app == "code" else 90,
         check=True,
     )
 
