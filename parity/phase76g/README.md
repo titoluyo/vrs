@@ -210,6 +210,9 @@ deshacer y rehacer. Incluye el coste del historial en documentos de 10 MiB.
 
 El [recorrido de cortar y pegar](paste/README.md) compara 27 observaciones
 de bytes y portapapeles, con cambios externos y deshacer en Xvfb y Sway.
+La [prueba de pérdida de foco](paste/README.md#transferencias-interrumpidas)
+comprueba que una respuesta tardía no modifique el documento al pasar a
+otro control o desactivar la ventana.
 
 El [desplazamiento en grupos de P05](scroll/README.md)
 conserva la fracción de fila visible al cambiar de pestaña y cancelar

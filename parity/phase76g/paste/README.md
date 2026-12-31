@@ -128,3 +128,70 @@ for session in x11 wayland; do
   sample qt target/qt/vrs-qt "target/paste/$session/qt" "${flags[@]}"
 done
 ```
+
+## Transferencias interrumpidas
+
+En `46e6d21`, si el foco pasaba al filtro de extensiones mientras Qt
+leía el portapapeles, el pegado todavía reemplazaba la selección. También
+se reproducía el borrado al cambiar de foco durante la confirmación de
+Ctrl+X. En ambos casos seguían siendo válidos el documento, la vista,
+la revisión y los extremos de la selección que comprueba Rust.
+
+El [adaptador de entrada](../../../qt/input.cpp) observa el foco durante
+la transferencia. Si el control lo pierde o se desactiva la ventana,
+cancela la edición incluso si el foco vuelve antes de recibir el texto.
+En un corte, el sistema puede haber recibido ya la copia. Se conserva
+ese contenido y se evita borrar el original. El clic central comprueba
+el foco inicial por separado del grupo de destino.
+
+La [prueba de entrada](../../../qt/input_test.cpp) usa un documento
+con CRLF, emoji y acento combinado. Durante el corte cambia de foco
+desde la notificación de Qt y durante el pegado desde una lectura
+diferida. Comprueba la revisión, el texto, la selección y el control que
+recibe las teclas. También envía una desactivación y reactivación en
+la misma lectura. Con X11 incluye el clic central sobre PRIMARY.
+El corte y deshacer posteriores comprueban que el editor vuelve a aceptar
+comandos. Los dos fallos se reprodujeron por separado al enlazar el
+adaptador anterior con las pruebas nuevas en Linux sin pantalla.
+
+Para repetir en Linux con Qt 6 y Xvfb desde la raíz del repositorio
+
+```sh
+cmake -S qt -B target/qt -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON
+cmake --build target/qt --target input-test --parallel 2
+ctest --test-dir target/qt -R '^input$' --output-on-failure
+xvfb-run -a -s '-screen 0 1440x960x24 -dpi 96' target/qt/input-test -platform xcb
+```
+
+Usar una pantalla aislada para la prueba automática porque sustituye el
+portapapeles. Las interrupciones se inyectan con los complementos
+`offscreen` y `xcb`. Las plataformas que transfieren los datos por
+otros mecanismos requieren validación adicional con aplicaciones reales.
+
+### Resultado en Linux x64
+
+El candidato Qt 6.8.2 con SHA-256
+`54231719bf3e6f035a28d8f430440b5258eae54b22b976d9244371e930d48262`
+produjo los mismos [27 estados](states.json) que los controles de VS Code
+1.151.1 en Xvfb y en Sway anidado. Se usaron los controles existentes.
+Estos estados cubren transferencias normales. La cancelación durante la
+pérdida de foco es una protección de VRS probada con eventos de Qt.
+
+Pasaron formato, Clippy, arquitectura, actionlint, 265 pruebas Rust del
+workspace con rust-analyzer, una del laboratorio y 467 de Python. Las 19
+pruebas CTest pasaron en Linux con Qt 6.8.2 y con el runtime 6.10.3.
+Entrada, ventana, edición y navegación se ejecutaron en Xvfb y en Weston
+anidado. En Weston falló una vez la comparación visual de dos vistas tras
+deshacer en `editing-test`. Pasó en las cuatro repeticiones consecutivas
+con el mismo binario. Queda pendiente aislar la causa de esa variación.
+
+Se comprobó la instalación cruzada de Windows x64 con MinGW y se ejecutaron
+esas cuatro pruebas bajo Wine. Para ambos macOS y Windows MSVC se comprobó
+con Cargo el núcleo y el modelo de edición. La sesión física en cada
+destino y la ejecución nativa del cambio en macOS y Windows siguen pendientes.
+
+Se repitieron los 46 pasos de P01 a P06 por sesión frente a las tres
+referencias de cada perfil. En comparación con `46e6d21` coincidieron
+las [52 capturas por perfil](../rows/paint/captures.csv), las seis trazas
+y las tablas de diferencias globales y por regiones, tanto en Xvfb como en
+Sway anidado. Se mantienen las diferencias visuales previas con VS Code.

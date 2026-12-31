@@ -23,6 +23,8 @@
 #include <QTreeWidget>
 #include <QTemporaryDir>
 #include <cstdio>
+#include <functional>
+#include <utility>
 
 #define CHECK(test) do { if (!(test)) { std::fprintf(stderr, "Fallo en %d: %s\n", __LINE__, #test); return 1; } } while (false)
 
@@ -35,7 +37,7 @@ static void key(QWidget *target, int code, Qt::KeyboardModifiers mods = {}, cons
 // Simular el procesamiento de eventos durante una lectura diferida de otra aplicación.
 class DelayedText final : public QMimeData {
 public:
-    explicit DelayedText(QAccessibleTextInterface *target) : selection(target) {
+    explicit DelayedText(std::function<void()> action) : interrupt(std::move(action)) {
         setText("NO");
     }
     mutable bool armed = false;
@@ -44,14 +46,72 @@ protected:
     QVariant retrieveData(const QString &format, QMetaType type) const override {
         if (armed && format == "text/plain") {
             armed = false;
-            selection->setSelection(0, 0, 3);
+            interrupt();
         }
         return QMimeData::retrieveData(format, type);
     }
 
 private:
-    QAccessibleTextInterface *selection;
+    std::function<void()> interrupt;
 };
+
+static int clipboardFocus(Window &window, Editor *editor, QLineEdit *filter,
+                          QAccessibleTextInterface *text, const QString &original) {
+    const auto before = window.progress().revision;
+    const auto primary = Qt::ControlModifier;
+    auto *clipboard = QGuiApplication::clipboard();
+    // La revisión, vista y selección siguen siendo válidas cuando el foco
+    // cambia al filtro durante la lectura o la confirmación del corte.
+    const auto change = QObject::connect(clipboard, &QClipboard::dataChanged,
+                                         filter, [filter] { filter->setFocus(); });
+    key(editor, Qt::Key_X, primary);
+    CHECK(QObject::disconnect(change));
+    CHECK(clipboard->text() == "001");
+    CHECK(window.progress().revision == before && text->text(0, -1) == original);
+    CHECK(window.focusWidget() == filter && text->selectionCount() == 1);
+    key(filter, Qt::Key_1, primary);
+    CHECK(window.focusWidget() == editor);
+
+    QPointer<DelayedText> source(new DelayedText([filter] { filter->setFocus(); }));
+    clipboard->setMimeData(source);
+    CHECK(source);
+    source->armed = true;
+    key(editor, Qt::Key_V, primary);
+    CHECK(source && !source->armed);
+    CHECK(window.progress().revision == before && text->text(0, -1) == original);
+    CHECK(window.focusWidget() == filter && text->selectionCount() == 1);
+    key(filter, Qt::Key_1, primary);
+    CHECK(window.focusWidget() == editor);
+
+    // El foco puede volver antes de terminar la transferencia.
+    source = new DelayedText([&window] {
+        QEvent deactivate(QEvent::WindowDeactivate);
+        QApplication::sendEvent(&window, &deactivate);
+        QEvent activate(QEvent::WindowActivate);
+        QApplication::sendEvent(&window, &activate);
+    });
+    clipboard->setMimeData(source);
+    CHECK(source);
+    source->armed = true;
+    key(editor, Qt::Key_V, primary);
+    CHECK(source && !source->armed && window.focusWidget() == editor);
+    CHECK(window.progress().revision == before && text->text(0, -1) == original);
+    if (QGuiApplication::platformName() == "xcb") {
+        source = new DelayedText([filter] { filter->setFocus(); });
+        clipboard->setMimeData(source, QClipboard::Selection);
+        CHECK(source);
+        source->armed = true;
+        const QPointF pos(71, 9);
+        QMouseEvent middle(QEvent::MouseButtonPress, pos, pos, Qt::MiddleButton, Qt::MiddleButton, {});
+        QApplication::sendEvent(editor->viewport(), &middle);
+        CHECK(source && !source->armed && window.focusWidget() == filter);
+        CHECK(window.progress().revision == before && text->text(0, -1) == original);
+        key(filter, Qt::Key_1, primary);
+        CHECK(window.focusWidget() == editor);
+    }
+    CHECK(text->selectionCount() == 1 && text->cursorPosition() == 3);
+    return 0;
+}
 
 static int shortcutSize(Window &window, QTreeWidget *bindings, QLineEdit *query) {
     auto *expand = window.findChild<QToolButton *>("maximizeKeybindings");
@@ -125,7 +185,7 @@ int main(int argc, char **argv) {
     const auto primary = Qt::ControlModifier;
     const auto initial = window.progress().revision;
     if (app.platformName() == "offscreen" || app.platformName() == "xcb") {
-        QPointer<DelayedText> source(new DelayedText(text));
+        QPointer<DelayedText> source(new DelayedText([text] { text->setSelection(0, 0, 3); }));
         app.clipboard()->setMimeData(source);
         CHECK(source);
         source->armed = true;
@@ -206,7 +266,7 @@ int main(int argc, char **argv) {
             CHECK(app.clipboard()->supportsSelection());
             text->setCursorPosition(0);
             CHECK(text->selectionCount() == 0);
-            QPointer<DelayedText> source(new DelayedText(text));
+            QPointer<DelayedText> source(new DelayedText([text] { text->setSelection(0, 0, 3); }));
             app.clipboard()->setMimeData(source, QClipboard::Selection);
             CHECK(source);
             source->armed = true;
@@ -242,6 +302,8 @@ int main(int argc, char **argv) {
     CHECK(text->selectionCount() == 1 && app.clipboard()->text() == "BASE");
     key(filter, Qt::Key_1, primary);
     CHECK(window.focusWidget() == editor && text->selectionCount() == 1);
+    if (app.platformName() == "offscreen" || x11)
+        CHECK(clipboardFocus(window, editor, filter, text, original) == 0);
     key(editor, Qt::Key_X, primary);
     CHECK(app.clipboard()->text() == "001" && window.progress().revision == before + 1);
     CHECK(text->text(0, -1) == original.mid(3));

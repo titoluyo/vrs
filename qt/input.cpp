@@ -17,6 +17,35 @@
 namespace {
 const auto clipFormat = QStringLiteral("application/x-vrs-line");
 
+// La transferencia puede procesar eventos de Qt. Vigilar el foco original
+// incluso si vuelve antes de recibir el texto. Un clic central puede apuntar
+// a otro grupo, por lo que el editor de destino y el foco son independientes.
+class ClipboardTransfer final : public QObject {
+public:
+    explicit ClipboardTransfer(Editor &editor)
+        : view(&editor), origin(editor.window()->focusWidget()) {
+        editor.window()->installEventFilter(this);
+        if (origin)
+            origin->installEventFilter(this);
+    }
+
+    bool current() const {
+        return !interrupted && view && view->isVisible() && !view->composing()
+            && view->window()->focusWidget() == origin;
+    }
+
+private:
+    bool eventFilter(QObject *, QEvent *event) override {
+        if (event->type() == QEvent::FocusOut || event->type() == QEvent::WindowDeactivate)
+            interrupted = true;
+        return false;
+    }
+
+    QPointer<Editor> view;
+    QPointer<QWidget> origin;
+    bool interrupted = false;
+};
+
 vrs::ClipMode clipMode(const QMimeData &mime) {
     const auto marker = mime.data(clipFormat);
     if (marker == "1")
@@ -150,7 +179,7 @@ bool Window::press(Editor &editor, const QKeyEvent &event) {
                 && (event.matches(QKeySequence::Copy) || event.matches(QKeySequence::Cut)))) {
             auto *clipboard = QGuiApplication::clipboard();
             const bool cut = result.task == vrs::Task::Cut || event.matches(QKeySequence::Cut);
-            const QPointer<Editor> view(&editor);
+            ClipboardTransfer transfer(editor);
             const auto clip = session->prepare_copy(editor.token());
             const auto text = labelOf(clip.text);
             auto *data = new QMimeData;
@@ -161,7 +190,7 @@ bool Window::press(Editor &editor, const QKeyEvent &event) {
             QPointer<QMimeData> pending(data);
             clipboard->setMimeData(data);
             const auto accepted = pending && clipboard->text() == text;
-            if (!view || !view->isVisible() || view->composing())
+            if (!transfer.current())
                 return true;
             if (accepted && pending) {
                 session->copied(clip, cut);
@@ -175,7 +204,7 @@ bool Window::press(Editor &editor, const QKeyEvent &event) {
         if (result.task == vrs::Task::Ignored) {
             if (!event.matches(QKeySequence::Paste))
                 return false;
-            const QPointer<Editor> view(&editor);
+            ClipboardTransfer transfer(editor);
             const auto target = session->clip_target(editor.token());
             const QPointer<const QMimeData> source(QGuiApplication::clipboard()->mimeData());
             if (!source)
@@ -184,7 +213,7 @@ bool Window::press(Editor &editor, const QKeyEvent &event) {
             if (!source)
                 return true;
             const auto bytes = source->text().toUtf8();
-            if (view && view->isVisible() && !view->composing() && source && !bytes.isEmpty()) {
+            if (transfer.current() && source && !bytes.isEmpty()) {
                 session->paste(target, rust::Str(bytes.constData(), size_t(bytes.size())), mode);
                 refresh(true);
             }
@@ -199,10 +228,10 @@ bool Window::press(Editor &editor, const QKeyEvent &event) {
 
 void Window::pastePrimary(Editor &editor, vrs::Point point) {
     try {
-        const QPointer<Editor> view(&editor);
+        ClipboardTransfer transfer(editor);
         const auto target = session->clip_target(editor.token());
         const auto bytes = QGuiApplication::clipboard()->text(QClipboard::Selection).toUtf8();
-        if (view && view->isVisible() && !view->composing() && !bytes.isEmpty()) {
+        if (transfer.current() && !bytes.isEmpty()) {
             session->paste_primary(target, point, rust::Str(bytes.constData(), size_t(bytes.size())));
             refresh(true);
         }
