@@ -6,6 +6,11 @@ pantalla privada de 1440 × 960 a 96 ppp. La prueba mide la respuesta
 observable del servidor X. Quedan fuera la presentación del monitor,
 el compositor de un escritorio real y la GPU física.
 
+Para repetir la serie de documentos con Qt en los cinco destinos,
+usar [steady-bench](steady/README.md). Las dos pruebas comparten
+los documentos y la medición del árbol de procesos. Se diferencian
+en las teclas y en el punto de observación de la respuesta.
+
 El [ensayo posterior con la rueda de Qt](scroll/RUEDA.md) compara
 el desplazamiento por líneas con la nueva geometría de P05 en Linux.
 El punto de medida es la llegada a la fila de destino. La prueba de

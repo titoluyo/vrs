@@ -496,6 +496,13 @@ Ver [mediciones de memoria](../parity/phase76g/glyphs/README.md).
 [La prueba de geometría](layout_test.cpp) usa un QTextLayout completo como
 control. Ver [mediciones de edición y límites](../parity/phase76g/RENDIMIENTO.md).
 
+## Medición en escritorio
+
+El [laboratorio de rendimiento de Qt](../parity/phase76g/steady/README.md)
+usa el destino opcional `steady-bench`. La medición incluye el primer
+repintado tras escribir, la edición y paginación con el índice completo,
+el consumo de CPU en reposo y el máximo observado de RSS.
+
 ## Pruebas de servicios de 7.6F
 
 CTest incluye [búsqueda](search_test.cpp) e [importación](extensions_test.cpp).

@@ -14,6 +14,11 @@ paridad, la accesibilidad y la validación de rendimiento.
 | macOS Apple Silicon | Rust, CTest y [arranque reubicado nativo sin Rosetta](macos/README.md#ejecución-nativa-en-actions), [menú](macos/README.md#menú-global) y [selección en AppKit](LECTORES.md) | Misma matriz en arm64 físico y prueba con dos pantallas |
 | Windows 11 x64 | [MSVC con instalación y arranque en CI](windows/README.md), [selección por UI Automation](LECTORES.md), [compilación cruzada con Qt y CXX usando MinGW](mingw/README.md) y [ejecución bajo Wine](wine/README.md) | Probar en Windows 11 sin SDK, DPI por monitor, AltGr, IME, Narrador y recuperación |
 
+El [ensayo de rendimiento de Qt](steady/README.md) incluye comandos para
+cada destino. Se puede enviar el JSON sin el proyecto ni capturas personales.
+El lanzador verifica 36 procesos por perfil gráfico y distingue la
+primera edición de las mediciones posteriores a la indexación.
+
 La [prueba de anchos](columns/README.md) registra la corrección de
 Windows, los cambios por captura en Linux y el retorno a egui en Debian
 sin SDK. Para comprobar la geometría con escalas del escritorio, usar

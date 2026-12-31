@@ -8,7 +8,7 @@
 #include <QPointer>
 #include <QWidget>
 
-// Solo para index-bench. Medir hasta que termina la entrega de Paint al
+// Solo para las sondas de laboratorio. Medir hasta que termina la entrega de Paint al
 // área de texto. El compositor y el refresco del monitor quedan fuera.
 class IndexProbe final : public QApplication {
 public:

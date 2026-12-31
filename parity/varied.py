@@ -90,6 +90,7 @@ def run(binary, output, control, wayland):
     finally:
         server.close()
     metadata = dict(probe=digest(Path(__file__)), transition=digest(Path(__file__).with_name("transition.py")))
+    metadata["metrics"] = digest(Path(__file__).with_name("process_metrics.py"))
     if wayland:
         metadata.update(compositor=command("sway", "-v"), config=CONFIG,
                         sway=digest(Path(__file__).with_name("sway_session.py")))

@@ -1,0 +1,96 @@
+"""Verificar y resumir la serie de steady-bench sin ejecutar Qt."""
+
+import argparse
+from collections import defaultdict
+import hashlib
+import json
+from math import ceil, isfinite
+from pathlib import Path
+import re
+from statistics import median
+
+from extraction import CASES
+from process_metrics import document
+
+PLATFORMS = {"Linux": ("xcb", "wayland"), "Darwin": ("cocoa",), "Windows": ("windows",)}
+
+
+def schedule():
+    for n in range(3):
+        for i, (width, kib) in enumerate(CASES[n:] + CASES[:n]):
+            for aurora in (False, True) if i % 2 == 0 else (True, False):
+                yield n + 1, width, kib, aurora
+
+
+def positive(value):
+    return type(value) in (int, float) and isfinite(value) and value > 0
+
+
+def check(data):
+    info, rows = data["metadata"], data["rows"]
+    if info["qpa"] not in PLATFORMS.get(info["system"], ()):
+        raise ValueError("La plataforma Qt no corresponde al sistema")
+    if not info["aurora"] or any(not re.fullmatch("[a-f0-9]{64}", value) for value in (
+        info["binary"], info["probe"], info["metrics"], *info["aurora"].values()
+    )):
+        raise ValueError("Faltan huellas del ejecutable, las sondas o Aurora")
+    if len(rows) != 36:
+        raise ValueError("Se requieren tres rondas completas")
+    if not rows[0]["qt"].startswith("6.") or not rows[0]["arch"]:
+        raise ValueError("Falta la versión de Qt 6 o la arquitectura")
+    hashes = {(w, k): hashlib.sha256(document(w, k)).hexdigest() for w, k in CASES}
+    for row, (n, width, kib, aurora) in zip(rows, schedule(), strict=True):
+        if (type(row["round"]) is not int
+                or (row["round"], row["line_bytes"], row["kib"]) != (n, width, kib)
+                or row["aurora"] is not aurora or row["document"] != hashes[width, kib]):
+            raise ValueError("Orden, tema o documento inesperado")
+        if row["qpa"] != info["qpa"] or any(
+            row[k] != rows[0][k] for k in ("arch", "qt", "scale", "width", "height")
+        ):
+            raise ValueError("Mezcla de plataformas, tamaños o bibliotecas")
+        if (not all(positive(row[k]) for k in ("first_ms", "max_gap_ms", "scale"))
+                or any(type(row[k]) is not int or row[k] <= 0 for k in ("width", "height", "rss_kib"))
+                or type(row["rss_samples"]) is not int or row["rss_samples"] < 2
+                or type(row["cpu_pct"]) not in (int, float) or not isfinite(row["cpu_pct"]) or row["cpu_pct"] < 0):
+            raise ValueError("Medición de recursos inválida")
+        size = kib * 1024
+        if len(row["samples"]) != (42 if size // width > 40 else 22):
+            raise ValueError("Faltan repintados de edición o desplazamiento")
+        for i, sample in enumerate(row["samples"]):
+            indexed = sample["indexed"]
+            limit = size + (i % 2 if i < 22 else 0)
+            if type(indexed) is not int or not 0 < indexed <= limit or (i >= 2 and indexed != limit):
+                raise ValueError("Fase de indexación incorrecta")
+            parts = [sample[k] for k in ("key_ns", "wait_ns", "paint_ns")]
+            if any(type(t) is not int or t < 0 for t in parts) or not sum(parts):
+                raise ValueError("Duración de repintado inválida")
+
+
+def latency(samples):
+    if not samples:
+        return "—", "—"
+    times = sorted(sum(s[k] for k in ("key_ns", "wait_ns", "paint_ns")) / 1e6 for s in samples)
+    return round(median(times), 3), round(times[ceil(0.95 * len(times)) - 1], 3)
+
+
+def report(rows):
+    groups = defaultdict(list)
+    for row in rows:
+        groups[row["kib"], row["line_bytes"], row["aurora"]].append(row)
+    yield ("KiB bytes tema primera_ms tecla50_ms tecla95_ms página50_ms página95_ms "
+           "CPU_% RSS_MiB intervalo_max_ms")
+    for (kib, width, aurora), group in sorted(groups.items()):
+        editing = [s for row in group for s in row["samples"][2:22]]
+        pages = [s for row in group for s in row["samples"][22:]]
+        values = (kib, width, "Aurora" if aurora else "base", median(r["first_ms"] for r in group),
+                  *latency(editing), *latency(pages), median(r["cpu_pct"] for r in group),
+                  round(median(r["rss_kib"] for r in group) / 1024, 2), max(r["max_gap_ms"] for r in group))
+        yield " ".join(map(str, values))
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("data", type=Path)
+    data = json.loads(parser.parse_args().data.read_bytes())
+    check(data)
+    print(*report(data["rows"]), sep="\n")

@@ -1,0 +1,143 @@
+"""Validar las muestras portátiles sin abrir ventanas ni requerir psutil."""
+
+import hashlib
+import json
+from pathlib import Path
+import sys
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import patch
+
+from steady import measure, observe
+from steady_report import check, latency, report, schedule
+
+ROOT = Path(__file__).parent / "phase76g" / "steady"
+
+
+def read(name="xcb"):
+    return json.loads((ROOT / f"{name}.json").read_bytes())
+
+
+class SteadyTests(unittest.TestCase):
+    def test_same_binary_and_files_in_both_backends(self):
+        control = read()
+        for backend in ("xcb", "wayland"):
+            data = read(backend)
+            check(data)
+            metadata = data["metadata"]
+            self.assertEqual(metadata["qpa"], backend)
+            self.assertEqual(control["metadata"] | {"qpa": backend}, metadata)
+            self.assertEqual(len(list(report(data["rows"]))), 13)
+            self.assertEqual(sum(len(row["samples"]) for row in data["rows"]), 1272)
+            self.assertEqual([r["document"] for r in control["rows"]], [r["document"] for r in data["rows"]])
+
+    def test_monitor_control_repeats_the_same_large_file(self):
+        data = read("control")
+        reference = read()
+        original = next(r for r in reference["rows"]
+                        if r["kib"] == 10240 and r["line_bytes"] == 128 and r["aurora"])
+        self.assertEqual(data["metadata"], reference["metadata"])
+        self.assertEqual([r["monitor"] for r in data["rows"]], [True, False, False, True] * 2)
+        for row in data["rows"]:
+            for key in ("arch", "qt", "qpa", "scale", "width", "height", "document", "aurora"):
+                self.assertEqual(row[key], original[key])
+            self.assertEqual(row["monitor"], "rss_kib" in row)
+            self.assertEqual(len(row["samples"]), 42)
+            for group in (row["samples"][2:22], row["samples"][22:]):
+                p50, p95 = latency(group)
+                self.assertTrue(0 < p50 <= p95)
+
+    def test_rounds_and_theme_order(self):
+        trials = list(schedule())
+        self.assertEqual(len(set(trials)), 36)
+        for width in (128, 65536):
+            for size in (100, 1024, 10240):
+                themes = [theme for _, w, k, theme in trials if (w, k) == (width, size)]
+                first = themes[0]
+                self.assertEqual(themes, [first, not first, not first, first, first, not first])
+
+    def test_elapsed_to_paint_and_no_page_samples(self):
+        samples = [dict(key_ns=i * 1000000, wait_ns=1000000, paint_ns=2000000) for i in range(1, 61)]
+        self.assertEqual(latency(samples), (33.5, 60.0))
+        self.assertEqual(latency([]), ("—", "—"))
+
+    def test_incomplete_or_mixed_series(self):
+        data = read()
+        first, second, *rest = data["rows"]
+        for rows in ([first, *rest], [second, first, *rest], [first, first, *rest]):
+            with self.assertRaises(ValueError):
+                check(dict(data, rows=rows))
+        for changes in (dict(qpa="wayland"), dict(arch="arm64"), dict(qt="6.10.3"),
+                        dict(width=999), dict(scale=1.5), dict(aurora=False), dict(document="0" * 64),
+                        dict(cpu_pct=float("nan")), dict(rss_kib=0), dict(rss_samples=1),
+                        dict(first_ms=0), dict(max_gap_ms=-1), dict(samples=second["samples"][:-1])):
+            with self.subTest(fields=changes.keys()), self.assertRaises(ValueError):
+                check(dict(data, rows=[first, second | changes, *rest]))
+
+    def test_incomplete_index_and_invalid_timing(self):
+        data = read()
+        samples = data["rows"][0]["samples"]
+        original = samples[2]
+        for changes in (dict(indexed=98304), dict(key_ns=False), dict(paint_ns=-1),
+                        dict(key_ns=0, wait_ns=0, paint_ns=0)):
+            samples[2] = original | changes
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                check(data)
+
+    def test_verification_waits_for_resources(self):
+        child = """
+import sys, time
+from pathlib import Path
+print("first", flush=True)
+print("idle", flush=True)
+for _ in range(500):
+    if Path(sys.argv[1]).exists():
+        print('{"done": true}')
+        break
+    time.sleep(0.01)
+else:
+    sys.exit(1)
+"""
+        with TemporaryDirectory() as tmp, patch("steady.Tree") as tree:
+            receipt = Path(tmp) / "allow.done"
+            monitor = tree.return_value
+            monitor.peak, monitor.count, monitor.max_gap = 120, 5, 0.062
+
+            def idle():
+                monitor.stop.assert_called_once()
+                self.assertFalse(receipt.exists())
+                return 0.5
+
+            monitor.idle.side_effect = idle
+            row = observe([sys.executable, "-c", child, receipt], None, receipt)
+            self.assertTrue(row["done"])
+            self.assertEqual((row["cpu_pct"], row["rss_kib"], row["max_gap_ms"]), (0.5, 120, 62))
+
+    def test_aborted_probe_never_gets_a_receipt(self):
+        with TemporaryDirectory() as tmp, patch("steady.Tree") as tree:
+            receipt = Path(tmp) / "allow.done"
+            with self.assertRaisesRegex(ValueError, "idle"):
+                observe([sys.executable, "-c", "print('first')"], None, receipt)
+            tree.return_value.stop.assert_called_once()
+            tree.return_value.idle.assert_not_called()
+            self.assertFalse(receipt.exists())
+
+    def test_launch_checks_mapping_and_original_file(self):
+        def observed(cmd, env, receipt):
+            self.assertEqual(receipt, Path(str(cmd[1]) + ".done"))
+            self.assertNotIn("DISPLAY", env)
+            self.assertEqual(env["QT_QPA_PLATFORM"], "wayland")
+            content = cmd[1].read_bytes()
+            return dict(qpa="wayland", aurora=False, document=hashlib.sha256(content).hexdigest())
+
+        def changed(cmd, env, receipt):
+            result = observed(cmd, env, receipt)
+            cmd[1].write_bytes(b"")
+            return result
+
+        with patch("steady.observe", side_effect=observed):
+            measure("test", "wayland", 128, 100, False)
+            with self.assertRaisesRegex(ValueError, "tema"):
+                measure("test", "wayland", 128, 100, True)
+        with patch("steady.observe", side_effect=changed), self.assertRaisesRegex(ValueError, "archivo"):
+            measure("test", "wayland", 128, 100, False)

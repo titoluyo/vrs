@@ -37,7 +37,8 @@ def report(x11, wayland):
     if display_profile(x11["metadata"]) != "Xvfb" or "Wayland" not in display_profile(wayland["metadata"]):
         raise ValueError("Se requieren X11 y Wayland en ese orden")
     if (x11["control"] == x11["qt"] or any(x11[k] != wayland[k] for k in ("control", "qt"))
-            or any(x11["metadata"][k] != wayland["metadata"][k] for k in ("probe", "transition"))):
+            or any(x11["metadata"][k] != wayland["metadata"][k] for k in ("probe", "transition"))
+            or x11["metadata"].get("metrics") != wayland["metadata"].get("metrics")):
         raise ValueError("Los perfiles deben comparar los mismos dos binarios y sondas")
     profiles = [("X11", x11), ("Sway", wayland)]
     for _, data in profiles:

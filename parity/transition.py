@@ -11,11 +11,11 @@ import signal
 import subprocess as sp
 import sys
 from tempfile import TemporaryDirectory
-import threading
 from time import monotonic, sleep
 
 from PIL import Image, ImageChops
 from extraction import CASES
+from process_metrics import Tree, document
 from fixture import LOCK, digest, files, prepare, verify
 from x11 import run as command, wait, xd
 from sway_session import CONFIG, nested
@@ -30,14 +30,6 @@ def schedule():
             for theme in ("base", "aurora"):
                 for app in APPS[n:] + APPS[:n]:
                     yield n + 1, width, kib, theme, app
-
-
-def document(width, kib):
-    pattern = "café e\u0301 東京 🌍 ".encode()
-    repeats, padding = divmod(width - 9, len(pattern))
-    suffix = pattern * repeats + b"." * padding + b"\r\n"
-    count, tail = divmod(kib * 1024, width)
-    return b"".join(f"{i:06} ".encode() + suffix for i in range(count)) + b"." * tail
 
 
 def configure(base, app, binary, theme, container, *, reuse=None):
@@ -78,53 +70,6 @@ def configure(base, app, binary, theme, container, *, reuse=None):
     elif theme == "aurora":
         cmd += ["--extension", AURORA]
     return root / "a.txt", cmd, env
-
-
-class Tree:
-    def __init__(self, pid, executor):
-        import psutil
-
-        self.ps = psutil
-        self.parent = psutil.Process(pid)
-        self.peak = 0
-        self.done = threading.Event()
-        self.measurement = executor.submit(self.monitor)
-
-    def stop(self):
-        # Completar la lectura pendiente antes de cerrar el editor y devolver el pico.
-        self.done.set()
-        self.measurement.result()
-
-    def read(self, metric):
-        data = {}
-        try:
-            children = self.parent.children(recursive=True)
-        except self.ps.NoSuchProcess:
-            return data
-        for p in [self.parent, *children]:
-            try:
-                data[p.pid] = metric(p)
-            except self.ps.NoSuchProcess:
-                continue
-        return data
-
-    def monitor(self):
-        while not self.done.is_set():
-            rss = sum(self.read(lambda p: p.memory_info().rss).values())
-            self.peak = max(self.peak, rss // 1024)
-            self.done.wait(0.05)
-
-    def idle(self):
-        def cpu(p):
-            times = p.cpu_times()
-            return times.user + times.system
-
-        start = monotonic()
-        before = self.read(cpu)
-        sleep(1)
-        after = self.read(cpu)
-        used = sum(value - before.get(pid, 0) for pid, value in after.items())
-        return round(100 * used / (monotonic() - start), 2)
 
 
 @contextmanager
@@ -352,6 +297,7 @@ if __name__ == "__main__":
             container=args.container,
             reference=LOCK,
             probe=digest(Path(__file__)),
+            metrics=digest(Path(__file__).with_name("process_metrics.py")),
             x11=digest(Path(__file__).with_name("x11.py")),
         )
         if args.wayland:

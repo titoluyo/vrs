@@ -1348,6 +1348,13 @@ Los [informes de las sesiones guiadas](parity/phase76g/paired-keys/README.md#ent
 distinguen el complemento Qt de los indicios disponibles sobre la sesión
 gráfica del equipo. Hace falta identificar por separado el hardware físico.
 
+La [prueba de rendimiento para los cinco destinos](parity/phase76g/steady/README.md)
+registra primera edición, repintados al editar y pasar páginas, CPU y
+RSS del árbol con los seis documentos Unicode. Se repiten los perfiles
+base y Aurora. La salida conserva los intervalos de muestreo y verifica
+el texto en memoria y en disco después de cada proceso. La comparación
+con egui y VS Code sigue requiriendo el mismo equipo y método de medida.
+
 Las [consultas de accesibilidad desde el cursor](parity/phase76g/reader-lines/paragraphs.md)
 usan el extremo activo de la selección. Se comprueban las seis unidades
 de Qt y el coste de leer párrafos sin copiar el documento completo.
