@@ -102,7 +102,34 @@ de pruebas](../wine/README.md#repetición) y repetir con ambas resoluciones.
 Pasaron las 256 pruebas Rust del workspace con rust-analyzer, una del
 laboratorio, 407 de Python y 17 de CTest en Linux. También pasaron formato,
 Clippy, arquitectura, actionlint y las pruebas de ventana, edición y entrada
-en Xvfb y Weston anidado. Se reserva Actions para una validación nativa
-posterior. P06 sigue parcial. Quedan las sesiones físicas de Linux, macOS
+en Xvfb y Weston anidado. P06 sigue parcial. Quedan las sesiones físicas de Linux, macOS
 Intel y Apple Silicon y Windows 11, incluidos los métodos de entrada,
 los lectores de pantalla y las fuentes reales de cada equipo.
+
+## Primera matriz nativa
+
+La [ejecución 52911046055](https://github.com/titoluyo/vrs/actions/runs/52911046055)
+validó en conjunto la tabla de atajos, los separadores y la composición de
+`d99dfb6ede9b76792864c75e261caea89723f5ef`. Se solicitaron los paquetes
+internos con `packages=true`. Pasaron los cuatro trabajos de Rust,
+incluida la integración con rust-analyzer. Qt 6.8.2 pasó CTest, instalación
+e inspección en Linux y ambos Mac. En Windows MSVC falló
+[navegación](../columns/README.md#mínimo-del-explorador-en-windows).
+No se llegó a empaquetar en ese trabajo. Las comprobaciones de geometría
+usan `offscreen`. El recorrido entre monitores se añadió posteriormente.
+
+En ambos Mac pasaron las pruebas de AppKit, el arranque reubicado y la
+extracción desde los tar.gz en una ruta Unicode. Se verificaron dos pares
+por destino con los mismos ejecutables y la misma huella de índice.
+El editor Qt guardó el documento temporal. La recuperación interactiva
+con egui y la instalación en otra máquina quedan pendientes.
+
+| Trabajo | SHA-256 de packages.json |
+|---|---|
+| [Apple Silicon](https://github.com/titoluyo/vrs/actions/runs/52911046055/job/163808437187) | `7f9a041071fcf87a7d25508684806c7283bc5624b37f0863228459620c8898fa` |
+| [Intel](https://github.com/titoluyo/vrs/actions/runs/52911046055/job/163808437212) | `e05b5bc757df4fc6a994d95fa92fb8c02f9ab4af0f2c2bb191a49cf8fc58bcf3` |
+
+Tras finalizar, `python3 scripts/ci_usage.py 52911046055` contó 34 minutos
+redondeados entre los diez trabajos. El cómputo en runners estándar del
+repositorio público es gratuito. No hay artefactos publicados. La caché
+consultada antes y después mantuvo 13 entradas y 3 157 503 083 bytes.

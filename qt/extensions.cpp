@@ -25,6 +25,8 @@ Extensions::Extensions(Window &owner, vrs::Session &session)
     filter->installEventFilter(&window);
     layout->addWidget(filter);
     layout->addWidget(new QLabel(tr("⌄  INSTALLED"), this));
+    // Esta vista comparte el ancho mínimo con el explorador incluso cuando está oculta.
+    empty->setWordWrap(true);
     layout->addWidget(empty);
     layout->addWidget(list, 1);
     list->setObjectName("resources");

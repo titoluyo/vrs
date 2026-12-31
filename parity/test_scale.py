@@ -10,6 +10,19 @@ ROOT = Path(__file__).parent / "phase76g" / "scale"
 
 
 class TestScale(unittest.TestCase):
+    def test_guided_return_excludes_intermediate_screen(self):
+        record = json.loads((ROOT / "monitors.json").read_text("utf8"))
+        self.assertEqual(record["preferred_scale"], [120, 150, 180, 120])
+        first, other, back = record["samples"]
+        self.assertEqual([first["screen"], other["screen"]], ["A", "B"])
+        self.assertEqual(back, first)
+        for row, factor in ((first, 1), (other, 1.25)):
+            self.assertEqual(row["scale"], factor)
+            self.assertEqual(row["imageWidth"], row["logicalWidth"] * factor)
+            self.assertLess(row["preeditX"], row["logicalWidth"])
+            self.assertGreater(row["preeditScroll"], 0)
+            self.assertEqual((row["offsetErrors"], row["mixedErrors"]), (0, 0))
+
     def test_accessible_geometry(self):
         hashes = {}
         for platform, plugin in (("x11", "xcb"), ("wayland", "wayland")):

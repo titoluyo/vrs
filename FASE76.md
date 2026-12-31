@@ -583,6 +583,13 @@ como interfaz predeterminada y de recuperación.
 
 ## Fase 7.6G en curso
 
+El [ensayo de dos monitores](parity/phase76g/ESCALA.md#ida-y-vuelta-entre-dos-monitores)
+verifica la ida y el regreso de la misma ventana sin guardar nombres
+de pantallas. Se comprobó con salidas virtuales de Sway. En la
+[prueba de columnas](parity/phase76g/columns/README.md#mínimo-del-explorador-en-windows)
+se reprodujo en Wine el fallo de MSVC al calcular el ancho mínimo del
+explorador con extensiones ocultas.
+
 El [cursor del método de entrada](parity/phase76g/ime-scroll/README.md)
 permanece visible al componer en el extremo de una línea larga.
 Se verificaron los rectángulos enviados a Sway con Qt 6.8.2 y 6.10.3.

@@ -1,0 +1,67 @@
+{
+  "binary": "95f874a2683cbf9bf652e610c622b02efd5f39130e0acd333b514aec46513f98",
+  "compositor": "sway version 1.10.1",
+  "config": "xwayland disable\ndefault_border none\nfocus_follows_mouse no\noutput HEADLESS-1 mode 1280x800 pos 0 0 scale 1\noutput HEADLESS-2 mode 1600x1000 pos 1280 0 scale 1.25\noutput HEADLESS-3 mode 1920x1200 pos 2560 0 scale 1.5\noutput HEADLESS-4 mode 2560x1600 pos 3840 0 scale 2\n",
+  "samples": [
+    {
+      "bottomClick": true,
+      "emojiAdvance": 15,
+      "imageWidth": 912,
+      "logicalWidth": 912,
+      "manualScroll": true,
+      "mixedErrors": 0,
+      "offsetErrors": 0,
+      "platform": "wayland",
+      "preeditScroll": 56,
+      "preeditX": 904,
+      "restoredX": 904,
+      "rtlCaret": true,
+      "scale": 1,
+      "screen": "A",
+      "scrollToSubstring": true,
+      "visibleAfterFontChange": true
+    },
+    {
+      "bottomClick": true,
+      "emojiAdvance": 15,
+      "imageWidth": 1140,
+      "logicalWidth": 912,
+      "manualScroll": true,
+      "mixedErrors": 0,
+      "offsetErrors": 0,
+      "platform": "wayland",
+      "preeditScroll": 56,
+      "preeditX": 904,
+      "restoredX": 904,
+      "rtlCaret": true,
+      "scale": 1.25,
+      "screen": "B",
+      "scrollToSubstring": true,
+      "visibleAfterFontChange": true
+    },
+    {
+      "bottomClick": true,
+      "emojiAdvance": 15,
+      "imageWidth": 912,
+      "logicalWidth": 912,
+      "manualScroll": true,
+      "mixedErrors": 0,
+      "offsetErrors": 0,
+      "platform": "wayland",
+      "preeditScroll": 56,
+      "preeditX": 904,
+      "restoredX": 904,
+      "rtlCaret": true,
+      "scale": 1,
+      "screen": "A",
+      "scrollToSubstring": true,
+      "visibleAfterFontChange": true
+    }
+  ],
+  "preferred_scale": [
+    120,
+    150,
+    180,
+    120
+  ]
+}

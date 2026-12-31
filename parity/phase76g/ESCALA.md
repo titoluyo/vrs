@@ -182,3 +182,66 @@ con rust-analyzer, una del laboratorio y 79 de Python. Pasaron formato,
 Clippy y arquitectura. Las comprobaciones de Rust para macOS y Windows
 fueron cruzadas y excluyeron CXX. Persiste el aviso de compatibilidad
 futura de block 0.1.6 en macOS.
+
+## Ida y vuelta entre dos monitores
+
+Con la [compilación nativa](../../qt/README.md#construcción-nativa),
+abre una terminal en el escritorio con dos pantallas extendidas. Si es
+posible, usa escalas distintas. Conserva las escalas del sistema sin
+forzar factores en Qt. Ejecuta solo el comando del sistema correspondiente
+y usa un nombre de salida nuevo. En macOS con un generador de varias
+configuraciones busca el ejecutable en `target/qt/Release`.
+
+```sh
+# Omarchy o Wayland nativo
+QT_QPA_PLATFORM=wayland target/qt/geometry-test --monitors > monitores.jsonl
+# Linux en una sesión X11
+QT_QPA_PLATFORM=xcb target/qt/geometry-test --monitors > monitores.jsonl
+# macOS Intel o Apple Silicon con la arquitectura nativa
+target/qt/geometry-test -platform cocoa --monitors > monitores.jsonl
+```
+
+```powershell
+# Windows 11 x64 con MSVC y el bin de Qt en PATH
+target\qt\Release\geometry-test.exe -platform windows --monitors > monitores.jsonl
+```
+
+Al primer aviso, mueve la ventana completa a otra pantalla. Al segundo,
+devuélvela a la inicial. Usa el atajo del escritorio si el gestor de
+ventanas organiza las aplicaciones en mosaico. Evita editar el texto.
+La prueba deja un minuto para cada movimiento y espera 750 ms sin cambios
+de monitor, escala o geometría antes de medir.
+
+Se requiere salida cero y tres líneas JSON con `screen` igual a A, B y A.
+Comparte el archivo, la revisión de Git, el sistema y las escalas del
+escritorio. El modo guiado omite los nombres de las pantallas. Comprueba
+que la misma ventana conserva selección, posición del cursor, texto
+y geometría accesible al cambiar de pantalla. El archivo es temporal.
+El IME y el ratón se simulan en el proceso. Quedan por comprobar el
+método de entrada del sistema, el puntero físico y el lector de pantalla.
+Dos pantallas con igual escala solo verifican el traslado.
+
+### Control con Sway
+
+En la [sonda de Sway](../output_scale.py), una salida de 150 % durante
+1,5 segundos entre B y el retorno a A debe quedar fuera del informe del
+editor. Se cotejan los cuatro factores del protocolo con las tres lecturas
+de Qt. Con Sway y el entorno de pruebas anterior se ejecuta lo siguiente.
+
+```sh
+python3 parity/output_scale.py target/qt/geometry-test target/monitores --monitors
+python3 parity/output_scale.py target/qt/geometry-test target/escalas
+```
+
+En Sway 1.10.1 sin XWayland, los tres recorridos guiados de Qt 6.8.2
+dieron un [resultado idéntico](scale/monitors.json). La escala medida fue
+1 → 1,25 → 1. La anchura de la captura pasó de 912 a 1140 píxeles y
+volvió a 912. Las nueve muestras tuvieron cero errores de posición.
+Una única salida en Xvfb se rechazó sin emitir muestras.
+
+En el recorrido original con cuatro salidas hubo un fallo intermitente
+de selección al medir durante el ajuste de la ventana. La prueba ahora
+espera 150 ms de estabilidad tras recibir la escala solicitada. Se
+repitieron los siete estados tres veces con éxito, además de las cuatro
+escalas forzadas en Xvfb y las cuatro de Weston. El arnés rechaza una
+recompilación entre muestras. Estos ensayos usan pantallas virtuales.

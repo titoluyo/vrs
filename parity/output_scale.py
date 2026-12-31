@@ -7,6 +7,7 @@ from pathlib import Path
 import re
 import subprocess as sp
 from tempfile import TemporaryDirectory
+from time import sleep
 
 from fixture import digest
 from scale import SCALES
@@ -27,7 +28,7 @@ def config():
     return "\n".join(lines) + "\n"
 
 
-def measure(binary, root):
+def measure(binary, root, *, monitors=False):
     env = dict(
         os.environ,
         HOME=str(root),
@@ -87,18 +88,35 @@ def measure(binary, root):
         )
         output = root / "samples"
         log = root / "protocol"
-        targets = [f"{name}={OUTPUTS[name]}" for name in ROUTE]
+        route = [ROUTE[0], ROUTE[1], ROUTE[0]] if monitors else ROUTE
+        labels = ["A", "B", "A"] if monitors else route
+        targets = ["--monitors"] if monitors else [
+            f"{name}={OUTPUTS[name]}" for name in route
+        ]
+        expected = [round(120 * OUTPUTS[name]) for name in route]
         with output.open("xb") as stdout, log.open("xb") as stderr, sp.Popen(
             [binary, *targets], env=env, stdout=stdout, stderr=stderr
         ) as app:
             try:
-                for index, name in enumerate(ROUTE[1:], 1):
+                for index, name in enumerate(route[1:], 1):
                     wait(
                         app,
                         lambda: output.read_bytes().count(b"\n") >= index,
                         "muestra",
                         0.03,
                     )
+                    if monitors and index == 2:
+                        # Una tercera pantalla no debe contar como regreso al origen.
+                        other = ROUTE[2]
+                        msg(f"[pid={app.pid}] move container to output {other}")
+                        msg("focus", "output", other)
+                        factor = round(120 * OUTPUTS[other])
+                        expected.insert(index, factor)
+                        wait(app, lambda: f"preferred_scale({factor})".encode() in log.read_bytes(),
+                             "escala de la tercera pantalla", 0.03)
+                        sleep(1.5)  # Supera los 750 ms de estabilidad del cliente.
+                        if app.poll() is not None or output.read_bytes().count(b"\n") != index:
+                            raise ValueError("El cliente aceptó un regreso a otra pantalla")
                     msg(f"[pid={app.pid}] move container to output {name}")
                     msg("focus", "output", name)
                 status = app.wait(timeout=12)
@@ -113,8 +131,12 @@ def measure(binary, root):
                 r"wp_fractional_scale_v1#\d+\.preferred_scale\((\d+)\)", messages
             )
         ]
-        expected = [round(120 * OUTPUTS[name]) for name in ROUTE]
-        if status or scales != expected or [r["screen"] for r in rows] != ROUTE:
+        if (
+            status
+            or scales != expected
+            or [r["screen"] for r in rows] != labels
+            or [r["scale"] for r in rows] != [OUTPUTS[name] for name in route]
+        ):
             raise ValueError((status, scales, rows))
         return dict(samples=rows, preferred_scale=scales)
 
@@ -123,13 +145,20 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("binary", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument(
+        "--monitors", action="store_true", help="Simular el traslado guiado A → B → A"
+    )
     args = parser.parse_args()
+    binary = args.binary.resolve(strict=True)
+    checksum = digest(binary)
     args.output.mkdir(parents=True)
     for n in range(1, 4):
         with TemporaryDirectory() as tmp:
-            data = measure(args.binary.resolve(strict=True), Path(tmp).resolve())
+            data = measure(binary, Path(tmp).resolve(), monitors=args.monitors)
+        if digest(binary) != checksum:
+            raise ValueError("Cambió el ejecutable durante el recorrido")
         meta = dict(
-            binary=digest(args.binary),
+            binary=checksum,
             compositor=run("sway", "-v"),
             config=config(),
             **data,

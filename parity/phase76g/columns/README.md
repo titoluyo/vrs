@@ -99,3 +99,27 @@ La sonda guarda las imágenes y `states.json` antes de validar la secuencia.
 El ejecutable anterior debe fallar al comprobar el ancho de 900.
 El SHA-256 del ejecutable Linux medido es
 `d68c8d1c7c8d96291184a5d58af6aadc84d666e585df38324f249b0373ca3c82`.
+
+## Mínimo del explorador en Windows
+
+El [trabajo MSVC de d99dfb6](https://github.com/titoluyo/vrs/actions/runs/52911046055/job/163808437209)
+falló al abrir a 1280. El control cruzado de MinGW con el complemento
+`windows` sobre Wine había pasado. Se compiló además el complemento
+`offscreen` del mismo Qt 6.8.2 con MinGW. Con él falló en la misma
+comprobación de [navegación](../../../qt/navigation_test.cpp).
+
+El mínimo de la pila incluye la vista de extensiones oculta. En Wine
+con `offscreen`, el aviso de catálogo vacío medía 312 píxeles en una
+línea, más 24 de márgenes. El explorador ocupaba 336, el centro 592 y
+la barra secundaria 292. Tras permitir varias líneas al aviso apareció
+un segundo límite al reducir a 820. Las tres columnas medían 218, 216 y
+326. La sangría de Timeline se calculaba con espacios cuyo ancho variaba
+con la fuente. Ahora se reservan 12 píxeles lógicos para la sangría de
+Outline y Timeline. Las cifras de diagnóstico proceden de Wine.
+
+La misma prueba pasó en Wine con `offscreen` sin modificar los anchos
+exigidos ni la dirección del arrastre. También pasó la geometría. Se
+mantienen avisos de menú y Bluetooth de Wine. En Xvfb y Weston anidado
+pasaron navegación y extensiones. Pasaron los 17 casos de CTest en Linux,
+las 256 pruebas del workspace con rust-analyzer, una del laboratorio y
+408 de Python. Se verificaron formato, Clippy, arquitectura y actionlint.

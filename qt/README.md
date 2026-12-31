@@ -416,6 +416,11 @@ y los límites de la prueba](../parity/phase76g/README.md#arranque-desde-otra-ub
 
 ## Geometría de texto en 7.6G
 
+Para probar el cambio de escala en dos pantallas del escritorio, ejecutar
+[`geometry-test --monitors`](../parity/phase76g/ESCALA.md#ida-y-vuelta-entre-dos-monitores)
+y seguir los dos avisos en la terminal. CTest usa escalas forzadas
+con el complemento `offscreen`.
+
 Cada vista conserva las filas visibles. Para texto plano, al cambiar la
 revisión se verifica el contenido antes de volver a componer cada fila.
 [LineLayout](line_layout.cpp) protege el cálculo de posiciones UTF-16,

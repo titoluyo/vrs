@@ -2,6 +2,7 @@
 #include "window.h"
 #include <QAccessible>
 #include <QApplication>
+#include <QElapsedTimer>
 #include <QEventLoop>
 #include <QFile>
 #include <QScreen>
@@ -11,6 +12,7 @@
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QMouseEvent>
+#include <QPointer>
 #include <QScrollBar>
 #include <QTemporaryDir>
 #include <cstdio>
@@ -30,31 +32,56 @@ void click(Editor *editor, const QPoint &point, Qt::KeyboardModifiers mods = {})
 }
 
 // Wayland puede anunciar el factor de escala después de mostrar la ventana.
-// El arnés externo mueve la misma ventana al recibir cada muestra.
-bool onScreen(Window &window, const QString &target) {
+// Para el recorrido manual se desconoce la escala de llegada.
+enum class Move { Start, Away, Back, Named };
+
+bool settled(Window &window, const QPointer<QScreen> &origin, Move step, const QString &target = {}) {
     const auto name = target.section('=', 0, 0);
     const qreal expected = target.section('=', 1).toDouble();
-    auto *handle = window.windowHandle();
+    const bool named = step == Move::Named;
     QEventLoop loop;
     QTimer poll;
-    bool matched = false;
+    QElapsedTimer stable;
+    QPointer<QScreen> candidate;
+    QRect bounds;
+    qreal scale = 0;
+    bool ready = false;
+    auto *handle = window.windowHandle();
     QObject::connect(&poll, &QTimer::timeout, &loop, [&] {
-        if (handle->isExposed() && handle->screen() && handle->screen()->name() == name
-            && qFuzzyCompare(window.devicePixelRatioF(), expected)) {
-            matched = true;
+        if (!window.isVisible() || (!named && step != Move::Start && !origin)) {
+            loop.quit();
+            return;
+        }
+        auto *screen = handle->screen();
+        if (!handle->isExposed() || !screen
+            || (named && (screen->name() != name || !qFuzzyCompare(window.devicePixelRatioF(), expected)))
+            || (step == Move::Away && screen == origin)
+            || (step == Move::Back && screen != origin)) {
+            stable.invalidate();
+            return;
+        }
+        if (!stable.isValid() || screen != candidate || bounds != handle->geometry()
+            || !qFuzzyCompare(scale, handle->devicePixelRatio())) {
+            candidate = screen;
+            bounds = handle->geometry();
+            scale = handle->devicePixelRatio();
+            stable.start();
+        } else if (stable.elapsed() >= (named ? 150 : 750)) {
+            ready = true;
             loop.quit();
         }
     });
-    poll.start(20);
-    QTimer::singleShot(8000, &loop, &QEventLoop::quit);
+    poll.start(50);
+    QTimer::singleShot(named ? 8000 : 60000, &loop, &QEventLoop::quit);
     loop.exec();
-    if (!matched)
+    if (!ready && named)
         qWarning("Destino %s, pantalla %s, escala %g", qPrintable(target),
                  handle->screen() ? qPrintable(handle->screen()->name()) : "-", window.devicePixelRatioF());
-    return matched;
+    return ready;
 }
 
-int measure(Window &window, const QString &content, int wideEnd, bool reportScreen) {
+int measure(Window &window, const QString &content, int wideEnd, const QString &label = {}) {
+    const QPointer<QScreen> initial = window.windowHandle()->screen();
     auto *editor = window.editorAt(0);
     auto *viewport = editor->viewport();
     auto *iface = QAccessible::queryAccessibleInterface(editor);
@@ -218,8 +245,11 @@ int measure(Window &window, const QString &content, int wideEnd, bool reportScre
         {"preeditX", shifted.x()}, {"preeditScroll", advance}, {"restoredX", savedCursor.x()},
         {"visibleAfterFontChange", fontVisible}, {"manualScroll", manualScroll},
         {"emojiAdvance", emojiAdvance}, {"mixedErrors", mixedErrors}, {"scrollToSubstring", true}};
-    if (reportScreen)
-        result.insert("screen", window.windowHandle()->screen()->name());
+    if (!label.isEmpty()) {
+        CHECK(initial && initial == window.windowHandle()->screen());
+        CHECK(qFuzzyCompare(scale, viewport->devicePixelRatioF()));
+        result.insert("screen", label);
+    }
     std::puts(QJsonDocument(result).toJson(QJsonDocument::Compact).constData());
     std::fflush(stdout);
     CHECK(!misses && hitFirst && leading && fontVisible && manualScroll && !mixedErrors && emojiAdvance > 0);
@@ -245,11 +275,27 @@ int main(int argc, char **argv) {
     app.processEvents();
     const auto targets = app.arguments().mid(1);
     if (targets.isEmpty()) {
-        CHECK(measure(window, content, wideEnd, false) == 0);
+        CHECK(measure(window, content, wideEnd) == 0);
+    } else if (targets == QStringList{"--monitors"}) {
+        CHECK(app.screens().size() >= 2);
+        const QStringList platforms{"xcb", "wayland", "windows", "cocoa"};
+        CHECK(platforms.contains(app.platformName()));
+        QPointer<QScreen> origin;
+        for (const auto step : {Move::Start, Move::Away, Move::Back}) {
+            if (step == Move::Away)
+                std::fprintf(stderr, "Mueve la ventana a otra pantalla.\n");
+            if (step == Move::Back)
+                std::fprintf(stderr, "Devuelve la ventana a la pantalla inicial.\n");
+            CHECK(settled(window, origin, step));
+            if (step == Move::Start)
+                origin = window.windowHandle()->screen();
+            CHECK(measure(window, content, wideEnd, step == Move::Away ? "B" : "A") == 0);
+            CHECK(origin);
+        }
     } else {
         for (const auto &target : targets) {
-            CHECK(onScreen(window, target));
-            CHECK(measure(window, content, wideEnd, true) == 0);
+            CHECK(settled(window, {}, Move::Named, target));
+            CHECK(measure(window, content, wideEnd, window.windowHandle()->screen()->name()) == 0);
         }
     }
     CHECK(window.close());
