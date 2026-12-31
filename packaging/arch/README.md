@@ -64,13 +64,19 @@ usa un documento desechable. Consulta [qué se comprueba](../../parity/phase76g/
   solo compilaciones locales de confianza. Las sumas detectan cambios
   accidentales y no acreditan el origen de un paquete descargado.
 
+Para comprobar también los atajos de pestañas y la selección con el ratón,
+añade `--full-input` al primer comando o al comando de repetición. El
+[recorrido ampliado](../../parity/phase76g/guided/README.md#recorrido-ampliado)
+abre trece ventanas sucesivas. Puedes aprovechar la misma compilación
+para repetirlo desde otra sesión, eligiendo el protocolo correspondiente.
+
 Guarda la ruta del paquete que muestra `--repeat` y el identificador del
 commit. Si conservas otra compilación, puedes [probar egui de la versión
 anterior](#volver-a-una-versión-anterior-de-egui) sin recompilar.
 
 ## Crear el paquete
 
-En una copia local del repositorio privado, desde la raíz y sin sudo,
+En una copia local del repositorio público, desde la raíz y sin sudo,
 actualiza la rama main si quieres probar su última revisión.
 
 ```bash

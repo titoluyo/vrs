@@ -1160,7 +1160,10 @@ Quedan diferencias visuales y falta la prueba nativa de los modificadores.
 Para probar atajos y recuperación en Omarchy, el
 [lanzador de Arch](packaging/arch/README.md#probar-qt-y-la-recuperación-en-un-solo-comando)
 compila Qt y egui desde las mismas fuentes y permite repetir el ensayo
-sin reconstruir el paquete. Los [informes de las sesiones guiadas](parity/phase76g/paired-keys/README.md#entorno-del-ensayo)
+sin reconstruir el paquete. Con [`--full-input`](parity/phase76g/guided/README.md#recorrido-ampliado)
+también se recorren las pestañas y se prueba la selección con el ratón.
+Los 13 guardados coincidieron en Xvfb y en Weston anidado sobre Debian 13.
+Los [informes de las sesiones guiadas](parity/phase76g/paired-keys/README.md#entorno-del-ensayo)
 distinguen el complemento Qt de los indicios disponibles sobre la sesión
 gráfica del equipo. Hace falta identificar por separado el hardware físico.
 

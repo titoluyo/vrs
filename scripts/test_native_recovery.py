@@ -80,14 +80,14 @@ class RecoveryTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     recovery.validate_host(data, self.egui)
 
-    def execute(self, simulate, source=None, *, with_editing=False):
+    def execute(self, simulate, source=None, *, with_editing=False, full_input=False):
         report = dict(binary=recovery.digest(self.qt), modules={}, system="Linux", runtime={})
         with (patch.dict(os.environ, DISPLAY=":1"),
               patch.object(recovery, "smoke", return_value=report),
               patch("builtins.print"),
               patch.object(subprocess, "run", side_effect=simulate)):
             recovery.exercise(source or self.prefix, self.egui, self.output, "Linux", "xcb",
-                              with_editing=with_editing)
+                              with_editing=with_editing, full_input=full_input)
 
     def test_renamed_qt_is_not_a_recovery_binary(self):
         self.egui.write_bytes(self.qt.read_bytes())
@@ -177,6 +177,23 @@ class RecoveryTests(unittest.TestCase):
             self.assertEqual(path.read_bytes(), case()[1][-1][2].encode())
             self.assertEqual(len(report[name]), 3)
             self.assertEqual(report[name][-1]["after"], recovery.digest(path))
+
+    def test_full_input_stops_on_bad_mouse_selection_before_starting_egui(self):
+        cases = recovery.recovery_cases(False, full_input=True)
+        self.assertEqual(list(cases), ["words", "tabs", "mouse", "recovery"])
+        steps = iter((key, step) for key, (_, items) in cases.items() for step in items)
+
+        def edit(command, **kwargs):
+            key, (name, _, saved) = next(steps)
+            self.assertEqual(name, "vrs-qt")
+            self.assertEqual(command[1].parent.name, key)
+            if key != "mouse":
+                command[1].write_bytes(saved.encode())
+
+        with self.assertRaisesRegex(ValueError, "paso 1"):
+            self.execute(edit, full_input=True)
+        self.assertFalse((self.output / "report.json").exists())
+        self.assertFalse((self.output / "recovery").exists())
 
     def test_no_partial_report_if_fallback_changes_between_cases(self):
         steps = iter(enumerate(recovery.word_case()[1], 1))

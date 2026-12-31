@@ -11,26 +11,8 @@ import tempfile
 
 from check_install import check_macos_desktop, check_windows, digest, qt_modules
 from compare_arch import arch_binary, checked_digest
+from native_cases import GUIDES, instructions, recovery_case, recovery_cases, word_case
 from smoke_install import environment, relocate, run as smoke
-
-
-def word_case():
-    tail = " + e\u0301\r\n  fin 👩🏽‍💻\r\n"
-    return "uno  café.foo_bar" + tail, [
-        ("vrs-qt", ["ctrl+shift+Right", "ctrl+shift+Right", "ctrl+BackSpace"], ".foo_bar" + tail),
-        ("vrs-qt", ["ctrl+Delete", "ctrl+z", "x", "ctrl+Delete"], "xfoo_bar" + tail),
-        ("vrs-qt", ["Down", "End", "ctrl+shift+Left", "x"], "xfoo_bar + e\u0301\r\n  fin x\r\n"),
-    ]
-
-
-def recovery_case():
-    initial = "👩🏽‍💻a\r\ne\u0301 café 🌍\r\n" * 200
-    changed = "x" + initial.removeprefix("👩🏽‍💻")
-    return initial, [
-        ("vrs-qt", ["shift+Right", "x"], changed),
-        ("vrs-desktop", ["r"], "r" + changed),
-        ("vrs-qt", ["Delete"], changed),
-    ]
 
 
 def rollback_info(current, previous, current_binary, previous_binary, previous_index):
@@ -60,35 +42,6 @@ def validate_host(diagnostic, desktop):
             raise ValueError("Se requiere Windows 11 cliente x64")
     elif system == "Darwin" and desktop is not None:
         check_macos_desktop(desktop, runtime["qt_arch"])
-
-
-def instructions(system, keys):
-    mac = system == "Darwin"
-    primary = "Cmd" if mac else "Ctrl"
-    word = "Opción" if mac else "Ctrl"
-    edit = {
-        "shift+Right": "Mayús+Derecha",
-        "Delete": "Fn+Retroceso" if mac else "Supr",
-        "ctrl+shift+Right": f"{word}+Mayús+Derecha",
-        "ctrl+shift+Left": f"{word}+Mayús+Izquierda",
-        "ctrl+Delete": "Opción+Fn+Retroceso" if mac else "Ctrl+Supr",
-        "ctrl+BackSpace": f"{word}+Retroceso",
-        "ctrl+z": f"{primary}+Z",
-        "ctrl+n": f"{primary}+N",
-        "ctrl+Next": "Cmd+Mayús+]" if mac else "Ctrl+Av Pág",
-        "ctrl+Prior": "Cmd+Mayús+[" if mac else "Ctrl+Re Pág",
-        "ctrl+Tab": "Ctrl+Tab (soltar Ctrl)",
-        "Down": "Abajo",
-        "End": "Cmd+Derecha" if mac else "Fin",
-    }
-    return ["Cmd+Arriba" if mac else "Ctrl+Inicio",
-            *(edit.get(key, key) for key in keys), f"{primary}+S", f"{primary}+Mayús+W"]
-
-
-def recovery_cases(with_editing):
-    cases = {"words": word_case()} if with_editing else {}
-    cases["recovery"] = recovery_case()
-    return cases
 
 
 def guided(source, output, system, qpa, cases, *, desktop=None):
@@ -152,7 +105,7 @@ def _guided(prefix, output, system, qpa, cases, desktop):
         if len(cases) > 1:
             directory = output / name
             directory.mkdir()
-            print("Edición por palabras" if name == "words" else "Recuperación con egui")
+        print(GUIDES[name])
         report[name] = play_case(directory, system, qpa, case, apps, verify_installation)
     verify_installation()
     return report
@@ -191,8 +144,9 @@ def write_report(output, report):
         stream.write("\n")
 
 
-def exercise(source, desktop, output, system, qpa, *, with_editing=False):
-    report = guided(source, output, system, qpa, recovery_cases(with_editing), desktop=desktop)
+def exercise(source, desktop, output, system, qpa, *, with_editing=False, full_input=False):
+    cases = recovery_cases(with_editing, full_input=full_input)
+    report = guided(source, output, system, qpa, cases, desktop=desktop)
     write_report(output, report)
 
 
@@ -203,12 +157,15 @@ def main():
     parser.add_argument("output", type=Path, help="Directorio nuevo para las copias y el informe")
     parser.add_argument("--linux", choices=("xcb", "wayland"))
     parser.add_argument("--with-editing", action="store_true", help="Probar también los atajos por palabra")
+    parser.add_argument("--full-input", action="store_true",
+                        help="Probar palabras, pestañas y ratón antes de recuperar con egui")
     args = parser.parse_args()
     system = platform.system()
     if system not in ("Windows", "Darwin", "Linux"):
         parser.error("Sistema sin perfil de prueba")
     exercise(args.source.resolve(strict=True), args.desktop.resolve(strict=True),
-             args.output.resolve(), system, backend(system, args.linux), with_editing=args.with_editing)
+             args.output.resolve(), system, backend(system, args.linux),
+             with_editing=args.with_editing, full_input=args.full_input)
     print(args.output / "report.json")
 
 

@@ -14,7 +14,17 @@ paridad, la accesibilidad y la validación de rendimiento.
 | macOS Apple Silicon | Rust, CTest y [arranque reubicado nativo sin Rosetta](macos/README.md#ejecución-nativa-en-actions) | Misma matriz en arm64 físico y prueba con dos pantallas |
 | Windows 11 x64 | [MSVC con instalación y arranque en CI](windows/README.md), [compilación cruzada con Qt y CXX usando MinGW](mingw/README.md) y [ejecución bajo Wine](wine/README.md) | Probar en Windows 11 sin SDK, DPI por monitor, AltGr, IME, Narrador y recuperación |
 
-La [prueba combinada de paquetes](paired-keys/README.md) verifica
+La [primera matriz pública](https://github.com/titoluyo/vrs/actions/runs/52894832335)
+de `39a12d8` pasó los diez trabajos. En Linux x64, Windows MSVC x64 y
+macOS Intel y Apple Silicon se probaron Rust, rust-analyzer, Qt y la
+instalación. En Windows y ambos Mac también pasó el arranque reubicado.
+Los trabajos sumaron 43 minutos redondeados de cómputo estándar gratuito.
+El ensayo de Windows en Actions no acredita una sesión de Windows 11.
+
+El [recorrido ampliado](guided/README.md#recorrido-ampliado) permite
+comprobar los 13 guardados de palabras, pestañas, ratón y recuperación
+en una sola sesión. Pasaron los dos perfiles en Debian 13 sin SDK con
+entrada automatizada. La [prueba combinada de paquetes](paired-keys/README.md) verifica
 atajos y recuperación con la misma copia de Qt y un informe por destino.
 
 Los [botones del título](panel-buttons/README.md) indican las barras

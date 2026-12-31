@@ -61,6 +61,8 @@ def main():
     parser.add_argument("output", type=Path, help="Directorio nuevo de prueba")
     parser.add_argument("--fallback", type=Path, help="packages.json anterior para egui")
     parser.add_argument("--with-editing", action="store_true", help="Probar también los atajos por palabra")
+    parser.add_argument("--full-input", action="store_true",
+                        help="Probar palabras, pestañas y ratón antes de recuperar con egui")
     args = parser.parse_args()
     system = platform.system()
     if system == "Windows":
@@ -72,8 +74,8 @@ def main():
     root = args.output.resolve()
     root.mkdir(mode=0o700, parents=True, exist_ok=False)
     with editors(args.index, args.fallback, root, target) as (qt, desktop, info):
-        report = guided(qt, root / "session", system, backend(system, None),
-                        recovery_cases(args.with_editing), desktop=desktop)
+        cases = recovery_cases(args.with_editing, full_input=args.full_input)
+        report = guided(qt, root / "session", system, backend(system, None), cases, desktop=desktop)
     write_report(root, dict(report, **info))
     print(root / "report.json")
 

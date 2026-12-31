@@ -15,7 +15,7 @@ if (( $# != 1 )); then
     options=(--fallback)
 fi
 image=$(docker build --quiet - < packaging/debian13/Dockerfile)
-tar -cf - scripts/{cargo_notices,debian_runtime,check_install,smoke_install,check_recovery,linux_candidate,native_recovery,compare_arch,qt_runtime}.py \
+tar -cf - scripts/{cargo_notices,debian_runtime,check_install,smoke_install,check_recovery,linux_candidate,native_cases,native_recovery,compare_arch,qt_runtime}.py \
     -C "$packages" packages.json vrs-qt.tar.gz vrs-desktop.tar.gz "${extra[@]}" |
     docker run -i --rm --init --network none --read-only --cap-drop ALL \
         --security-opt no-new-privileges --tmpfs /tmp:rw,exec,nosuid,nodev,mode=1777,size=512m \

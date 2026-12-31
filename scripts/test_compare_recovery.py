@@ -120,6 +120,32 @@ class ComparisonTests(unittest.TestCase):
         self.assertEqual(recovery.compare(self.control, self.trial)["saved_bytes"],
                          {"recovery": [6786, 6787, 6786]})
 
+    def test_full_input_evidence_checks_each_save_on_both_linux_backends(self):
+        samples = json.loads((ROOT.parent / "guided/full-input.json").read_bytes())
+        for qpa in ("xcb", "wayland"):
+            report = samples[qpa]
+            self.assertEqual(report["diagnostic"]["qpa"], qpa)
+            self.assertEqual(recovery.check_diagnostic(report["diagnostic"]), "Linux")
+            self.assertEqual(report["binaries"]["vrs-qt"], report["diagnostic"]["binary"])
+            recovery.check_steps(report, "Linux", recovery.recovery_cases(True, full_input=True))
+        self.assertEqual(samples["xcb"]["binaries"], samples["wayland"]["binaries"])
+
+    def test_extra_input_must_be_complete_and_match_even_if_both_reports_agree(self):
+        sample = json.loads((ROOT.parent / "guided/full-input.json").read_bytes())["xcb"]
+        for report in (self.control, self.trial):
+            report.update(tabs=deepcopy(sample["tabs"]), mouse=deepcopy(sample["mouse"]))
+        sizes = recovery.compare(self.control, self.trial)["saved_bytes"]
+        self.assertEqual(sizes["tabs"], [28, 29])
+        self.assertEqual(sizes["mouse"], [92, 80, 68, 54, 46])
+        for report in (self.control, self.trial):
+            report["mouse"][4]["bytes"] += 2
+        with self.assertRaisesRegex(ValueError, "mouse · paso 5"):
+            recovery.compare(self.control, self.trial)
+        for report in (self.control, self.trial):
+            del report["mouse"]
+            with self.assertRaisesRegex(ValueError, "recorridos completos"):
+                recovery.compare(self.control, self.trial)
+
     def test_command_reads_only_reports_and_fails_closed(self):
         with TemporaryDirectory() as temp:
             current = Path(temp) / "control.json"

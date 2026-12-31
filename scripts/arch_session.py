@@ -91,7 +91,7 @@ def verified_session(package):
     return info, hashlib.sha256(raw).hexdigest()
 
 
-def trial(package, qpa, fallback=None):
+def trial(package, qpa, fallback=None, *, full_input=False):
     info, index = verified_session(package)
     selected = info
     desktop = package.parent / "vrs-desktop"
@@ -107,7 +107,8 @@ def trial(package, qpa, fallback=None):
     # Una repetición conserva incluso el directorio de un intento interrumpido.
     directory = Path(tempfile.mkdtemp(prefix="ensayo-", dir=package.parent))
     output = directory / "prueba"
-    report = guided(package, output, "Linux", qpa, recovery_cases(True), desktop=desktop)
+    cases = recovery_cases(True, full_input=full_input)
+    report = guided(package, output, "Linux", qpa, cases, desktop=desktop)
     if (report["archive"] != info["archive"]
             or report["binaries"]["vrs-desktop"] != selected["desktop_sha256"]):
         raise ValueError("Se probaron binarios distintos a los compilados")
@@ -129,6 +130,8 @@ def main():
                         help="Repetir con un paquete local de confianza de este lanzador")
     parser.add_argument("--fallback", type=Path, metavar="PAQUETE_ANTERIOR",
                         help="Usar el egui de otra compilación local de este lanzador")
+    parser.add_argument("--full-input", action="store_true",
+                        help="Probar palabras, pestañas y ratón antes de recuperar con egui")
     args = parser.parse_args()
     if platform.system() != "Linux" or platform.machine() != "x86_64" or os.geteuid() == 0:
         parser.error("Ejecuta como usuario normal en Arch Linux x86_64")
@@ -151,8 +154,10 @@ def main():
     repeat = ["python3", "scripts/arch_session.py", "--linux", qpa, "--repeat", str(package)]
     if fallback is not None:
         repeat.extend(["--fallback", str(fallback)])
+    if args.full_input:
+        repeat.append("--full-input")
     print(shlex.join(repeat), flush=True)
-    print(trial(package, qpa, fallback))
+    print(trial(package, qpa, fallback, full_input=args.full_input))
 
 
 if __name__ == "__main__":
