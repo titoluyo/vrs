@@ -4,6 +4,7 @@
 #include <QApplication>
 #include <QElapsedTimer>
 #include <QFile>
+#include <QInputMethodEvent>
 #include <QKeyEvent>
 #include <QLabel>
 #include <QLineEdit>
@@ -77,7 +78,20 @@ int main(int argc, char **argv) {
     CHECK(rows->currentRow() == 2);
     key(rows, Qt::Key_Return);
     CHECK(window.windowTitle().normalized(QString::NormalizationForm_C).contains("ñ.txt"));
-    auto *text = QAccessible::queryAccessibleInterface(window.editorAt(0))->textInterface();
+    auto *opened = window.editorAt(0);
+    CHECK(window.focusWidget() == opened);
+    // La lista sigue visible. No activar la fila por una tecla destinada al foco anterior.
+    rows->setCurrentRow(0);
+    key(rows, Qt::Key_Return);
+    CHECK(window.editorAt(0) == opened && window.focusWidget() == opened);
+    key(query, Qt::Key_Escape);
+    CHECK(rows->isVisible() && window.focusWidget() == opened);
+    key(query, Qt::Key_A, {}, "a");
+    QInputMethodEvent commit;
+    commit.setCommitString("本");
+    QApplication::sendEvent(query, &commit);
+    CHECK(!commit.isAccepted() && query->text() == "café" && rows->count() == 3);
+    auto *text = QAccessible::queryAccessibleInterface(opened)->textInterface();
     CHECK(text && text->selectionCount() == 1);
     int begin = 0, end = 0;
     text->selection(0, &begin, &end);
@@ -97,10 +111,10 @@ int main(int argc, char **argv) {
     CHECK(!query->isVisible());
     window.command("workbench.action.findInFiles");
     key(query, Qt::Key_X, {}, "x");
-    key(query, Qt::Key_Return);
+    key(query, Qt::Key_Return, Qt::ShiftModifier);
     key(query, Qt::Key_Escape);
     CHECK(summary->text().contains("Cancelada"));
-    CHECK(query->isVisible());
+    CHECK(query->isVisible() && window.focusWidget() == query);
     key(query, Qt::Key_Escape);
     CHECK(!query->isVisible());
     // Tres lotes de búsqueda. Solicitar el último resultado desde el campo
@@ -109,9 +123,36 @@ int main(int argc, char **argv) {
     window.commit(editor->token(), QStringLiteral("z\r\n").repeated(257));
     key(editor, Qt::Key_F, Qt::ControlModifier);
     key(query, Qt::Key_Z, {}, "z");
+    // Un solo sondeo no puede recoger las 257 filas. Salir antes del siguiente.
+    const auto cursor = editor->cursor();
+    QKeyEvent last(QEvent::KeyPress, Qt::Key_Return, Qt::ShiftModifier);
+    QApplication::sendEvent(query, &last);
+    CHECK(rows->count() < 257);
+    editor->setFocus();
+    CHECK(window.focusWidget() == editor);
+    CHECK(until([&] { return rows->count() == 257; }));
+    CHECK(window.focusWidget() == editor);
+    CHECK(editor->cursor().row == cursor.row && editor->cursor().column == cursor.column);
+    CHECK(rows->currentRow() == -1);
+    key(editor, Qt::Key_F, Qt::ControlModifier);
+    CHECK(window.focusWidget() == query && rows->count() < 257);
     key(query, Qt::Key_Return, Qt::ShiftModifier);
     CHECK(until([&] { return rows->count() == 257 && rows->currentRow() == 256; }));
     CHECK(editor->cursor().row == 256 && editor->cursor().column == 1);
+    CHECK(window.focusWidget() == query);
+    // La última fila disponible aún no es el final de la consulta.
+    // Una nueva orden sustituye el salto pendiente y espera al lote siguiente.
+    key(query, Qt::Key_F, Qt::ControlModifier);
+    QApplication::sendEvent(query, &last);
+    CHECK(until([&] { return rows->count() > 0; }));
+    const int partial = rows->count();
+    CHECK(partial < 257);
+    rows->setCurrentRow(partial - 1);
+    QKeyEvent next(QEvent::KeyPress, Qt::Key_Return, {});
+    QApplication::sendEvent(query, &next);
+    CHECK(rows->currentRow() == partial - 1);
+    CHECK(until([&] { return rows->count() == 257 && rows->currentRow() == partial; }));
+    CHECK(editor->cursor().row == size_t(partial) && editor->cursor().column == 1);
     CHECK(window.focusWidget() == query);
     CHECK(a.open(QIODevice::ReadOnly) && a.readAll() == "original");
     CHECK(b.open(QIODevice::ReadOnly) && b.readAll() == other);

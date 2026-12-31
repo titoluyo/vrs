@@ -1348,6 +1348,11 @@ Los [informes de las sesiones guiadas](parity/phase76g/paired-keys/README.md#ent
 distinguen el complemento Qt de los indicios disponibles sobre la sesión
 gráfica del equipo. Hace falta identificar por separado el hardware físico.
 
+El [ensayo de búsqueda](parity/phase76g/BUSQUEDA.md) comprueba que un
+resultado tardío no cambie el archivo ni el foco del editor. Recorre
+257 coincidencias por lotes, la cancelación con Escape y la llegada de
+teclas y texto de IME a controles que perdieron el foco.
+
 Con [`--clipboard`](parity/phase76g/guided/PORTAPAPELES.md) se prueba
 el foco de Extensiones, la cancelación de una secuencia de atajos y
 el corte de un grafema. Qt deshace, pega y guarda. egui vuelve a abrir

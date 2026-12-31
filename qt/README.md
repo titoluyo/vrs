@@ -285,7 +285,11 @@ En el campo de texto, Intro y Mayús+Intro recorren las coincidencias.
 En la búsqueda de carpeta, ↓ lleva el foco a los resultados. Elige una
 fila con las flechas y pulsa Intro o el Intro del teclado numérico para
 abrir el archivo y seleccionar el texto encontrado. Escape cancela una
-búsqueda en curso o cierra el control. Los resultados de documentos
+búsqueda en curso y conserva el foco. Si ya terminó, cierra el control.
+Al [recorrer resultados parciales](../parity/phase76g/BUSQUEDA.md), Intro
+espera al siguiente lote antes de volver al inicio. Si vuelves al editor,
+el panel sigue recibiendo filas y descarta el salto pendiente.
+Los resultados de documentos
 modificados se toman de memoria. Si una posición caducó, repetir la consulta.
 
 En una carpeta de confianza con código Rust, Ctrl+Mayús+R inicia o

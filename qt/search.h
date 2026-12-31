@@ -27,6 +27,7 @@ private:
     void submit();
     void poll();
     void step(int delta);
+    void resolveStep();
     void choose(int row);
     void dismiss();
     void error(const std::exception &exception);
@@ -45,5 +46,6 @@ private:
     uint64_t generation = 0;
     uint64_t revision = 0;
     bool project = false;
+    QPointer<QWidget> waitingFocus;
     int waiting = 0;
 };

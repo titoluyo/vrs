@@ -91,6 +91,12 @@ bool Window::resolveDialogs(vrs::Directive directive) {
     for (;;) {
         if (directive.task == Task::Exit)
             return true;
+        if (directive.task == Task::CloseSearch) {
+            // El primer Escape puede cancelar la búsqueda sin cerrar el panel.
+            // Refrescar los grupos aquí movería el teclado al editor.
+            search->escape();
+            return false;
+        }
         if (directive.task == Task::Project)
             shell->project(session->tree());
         QPointer<QWidget> origin;
@@ -160,9 +166,6 @@ bool Window::resolveDialogs(vrs::Directive directive) {
         case Task::Find:
         case Task::FindProject:
             search->start(directive.task == Task::FindProject);
-            return false;
-        case Task::CloseSearch:
-            search->escape();
             return false;
         case Task::Import:
             path = QFileDialog::getExistingDirectory(this, tr("Carpeta que contiene package.json"));

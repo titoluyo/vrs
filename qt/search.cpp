@@ -53,8 +53,9 @@ SearchPanel::SearchPanel(Window &window, vrs::Session &session, Shell *parent)
     updates->setInterval(16);
     setFocusProxy(query);
     query->installEventFilter(&owner);
-    rows->installEventFilter(this);
     rows->installEventFilter(&owner);
+    // Qt llama primero al último filtro. Validar el foco antes de resolver atajos.
+    rows->installEventFilter(this);
     query->installEventFilter(this);
     connect(query, &QLineEdit::textEdited, this, &SearchPanel::schedule);
     connect(delay, &QTimer::timeout, this, &SearchPanel::submit);
@@ -120,7 +121,19 @@ void SearchPanel::sync(Editor *editor, uint64_t newRevision) {
 bool SearchPanel::eventFilter(QObject *object, QEvent *event) {
     if (object == active && (event->type() == QEvent::Resize || event->type() == QEvent::Move))
         position();
-    if ((object != query && object != rows) || event->type() != QEvent::KeyPress)
+    if (object != query && object != rows)
+        return false;
+    // Conservar la consulta y sus resultados, pero no un salto solicitado
+    // antes de cambiar de foco, incluso si el usuario ya volvió al campo.
+    const auto type = event->type();
+    if (type == QEvent::FocusOut || type == QEvent::WindowDeactivate)
+        waiting = 0;
+    if ((type == QEvent::KeyPress || type == QEvent::InputMethod)
+        && owner.focusWidget() != object) {
+        event->setAccepted(type == QEvent::KeyPress);
+        return true;
+    }
+    if (type != QEvent::KeyPress)
         return false;
     auto *key = static_cast<QKeyEvent *>(event);
     const bool enter = key->key() == Qt::Key_Return || key->key() == Qt::Key_Enter;
@@ -184,30 +197,38 @@ void SearchPanel::poll() {
         summary->setText(count + " · " + labelOf(update.status));
         if (!update.pending)
             updates->stop();
-        if (waiting && (!update.pending || (waiting > 0 && rows->count()))) {
-            const int delta = waiting;
-            waiting = 0;
-            step(delta);
-        }
+        resolveStep();
     } catch (const std::exception &exception) {
         error(exception);
     }
 }
 
 void SearchPanel::step(int delta) {
-    if (delay->isActive()) {
-        waiting = delta;
+    waiting = delta;
+    waitingFocus = owner.focusWidget();
+    if (delay->isActive())
         submit();
+    else
+        resolveStep();
+}
+
+void SearchPanel::resolveStep() {
+    if (!waiting)
+        return;
+    // Una ventana inactiva puede cambiar su foco interno sin emitir FocusOut.
+    if (!waitingFocus || owner.focusWidget() != waitingFocus) {
+        waiting = 0;
         return;
     }
     const int count = rows->count();
-    if (updates->isActive() && (!count || (delta < 0 && rows->currentRow() <= 0))) {
-        waiting = delta;
+    const int current = rows->currentRow();
+    // Solo se puede volver al extremo opuesto cuando se conoce la última fila.
+    if (updates->isActive() && (waiting < 0 ? current <= 0 : current + 1 >= count))
         return;
-    }
+    const int delta = waiting;
+    waiting = 0;
     if (!count)
         return;
-    const int current = rows->currentRow();
     if (current < 0)
         choose(delta < 0 ? count - 1 : 0);
     else
@@ -215,6 +236,7 @@ void SearchPanel::step(int delta) {
 }
 
 void SearchPanel::choose(int row) {
+    waiting = 0;
     if (row < 0)
         return;
     try {
