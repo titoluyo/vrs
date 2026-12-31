@@ -442,6 +442,9 @@ La fila mantiene su primer segmento y los límites y coordenadas de los
 demás. Los glifos del resto se comparten en una caché por vista de hasta
 65 536 unidades UTF-16 de claves. Si una entrada ya salió de la caché,
 la vista la vuelve a componer al dibujarla o consultar su geometría.
+En [filas con tabulaciones](../parity/phase76g/row-widths/TABLAS.md),
+la clave incluye la distancia entre paradas para los fragmentos que la usan.
+Un cambio de distancia invalida la reutilización de anchos.
 El límite de claves no incluye el texto de la fila ni la memoria de Qt.
 Ver [mediciones de memoria](../parity/phase76g/glyphs/README.md).
 [La prueba de geometría](layout_test.cpp) usa un QTextLayout completo como

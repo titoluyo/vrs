@@ -7,8 +7,6 @@
 #include <algorithm>
 
 namespace {
-// La primera parte siempre empieza en x=0. Solo ahí se pueden resolver
-// tabulaciones sin depender de la anchura de los segmentos anteriores.
 constexpr int minimumFirst = 256;
 
 // Solo cortar texto de izquierda a derecha sin controles de dirección.
@@ -18,7 +16,7 @@ bool independentWords(const QString &text) {
         char32_t ch = unit.unicode();
         if (unit.isHighSurrogate() && i + 1 < text.size() && text.at(i + 1).isLowSurrogate())
             ch = QChar::surrogateToUcs4(unit, text.at(++i));
-        if (ch == '\t' && i < minimumFirst)
+        if (ch == '\t')
             continue;
         switch (QChar::direction(ch)) {
         case QChar::DirL: case QChar::DirEN: case QChar::DirES:
@@ -42,8 +40,12 @@ std::vector<int> boundaries(const QString &text, bool plain) {
     const int length = int(text.size());
     std::vector<int> result{length};
     if (plain && length > 2048 && independentWords(text)) {
+        // Una parada deja el origen del tramo siguiente en un múltiplo
+        // exacto de la distancia de Qt. Solo después del último tabulador
+        // es independiente de la cuadrícula un corte entre palabras.
+        const auto lastTab = text.lastIndexOf('\t');
         for (int i = length - 512; i >= minimumFirst; --i) {
-            if (wordStart(text, i)) {
+            if (text.at(i - 1) == '\t' || (i > lastTab && wordStart(text, i))) {
                 result.push_back(i);
                 i -= 511;
             }
@@ -74,12 +76,9 @@ std::shared_ptr<const QTextLayout> shape(const QString &text, const QFont &font,
 LineLayout::LineLayout(QString text, const QFont &font, QPaintDevice *device, int tabWidth,
                        const Formats &formats, SegmentCache &cache)
     : source(std::move(text)), ends(boundaries(source, formats.isEmpty())),
-      font(font), device(device), cache(cache) {
-    // La clave del caché solo incluye el texto, nunca el ancho de tabulación.
+      font(font), device(device), cache(cache), tabWidth(tabWidth) {
     if (ends.size() == 1)
         first = shape(source, font, device, tabWidth, formats);
-    else if (QStringView(source).first(minimumFirst).contains('\t'))
-        first = shape(source.left(ends.back()), font, device, tabWidth, {});
     else
         first = cached(0, ends.back());
     append(first->lineCount() ? first->lineAt(0).horizontalAdvance() : 0);
@@ -94,12 +93,13 @@ void LineLayout::append(qreal width) {
 
 LineLayout::Layout LineLayout::cached(int start, int end) const {
     const auto part = source.mid(start, end - start);
-    if (auto *saved = cache.object(part))
+    const int distance = part.contains('\t') ? tabWidth : 0;
+    const auto key = qMakePair(part, distance);
+    if (auto *saved = cache.object(key))
         return *saved;
-    // Los fragmentos independientes no contienen tabulaciones ni formatos.
-    auto layout = shape(part, font, device, 0, {});
+    auto layout = shape(part, font, device, distance, {});
     // Acotar también las composiciones de palabras cortas a 512 por vista.
-    cache.insert(part, new Layout(layout), std::max(128, int(part.size())));
+    cache.insert(key, new Layout(layout), std::max(128, int(part.size())));
     return layout;
 }
 
@@ -113,9 +113,10 @@ LineLayout::Layout LineLayout::resolve(const Segment &s) const {
 qreal LineLayout::segmentWidth(int start, int end) const {
     // En una fuente proporcional el avance puede depender de las palabras
     // vecinas incluso si están separadas por un espacio.
-    if (!QFontInfo(font).fixedPitch())
+    if (QStringView(source).sliced(start, end - start).contains('\t') ||
+        !QFontInfo(font).fixedPitch())
         return cached(start, end)->lineAt(0).horizontalAdvance();
-    if (auto *saved = cache.object(source.mid(start, end - start)))
+    if (auto *saved = cache.object({source.mid(start, end - start), 0}))
         return (*saved)->lineAt(0).horizontalAdvance();
     qreal width = 0;
     int group = start;
@@ -142,7 +143,7 @@ void LineLayout::reuseWidths(const LineLayout &previous) {
     // su longitud sin alterar los cortes siguientes, calculados desde el final.
     const auto &old = previous.segments;
     if (complete() || old.size() <= segments.size() || device != previous.device ||
-        font != previous.font || &cache != &previous.cache)
+        font != previous.font || tabWidth != previous.tabWidth || &cache != &previous.cache)
         return;
     const QStringView before(previous.source), after(source);
     for (size_t i = segments.size(); !complete() && i < old.size(); ++i) {
@@ -215,6 +216,11 @@ int LineLayout::xToCursor(qreal x, QTextLine::CursorPosition mode) {
     auto after = std::upper_bound(segments.begin(), segments.end(), std::max(qreal(0), x),
         [](qreal value, const Segment &item) { return value < item.x; });
     const auto &s = *std::prev(after);
+    // Qt incluye el borde derecho en el carácter de tabulación. El punto
+    // de inserción en ese mismo píxel sí corresponde al tramo siguiente.
+    if (mode == QTextLine::CursorOnCharacter && x == s.x && s.start > 0 &&
+        source.at(s.start - 1) == '\t')
+        return s.start - 1;
     const auto layout = resolve(s);
     return s.start + (layout->lineCount() ? layout->lineAt(0).xToCursor(x - s.x, mode) : 0);
 }
@@ -272,7 +278,8 @@ void LineLayout::draw(QPainter *painter, QPointF origin, const Formats &selectio
 }
 
 void LineLayout::drawCursor(QPainter *painter, QPointF origin, int column, int width) {
-    const auto &s = at(column);
+    // Qt toma la altura del carácter anterior en el límite entre tramos.
+    const auto &s = at(column > 0 ? column - 1 : 0);
     const auto layout = resolve(s);
     layout->drawCursor(painter, origin + QPointF(s.x, 0), column - s.start, width);
 }

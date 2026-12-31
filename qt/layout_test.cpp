@@ -5,6 +5,7 @@
 #include <QFontDatabase>
 #include <QImage>
 #include <QPainter>
+#include <algorithm>
 #include <cstdio>
 
 #define CHECK(test) do { if (!(test)) { std::fprintf(stderr, "Fallo en %d: %s\n", __LINE__, #test); return 1; } } while (false)
@@ -87,7 +88,7 @@ int main(int argc, char **argv) {
     const auto fullWidth = longRow.width();
     std::weak_ptr<const QTextLayout> last;
     for (const auto &key : bounded.keys()) {
-        if (key.endsWith("END"))
+        if (key.first.endsWith("END"))
             last = *bounded.object(key);
     }
     CHECK(!last.expired());
@@ -101,7 +102,7 @@ int main(int argc, char **argv) {
     CHECK(bounded.isEmpty());
     longRow.draw(&cropped, QPointF(canvas.width() - fullWidth, 0), {});
     cropped.end();
-    CHECK(bounded.size() == 1 && bounded.keys().front().endsWith("END"));
+    CHECK(bounded.size() == 1 && bounded.keys().front().first.endsWith("END"));
     bounded.clear();
     CHECK(longRow.xToCursor(fullWidth) == longRow.text().size());
     CHECK(longRow.cursorToX(int(longRow.text().size())) == fullWidth);
@@ -129,7 +130,7 @@ int main(int argc, char **argv) {
             LineLayout proportional(varied, candidate, &canvas, 32, {}, fallback);
             while (!proportional.complete())
                 proportional.extend();
-            CHECK(!fallback.isEmpty() && !fallback.contains(phrase));
+            CHECK(!fallback.isEmpty() && !fallback.contains({phrase, 0}));
         }
     }
     bounded.clear();
@@ -146,7 +147,7 @@ int main(int argc, char **argv) {
     whole.endLayout();
     while (!variedRow.complete())
         variedRow.extend();
-    CHECK(bounded.contains(phrase) == QFontInfo(production).fixedPitch());
+    CHECK(bounded.contains({phrase, 0}) == QFontInfo(production).fixedPitch());
     CHECK(bounded.totalCost() >= 128 * bounded.size());
     CHECK(variedRow.width() == wholeLine.horizontalAdvance());
     bounded.clear();
@@ -161,13 +162,14 @@ int main(int argc, char **argv) {
     CHECK(paintSelection(variedRow, left, center - 12, 38, center) ==
           paintSelection(whole, left, center - 12, 38, center));
 
-    // Compartir el caché al cambiar la sangría nunca debe fijar el ancho anterior.
+    // Compartir la caché al cambiar la sangría nunca debe fijar el ancho anterior.
     SegmentCache tabCache(65536);
     const auto indented = QStringLiteral("\tID\t") + varied;
-    for (int distance : {16, 32, 64}) {
-        LineLayout indentedRow(indented, production, &canvas, distance, {}, tabCache);
-        CHECK(!indentedRow.complete());
-        QTextLayout referenceTabs(indented, production, &canvas);
+    const auto fields = QStringLiteral("café é 東京 🌍\t\t").repeated(200) + "END\t";
+    const auto checkTabs = [&](const QString &value, int distance, int cut) {
+        LineLayout table(value, production, &canvas, distance, {}, tabCache);
+        CHECK(!table.complete());
+        QTextLayout referenceTabs(value, production, &canvas);
         auto stops = option;
         stops.setTabStopDistance(distance);
         referenceTabs.setTextOption(stops);
@@ -177,21 +179,49 @@ int main(int argc, char **argv) {
         CHECK(tabLine.isValid());
         tabLine.setLineWidth(1e7);
         referenceTabs.endLayout();
-        for (int i = 0; i < indented.size(); i = referenceTabs.nextCursorPosition(i)) {
+        for (int i = 0; i < value.size(); i = referenceTabs.nextCursorPosition(i)) {
             const auto x = tabLine.cursorToX(i);
-            CHECK(indentedRow.cursorToX(i) == x);
-            CHECK(indentedRow.xToCursor(x) == tabLine.xToCursor(x));
+            CHECK(table.cursorToX(i) == x);
+            CHECK(table.nextCursorPosition(i) == referenceTabs.nextCursorPosition(i));
+            CHECK(table.xToCursor(x) == tabLine.xToCursor(x));
         }
-        CHECK(indentedRow.width() == tabLine.horizontalAdvance());
-        CHECK(paintSelection(indentedRow, 0, 0, 15, 4) ==
-              paintSelection(referenceTabs, 0, 0, 15, 4));
-        for (const auto &key : tabCache.keys())
-            CHECK(!key.contains('\t'));
+        CHECK(table.width() == tabLine.horizontalAdvance());
+        const auto x = tabLine.cursorToX(cut);
+        for (int dx = -distance; dx <= distance; ++dx) {
+            for (auto mode : {QTextLine::CursorBetweenCharacters, QTextLine::CursorOnCharacter})
+                CHECK(table.xToCursor(x + dx, mode) == tabLine.xToCursor(x + dx, mode));
+        }
+        const int from = std::max(0, cut - 12);
+        CHECK(paintSelection(table, 240 - x, from, 40, cut) ==
+              paintSelection(referenceTabs, 240 - x, from, 40, cut));
+        return 0;
+    };
+    const int cut = int(fields.lastIndexOf('\t', fields.size() - 513)) + 1;
+    for (int distance : {16, 32, 35, 64}) {
+        CHECK(checkTabs(indented, distance, 4) == 0);
+        CHECK(checkTabs(fields, distance, cut) == 0);
     }
     for (const int column : {255, 256}) {
         LineLayout edge(QString(column, 'a') + "\t" + varied, production, &canvas, 32, {}, tabCache);
-        CHECK(edge.complete() == (column == 256));
+        CHECK(!edge.complete());
     }
+    LineLayout original(fields, production, &canvas, 32, {}, tabCache);
+    while (!original.complete())
+        original.extend();
+    LineLayout resized(fields, production, &canvas, 64, {}, tabCache);
+    resized.reuseWidths(original);
+    CHECK(!resized.complete());
+    LineLayout shifted("prefix added before the first field " + fields, production, &canvas,
+                       32, {}, tabCache);
+    tabCache.clear();
+    shifted.reuseWidths(original);
+    CHECK(shifted.complete() && tabCache.isEmpty());
+    LineLayout recalculated(shifted.text(), production, &canvas, 32, {}, tabCache);
+    while (!recalculated.complete())
+        recalculated.extend();
+    CHECK(shifted.width() == recalculated.width() && shifted.width() > original.width());
+    CHECK(shifted.cursorToX(cut) == recalculated.cursorToX(cut));
+    CHECK(shifted.xToCursor(shifted.width()) == shifted.text().size());
 
     // Reutilizar medidas sin depender de que queden glifos en la caché.
     const auto inserted = "x" + varied;
@@ -237,7 +267,7 @@ int main(int argc, char **argv) {
     for (const auto &suffix : {QStringLiteral("\t"), QStringLiteral("עברית"),
                                QStringLiteral("\u2066x\u2069"), QStringLiteral("👩🏽‍💻")}) {
         LineLayout mixed(text + suffix, font, &canvas, 32, {}, cache);
-        CHECK(cache.isEmpty() && mixed.width() > 0);
+        CHECK(mixed.complete() && cache.isEmpty() && mixed.width() > 0);
     }
     LineLayout styled(text, font, &canvas, 32, {{0, 500, format}}, cache);
     CHECK(cache.isEmpty() && styled.width() > 0);

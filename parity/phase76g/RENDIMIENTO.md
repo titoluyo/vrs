@@ -101,9 +101,11 @@ exacta tras cada retroceso. Los datos quedan separados de la serie principal.
    para líneas largas sin formatos con dirección compatible. Se separan
    después de espacios antes de ASCII visible, desde el final. La vista
    puede reutilizar sufijos al editar al principio. Qt mantiene el cálculo
-   de los glifos, las selecciones y las posiciones de cursor. Se compone
-   la línea entera si tiene controles bidireccionales, tabuladores,
-   caracteres de derecha a izquierda o carece de cortes adecuados.
+   de los glifos, las selecciones y las posiciones de cursor. En este
+   ensayo se componía la línea entera si tenía controles bidireccionales,
+   tabuladores, caracteres de derecha a izquierda o carecía de cortes
+   adecuados. Un [ensayo posterior](row-widths/TABLAS.md) amplía los
+   cortes a las paradas de tabulación.
 3. El límite de la caché por vista es de 65 536 unidades UTF-16 de texto
    como claves. Las filas visibles mantienen vivos sus segmentos hasta
    salir de pantalla. Este límite excluye los costes de las estructuras,

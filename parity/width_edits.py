@@ -12,9 +12,11 @@ from fixture import digest
 from varied import order, session, varied
 
 
-def document(indented):
+def document(indented, *, table=False):
     data = varied()
-    return b"\t" + data[1:] if indented else data
+    if table:
+        data = data.replace(b" ", b"\t")
+    return b"\t" + data[1:] if indented or table else data
 
 
 def summarize(rounds, *, indented=False):
@@ -51,9 +53,9 @@ def summarize(rounds, *, indented=False):
     return result
 
 
-def measure(control, candidate, output, wayland, *, indented=False):
+def measure(control, candidate, output, wayland, *, indented=False, table=False):
     binaries = {"before": control, "after": candidate}
-    data = document(indented)
+    data = document(indented, table=table)
     rounds = []
     for n, build in order():
         exe = binaries[build].resolve()
@@ -69,7 +71,7 @@ def measure(control, candidate, output, wayland, *, indented=False):
         document=hashlib.sha256(data).hexdigest(),
         rounds=rounds,
     )
-    print(json.dumps(summarize(rounds, indented=indented), indent=2))
+    print(json.dumps(summarize(rounds, indented=indented or table), indent=2))
     with output.open("x", encoding="utf8") as stream:
         json.dump(result, stream)
         stream.write("\n")
@@ -81,6 +83,8 @@ if __name__ == "__main__":
     parser.add_argument("candidate", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--wayland", action="store_true")
-    parser.add_argument("--indented", action="store_true", help="Comenzar la primera fila con un tabulador")
+    variant = parser.add_mutually_exclusive_group()
+    variant.add_argument("--table", action="store_true", help="Separar campos con tabuladores")
+    variant.add_argument("--indented", action="store_true", help="Comenzar la primera fila con un tabulador")
     args = parser.parse_args()
-    measure(args.control, args.candidate, args.output, args.wayland, indented=args.indented)
+    measure(args.control, args.candidate, args.output, args.wayland, indented=args.indented, table=args.table)

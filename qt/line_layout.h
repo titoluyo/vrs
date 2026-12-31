@@ -5,7 +5,7 @@
 #include <vector>
 
 // Un caché por vista y por fuente. Solo guarda segmentos sin formatos.
-using SegmentCache = QCache<QString, std::shared_ptr<const QTextLayout>>;
+using SegmentCache = QCache<QPair<QString, int>, std::shared_ptr<const QTextLayout>>;
 
 class LineLayout {
 public:
@@ -45,7 +45,7 @@ private:
     QFont font;
     QPaintDevice *device;
     SegmentCache &cache;
-    // El primero conserva el origen de las tabulaciones y las filas sin cortes.
+    int tabWidth;
     Layout first;
     std::vector<Segment> segments;
     int measured = 0;

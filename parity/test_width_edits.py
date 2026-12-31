@@ -34,8 +34,16 @@ class WidthEditsTest(unittest.TestCase):
     def test_indented_line_keeps_tab_stop(self):
         data = document(True)
         self.assertEqual(data, b"\t" + varied()[1:])
+        self.check_stops(data, ("tab-x11", "tab-wayland", "isolated-x11", "isolated-wayland"))
+
+    def test_table_keeps_tab_stops(self):
+        data = document(False, table=True)
+        self.assertEqual(data, document(True).replace(b" ", b"\t"))
+        self.check_stops(data, ("table-x11", "table-wayland"))
+
+    def check_stops(self, data, names):
         binaries = None
-        for name in ("tab-x11", "tab-wayland", "isolated-x11", "isolated-wayland"):
+        for name in names:
             profile = name.split("-")[1]
             with self.subTest(name=name):
                 record = load(name)

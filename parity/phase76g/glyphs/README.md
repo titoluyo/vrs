@@ -18,8 +18,10 @@ durante la operación.
 La caché admite 65 536 unidades UTF-16 de claves por vista. El tamaño de
 los objetos de Qt y el texto de las filas se contabilizan aparte. El
 primer fragmento puede ser grande si no hay un punto de corte válido.
-Las líneas sin divisiones seguras, las de dirección mixta, las que tienen
-tabuladores y las que contienen formatos conservan el tratamiento completo.
+En este ensayo las líneas sin divisiones seguras, las de dirección mixta,
+las que tienen tabuladores y las que contienen formatos se componían
+completas. La [medición de tablas](../row-widths/TABLAS.md) amplía los
+cortes a las tabulaciones.
 Se sigue calculando el ancho total por turnos. Volver a una columna
 expulsada puede requerir trabajo en el hilo de la interfaz.
 

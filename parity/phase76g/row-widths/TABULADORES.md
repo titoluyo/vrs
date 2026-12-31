@@ -11,10 +11,10 @@ distancia entre paradas de la vista. Lo deja fuera de la caché compartida
 porque la clave solo contiene texto. Los demás segmentos mantienen la
 medición progresiva y la [reutilización de anchos](README.md).
 
-Una tabulación a partir del índice 256, un control bidireccional o un
-formato de color conservan la composición completa. También se requiere
-un límite de palabra apto para cortar la línea. La optimización se aplica
-al texto plano y no resuelve el coste de las filas de una tabla con
+En esta primera versión, una tabulación a partir del índice 256, un
+control bidireccional o un formato de color conservan la composición
+completa. También se requiere un límite de palabra apto para cortar la
+línea. El [ensayo de tablas](TABLAS.md) extiende la optimización a las
 tabulaciones repartidas por toda la línea.
 
 ## Verificación
