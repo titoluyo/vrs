@@ -15,7 +15,8 @@ import native_recovery as recovery
 def keys():
     for _, steps in session.session_cases().values():
         for _, sequence, _ in steps:
-            yield from ("ctrl+Home", *sequence, "ctrl+s", "ctrl+shift+w")
+            yield from ("ctrl+Home", *(key for key in sequence if not key.startswith("Fila ")),
+                        "ctrl+c", "ctrl+s", "ctrl+shift+w")
 
 
 class Driver:
@@ -30,6 +31,9 @@ class Driver:
 
     def front(self):
         return "otra"
+
+    def title(self, pid):
+        return "a.txt"
 
     def press(self, mods, name):
         self.events.append("+".join([*mods, name]))
@@ -55,7 +59,8 @@ class App:
 
 class SessionTests(unittest.TestCase):
     def operate(self, app, driver, system="Linux", sequence=("x",)):
-        with patch.object(subprocess, "Popen", return_value=app), patch.object(session.time, "sleep"):
+        with patch.object(subprocess, "Popen", return_value=app), patch.object(session.time, "sleep"), \
+                patch("builtins.print"):
             session.operator(driver, system)(["vrs-qt"], Path(), {}, sequence)
 
     def test_every_key_has_a_native_code(self):
@@ -89,6 +94,37 @@ class SessionTests(unittest.TestCase):
         self.assertEqual(events, ["focus"])
         self.assertTrue(app.killed)
 
+    def test_every_mouse_gesture_is_understood(self):
+        gestures = [key for _, sequence, _ in session.session_cases()["mouse"][1]
+                    for key in sequence if key.startswith("Fila ")]
+        self.assertEqual(len(gestures), 5)
+        for gesture in gestures:
+            self.assertIsNotNone(session.GESTURE.fullmatch(gesture), gesture)
+
+    def test_search_confirms_the_copied_word_and_drag_releases_at_the_target(self):
+        events, words = [], iter(["uno", "café", "foo"])
+
+        class Mouse(Driver):
+            x = None
+            origin = lambda self, pid: (10, 20, 2)
+            clipboard = lambda self: next(words)
+
+            def move(self, x, y):
+                self.x = x
+
+            def button(self, down, count):
+                events.append((down, count, self.x))
+
+        with tempfile.TemporaryDirectory() as folder, patch.object(session.time, "sleep"):
+            path = Path(folder) / "a.txt"
+            path.write_bytes("uno\r\ndos café.foo\r\n".encode())
+            session.Pointer(Mouse([]), "Linux", 7, path).perform(
+                "Fila 2 · doble clic en café y arrastra hasta el centro de foo")
+        # café empieza en la columna 4 y foo en la 9. Escala 2 y origen 10.
+        start, end = 10 + 2 * (123 + 8.4 * 6 + 5), 10 + 2 * (123 + 8.4 * 10.5)
+        self.assertEqual(events[-4:], [(True, 1, round(start)), (False, 1, round(start)),
+                                       (True, 2, round(start)), (False, 2, round(end))])
+
     def test_reports_a_failed_exit(self):
         events = []
         with self.assertRaises(subprocess.CalledProcessError):
@@ -104,7 +140,7 @@ class SessionTests(unittest.TestCase):
             diagnostic = dict(binary=recovery.digest(binary), modules={}, system="Linux", runtime={})
             expected = {name: iter([step[2] for step in case[1]]) for name, case in session.session_cases().items()}
 
-            def operator(driver, system):
+            def operator(driver, system, graphics=None):
                 def operate(command, home, env, sequence):
                     name = home.parent.name
                     text = next(expected[name])

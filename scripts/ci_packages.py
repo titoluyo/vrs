@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import platform
 import subprocess
+import sys
 import tempfile
 import traceback
 
@@ -18,6 +19,7 @@ import windows_candidate as windows
 
 
 QT = "6.8.2"
+SOFTWARE_GL = "b04de4541863bc7d8879040a78889c4849c1b1da2784c4630f734c146c2998ce"
 LICENSES = ROOT / "packaging/qtbase" / QT
 
 
@@ -58,6 +60,16 @@ def verify_pair(prefix, desktop, work, system, arch):
     return dict(index=checksum, inventory=data, smoke=result)
 
 
+def software_graphics(folder):
+    """OpenGL por software de Qt para egui. Los runners de Windows solo ofrecen OpenGL 1.1."""
+    subprocess.run([sys.executable, "-m", "aqt", "install-qt", "windows", "desktop", QT,
+                    "win64_msvc2022_64", "--archives", "opengl32sw", "-O", folder], check=True)
+    library, = folder.rglob("opengl32sw.dll")
+    if digest(library) != SOFTWARE_GL:
+        raise ValueError("La biblioteca de OpenGL no es la revisada")
+    return library
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("prefix", type=Path)
@@ -83,7 +95,9 @@ def main():
         recovered = work / "edición 東京"
         executable = (windows if system == "Windows" else mac).executable(recovered / "vrs-desktop")
         qpa = "windows" if system == "Windows" else "cocoa"
-        session = ci_session.run(recovered / "vrs-qt", executable, work / "sesión", system, qpa)
+        graphics = software_graphics(work / "gráficos") if system == "Windows" else None
+        session = ci_session.run(recovered / "vrs-qt", executable, work / "sesión", system, qpa,
+                                 graphics=graphics)
         print("INFORME", json.dumps(session, ensure_ascii=False, sort_keys=True), flush=True)
         failed = [name for name, case in session["cases"].items() if not case["passed"]]
         for name in failed:

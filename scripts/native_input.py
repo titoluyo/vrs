@@ -50,11 +50,29 @@ class X11:
         return shown.stdout.strip() == str(pid)
 
     def front(self):
+        return self.title(None)
+
+    def title(self, pid):
         return subprocess.run(["xdotool", "getwindowfocus", "getwindowname"],
                               capture_output=True, text=True).stdout.strip()
 
     def press(self, mods, name):
         subprocess.run(["xdotool", "key", "+".join([*mods, name])], check=True)
+
+    def origin(self, pid):
+        shown = subprocess.run(["xdotool", "getwindowfocus", "getwindowgeometry", "--shell"],
+                               capture_output=True, text=True, check=True).stdout
+        fields = dict(line.split("=") for line in shown.split())
+        return int(fields["X"]), int(fields["Y"]), 1
+
+    def move(self, x, y):
+        subprocess.run(["xdotool", "mousemove", str(x), str(y)], check=True)
+
+    def button(self, down, count):
+        subprocess.run(["xdotool", "mousedown" if down else "mouseup", "1"], check=True)
+
+    def clipboard(self):
+        return subprocess.run(["xclip", "-selection", "clipboard", "-o"], capture_output=True, timeout=5).stdout.decode()
 
 
 class Windows:
@@ -71,15 +89,23 @@ class Windows:
             _fields_ = [("vk", wintypes.WORD), ("scan", wintypes.WORD), ("flags", wintypes.DWORD),
                         ("time", wintypes.DWORD), ("extra", ctypes.c_size_t)]
 
+        class Mouse(ctypes.Structure):
+            _fields_ = [("x", wintypes.LONG), ("y", wintypes.LONG), ("data", wintypes.DWORD),
+                        ("flags", wintypes.DWORD), ("time", wintypes.DWORD), ("extra", ctypes.c_size_t)]
+
         class Payload(ctypes.Union):
-            # MOUSEINPUT ocupa 32 bytes en x64 y fija el tamaño de INPUT.
-            _fields_ = [("key", Key), ("size", ctypes.c_byte * 32)]
+            _fields_ = [("key", Key), ("mouse", Mouse)]
 
         class Input(ctypes.Structure):
             _fields_ = [("kind", wintypes.DWORD), ("data", Payload)]
 
-        self.Key, self.Payload, self.Input = Key, Payload, Input
+        self.Key, self.Mouse, self.Input, self.Point = Key, Mouse, Input, wintypes.POINT
         self.user = ctypes.WinDLL("user32", use_last_error=True)
+        # Sin esta marca, Windows devuelve coordenadas escaladas a este proceso.
+        self.user.SetProcessDpiAwarenessContext.argtypes = [ctypes.c_void_p]
+        self.user.SetProcessDpiAwarenessContext(ctypes.c_void_p(-4))
+        self.user.ClientToScreen.argtypes = [wintypes.HWND, ctypes.POINTER(wintypes.POINT)]
+        self.user.GetDpiForWindow.argtypes = [wintypes.HWND]
         self.callback = ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, wintypes.LPARAM)
         self.user.EnumWindows.argtypes = [self.callback, wintypes.LPARAM]
         self.user.GetWindowThreadProcessId.argtypes = [wintypes.HWND, ctypes.POINTER(wintypes.DWORD)]
@@ -137,6 +163,9 @@ class Windows:
         self.user.GetClassNameW(window, kind, 200)
         return f"{title.value} ({kind.value})"
 
+    def title(self, pid):
+        return self.front()
+
     def send(self, events):
         batch = (self.Input * len(events))()
         for item, (code, flags) in zip(batch, events):
@@ -152,11 +181,37 @@ class Windows:
         self.send([(mod, 0) for mod in held] + [(code, extended), (code, extended | 2)]
                   + [(mod, 2) for mod in reversed(held)])
 
+    def origin(self, pid):
+        window = self.user.GetForegroundWindow()
+        point = self.Point(0, 0)
+        self.user.ClientToScreen(window, ctypes.byref(point))
+        return point.x, point.y, self.user.GetDpiForWindow(window) / 96
+
+    def mouse(self, x, y, flags):
+        item = self.Input()
+        item.kind = 0
+        item.data.mouse = self.Mouse(x, y, 0, flags, 0, 0)
+        if self.user.SendInput(1, ctypes.byref(item), ctypes.sizeof(self.Input)) != 1:
+            raise OSError(ctypes.get_last_error(), "SendInput no aceptó el ratón")
+
+    def move(self, x, y):
+        width, height = self.user.GetSystemMetrics(0), self.user.GetSystemMetrics(1)
+        # El centro de cada píxel evita caer en el anterior al normalizar a 65536.
+        self.mouse((x * 65536 + 32768) // width, (y * 65536 + 32768) // height, 0x8001)
+
+    def button(self, down, count):
+        self.mouse(0, 0, 2 if down else 4)
+
+    def clipboard(self):
+        command = "[Console]::OutputEncoding=[Text.Encoding]::UTF8; Get-Clipboard -Raw"
+        return subprocess.run(["powershell", "-NoProfile", "-Command", command],
+                              capture_output=True, timeout=30).stdout.decode("utf8").removesuffix("\r\n")
+
 
 class Mac:
     KEYS = {"Left": 123, "Right": 124, "Down": 125, "Up": 126, "Delete": 117, "BackSpace": 51, "Tab": 48,
             "Escape": 53, "bracketleft": 33, "bracketright": 30, "1": 18, "k": 40, "n": 45, "q": 12,
-            "r": 15, "s": 1, "v": 9, "w": 13, "x": 7, "y": 16, "z": 6}
+            "c": 8, "r": 15, "s": 1, "v": 9, "w": 13, "x": 7, "y": 16, "z": 6}
     MODS = {"shift": (56, 1 << 17), "ctrl": (59, 1 << 18), "alt": (58, 1 << 19), "cmd": (55, 1 << 20)}
 
     def __init__(self):
@@ -168,6 +223,15 @@ class Mac:
         self.graphics.CGEventPost.argtypes = [ctypes.c_uint32, ctypes.c_void_p]
         self.graphics.CGPreflightPostEventAccess.restype = ctypes.c_bool
         self.foundation.CFRelease.argtypes = [ctypes.c_void_p]
+
+        class Point(ctypes.Structure):
+            _fields_ = [("x", ctypes.c_double), ("y", ctypes.c_double)]
+
+        self.Point, self.position = Point, Point(0, 0)
+        self.held = False
+        self.graphics.CGEventCreateMouseEvent.restype = ctypes.c_void_p
+        self.graphics.CGEventCreateMouseEvent.argtypes = [ctypes.c_void_p, ctypes.c_uint32, Point, ctypes.c_uint32]
+        self.graphics.CGEventSetIntegerValueField.argtypes = [ctypes.c_void_p, ctypes.c_uint32, ctypes.c_int64]
         if not self.graphics.CGPreflightPostEventAccess():
             raise PermissionError("macOS no permite enviar teclas desde este proceso")
 
@@ -194,6 +258,10 @@ class Mac:
         shown = self.script("get name of first process whose frontmost is true")
         return shown.stdout.strip() or shown.stderr.strip()[:200]
 
+    def title(self, pid):
+        shown = self.script(f"get name of windows of (first process whose unix id is {pid})")
+        return shown.stdout.strip() or shown.stderr.strip()[:200]
+
     def send(self, code, down, flags):
         event = self.graphics.CGEventCreateKeyboardEvent(None, code, down)
         if not event:
@@ -216,6 +284,33 @@ class Mac:
             code, flag = self.MODS[mod]
             flags &= ~flag
             self.send(code, False, flags)
+
+    def origin(self, pid):
+        shown = self.script(f"get position of window 1 of (first process whose unix id is {pid})")
+        x, y = map(int, shown.stdout.split(","))
+        # Accesibilidad mide desde el marco. La barra de título ocupa 28 puntos.
+        return x, y + 28, 1
+
+    def mouse(self, kind, count):
+        event = self.graphics.CGEventCreateMouseEvent(None, kind, self.position, 0)
+        if not event:
+            raise OSError("CoreGraphics no creó el evento de ratón")
+        self.graphics.CGEventSetIntegerValueField(event, 1, count)
+        self.graphics.CGEventPost(0, event)
+        self.foundation.CFRelease(event)
+        time.sleep(0.02)
+
+    def move(self, x, y):
+        self.position = self.Point(x, y)
+        self.mouse(6 if self.held else 5, 1 if self.held else 0)
+
+    def button(self, down, count):
+        self.held = down
+        self.mouse(1 if down else 2, count)
+
+    def clipboard(self):
+        return subprocess.run(["pbpaste"], capture_output=True, timeout=10,
+                              env=dict(LANG="en_US.UTF-8")).stdout.decode("utf8")
 
 
 DRIVERS = {"Linux": X11, "Windows": Windows, "Darwin": Mac}

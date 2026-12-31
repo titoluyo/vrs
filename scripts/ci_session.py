@@ -4,6 +4,8 @@ import argparse
 import json
 from pathlib import Path
 import platform
+import re
+import shutil
 import subprocess
 import time
 
@@ -12,11 +14,71 @@ from native_input import DRIVERS, shortcut, wait
 from native_recovery import _guided, backend
 
 PAUSE = 0.35
+# Zona aproximada del texto respecto a la ventana, en puntos. Solo inicia la búsqueda.
+LEFT, TOP, ROW, ADVANCE = 123, 101, 19, 8.4
+GESTURE = re.compile(r"Fila (\d) · (doble|triple) clic en (\S+)(?: y arrastra hasta el centro de (\S+))?")
 
 
-def operator(driver, system, pause=PAUSE):
+class Pointer:
+    """Localizar palabras por lo que copia un doble clic, sin suponer la fuente del sistema."""
+
+    def __init__(self, driver, system, pid, path):
+        self.driver, self.system, self.path = driver, system, path
+        self.x, self.y, self.scale = driver.origin(pid)
+
+    def move(self, x, row):
+        self.driver.move(round(self.x + x * self.scale), round(self.y + (TOP + ROW * (row - 1)) * self.scale))
+
+    def click(self, count, release=True):
+        for i in range(1, count + 1):
+            self.driver.button(True, i)
+            time.sleep(0.03)
+            if release or i < count:
+                self.driver.button(False, i)
+                time.sleep(0.03)
+
+    def center(self, row, word):
+        """Partir de la columna esperada y alejarse hasta que se copie la palabra."""
+        line = self.path.read_bytes().decode().split("\r\n")[row - 1]
+        column = line.index(word) + len(word) / 2
+        expected = LEFT + ADVANCE * column
+        for step in range(24):
+            x = expected + (step + 1) // 2 * (5 if step % 2 else -5)
+            self.move(x, row)
+            self.click(2)
+            time.sleep(0.1)
+            self.driver.press(*shortcut(self.system, "ctrl+c"))
+            time.sleep(0.15)
+            copied = self.driver.clipboard()
+            # Un tercer clic cercano seleccionaría la línea completa.
+            time.sleep(0.6)
+            if copied == word:
+                return x
+        raise RuntimeError(f"No se encontró {word} en la fila {row}. Se copió {copied!r}")
+
+    def perform(self, text):
+        match = GESTURE.fullmatch(text)
+        if not match:
+            raise ValueError(f"Gesto desconocido · {text}")
+        row, count, word, target = int(match[1]), 2 if match[2] == "doble" else 3, match[3], match[4]
+        start = self.center(row, word)
+        end = self.center(row, target) if target else None
+        self.move(start, row)
+        self.click(count, release=target is None)
+        if target:
+            for i in range(1, 11):
+                self.move(start + (end - start) * i / 10, row)
+                time.sleep(0.03)
+            self.driver.button(False, count)
+
+
+def operator(driver, system, pause=PAUSE, graphics=None):
     """Abrir la ventana real, comprobar su foco antes de cada tecla y esperar su cierre."""
     def operate(command, home, env, keys):
+        if graphics and command[0].name == "vrs-desktop.exe":
+            # Solo para máquinas sin GPU. No forma parte del paquete verificado.
+            shutil.copyfile(graphics, command[0].parent / "opengl32.dll")
+        trace = []
         with subprocess.Popen(command, cwd=home, env=env) as app:
             try:
                 driver.focus(app.pid)
@@ -26,10 +88,16 @@ def operator(driver, system, pause=PAUSE):
                         raise RuntimeError(f"El editor se cerró antes de {key}")
                     if not driver.focused(app.pid):
                         raise RuntimeError(f"El editor perdió el primer plano antes de {key} · {driver.front()}")
-                    driver.press(*shortcut(system, key))
+                    if key.startswith("Fila "):
+                        Pointer(driver, system, app.pid, command[1]).perform(key)
+                    else:
+                        driver.press(*shortcut(system, key))
                     time.sleep(pause)
+                    if app.poll() is None:
+                        trace.append(f"{key} → {driver.title(app.pid)}")
                 wait(lambda: app.poll() is not None, "El editor no se cerró", 15)
             except TimeoutError as error:
+                trace.append(f"al vencer el plazo → {driver.title(app.pid)}")
                 front = driver.front()
                 app.kill()
                 raise TimeoutError(f"{error} · En primer plano {front}") from error
@@ -37,19 +105,19 @@ def operator(driver, system, pause=PAUSE):
                 if app.poll() is None:
                     app.kill()
                 raise
+            finally:
+                print(home.name, " | ".join(trace), flush=True)
             if app.returncode:
                 raise subprocess.CalledProcessError(app.returncode, app.args)
     return operate
 
 
 def session_cases():
-    # El ratón necesita posiciones de texto y el conflicto preguntas a una persona.
-    cases = recovery_cases(True, clipboard=True, full_input=True)
-    del cases["mouse"]
-    return cases
+    # El conflicto necesita respuestas de una persona.
+    return recovery_cases(True, clipboard=True, full_input=True)
 
 
-def run(prefix, desktop, output, system, qpa, only=None):
+def run(prefix, desktop, output, system, qpa, only=None, graphics=None):
     """Ejecutar cada caso por separado para conservar los demás resultados si uno falla."""
     output.mkdir(parents=True, exist_ok=False)
     driver = DRIVERS[system]()
@@ -59,13 +127,13 @@ def run(prefix, desktop, output, system, qpa, only=None):
             continue
         try:
             report = _guided(prefix, output / name, system, qpa, {name: case}, desktop, False,
-                             operator(driver, system))
+                             operator(driver, system, graphics=graphics))
             results[name] = dict(passed=True, steps=report[name], runtime=report["diagnostic"]["runtime"],
                                  binaries=report["binaries"])
         except (OSError, RuntimeError, TimeoutError, ValueError, subprocess.SubprocessError) as error:
             results[name] = dict(passed=False, error=f"{type(error).__name__} · {str(error)[:300]}")
         print(name, "correcto" if results[name]["passed"] else results[name]["error"], flush=True)
-    return dict(mode="automated", input="system", system=system, host=platform.machine(), qpa=qpa, cases=results)
+    return dict(mode="automated", input="system", system=system, host=platform.machine(), qpa=qpa, software_graphics=graphics is not None, cases=results)
 
 
 def main():
