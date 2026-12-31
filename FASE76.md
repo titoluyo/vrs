@@ -583,6 +583,11 @@ como interfaz predeterminada y de recuperación.
 
 ## Fase 7.6G en curso
 
+La [prueba del selector de sangría con Orca](parity/phase76g/indent-width/README.md#foco-y-lectura-de-las-listas)
+comprueba los nombres anunciados al cambiar de lista y la vuelta al editor
+al confirmar o cancelar. Se añadió además una [prueba de solapamiento](parity/phase76g/middle-close/CLIP.md#flechas-de-desplazamiento-y-accesibilidad)
+entre cierres y flechas al consultar la barra por accesibilidad.
+
 La [lectura de líneas vecinas](parity/phase76g/reader-lines/adjacent.md)
 usa el índice UTF-16 sin copiar el documento completo. En Linux, con
 10 MiB de líneas cortas, pedir la anterior y la siguiente pasó de 12,97

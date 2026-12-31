@@ -1,0 +1,267 @@
+{
+  "sha256": "d1daa201a90888b32faf5d2cb0339a9ffcf3e2b0b6ad0b9c21ea308638ec694e",
+  "states": {
+    "editor": {
+      "button": "Spaces: 4 · Cambiar la sangría del documento",
+      "views": [
+        {
+          "name": "Editor de texto reader.txt, grupo 0",
+          "focused": true,
+          "editable": true,
+          "caret": 3,
+          "selected": "one",
+          "text": "one two\nhola café\ntres\n"
+        }
+      ],
+      "focus": [
+        [
+          "Editor de texto reader.txt, grupo 0",
+          "one two\nhola café\ntres\n"
+        ]
+      ]
+    },
+    "actions": {
+      "button": "Spaces: 4 · Cambiar la sangría del documento",
+      "views": [
+        {
+          "name": "Editor de texto reader.txt, grupo 0",
+          "focused": false,
+          "editable": true,
+          "caret": 3,
+          "selected": "one",
+          "text": "one two\nhola café\ntres\n"
+        }
+      ],
+      "focus": [
+        [
+          "Select Action",
+          ""
+        ],
+        [
+          "Indent Using Spaces",
+          null
+        ]
+      ]
+    },
+    "tabs": {
+      "button": "Spaces: 4 · Cambiar la sangría del documento",
+      "views": [
+        {
+          "name": "Editor de texto reader.txt, grupo 0",
+          "focused": false,
+          "editable": true,
+          "caret": 3,
+          "selected": "one",
+          "text": "one two\nhola café\ntres\n"
+        }
+      ],
+      "focus": [
+        [
+          "Select Action",
+          ""
+        ],
+        [
+          "Indent Using Tabs",
+          null
+        ]
+      ]
+    },
+    "widths": {
+      "button": "Spaces: 4 · Cambiar la sangría del documento",
+      "views": [
+        {
+          "name": "Editor de texto reader.txt, grupo 0",
+          "focused": false,
+          "editable": true,
+          "caret": 3,
+          "selected": "one",
+          "text": "one two\nhola café\ntres\n"
+        }
+      ],
+      "focus": [
+        [
+          "Select Tab Size for Current File",
+          ""
+        ],
+        [
+          "4  Configured Tab Size",
+          null
+        ]
+      ]
+    },
+    "three": {
+      "button": "Spaces: 4 · Cambiar la sangría del documento",
+      "views": [
+        {
+          "name": "Editor de texto reader.txt, grupo 0",
+          "focused": false,
+          "editable": true,
+          "caret": 3,
+          "selected": "one",
+          "text": "one two\nhola café\ntres\n"
+        }
+      ],
+      "focus": [
+        [
+          "Select Tab Size for Current File",
+          ""
+        ],
+        [
+          "3",
+          null
+        ]
+      ]
+    },
+    "applied": {
+      "button": "Tab Size: 3 · Cambiar la sangría del documento",
+      "views": [
+        {
+          "name": "Editor de texto reader.txt, grupo 0",
+          "focused": true,
+          "editable": true,
+          "caret": 3,
+          "selected": "one",
+          "text": "one two\nhola café\ntres\n"
+        }
+      ],
+      "focus": [
+        [
+          "Editor de texto reader.txt, grupo 0",
+          "one two\nhola café\ntres\n"
+        ]
+      ]
+    },
+    "reopen": {
+      "button": "Tab Size: 3 · Cambiar la sangría del documento",
+      "views": [
+        {
+          "name": "Editor de texto reader.txt, grupo 0",
+          "focused": false,
+          "editable": true,
+          "caret": 3,
+          "selected": "one",
+          "text": "one two\nhola café\ntres\n"
+        }
+      ],
+      "focus": [
+        [
+          "Select Action",
+          ""
+        ],
+        [
+          "Indent Using Spaces",
+          null
+        ]
+      ]
+    },
+    "choice": {
+      "button": "Tab Size: 3 · Cambiar la sangría del documento",
+      "views": [
+        {
+          "name": "Editor de texto reader.txt, grupo 0",
+          "focused": false,
+          "editable": true,
+          "caret": 3,
+          "selected": "one",
+          "text": "one two\nhola café\ntres\n"
+        }
+      ],
+      "focus": [
+        [
+          "Select Tab Size for Current File",
+          ""
+        ],
+        [
+          "3",
+          null
+        ]
+      ]
+    },
+    "cancelled": {
+      "button": "Tab Size: 3 · Cambiar la sangría del documento",
+      "views": [
+        {
+          "name": "Editor de texto reader.txt, grupo 0",
+          "focused": true,
+          "editable": true,
+          "caret": 3,
+          "selected": "one",
+          "text": "one two\nhola café\ntres\n"
+        }
+      ],
+      "focus": [
+        [
+          "Editor de texto reader.txt, grupo 0",
+          "one two\nhola café\ntres\n"
+        ]
+      ]
+    }
+  },
+  "audio": [
+    {
+      "message": "Editor de texto reader.txt, grupo 0 text",
+      "samples": 83305,
+      "peak": 30207
+    },
+    {
+      "message": "Select Action text",
+      "samples": 38829,
+      "peak": 30309
+    },
+    {
+      "message": "change view. 1 of 7, Indent Using Spaces",
+      "samples": 86083,
+      "peak": 30272
+    },
+    {
+      "message": "2 of 7, Indent Using Tabs",
+      "samples": 59542,
+      "peak": 30309
+    },
+    {
+      "message": "Select Tab Size for Current File",
+      "samples": 60541,
+      "peak": 30293
+    },
+    {
+      "message": "4 of 8, 4  Configured Tab Size",
+      "samples": 65971,
+      "peak": 30263
+    },
+    {
+      "message": "3 of 8, 3",
+      "samples": 33811,
+      "peak": 30191
+    },
+    {
+      "message": "Editor de texto reader.txt, grupo 0 text",
+      "samples": 83304,
+      "peak": 30303
+    },
+    {
+      "message": "Select Action text",
+      "samples": 38834,
+      "peak": 30268
+    },
+    {
+      "message": "change view. 1 of 7, Indent Using Spaces",
+      "samples": 85869,
+      "peak": 30298
+    },
+    {
+      "message": "3 of 8, 3",
+      "samples": 33802,
+      "peak": 30204
+    },
+    {
+      "message": "Select Tab Size for Current File",
+      "samples": 60537,
+      "peak": 30308
+    },
+    {
+      "message": "Editor de texto reader.txt, grupo 0 text",
+      "samples": 83295,
+      "peak": 30309
+    }
+  ]
+}

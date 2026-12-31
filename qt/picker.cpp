@@ -123,6 +123,9 @@ void Picker::start(Task task, QWidget *origin, const QString &preset) {
         shade->show();
         shade->raise();
     }
+    // Al recibir el foco el lector consulta el nombre y el texto de ayuda.
+    // El campo se reutiliza también al pasar de una lista a otra.
+    switchMode(task);
     query->setText(task == Task::Palette ? ">" : task == Task::GoLine ? ":" : preset);
     show();
     raise();

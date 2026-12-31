@@ -104,3 +104,21 @@ rust-analyzer y de los servicios de menú y Bluetooth de Wine.
 La entrega intermedia omite Actions con `[skip ci]`. Quedan pendientes
 Windows 11 nativo, macOS en sus dos arquitecturas y los escritorios
 físicos de Linux.
+
+## Flechas de desplazamiento y accesibilidad
+
+En la [matriz de `dcf16f3`](https://github.com/titoluyo/vrs/actions/runs/52926641075)
+pasaron Rust en los cuatro destinos y Qt en Linux y Windows MSVC.
+En ambos Mac falló la consulta de accesibilidad en el centro de una
+flecha de la barra en `overflowingTabs`. La matriz sumó 28 minutos
+redondeados de cómputo estándar público, sin cargo de ejecución.
+
+En Linux se reprodujo la misma aserción al mover una × recortada
+encima de la flecha. `QWidget::childAt` puede devolver esa × aunque el
+área accesible y el dibujo la excluyan. La [prueba](../../../qt/tests.cpp)
+mantiene la consulta con la geometría nativa y añade el solapamiento
+forzado. El [adaptador](../../../qt/accessible_tabs.cpp) identifica primero
+los botones visibles de desplazamiento por su geometría, incluidas las
+flechas deshabilitadas. Después consulta los cierres y pestañas dentro
+del área restante. Las anotaciones de los Mac no incluyen el orden de
+apilamiento, por lo que no confirman el mecanismo exacto del fallo.

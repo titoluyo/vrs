@@ -150,3 +150,47 @@ La compilación cruzada MinGW x64 pasó la inspección de instalación.
 Las pruebas de ventana, entrada, navegación y edición pasaron bajo Wine
 en una ruta Unicode. Faltan las pruebas físicas del selector, los
 lectores de pantalla y la validación de los [cinco destinos](../README.md).
+
+## Foco y lectura de las listas
+
+Con `dcf16f3` se observó que Orca decía «Select Action» después de
+«Select Tab Size for Current File» y viceversa al reabrir las acciones.
+Las nueve consultas de AT-SPI conservaban la selección y el botón
+correctos. La [prueba de navegación](../../../qt/navigation_test.cpp)
+reprodujo el problema al consultar el nombre del campo en el momento
+exacto en que recibía el foco. El [selector](../../../qt/picker.cpp)
+prepara el nombre y el texto de ayuda antes de mostrar el campo. Al
+cerrar una lista se evita vaciar una descripción que ya está vacía.
+Qt 6.8.2 podía emitir el texto de ayuda de la lista anterior al hacerlo.
+
+En la [sesión privada de Sway](../orca/sway/README.md#repetición)
+con Qt 6.8.2, Orca 51.2 y eSpeak NG ejecutar en serie, con una carpeta
+nueva por muestra.
+
+```sh
+VRS_INDENT=1 sh parity/orca_wayland.sh target/qt/vrs-qt target/lector-sangria-1
+```
+
+La [sonda](../../atspi_indent.py) activa el botón mediante la acción
+Press de AT-SPI. Cambia de cuatro espacios a tabuladores de ancho tres,
+vuelve a elegir espacios y cancela antes de confirmar. Comprueba el
+indicador y el foco al abrir ambas listas, la selección de `one`, el
+cursor en 3 y los bytes del archivo. Coteja los anuncios de Orca con
+la finalización y la señal PCM del sintetizador. La salida se captura
+sin altavoces. Falta la escucha con lectores de pantalla en equipos reales.
+
+En el control de `dcf16f3` se oyeron en la señal sintetizada tres
+nombres de la lista anterior. En dos ensayos iniciales del binario
+corregido se eliminaron los tres anuncios obsoletos. En uno la selección
+inicial interrumpió el saludo del editor. Se añadió una espera de dos
+segundos tras ese anuncio en el guion de prueba. En las tres repeticiones
+siguientes coincidieron los [nueve estados y los trece mensajes](reader.json),
+con voz completa en los 39 casos. Se repitió también el
+[recorrido de la paleta](../command-reader/README.md) con resultado correcto.
+
+Con Qt 6.8.2 y 6.10.3 pasaron los 19 casos de CTest y las pruebas de
+ventana, navegación y entrada en Xvfb y Weston anidado. Las mismas tres
+pruebas pasaron con MinGW bajo Wine. En Xvfb y Sway anidado las cuatro
+series de 46 pasos conservaron estado, capturas e informes de regiones
+frente a `dcf16f3`. Pasaron arquitectura, actionlint y 425 pruebas Python.
+El código Rust se mantuvo en la revisión validada en la primera matriz.

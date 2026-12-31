@@ -508,6 +508,15 @@ int statusPosition() {
     CHECK(indent && indent->isVisible() && indent->text() == "Spaces: 4");
     CHECK(indent->accessibleName().contains(indent->text()));
     const auto before = editor->inputMethodQuery(Qt::ImCursorRectangle).toRect();
+    bool staleLabel = false;
+    QString expectedLabel = "Select Action";
+    QObject watcher;
+    const auto track = QObject::connect(qApp, &QApplication::focusChanged, &watcher,
+        [query, &staleLabel, &expectedLabel](QWidget *, QWidget *next) {
+            if (next == query && (query->accessibleName() != expectedLabel
+                || query->placeholderText() != query->accessibleName()))
+                staleLabel = true;
+        });
     indent->setFocus();
     QKeyEvent choose(QEvent::KeyPress, Qt::Key_Return, {});
     QApplication::sendEvent(indent, &choose);
@@ -517,7 +526,10 @@ int statusPosition() {
     CHECK(query->accessibleName() == "Select Action" && window.focusWidget() == query);
     CHECK(options->currentRow() == 0 && options->item(0)->text() == "Indent Using Spaces");
     CHECK(options->item(0)->data(Qt::AccessibleDescriptionRole).toString() == "change view");
+    expectedLabel = "Select Tab Size for Current File";
     pickerKey(query, Qt::Key_Return);
+    QObject::disconnect(track);
+    CHECK(!staleLabel);
     CHECK(query->accessibleName() == "Select Tab Size for Current File");
     CHECK(options->count() == 8 && options->currentRow() == 3);
     pickerKey(query, Qt::Key_End);

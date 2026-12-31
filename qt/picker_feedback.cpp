@@ -32,7 +32,10 @@ void PickerFeedback::clear() {
     delay.stop();
     message.clear();
     hint.clear();
-    query->setAccessibleDescription({});
+    // Qt anuncia el placeholder anterior al volver a vaciar una descripción
+    // ya vacía, incluso cuando la lista que lo usaba se acaba de ocultar.
+    if (!query->accessibleDescription().isEmpty())
+        query->setAccessibleDescription({});
 }
 
 void PickerFeedback::commands(const QListWidget &list) {

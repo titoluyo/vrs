@@ -83,6 +83,37 @@ dbus-run-session -- sh -eu -c '
     WAYLAND_DEBUG=client "$1" "$HOME/reader.txt" >"$HOME/qt.log" 2>&1 &
     app=$!
     wait_reader "Locus of focus.*reader.txt, grupo 0"
+    if [ "${VRS_INDENT:-}" = 1 ]; then
+        # No interrumpir el saludo del editor con la primera selección.
+        wait_reader "SPEECH OUTPUT: .*reader.txt, grupo 0 text"
+        sleep 2
+        measure_indent() {
+            sleep 1.3
+            /usr/bin/python3 parity/atspi_indent.py observe "$app" >"$HOME/$1.json"
+        }
+        keys -M ctrl -k Home -s 350 -M shift -k Right -m shift -m ctrl
+        wait_reader "Selected text of.*reader.txt, grupo 0.*one"
+        measure_indent editor
+        /usr/bin/python3 parity/atspi_indent.py press "$app" >/dev/null
+        measure_indent actions
+        keys -k Down
+        measure_indent tabs
+        keys -k Return
+        measure_indent widths
+        keys -k Up
+        measure_indent three
+        keys -k Return
+        measure_indent applied
+        /usr/bin/python3 parity/atspi_indent.py press "$app" >/dev/null
+        measure_indent reopen
+        keys -k Return
+        measure_indent choice
+        keys -k Escape
+        measure_indent cancelled
+        printf "one two\nhola café\ntres\n" | cmp - "$HOME/reader.txt"
+        kill -0 "$reader" "$app" "$hold" "$speaker"
+        exit 0
+    fi
     if [ "${VRS_COMMANDS:-}" = 1 ]; then
         observe() {
             sleep 1
@@ -163,6 +194,11 @@ dbus-run-session -- sh -eu -c '
 ' sh "$binary"
 if [ "${VRS_CONFIRM_PATHS:-}" = 1 ]; then
     cat "$HOME/confirm.json"
+    exit 0
+fi
+if [ "${VRS_INDENT:-}" = 1 ]; then
+    /usr/bin/python3 parity/atspi_indent.py report "$HOME" "$binary" >"$HOME/report.json"
+    cat "$HOME/report.json"
     exit 0
 fi
 if [ "${VRS_COMMANDS:-}" = 1 ]; then

@@ -195,7 +195,17 @@ static int overflowingTabs(const QTemporaryDir &dir) {
         const auto point = arrow->geometry().center();
         const auto screen = tabs->mapToGlobal(point);
         CHECK(!second->rect().contains(screen));
-        CHECK(bar->childAt(screen.x(), screen.y()) == QAccessible::queryAccessibleInterface(arrow));
+        auto *control = QAccessible::queryAccessibleInterface(arrow);
+        CHECK(control && bar->childAt(screen.x(), screen.y()) == control);
+        // Un cierre recortado puede ocupar el mismo punto que una flecha
+        // aunque ni se dibuje ni acepte el clic en ese punto.
+        const auto original = close->pos();
+        close->move(point - close->rect().center());
+        close->raise();
+        CHECK(!action->rect().contains(screen));
+        CHECK(bar->childAt(screen.x(), screen.y()) == control);
+        close->move(original);
+        arrow->raise();
         middle(tabs, start, QEvent::MouseButtonPress);
         middle(tabs, point, QEvent::MouseButtonRelease);
         CHECK(tabs->count() == 2 && window.editorAt(0) == editor);

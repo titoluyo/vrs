@@ -186,9 +186,15 @@ public:
         const auto point = tabs()->mapFromGlobal(QPoint(x, y));
         if (!tabs()->rect().contains(point))
             return nullptr;
+        // QWidget::childAt incluye la parte recortada del cierre y depende
+        // del orden de apilamiento. Las flechas reservan su propia zona.
+        if (auto *button = tabs()->scrollButtonAt(point))
+            return QAccessible::queryAccessibleInterface(button);
+        if (!tabs()->tabArea().contains(point))
+            return nullptr;
         if (auto *control = tabs()->childAt(point))
             return QAccessible::queryAccessibleInterface(control);
-        return tabs()->tabArea().contains(point) ? child(tabs()->tabAt(point)) : nullptr;
+        return child(tabs()->tabAt(point));
     }
     void *interface_cast(QAccessible::InterfaceType type) override {
         if (type == QAccessible::SelectionInterface)

@@ -64,6 +64,14 @@ QRect Tabs::tabArea() const {
     return covered.isEmpty() ? rect() : (QRegion(rect()) - covered).boundingRect();
 }
 
+QWidget *Tabs::scrollButtonAt(QPoint point) const {
+    for (const auto &button : scrollButtons) {
+        if (button && button->isVisibleTo(this) && button->geometry().contains(point))
+            return button;
+    }
+    return nullptr;
+}
+
 int Tabs::visibleTabAt(QPoint point) const {
     return tabArea().contains(point) ? tabAt(point) : -1;
 }

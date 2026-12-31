@@ -16,6 +16,7 @@ public:
     void paintEvent(QPaintEvent *) override;
 
     QRect tabArea() const;
+    QWidget *scrollButtonAt(QPoint point) const;
     bool pointsAt(const QWidget *close) const;
     void setLabel(int index, const QString &name, const QString &detail);
     QString label(int index) const;
