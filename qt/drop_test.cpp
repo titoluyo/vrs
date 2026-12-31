@@ -17,6 +17,34 @@
 #define CHECK(test) do { if (!(test)) { std::fprintf(stderr, "Fallo en %d: %s\n", __LINE__, #test); return 1; } } while (false)
 
 namespace {
+// El puente del sistema pregunta por la barra y el índice durante la
+// notificación. Después de removeTab la vecina ya ocupa esa posición.
+bool closeAndCheck(Editor *editor, QKeyEvent &key, QAccessibleInterface *tab, int index) {
+    const bool active = QAccessible::isActive();
+    const auto previous = QAccessible::installUpdateHandler([](QAccessibleEvent *event) {
+        if (event->type() != QAccessible::ObjectDestroyed)
+            return;
+        auto *item = event->accessibleInterface();
+        if (!item || item->role() != QAccessible::PageTab)
+            return;
+        auto *bar = item->parent();
+        if (!bar || !bar->isValid() || bar->role() != QAccessible::PageTabList)
+            return;
+        const auto i = bar->indexOfChild(item);
+        auto *selection = bar->selectionInterface();
+        auto *actions = item->actionInterface();
+        if (i >= 0 && bar->child(i) == item && item->state().disabled && item->state().invisible &&
+            !item->state().selected && item->text(QAccessible::Name).isEmpty() &&
+            actions && actions->actionNames().isEmpty() && selection &&
+            selection->selectedItemCount() == 0 && selection->selectedItems().isEmpty() &&
+            !selection->select(item))
+            item->object()->setProperty("removedIndex", i);
+    });
+    QApplication::sendEvent(editor, &key);
+    QAccessible::installUpdateHandler(previous);
+    return !active || tab->object()->property("removedIndex") == QVariant(index);
+}
+
 Qt::DropAction drop(Window &window, int group, const QList<QUrl> &urls,
                     Qt::DropActions actions = Qt::CopyAction | Qt::MoveAction) {
     QMimeData payload;
@@ -133,7 +161,9 @@ int main(int argc, char **argv) {
     const auto removed = QAccessible::uniqueId(first);
     const auto survivor = QAccessible::uniqueId(second);
     QKeyEvent closeTab(QEvent::KeyPress, Qt::Key_W, Qt::ControlModifier);
-    QApplication::sendEvent(window.editorAt(0), &closeTab);
+    if (app.arguments().contains("--require-accessibility"))
+        CHECK(QAccessible::isActive());
+    CHECK(closeAndCheck(window.editorAt(0), closeTab, first, 0));
     CHECK(tabs->count() == 1 && selection->selectedItem(0) == second);
     CHECK(bar->indexOfChild(second) == 0 && QAccessible::uniqueId(bar->child(0)) == survivor);
     auto *stale = QAccessible::accessibleInterface(removed);
@@ -177,7 +207,7 @@ int main(int argc, char **argv) {
         retired->actionInterface()->doAction(QAccessibleActionInterface::pressAction());
     CHECK(tabs->currentIndex() == 0 && selection->selectedItem(0) == second);
     CHECK(selection->select(bar->child(1)));
-    QApplication::sendEvent(window.editorAt(0), &closeTab);
+    CHECK(closeAndCheck(window.editorAt(0), closeTab, bar->child(1), 1));
     QApplication::sendPostedEvents(nullptr, QEvent::DeferredDelete);
     CHECK(!QAccessible::accessibleInterface(removed));
     CHECK(!QAccessible::accessibleInterface(removedButton));

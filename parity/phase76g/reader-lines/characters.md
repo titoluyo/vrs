@@ -132,6 +132,8 @@ sesión, Orca agrupó el acento y el globo en un anuncio. Se aumentó la
 espera inicial y se separó la última selección con Mayús+Derecha. Se
 sigue exigiendo que los cinco anuncios lleguen completos a eSpeak NG.
 Apareció el aviso de D-Bus `ChildrenChanged` sin origen accesible válido.
+La [corrección posterior del cierre](../tab-exit/REMOVAL.md) repite
+las seis sesiones con un observador de AT-SPI.
 Queda por comprobar la escucha con navegación rápida en equipos reales.
 
 ## Alcance y prueba física

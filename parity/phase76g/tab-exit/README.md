@@ -58,6 +58,8 @@ desde [Ctrl+Tab](../recent-close/after.json) se conservaron las trazas
 en ambos perfiles. En los tres casos siguió apareciendo un aviso de
 dbind sobre una señal ChildrenChanged sin origen válido por ejecución.
 No hubo consultas a rutas caducadas ni interfaces inválidas en Qt.
+La [prueba posterior del aviso de cierre](REMOVAL.md) identifica la causa
+y comprueba el origen de la señal con un observador independiente.
 
 ## Validación local
 

@@ -6,7 +6,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from atspi_unicode import ANNOUNCEMENTS, check, check_characters, reader_events
+from atspi_unicode import ANNOUNCEMENTS, check, check_characters, reader_events, valid_removal
 from reader_files import SAMPLES, verify_samples, write_samples
 
 ROOT = Path(__file__).parent / "phase76g" / "orca" / "unicode"
@@ -78,6 +78,37 @@ class UnicodeSelectionTest(unittest.TestCase):
         data = record()
         data["states"][1]["selection"] = [4, 6]
         self.assertFalse(check(data))
+
+    def test_reader_receives_one_removal_per_close(self):
+        root = ROOT.parent.parent
+        report = json.loads((root / "tab-exit/removal.json").read_bytes())
+        self.assertNotEqual(report["control"], report["candidate"])
+        files = sha256((ROOT / "unicode.json").read_text("utf8").encode()).hexdigest()
+        characters = sha256((root / "reader-lines/atspi-characters.json").read_text("utf8").encode()).hexdigest()
+        for profile in ("x11", "wayland"):
+            runs = report["profiles"][profile]
+            old = runs["before"]
+            self.assertEqual((old["source"], old["child"]), ("null", "PageTab"))
+            self.assertEqual((old["orca_removed"], old["reader_warnings"]), (0, 1))
+            self.assertFalse(valid_removal(old["observer"]))
+            self.assertEqual(len(runs["after"]), 3)
+            for run in runs["after"]:
+                self.assertTrue(valid_removal(run["observer"]))
+                self.assertEqual((run["source"], run["child"]), ("PageTabList", "PageTab"))
+                self.assertEqual((run["orca_removed"], run["reader_warnings"]), (1, 0))
+                self.assertEqual((run["files"], run["characters"]), (files, characters))
+                self.assertEqual(len(run["voice_samples"]), len(ANNOUNCEMENTS))
+                self.assertTrue(all(count > 0 for count in run["voice_samples"]))
+
+    def test_removal_rejects_wrong_target_duplicates_and_replaced_survivor(self):
+        path = ROOT.parent.parent / "tab-exit/removal.json"
+        row = json.loads(path.read_bytes())["profiles"]["x11"]["after"][0]["observer"]
+        event, = row["events"]
+        self.assertTrue(valid_removal(dict(row, events=[dict(event, index=0)])))
+        for change in (dict(same_bar=False), dict(same_tab=False), dict(index=1)):
+            self.assertFalse(valid_removal(dict(row, events=[event | change])))
+        self.assertFalse(valid_removal(dict(row, events=[event, event])))
+        self.assertFalse(valid_removal(dict(row, survivor=False)))
 
     def test_only_collapse_repeated_selection_queries(self):
         name = "Editor de texto otro.txt, grupo 0"

@@ -1,0 +1,240 @@
+{
+  "control": "70b1a5827b4f52c694c0a6b9b9bbc4aa5658d4fbd98177cb77d628bfd2e6ab73",
+  "candidate": "8e5ac5c115e9caa99e8fe040559d77ed5700467eb6982cb0932b8f65748d04fb",
+  "profiles": {
+    "x11": {
+      "before": {
+        "source": "null",
+        "child": "PageTab",
+        "observer": {
+          "before": [
+            "Editor de texto otro.txt, grupo 0",
+            "Editor de texto edición 東京.txt, grupo 0"
+          ],
+          "after": [
+            "Editor de texto edición 東京.txt, grupo 0"
+          ],
+          "survivor": true,
+          "events": []
+        },
+        "orca_removed": 0,
+        "reader_warnings": 1
+      },
+      "after": [
+        {
+          "source": "PageTabList",
+          "child": "PageTab",
+          "observer": {
+            "before": [
+              "Editor de texto otro.txt, grupo 0",
+              "Editor de texto edición 東京.txt, grupo 0"
+            ],
+            "after": [
+              "Editor de texto edición 東京.txt, grupo 0"
+            ],
+            "survivor": true,
+            "events": [
+              {
+                "same_bar": true,
+                "same_tab": true,
+                "index": -1
+              }
+            ]
+          },
+          "orca_removed": 1,
+          "reader_warnings": 0,
+          "files": "bf8373f92a4437400f6784510bb85fd2d283cee6837212fe5fc628ad8e3d2586",
+          "characters": "9b404331fb8f9fb2e076debc4635c251cd92add3adbe09f0e2d2d1b8ae8632f5",
+          "voice_samples": [
+            112964,
+            16322,
+            80693,
+            38094,
+            113236
+          ]
+        },
+        {
+          "source": "PageTabList",
+          "child": "PageTab",
+          "observer": {
+            "before": [
+              "Editor de texto otro.txt, grupo 0",
+              "Editor de texto edición 東京.txt, grupo 0"
+            ],
+            "after": [
+              "Editor de texto edición 東京.txt, grupo 0"
+            ],
+            "survivor": true,
+            "events": [
+              {
+                "same_bar": true,
+                "same_tab": true,
+                "index": -1
+              }
+            ]
+          },
+          "orca_removed": 1,
+          "reader_warnings": 0,
+          "files": "bf8373f92a4437400f6784510bb85fd2d283cee6837212fe5fc628ad8e3d2586",
+          "characters": "9b404331fb8f9fb2e076debc4635c251cd92add3adbe09f0e2d2d1b8ae8632f5",
+          "voice_samples": [
+            112964,
+            16325,
+            80229,
+            38098,
+            112960
+          ]
+        },
+        {
+          "source": "PageTabList",
+          "child": "PageTab",
+          "observer": {
+            "before": [
+              "Editor de texto otro.txt, grupo 0",
+              "Editor de texto edición 東京.txt, grupo 0"
+            ],
+            "after": [
+              "Editor de texto edición 東京.txt, grupo 0"
+            ],
+            "survivor": true,
+            "events": [
+              {
+                "same_bar": true,
+                "same_tab": true,
+                "index": -1
+              }
+            ]
+          },
+          "orca_removed": 1,
+          "reader_warnings": 0,
+          "files": "bf8373f92a4437400f6784510bb85fd2d283cee6837212fe5fc628ad8e3d2586",
+          "characters": "9b404331fb8f9fb2e076debc4635c251cd92add3adbe09f0e2d2d1b8ae8632f5",
+          "voice_samples": [
+            112964,
+            16323,
+            80438,
+            38094,
+            112823
+          ]
+        }
+      ]
+    },
+    "wayland": {
+      "before": {
+        "source": "null",
+        "child": "PageTab",
+        "observer": {
+          "before": [
+            "Editor de texto otro.txt, grupo 0",
+            "Editor de texto edición 東京.txt, grupo 0"
+          ],
+          "after": [
+            "Editor de texto edición 東京.txt, grupo 0"
+          ],
+          "survivor": true,
+          "events": []
+        },
+        "orca_removed": 0,
+        "reader_warnings": 1
+      },
+      "after": [
+        {
+          "source": "PageTabList",
+          "child": "PageTab",
+          "observer": {
+            "before": [
+              "Editor de texto otro.txt, grupo 0",
+              "Editor de texto edición 東京.txt, grupo 0"
+            ],
+            "after": [
+              "Editor de texto edición 東京.txt, grupo 0"
+            ],
+            "survivor": true,
+            "events": [
+              {
+                "same_bar": true,
+                "same_tab": true,
+                "index": -1
+              }
+            ]
+          },
+          "orca_removed": 1,
+          "reader_warnings": 0,
+          "files": "bf8373f92a4437400f6784510bb85fd2d283cee6837212fe5fc628ad8e3d2586",
+          "characters": "9b404331fb8f9fb2e076debc4635c251cd92add3adbe09f0e2d2d1b8ae8632f5",
+          "voice_samples": [
+            112964,
+            16312,
+            80229,
+            38287,
+            113154
+          ]
+        },
+        {
+          "source": "PageTabList",
+          "child": "PageTab",
+          "observer": {
+            "before": [
+              "Editor de texto otro.txt, grupo 0",
+              "Editor de texto edición 東京.txt, grupo 0"
+            ],
+            "after": [
+              "Editor de texto edición 東京.txt, grupo 0"
+            ],
+            "survivor": true,
+            "events": [
+              {
+                "same_bar": true,
+                "same_tab": true,
+                "index": -1
+              }
+            ]
+          },
+          "orca_removed": 1,
+          "reader_warnings": 0,
+          "files": "bf8373f92a4437400f6784510bb85fd2d283cee6837212fe5fc628ad8e3d2586",
+          "characters": "9b404331fb8f9fb2e076debc4635c251cd92add3adbe09f0e2d2d1b8ae8632f5",
+          "voice_samples": [
+            112964,
+            16319,
+            80238,
+            38089,
+            112768
+          ]
+        },
+        {
+          "source": "PageTabList",
+          "child": "PageTab",
+          "observer": {
+            "before": [
+              "Editor de texto otro.txt, grupo 0",
+              "Editor de texto edición 東京.txt, grupo 0"
+            ],
+            "after": [
+              "Editor de texto edición 東京.txt, grupo 0"
+            ],
+            "survivor": true,
+            "events": [
+              {
+                "same_bar": true,
+                "same_tab": true,
+                "index": -1
+              }
+            ]
+          },
+          "orca_removed": 1,
+          "reader_warnings": 0,
+          "files": "bf8373f92a4437400f6784510bb85fd2d283cee6837212fe5fc628ad8e3d2586",
+          "characters": "9b404331fb8f9fb2e076debc4635c251cd92add3adbe09f0e2d2d1b8ae8632f5",
+          "voice_samples": [
+            112964,
+            16331,
+            80421,
+            38093,
+            112955
+          ]
+        }
+      ]
+    }
+  }
+}

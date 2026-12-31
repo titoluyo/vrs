@@ -1024,6 +1024,9 @@ las consultas tardías a la pestaña retirada y la reapertura de la misma
 ruta. La [prueba del foco de lectura](parity/phase76g/tab-focus/README.md)
 verifica que Orca reciba la selección de la pestaña y mantenga el foco
 en el editor tras Ctrl+N y Ctrl+W. La etiqueta visible se conserva.
+Al quitar la primera pestaña, [el aviso de cierre](parity/phase76g/tab-exit/REMOVAL.md)
+identifica la barra y la pestaña retirada. Orca procesó un único aviso por
+cierre en tres sesiones de Xvfb y tres de Weston anidado.
 
 El [orden de apertura en P02 y P03](parity/phase76g/tab-order/README.md)
 se decide en Rust. Al abrir desde una pestaña intermedia, la nueva se

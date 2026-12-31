@@ -233,6 +233,9 @@ no inicia sesiones ni establece conexiones externas.
 - Con accesibilidad activa, cada grupo [conserva hasta siete vistas ocultas](../parity/phase76g/tab-reader/MULTIPLES.md)
   para atender las consultas pendientes al alternar pestañas. Las vistas
   ocultas no permiten leer ni editar texto.
+  Al [cerrar una pestaña](../parity/phase76g/tab-exit/REMOVAL.md) se inhabilitan
+  sus acciones antes de avisar al lector. Qt puede consultar la barra y
+  la posición original hasta que termine la notificación de cierre.
   Cada grupo expone un editor de texto accesible, con
   contenido, geometría, cursor y selección propios. El ratón elige la posición
   de inserción más cercana. La [consulta accesible](../parity/phase76g/ESCALA.md)

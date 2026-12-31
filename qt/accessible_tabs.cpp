@@ -9,6 +9,7 @@ public:
     explicit TabItem(Tabs *bar) : QObject(bar) {}
     Tabs *tabs() const { return static_cast<Tabs *>(parent()); }
     int index = -1;
+    bool closing = false;
     QPointer<QWidget> retiredClose;
 };
 
@@ -38,8 +39,8 @@ void Tabs::retain(const QSet<qulonglong> &open) {
 
         // Invalidar el destino antes de notificar al lector o mover otra
         // pestaña a este índice. La × tampoco puede aceptar más acciones.
-        auto *entry = items.take(token);
-        entry->index = -1;
+        auto *entry = items.value(token);
+        entry->closing = true;
         auto *button = tabButton(i, RightSide);
         button->setEnabled(false);
 
@@ -60,11 +61,15 @@ void Tabs::retain(const QSet<qulonglong> &open) {
             button->setToolTip({});
             button->setProperty("detail", {});
             entry->retiredClose = button;
+            // Durante el aviso Qt consulta la barra y la posición anterior.
+            // Quitar primero la entrada cero también invalidaría al padre.
             QAccessibleEvent removed(entry, QAccessible::ObjectDestroyed);
             QAccessible::updateAccessibility(&removed);
         } else {
             entry->deleteLater();
         }
+        entry->index = -1;
+        items.remove(token);
         removeTab(i);
     }
 }
@@ -138,7 +143,7 @@ public:
 
 private:
     bool attached() const {
-        return isValid() && index() >= 0 && tabs()->item(index()) == object();
+        return isValid() && !entry()->closing && index() >= 0 && tabs()->item(index()) == object();
     }
     TabItem *entry() const { return static_cast<TabItem *>(object()); }
     Tabs *tabs() const { return entry()->tabs(); }
@@ -216,15 +221,16 @@ public:
             return static_cast<QAccessibleSelectionInterface *>(this);
         return QAccessibleWidget::interface_cast(type);
     }
-    int selectedItemCount() const override { return tabs()->currentIndex() >= 0 ? 1 : 0; }
+    int selectedItemCount() const override { return selectedTab() ? 1 : 0; }
     QList<QAccessibleInterface *> selectedItems() const override {
-        if (auto *current = child(tabs()->currentIndex()))
+        if (auto *current = selectedTab())
             return {current};
         return {};
     }
     bool select(QAccessibleInterface *item) override {
         const auto i = indexOfChild(item);
-        if (i < 0 || i >= tabs()->count() || item != child(i) || !item->actionInterface())
+        if (i < 0 || i >= tabs()->count() || item != child(i) ||
+            !item->state().selectable || !item->actionInterface())
             return false;
         item->actionInterface()->doAction(QAccessibleActionInterface::pressAction());
         return tabs()->currentIndex() == i;
@@ -234,6 +240,10 @@ public:
     bool clear() override { return false; }
 
 private:
+    QAccessibleInterface *selectedTab() const {
+        auto *current = child(tabs()->currentIndex());
+        return current && current->state().selected ? current : nullptr;
+    }
     Tabs *tabs() const { return static_cast<Tabs *>(widget()); }
 };
 }

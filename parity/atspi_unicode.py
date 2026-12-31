@@ -102,6 +102,51 @@ def snapshot(atspi, index):
     return characters(atspi, text, index), state
 
 
+def valid_removal(record):
+    # Qt 6.8.2 usa -1 (posición desconocida) en todas las bajas de AT-SPI.
+    return (record["before"] == [title(SAMPLES[1][0]), title(SAMPLES[0][0])]
+            and record["after"] == [title(SAMPLES[0][0])]
+            and record["survivor"] and len(record["events"]) == 1
+            and record["events"][0]["same_bar"] and record["events"][0]["same_tab"]
+            and record["events"][0]["index"] in (-1, 0))
+
+
+def close_first_tab(atspi, send, delay):
+    from gi.repository import GLib
+
+    def tabs():
+        return [node for node in descendants(atspi.get_desktop(0)) if node.get_role() == atspi.Role.PAGE_TAB]
+
+    first, second = tabs()
+    parent = first.get_parent()
+    if parent.get_role() != atspi.Role.PAGE_TAB_LIST or parent != second.get_parent():
+        raise ValueError("Las pestañas no pertenecen a la misma barra")
+    before = [first.get_name(), second.get_name()]
+    events = []
+
+    def received(event, _data):
+        events.append(dict(same_bar=event.source == parent, same_tab=event.any_data == first,
+                           index=event.detail1))
+
+    listener = atspi.EventListener.new(received, None)
+    change = "object:children-changed:remove"
+    listener.register(change)
+    try:
+        send(["ctrl+w"])
+        loop = GLib.MainLoop()
+        GLib.timeout_add(int(delay * 1000), loop.quit)
+        loop.run()
+    finally:
+        listener.deregister(change)
+    remaining = tabs()
+    record = dict(before=before, after=[item.get_name() for item in remaining],
+                  survivor=remaining == [second], events=events)
+    with (Path.home() / "removal.json").open("x", encoding="utf8") as stream:
+        print(json.dumps(record, indent=2, ensure_ascii=False), file=stream)
+    if not valid_removal(record):
+        raise ValueError("AT-SPI no identificó la barra, la pestaña retirada o su vecina")
+
+
 def sample():
     import gi
     gi.require_version("Atspi", "2.0")
@@ -134,8 +179,12 @@ def sample():
             sleep(1)
             # Seleccionar ambos ideogramas en un solo gesto de teclado.
             keys = ["shift+End"]
-        send(keys)
-        sleep(1.5 if speech else 0.8)
+        delay = 1.5 if speech else 0.8
+        if keys == ["ctrl+w"]:
+            close_first_tab(Atspi, send, delay)
+        else:
+            send(keys)
+            sleep(delay)
         ranges, state = snapshot(Atspi, index)
         readings.append(ranges)
         result.append(state)
