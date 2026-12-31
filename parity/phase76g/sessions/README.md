@@ -12,6 +12,9 @@ persona ni un equipo físico. El informe declara `mode: automated`.
 | [macOS 15 Intel](macos-intel.json) | `4d03451` | [Cinco casos correctos](https://github.com/titoluyo/vrs/actions/runs/53045676481) |
 | Windows 11 | — | Sin ejecutar. Windows Server no lo acredita |
 
+La [matriz completa de `b81a7f7`](https://github.com/titoluyo/vrs/actions/runs/53047455514)
+repitió los cinco casos en los tres sistemas ejecutados y pasó sus diez trabajos.
+
 Los casos son palabras, pestañas, ratón, portapapeles y Qt → egui → Qt. Cada
 paso compara los bytes guardados con los esperados y exige un cierre normal.
 

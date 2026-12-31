@@ -107,6 +107,9 @@ registros bajo target/g76/overflow no estarán en otro clon.
 2. Agrupar la próxima validación nativa importante de pestañas, menús y
    grupos en la matriz completa de Actions. Revisar antes el presupuesto
    y el SHA. No cambiar facturación. La última matriz completa es
+   [53047455514](https://github.com/titoluyo/vrs/actions/runs/53047455514)
+   en `b81a7f7`, diez trabajos correctos con paquetes y entrada del sistema en
+   Windows Server y ambos macOS, 43 minutos redondeados y 0 USD de cómputo. La anterior fue
    [53038620848](https://github.com/titoluyo/vrs/actions/runs/53038620848)
    en `3e61822`, diez trabajos correctos, 29 minutos redondeados y 0 USD de
    cómputo. Incluye la activación del método de entrada, que solo actúa en
