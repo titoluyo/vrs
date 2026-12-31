@@ -50,6 +50,10 @@ class RecoveryTests(unittest.TestCase):
         self.egui = self.root / "vrs-desktop"
         self.egui.write_bytes(b"egui")
         self.output = self.root / "out"
+        # Otro intento requiere terminal. La suite no debe esperar una respuesta.
+        repeat = patch.object(recovery, "repeat", return_value=False)
+        repeat.start()
+        self.addCleanup(repeat.stop)
 
     def test_desktop_shortcuts(self):
         self.assertEqual(recovery.backend("Darwin", None), "cocoa")

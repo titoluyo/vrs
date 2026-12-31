@@ -15,7 +15,7 @@ from compare_arch import arch_binary, checked_digest
 from native_cases import GUIDES, IME_CHECKS, instructions, recovery_case, recovery_cases, word_case
 from native_conflict import run_conflict
 from native_ime import linux_input
-from native_prompts import confirm, recovery_options
+from native_prompts import confirm, recovery_options, repeat
 from smoke_install import environment, relocate, run as smoke
 
 
@@ -127,21 +127,28 @@ def play_case(output, system, qpa, case, apps, verify_installation, *, conflict=
         if path.read_bytes() != previous.encode():
             raise ValueError("El archivo cambió entre procesos")
         before = digest(path)
-        home = output / f"perfil-{i}"
-        home.mkdir()
-        env = environment(home, system, qpa)
-        env.pop("VRS_INSTALL_REPORT")
-        if ime and name == "vrs-qt" and system == "Linux":
-            linux_input(env)
         sequence = instructions(system, keys)
         attempt = None
-        if conflict and i == 1:
-            attempt = run_conflict(path, system, qpa, apps, home, env, sequence, previous,
-                                   verify_installation)
-        else:
-            print(f"{i}/{len(steps)} · {name} · Pulsa en el editor de {path.name} y ejecuta", flush=True)
-            print(" → ".join(sequence), flush=True)
-            subprocess.run([apps[name], path], cwd=home, env=env, check=True)
+        repeats = 0
+        while True:
+            home = output / (f"perfil-{i}-{repeats + 1}" if repeats else f"perfil-{i}")
+            home.mkdir()
+            env = environment(home, system, qpa)
+            env.pop("VRS_INSTALL_REPORT")
+            if ime and name == "vrs-qt" and system == "Linux":
+                linux_input(env)
+            if conflict and i == 1:
+                attempt = run_conflict(path, system, qpa, apps, home, env, sequence, previous,
+                                       verify_installation)
+            else:
+                print(f"{i}/{len(steps)} · {name} · Pulsa en el editor de {path.name} y ejecuta", flush=True)
+                print(" → ".join(sequence), flush=True)
+                subprocess.run([apps[name], path], cwd=home, env=env, check=True)
+            # Un archivo modificado nunca se repite. Podría ocultar una pérdida de datos.
+            if attempt is not None or path.read_bytes() != previous.encode() or not repeat(i):
+                break
+            repeats += 1
+            verify_installation()
         if path.read_bytes() != expected.encode():
             raise ValueError(f"El paso {i} no conservó los bytes esperados")
         records.append(dict(product=name, before=before, after=digest(path), exit_code=0,
@@ -152,6 +159,8 @@ def play_case(output, system, qpa, case, apps, verify_installation, *, conflict=
             records[-1]["observation"] = dict(prompt=prompt, terminal=sys.stdin.isatty(), confirmed=True)
         if attempt is not None:
             records[-1]["conflict"] = attempt
+        if repeats:
+            records[-1]["repeats"] = repeats
         previous = expected
     return records
 

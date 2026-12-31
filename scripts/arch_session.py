@@ -171,4 +171,5 @@ if __name__ == "__main__":
     try:
         main()
     except (OSError, ValueError, subprocess.CalledProcessError) as error:
-        raise SystemExit(f"No se completó el ensayo · {error}") from error
+        raise SystemExit(f"No se completó el ensayo · {error}. "
+                         "Sin un recorrido completo no se escribe report.json.") from error

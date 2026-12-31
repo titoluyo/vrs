@@ -131,7 +131,8 @@ def recovery_cases(with_editing, *, full_input=False, ime=False, clipboard=False
 GUIDES = {
     "words": "Edición por palabras",
     "tabs": ("Recorrido de pestañas. Antes de escribir x o y comprueba que está activo "
-             "sesión 東京.txt. Si sigues en un archivo sin nombre, cierra sin escribir ni guardar."),
+             "sesión 東京.txt. En muchos portátiles Av Pág es Fn+Abajo y Re Pág es Fn+Arriba. "
+             "Si sigues en un archivo sin nombre, cierra sin escribir ni guardar y repite el paso."),
     "mouse": ("Selección con el ratón. En los arrastres mantén pulsado el segundo clic y suelta "
               "antes de escribir. Usa minúsculas. Si falla un gesto, cierra sin corregir el texto."),
     "clipboard": ("Portapapeles. Guarda antes su contenido y copia solo texto de prueba. "

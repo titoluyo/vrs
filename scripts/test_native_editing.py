@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import tempfile
 import unittest
@@ -121,8 +122,39 @@ class NativeEditingTests(unittest.TestCase):
         self.assertEqual(report["tabs"][1]["after"], hashlib.sha256(("yx" + initial).encode()).hexdigest())
 
     def test_untitled_destination_fails_if_the_file_never_changes(self):
-        with self.assertRaisesRegex(ValueError, "paso 1"):
-            self.run_case(lambda *args, **kwargs: None, tabs=True)
+        for terminal, answers in ((False, []), (True, ["n"]), (True, [EOFError])):
+            with self.subTest(terminal=terminal, answers=answers), \
+                    patch("native_prompts.sys.stdin.isatty", return_value=terminal), \
+                    patch("builtins.input", side_effect=answers):
+                with self.assertRaisesRegex(ValueError, "paso 1"):
+                    self.run_case(lambda *args, **kwargs: None, tabs=True)
+                self.assertFalse((self.output / "report.json").exists())
+            shutil.rmtree(self.output)
+
+    def test_repeat_an_untouched_step_and_record_it(self):
+        texts = iter([None, "x", "y"])
+
+        def save(command, **kwargs):
+            text = next(texts)
+            if text:
+                command[1].write_bytes(text.encode() + command[1].read_bytes())
+
+        with patch("native_prompts.sys.stdin.isatty", return_value=True), \
+                patch("builtins.input", side_effect=["s"]):
+            self.run_case(save, tabs=True)
+        first, second = json.loads((self.output / "report.json").read_bytes())["tabs"]
+        self.assertEqual(first["repeats"], 1)
+        self.assertNotIn("repeats", second)
+        self.assertTrue((self.output / "perfil-1-2").is_dir())
+
+    def test_never_repeat_after_the_file_changed(self):
+        def damage(command, **kwargs):
+            command[1].write_bytes(b"")
+
+        with patch("native_prompts.sys.stdin.isatty", return_value=True), \
+                patch("builtins.input", side_effect=AssertionError("No ofrecer otro intento")):
+            with self.assertRaisesRegex(ValueError, "paso 1"):
+                self.run_case(damage, tabs=True)
         self.assertFalse((self.output / "report.json").exists())
 
     def test_each_window_reopens_the_exact_previous_bytes(self):

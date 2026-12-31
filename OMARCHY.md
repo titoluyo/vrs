@@ -137,6 +137,10 @@ haz clic en el texto y usa exactamente las teclas solicitadas. Guarda el
 comando de repetición impreso y la ruta de `report.json`. Conserva
 la carpeta completa de `target/arch`. Copia al informe solo el JSON.
 
+Si el archivo de un paso sigue intacto al cerrar, la terminal ofrece repetir
+ese paso y anota el intento en `repeats`. Un archivo modificado de otra forma
+detiene el recorrido. `report.json` solo se escribe al completarlo entero.
+
 ```bash
 read -r -p 'Ruta del report.json de control, sin comillas > ' informe
 cp -- "$informe" "$out/control.json"
