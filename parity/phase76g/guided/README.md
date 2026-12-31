@@ -3,15 +3,17 @@
 El [recorrido guiado](../../../scripts/native_recovery.py) permite usar
 los ejecutables de confianza de Qt y egui en un equipo sin compilador
 ni SDK. El lanzador muestra los atajos en la terminal. Comprueba los
-bytes y las salidas de los procesos. Solo el [ensayo opcional de conflicto](CONFLICTO.md)
-pide confirmar dos observaciones en la terminal. El lanzador no envía
+bytes y las salidas de los procesos. Los ensayos opcionales de [composición](IME.md) y
+[conflicto](CONFLICTO.md) piden confirmar dos observaciones cada uno
+en la terminal. El lanzador no envía
 pulsaciones al escritorio. Para las pruebas automatizadas de Debian
 y Wine se comparte el mismo texto y la misma secuencia de ediciones.
 
 ## Preparar el equipo de destino
 
 Usar Python 3.12 y una cuenta de pruebas. Se necesitan los scripts
-`native_recovery.py`, `native_conflict.py`, `native_cases.py`, `compare_arch.py`,
+`native_recovery.py`, `native_conflict.py`, `native_ime.py`, `native_prompts.py`,
+`native_cases.py`, `compare_arch.py`,
 `check_install.py` y `smoke_install.py` juntos,
 el [directorio instalado](../../../qt/README.md#verificar-una-instalación)
 y el ejecutable de recuperación de Cargo compilado en release para la

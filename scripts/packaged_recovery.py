@@ -8,7 +8,7 @@ import platform
 import candidate_pair
 from check_install import digest
 import macos_candidate as mac
-from native_conflict import conflict_option
+from native_prompts import recovery_options
 from native_recovery import backend, guided, recovery_cases, rollback_info, write_report
 import windows_candidate as windows
 
@@ -62,9 +62,7 @@ def main():
     parser.add_argument("output", type=Path, help="Directorio nuevo de prueba")
     parser.add_argument("--fallback", type=Path, help="packages.json anterior para egui")
     parser.add_argument("--with-editing", action="store_true", help="Probar también los atajos por palabra")
-    parser.add_argument("--full-input", action="store_true",
-                        help="Probar palabras, pestañas y ratón antes de recuperar con egui")
-    conflict_option(parser)
+    recovery_options(parser)
     args = parser.parse_args()
     system = platform.system()
     if system == "Windows":
@@ -76,7 +74,7 @@ def main():
     root = args.output.resolve()
     root.mkdir(mode=0o700, parents=True, exist_ok=False)
     with editors(args.index, args.fallback, root, target) as (qt, desktop, info):
-        cases = recovery_cases(args.with_editing, full_input=args.full_input)
+        cases = recovery_cases(args.with_editing, full_input=args.full_input, ime=args.ime)
         report = guided(qt, root / "session", system, backend(system, None), cases,
                         desktop=desktop, conflict=args.conflict)
     write_report(root, dict(report, **info))

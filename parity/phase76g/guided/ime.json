@@ -1,0 +1,264 @@
+{
+  "xcb": {
+    "mode": "guided",
+    "diagnostic": {
+      "system": "Linux",
+      "host": "x86_64",
+      "qpa": "xcb",
+      "binary": "95d9c07e0a5f31ac88f3bd456b75f7c2f4dbdeccfff7db314197ac771f055906",
+      "runtime": {
+        "kernel": "6.18.64",
+        "product": "debian",
+        "qpa": "xcb",
+        "qt": "6.8.2",
+        "qt_arch": "x86_64",
+        "qt_build": "6.8.2",
+        "system_arch": "x86_64",
+        "version": "13"
+      },
+      "exit_code": 0,
+      "modules": {}
+    },
+    "binaries": {
+      "vrs-qt": "95d9c07e0a5f31ac88f3bd456b75f7c2f4dbdeccfff7db314197ac771f055906",
+      "vrs-desktop": "7da826c448293730aa104ef855c7fd99e24b70f2233111d16f7c178101cc8e68"
+    },
+    "session": {
+      "ssh": false,
+      "session_type": "x11",
+      "wayland_display": false,
+      "x_display": true
+    },
+    "ime": [
+      {
+        "product": "vrs-qt",
+        "before": "b972730f38aa76fa4b74d48e244cb2a2d3f36867c8fcb55b744b7bd765779467",
+        "after": "af32cd8f0d112a36f77b39af540cb1d8745a8f738706135c65c38c0292c566d6",
+        "exit_code": 0,
+        "bytes": 2206,
+        "instructions": [
+          "Ctrl+Inicio",
+          "Mayús+Derecha",
+          "Mayús+Derecha",
+          "Mayús+Derecha",
+          "Gira la rueda hasta ocultar la fila 1 sin hacer clic",
+          "Empieza a componer 日",
+          "Cancela la composición sin confirmar",
+          "Supr",
+          "Ctrl+S",
+          "Ctrl+Mayús+W"
+        ],
+        "observation": {
+          "prompt": "¿Viste la composición en la primera fila y recuperaste la vista desplazada al cancelar?",
+          "terminal": false,
+          "confirmed": true
+        }
+      },
+      {
+        "product": "vrs-qt",
+        "before": "af32cd8f0d112a36f77b39af540cb1d8745a8f738706135c65c38c0292c566d6",
+        "after": "dbaa25563d9953c8f3bbd9bcb87a82c0358274274977d9021b3c4d80193c538c",
+        "exit_code": 0,
+        "bytes": 2209,
+        "instructions": [
+          "Ctrl+Inicio",
+          "Gira la rueda hasta ocultar la fila 1 sin hacer clic",
+          "Compón y confirma 日 al principio",
+          "Ctrl+S",
+          "Ctrl+Mayús+W"
+        ],
+        "observation": {
+          "prompt": "¿Viste la composición en la primera fila antes de confirmar 日 con el IME?",
+          "terminal": false,
+          "confirmed": true
+        }
+      },
+      {
+        "product": "vrs-desktop",
+        "before": "dbaa25563d9953c8f3bbd9bcb87a82c0358274274977d9021b3c4d80193c538c",
+        "after": "af32cd8f0d112a36f77b39af540cb1d8745a8f738706135c65c38c0292c566d6",
+        "exit_code": 0,
+        "bytes": 2206,
+        "instructions": [
+          "Ctrl+Inicio",
+          "Supr",
+          "Ctrl+S",
+          "Ctrl+Mayús+W"
+        ]
+      }
+    ],
+    "recovery": [
+      {
+        "product": "vrs-qt",
+        "before": "1c6db160dc55de11f1976c85ddc1c7df7e72c84c6cfdec127978def9f9f97988",
+        "after": "16833858976892892291e0bf4df1a5443e421e89534f9928105cba9b3868d5f2",
+        "exit_code": 0,
+        "bytes": 6786,
+        "instructions": [
+          "Ctrl+Inicio",
+          "Mayús+Derecha",
+          "x",
+          "Ctrl+S",
+          "Ctrl+Mayús+W"
+        ]
+      },
+      {
+        "product": "vrs-desktop",
+        "before": "16833858976892892291e0bf4df1a5443e421e89534f9928105cba9b3868d5f2",
+        "after": "7598cd74248bd9311ff2c2fc341d9cec1a5914c40c6dcf8768e2958e4881f8ac",
+        "exit_code": 0,
+        "bytes": 6787,
+        "instructions": [
+          "Ctrl+Inicio",
+          "r",
+          "Ctrl+S",
+          "Ctrl+Mayús+W"
+        ]
+      },
+      {
+        "product": "vrs-qt",
+        "before": "7598cd74248bd9311ff2c2fc341d9cec1a5914c40c6dcf8768e2958e4881f8ac",
+        "after": "16833858976892892291e0bf4df1a5443e421e89534f9928105cba9b3868d5f2",
+        "exit_code": 0,
+        "bytes": 6786,
+        "instructions": [
+          "Ctrl+Inicio",
+          "Supr",
+          "Ctrl+S",
+          "Ctrl+Mayús+W"
+        ]
+      }
+    ]
+  },
+  "wayland": {
+    "mode": "guided",
+    "diagnostic": {
+      "system": "Linux",
+      "host": "x86_64",
+      "qpa": "wayland",
+      "binary": "95d9c07e0a5f31ac88f3bd456b75f7c2f4dbdeccfff7db314197ac771f055906",
+      "runtime": {
+        "kernel": "6.18.64",
+        "product": "debian",
+        "qpa": "wayland",
+        "qt": "6.8.2",
+        "qt_arch": "x86_64",
+        "qt_build": "6.8.2",
+        "system_arch": "x86_64",
+        "version": "13"
+      },
+      "exit_code": 0,
+      "modules": {}
+    },
+    "binaries": {
+      "vrs-qt": "95d9c07e0a5f31ac88f3bd456b75f7c2f4dbdeccfff7db314197ac771f055906",
+      "vrs-desktop": "7da826c448293730aa104ef855c7fd99e24b70f2233111d16f7c178101cc8e68"
+    },
+    "session": {
+      "ssh": false,
+      "session_type": "wayland",
+      "wayland_display": true,
+      "x_display": true
+    },
+    "ime": [
+      {
+        "product": "vrs-qt",
+        "before": "b972730f38aa76fa4b74d48e244cb2a2d3f36867c8fcb55b744b7bd765779467",
+        "after": "af32cd8f0d112a36f77b39af540cb1d8745a8f738706135c65c38c0292c566d6",
+        "exit_code": 0,
+        "bytes": 2206,
+        "instructions": [
+          "Ctrl+Inicio",
+          "Mayús+Derecha",
+          "Mayús+Derecha",
+          "Mayús+Derecha",
+          "Gira la rueda hasta ocultar la fila 1 sin hacer clic",
+          "Empieza a componer 日",
+          "Cancela la composición sin confirmar",
+          "Supr",
+          "Ctrl+S",
+          "Ctrl+Mayús+W"
+        ],
+        "observation": {
+          "prompt": "¿Viste la composición en la primera fila y recuperaste la vista desplazada al cancelar?",
+          "terminal": false,
+          "confirmed": true
+        }
+      },
+      {
+        "product": "vrs-qt",
+        "before": "af32cd8f0d112a36f77b39af540cb1d8745a8f738706135c65c38c0292c566d6",
+        "after": "dbaa25563d9953c8f3bbd9bcb87a82c0358274274977d9021b3c4d80193c538c",
+        "exit_code": 0,
+        "bytes": 2209,
+        "instructions": [
+          "Ctrl+Inicio",
+          "Gira la rueda hasta ocultar la fila 1 sin hacer clic",
+          "Compón y confirma 日 al principio",
+          "Ctrl+S",
+          "Ctrl+Mayús+W"
+        ],
+        "observation": {
+          "prompt": "¿Viste la composición en la primera fila antes de confirmar 日 con el IME?",
+          "terminal": false,
+          "confirmed": true
+        }
+      },
+      {
+        "product": "vrs-desktop",
+        "before": "dbaa25563d9953c8f3bbd9bcb87a82c0358274274977d9021b3c4d80193c538c",
+        "after": "af32cd8f0d112a36f77b39af540cb1d8745a8f738706135c65c38c0292c566d6",
+        "exit_code": 0,
+        "bytes": 2206,
+        "instructions": [
+          "Ctrl+Inicio",
+          "Supr",
+          "Ctrl+S",
+          "Ctrl+Mayús+W"
+        ]
+      }
+    ],
+    "recovery": [
+      {
+        "product": "vrs-qt",
+        "before": "1c6db160dc55de11f1976c85ddc1c7df7e72c84c6cfdec127978def9f9f97988",
+        "after": "16833858976892892291e0bf4df1a5443e421e89534f9928105cba9b3868d5f2",
+        "exit_code": 0,
+        "bytes": 6786,
+        "instructions": [
+          "Ctrl+Inicio",
+          "Mayús+Derecha",
+          "x",
+          "Ctrl+S",
+          "Ctrl+Mayús+W"
+        ]
+      },
+      {
+        "product": "vrs-desktop",
+        "before": "16833858976892892291e0bf4df1a5443e421e89534f9928105cba9b3868d5f2",
+        "after": "7598cd74248bd9311ff2c2fc341d9cec1a5914c40c6dcf8768e2958e4881f8ac",
+        "exit_code": 0,
+        "bytes": 6787,
+        "instructions": [
+          "Ctrl+Inicio",
+          "r",
+          "Ctrl+S",
+          "Ctrl+Mayús+W"
+        ]
+      },
+      {
+        "product": "vrs-qt",
+        "before": "7598cd74248bd9311ff2c2fc341d9cec1a5914c40c6dcf8768e2958e4881f8ac",
+        "after": "16833858976892892291e0bf4df1a5443e421e89534f9928105cba9b3868d5f2",
+        "exit_code": 0,
+        "bytes": 6786,
+        "instructions": [
+          "Ctrl+Inicio",
+          "Supr",
+          "Ctrl+S",
+          "Ctrl+Mayús+W"
+        ]
+      }
+    ]
+  }
+}

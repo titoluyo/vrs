@@ -7,12 +7,15 @@ from pathlib import Path
 import platform
 import shutil
 import subprocess
+import sys
 import tempfile
 
 from check_install import check_macos_desktop, check_windows, digest, qt_modules
 from compare_arch import arch_binary, checked_digest
-from native_cases import GUIDES, instructions, recovery_case, recovery_cases, word_case
-from native_conflict import conflict_option, run_conflict
+from native_cases import GUIDES, IME_CHECKS, instructions, recovery_case, recovery_cases, word_case
+from native_conflict import run_conflict
+from native_ime import linux_input
+from native_prompts import confirm, recovery_options
 from smoke_install import environment, relocate, run as smoke
 
 
@@ -108,12 +111,12 @@ def _guided(prefix, output, system, qpa, cases, desktop, conflict):
             directory.mkdir()
         print(GUIDES[name])
         report[name] = play_case(directory, system, qpa, case, apps, verify_installation,
-                                 conflict=conflict and name == "recovery")
+                                 conflict=conflict and name == "recovery", ime=name == "ime")
     verify_installation()
     return report
 
 
-def play_case(output, system, qpa, case, apps, verify_installation, *, conflict=False):
+def play_case(output, system, qpa, case, apps, verify_installation, *, conflict=False, ime=False):
     path = output / "sesión 東京.txt"
     previous, steps = case
     with path.open("xb") as stream:
@@ -128,6 +131,8 @@ def play_case(output, system, qpa, case, apps, verify_installation, *, conflict=
         home.mkdir()
         env = environment(home, system, qpa)
         env.pop("VRS_INSTALL_REPORT")
+        if ime and name == "vrs-qt" and system == "Linux":
+            linux_input(env)
         sequence = instructions(system, keys)
         attempt = None
         if conflict and i == 1:
@@ -141,6 +146,10 @@ def play_case(output, system, qpa, case, apps, verify_installation, *, conflict=
             raise ValueError(f"El paso {i} no conservó los bytes esperados")
         records.append(dict(product=name, before=before, after=digest(path), exit_code=0,
                             bytes=path.stat().st_size, instructions=sequence))
+        if ime and name == "vrs-qt":
+            prompt = IME_CHECKS[i - 1]
+            confirm(prompt)
+            records[-1]["observation"] = dict(prompt=prompt, terminal=sys.stdin.isatty(), confirmed=True)
         if attempt is not None:
             records[-1]["conflict"] = attempt
         previous = expected
@@ -153,8 +162,8 @@ def write_report(output, report):
         stream.write("\n")
 
 
-def exercise(source, desktop, output, system, qpa, *, with_editing=False, full_input=False, conflict=False):
-    cases = recovery_cases(with_editing, full_input=full_input)
+def exercise(source, desktop, output, system, qpa, *, with_editing=False, full_input=False, ime=False, conflict=False):
+    cases = recovery_cases(with_editing, full_input=full_input, ime=ime)
     report = guided(source, output, system, qpa, cases, desktop=desktop, conflict=conflict)
     write_report(output, report)
 
@@ -166,16 +175,14 @@ def main():
     parser.add_argument("output", type=Path, help="Directorio nuevo para las copias y el informe")
     parser.add_argument("--linux", choices=("xcb", "wayland"))
     parser.add_argument("--with-editing", action="store_true", help="Probar también los atajos por palabra")
-    parser.add_argument("--full-input", action="store_true",
-                        help="Probar palabras, pestañas y ratón antes de recuperar con egui")
-    conflict_option(parser)
+    recovery_options(parser)
     args = parser.parse_args()
     system = platform.system()
     if system not in ("Windows", "Darwin", "Linux"):
         parser.error("Sistema sin perfil de prueba")
     exercise(args.source.resolve(strict=True), args.desktop.resolve(strict=True),
              args.output.resolve(), system, backend(system, args.linux),
-             with_editing=args.with_editing, full_input=args.full_input, conflict=args.conflict)
+             with_editing=args.with_editing, full_input=args.full_input, ime=args.ime, conflict=args.conflict)
     print(args.output / "report.json")
 
 

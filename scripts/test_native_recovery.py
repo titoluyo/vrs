@@ -10,6 +10,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
+from native_ime import ibus_file
 import native_recovery as recovery
 from test_compare_arch import payload
 
@@ -80,14 +81,81 @@ class RecoveryTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     recovery.validate_host(data, self.egui)
 
-    def execute(self, simulate, source=None, *, with_editing=False, full_input=False):
+    def execute(self, simulate, source=None, *, with_editing=False, full_input=False, ime=False):
         report = dict(binary=recovery.digest(self.qt), modules={}, system="Linux", runtime={})
         with (patch.dict(os.environ, DISPLAY=":1"),
               patch.object(recovery, "smoke", return_value=report),
               patch("builtins.print"),
               patch.object(subprocess, "run", side_effect=simulate)):
             recovery.exercise(source or self.prefix, self.egui, self.output, "Linux", "xcb",
-                              with_editing=with_editing, full_input=full_input)
+                              with_editing=with_editing, full_input=full_input, ime=ime)
+
+    def test_isolated_ibus_lookup_needs_a_unique_file_for_this_display(self):
+        config = self.root / "private"
+        bus = config / "ibus/bus"
+        bus.mkdir(parents=True)
+        x11 = bus / ("a" * 32 + "-unix-4")
+        wayland = bus / ("a" * 32 + "-unix-wayland-2")
+        x11.touch()
+        wayland.touch()
+        with patch.dict(os.environ, clear=True, DISPLAY=":4.0", XDG_CONFIG_HOME=str(config)):
+            self.assertEqual(ibus_file(), str(x11))
+            os.environ["WAYLAND_DISPLAY"] = "wayland-2"
+            self.assertEqual(ibus_file(), str(wayland))
+            (bus / ("b" * 32 + "-unix-wayland-2")).touch()
+            self.assertIsNone(ibus_file())
+            os.environ["IBUS_ADDRESS_FILE"] = str(wayland)
+            self.assertEqual(ibus_file(), str(wayland))
+
+    def test_input_method_only_reaches_composition_windows(self):
+        settings = dict(QT_IM_MODULE="ibus", QT_IM_MODULES="ibus;compose", IBUS_USE_PORTAL="1",
+                        IBUS_ADDRESS_FILE="/private/address", DBUS_SESSION_BUS_ADDRESS="unix:path=/private/dbus",
+                        XDG_RUNTIME_DIR="/private/runtime")
+        expected = [step for _, steps in recovery.recovery_cases(False, ime=True).values() for step in steps]
+
+        def simulate(command, *, cwd, env, check):
+            app, _, text = expected.pop(0)
+            self.assertEqual(command[0].name, app)
+            self.assertEqual(env["HOME"], str(cwd))
+            self.assertNotIn("QT_PLUGIN_PATH", env)
+            self.assertNotIn("LD_LIBRARY_PATH", env)
+            self.assertEqual({k: env[k] for k in settings.keys() & env.keys()},
+                             settings if len(expected) >= 4 else {})
+            command[1].write_bytes(text.encode())
+
+        with (patch.dict(os.environ, **settings, QT_PLUGIN_PATH="/private/sdk", LD_LIBRARY_PATH="/private/lib"),
+              patch("builtins.input", side_effect=["s", " S "])):
+            self.execute(simulate, ime=True)
+        self.assertFalse(expected)
+        data = (self.output / "report.json").read_text("utf8")
+        self.assertNotIn("/private", data)
+        ime = json.loads(data)["ime"]
+        self.assertEqual([r["bytes"] for r in ime], [2206, 2209, 2206])
+        self.assertEqual(ime[0]["after"], ime[2]["after"])
+        self.assertNotIn("observation", ime[2])
+
+    def test_ime_requires_both_confirmations_and_preserves_failed_step(self):
+        _, steps = recovery.recovery_cases(False, ime=True)["ime"]
+        pending = iter(steps)
+
+        def simulate(command, **kwargs):
+            command[1].write_bytes(next(pending)[2].encode())
+
+        with (patch("builtins.input", side_effect=["s", EOFError()]),
+              self.assertRaisesRegex(ValueError, "terminal")):
+            self.execute(simulate, ime=True)
+        self.assertFalse((self.output / "report.json").exists())
+        self.assertEqual((self.output / "ime/sesión 東京.txt").read_bytes(), steps[1][2].encode())
+
+    def test_ime_rejects_missing_selection_before_prompt(self):
+        def simulate(command, **kwargs):
+            # Una cancelación que borró foo hace que Supr borre también el espacio.
+            command[1].write_bytes(command[1].read_bytes().removeprefix(b"foo "))
+
+        with patch("builtins.input") as confirm, self.assertRaisesRegex(ValueError, "bytes"):
+            self.execute(simulate, ime=True)
+        confirm.assert_not_called()
+        self.assertFalse((self.output / "report.json").exists())
 
     def test_renamed_qt_is_not_a_recovery_binary(self):
         self.egui.write_bytes(self.qt.read_bytes())

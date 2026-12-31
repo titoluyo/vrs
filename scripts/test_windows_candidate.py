@@ -12,7 +12,7 @@ import candidate_pair as pair
 import ci_packages
 import windows_candidate as candidate
 from check_install import digest
-from native_recovery import recovery_case, word_case
+from native_recovery import instructions, recovery_case, word_case
 import packaged_recovery as session
 
 
@@ -91,14 +91,17 @@ class WindowsCandidateTests(unittest.TestCase):
             def simulate(qt, output, system, backend, case, *, desktop, conflict=False):
                 self.assertTrue(conflict)
                 self.assertEqual((system, backend), ("Windows", "windows"))
-                self.assertEqual(case, {"recovery": recovery_case()})
+                self.assertEqual(list(case), ["ime", "recovery"])
+                self.assertEqual(case["recovery"], recovery_case())
+                keys = instructions(system, case["ime"][1][0][1])
+                self.assertEqual((keys[0], keys[-3]), ("Ctrl+Inicio", "Supr"))
                 self.assertEqual(output, dest / "session")
                 self.assertEqual(desktop.read_bytes(), PE)
                 if altered:
                     (qt / "manifest.json").write_bytes(b"changed")
                 return {"mode": "guided", "recovery": []}
 
-            argv = ["packaged_recovery.py", str(self.index), str(dest), "--conflict"]
+            argv = ["packaged_recovery.py", str(self.index), str(dest), "--ime", "--conflict"]
             with (patch("sys.argv", argv), patch("builtins.print"),
                   patch.object(session.platform, "system", return_value="Windows"),
                   patch.object(session, "guided", side_effect=simulate)):

@@ -7,6 +7,7 @@ from pathlib import Path
 import re
 
 from check_install import MODULES
+from native_cases import IME_CHECKS
 from native_conflict import writer_steps
 from native_recovery import backend, instructions, recovery_cases, rollback_info, validate_host
 from smoke_install import check_abi, validate_runtime
@@ -69,6 +70,13 @@ def check_steps(report, system, cases):
             expected = dict(product=product, instructions=instructions(system, keys), exit_code=0,
                             before=hashlib.sha256(previous.encode()).hexdigest(),
                             after=hashlib.sha256(saved.encode()).hexdigest(), bytes=len(saved.encode()))
+            if name == "ime" and product == "vrs-qt":
+                observation = record.get("observation")
+                if (not isinstance(observation, dict) or observation.get("confirmed") is not True
+                        or not isinstance(observation.get("terminal"), bool)):
+                    raise ValueError(f"Falta la confirmación del IME en el paso {i}")
+                expected["observation"] = dict(prompt=IME_CHECKS[i - 1], confirmed=True,
+                                               terminal=observation["terminal"])
             if name == "recovery" and i == 1 and "conflict" in record:
                 attempt = record["conflict"]
                 if not isinstance(attempt["terminal"], bool) or attempt["confirmed"] is not True:
@@ -108,8 +116,8 @@ def compare(control, trial):
             current = fingerprint(control[key])
             if current != trial[key] or current == fingerprint(rollback["previous_" + key]):
                 raise ValueError(f"Paquetes incompatibles en {key}")
-    cases = recovery_cases("words" in control, full_input="tabs" in control)
-    known = set(recovery_cases(True, full_input=True))
+    cases = recovery_cases("words" in control, full_input="tabs" in control, ime="ime" in control)
+    known = set(recovery_cases(True, full_input=True, ime=True))
     for report in (control, trial):
         if known.intersection(report) != cases.keys():
             raise ValueError("Ambos ensayos deben incluir los mismos recorridos completos")
@@ -121,16 +129,22 @@ def compare(control, trial):
             raise ValueError("Binarios incompatibles con el diagnóstico de Qt")
         desktops.append(desktop)
         check_steps(report, system, cases)
+    if control.get("ime") != trial.get("ime"):
+        raise ValueError("Difieren las observaciones del IME")
     conflict = trial["recovery"][0].get("conflict")
     if control["recovery"][0].get("conflict") != conflict:
         raise ValueError("Difieren los ensayos de conflicto")
     selection = rollback_info(revision, prior, *desktops, prior_index)
     if selection["revisions"] != rollback["revisions"]:
         raise ValueError("Selección de editores inesperada")
-    return dict(system=system, qpa=diagnostic["qpa"], arch=diagnostic["runtime"]["qt_arch"],
-                session=context, qt_revision=revision, egui_previous=prior,
-                conflict=None if conflict is None else {"terminal": conflict["terminal"]},
-                saved_bytes={case: [step["bytes"] for step in trial[case]] for case in cases})
+    result = dict(system=system, qpa=diagnostic["qpa"], arch=diagnostic["runtime"]["qt_arch"],
+                  session=context, qt_revision=revision, egui_previous=prior,
+                  conflict=None if conflict is None else {"terminal": conflict["terminal"]},
+                  saved_bytes={case: [step["bytes"] for step in trial[case]] for case in cases})
+    if "ime" in cases:
+        result["ime"] = dict(terminal=all(step["observation"]["terminal"] for step in trial["ime"]
+                                          if step["product"] == "vrs-qt"))
+    return result
 
 
 def main():

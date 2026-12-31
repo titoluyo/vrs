@@ -5,25 +5,12 @@ import subprocess
 import sys
 
 from native_cases import instructions
+from native_prompts import confirm
 from smoke_install import environment
-
-
-def conflict_option(parser):
-    parser.add_argument("--conflict", action="store_true",
-                        help="Probar un conflicto con egui durante la recuperación. Requiere terminal.")
 
 
 def writer_steps(system):
     return [instructions(system, [key]) for key in ("r", "Delete")]
-
-
-def confirm(prompt):
-    try:
-        response = input(f"{prompt} [s/N] ")
-    except EOFError as error:
-        raise ValueError("El ensayo de conflicto necesita una terminal interactiva") from error
-    if response.strip().lower() != "s":
-        raise ValueError("No se confirmó el paso. Se conserva el directorio de prueba.")
 
 
 def run_conflict(path, system, qpa, apps, home, env, sequence, initial, verify_installation):

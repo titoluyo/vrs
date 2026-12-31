@@ -14,7 +14,7 @@ import tempfile
 
 from check_install import digest
 from compare_arch import checked_digest
-from native_conflict import conflict_option
+from native_prompts import recovery_options
 from native_recovery import guided, recovery_cases, rollback_info, write_report
 
 
@@ -92,7 +92,7 @@ def verified_session(package):
     return info, hashlib.sha256(raw).hexdigest()
 
 
-def trial(package, qpa, fallback=None, *, full_input=False, conflict=False):
+def trial(package, qpa, fallback=None, *, full_input=False, ime=False, conflict=False):
     info, index = verified_session(package)
     selected = info
     desktop = package.parent / "vrs-desktop"
@@ -108,7 +108,7 @@ def trial(package, qpa, fallback=None, *, full_input=False, conflict=False):
     # Una repetición conserva incluso el directorio de un intento interrumpido.
     directory = Path(tempfile.mkdtemp(prefix="ensayo-", dir=package.parent))
     output = directory / "prueba"
-    cases = recovery_cases(True, full_input=full_input)
+    cases = recovery_cases(True, full_input=full_input, ime=ime)
     report = guided(package, output, "Linux", qpa, cases, desktop=desktop, conflict=conflict)
     if (report["archive"] != info["archive"]
             or report["binaries"]["vrs-desktop"] != selected["desktop_sha256"]):
@@ -131,9 +131,7 @@ def main():
                         help="Repetir con un paquete local de confianza de este lanzador")
     parser.add_argument("--fallback", type=Path, metavar="PAQUETE_ANTERIOR",
                         help="Usar el egui de otra compilación local de este lanzador")
-    parser.add_argument("--full-input", action="store_true",
-                        help="Probar palabras, pestañas y ratón antes de recuperar con egui")
-    conflict_option(parser)
+    recovery_options(parser)
     args = parser.parse_args()
     if platform.system() != "Linux" or platform.machine() != "x86_64" or os.geteuid() == 0:
         parser.error("Ejecuta como usuario normal en Arch Linux x86_64")
@@ -158,10 +156,12 @@ def main():
         repeat.extend(["--fallback", str(fallback)])
     if args.full_input:
         repeat.append("--full-input")
+    if args.ime:
+        repeat.append("--ime")
     if args.conflict:
         repeat.append("--conflict")
     print(shlex.join(repeat), flush=True)
-    print(trial(package, qpa, fallback, full_input=args.full_input, conflict=args.conflict))
+    print(trial(package, qpa, fallback, full_input=args.full_input, ime=args.ime, conflict=args.conflict))
 
 
 if __name__ == "__main__":

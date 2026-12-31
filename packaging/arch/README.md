@@ -76,6 +76,11 @@ recuperación deja Qt abierto y vuelve a la terminal después de escribir
 la x. El lanzador espera dos respuestas y abre dos ventanas adicionales
 de egui, de una en una. Confirma solo si observaste lo indicado.
 
+Si ya tienes un método de entrada para componer 日, puedes añadir
+`--ime` para [cancelar y confirmar una composición](../../parity/phase76g/guided/IME.md).
+Son tres ventanas adicionales. Confirma en la terminal si viste el texto
+provisional y la posición de la vista al cancelar.
+
 Guarda la ruta del paquete que muestra `--repeat` y el identificador del
 commit. Si conservas otra compilación, puedes [probar egui de la versión
 anterior](#volver-a-una-versión-anterior-de-egui) sin recompilar.

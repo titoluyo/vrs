@@ -149,7 +149,9 @@ tardías de edición y el cursor que conserva la vista abierta.
 
 El [ensayo de entrada con IBus](IME.md) compara la composición sobre
 una selección con VS Code 1.151.1. En el perfil Wayland solo el editor
-es un cliente nativo del compositor anidado.
+es un cliente nativo del compositor anidado. El [recorrido guiado
+con IME](guided/IME.md) verifica la recuperación en egui tras confirmar
+un carácter en Qt y registra las observaciones sobre la vista.
 
 La [prueba de AltGr](altgr/README.md) compara Qt, egui y Code con el mapa
 español en Xvfb y Sway. Incluye una comprobación separada de las dos

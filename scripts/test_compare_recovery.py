@@ -44,6 +44,35 @@ class ComparisonTests(unittest.TestCase):
         rollback = self.trial["rollback"]
         del rollback["previous_source_sha256"], rollback["previous_archive"]
 
+    def test_ime_evidence_in_isolated_linux_sessions(self):
+        reports = json.loads((ROOT.parent / "guided/ime.json").read_bytes())
+        for qpa in ("xcb", "wayland"):
+            report = reports[qpa]
+            self.assertEqual(recovery.check_diagnostic(report["diagnostic"]), "Linux")
+            self.assertEqual(report["diagnostic"]["qpa"], qpa)
+            recovery.session_details(report["session"], "Linux", qpa)
+            recovery.check_steps(report, "Linux", recovery.recovery_cases(False, ime=True))
+            for record in report["ime"][:2]:
+                self.assertFalse(record["observation"]["terminal"])
+
+    def test_both_runs_require_the_same_ime_observations(self):
+        records = json.loads((ROOT.parent / "guided/ime.json").read_bytes())["xcb"]["ime"]
+        self.control["ime"] = records
+        with self.assertRaisesRegex(ValueError, "recorridos"):
+            recovery.compare(self.control, self.trial)
+        self.trial["ime"] = deepcopy(records)
+        result = recovery.compare(self.control, self.trial)
+        self.assertEqual(result["ime"], {"terminal": False})
+        self.assertEqual(result["saved_bytes"]["ime"], [2206, 2209, 2206])
+        self.trial["ime"][0]["observation"]["terminal"] = True
+        with self.assertRaisesRegex(ValueError, "observaciones"):
+            recovery.compare(self.control, self.trial)
+        for field, value in (("confirmed", 1), ("terminal", 0), ("prompt", "otra pregunta")):
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                invalid = deepcopy(records)
+                invalid[1]["observation"][field] = value
+                recovery.compare(dict(self.control, ime=invalid), dict(self.trial, ime=invalid))
+
     def test_both_revisions_must_verify_the_same_conflict(self):
         first = self.control["recovery"][0]
         original, _ = recovery.recovery_cases(False)["recovery"]

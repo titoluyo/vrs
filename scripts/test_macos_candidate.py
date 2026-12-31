@@ -12,6 +12,7 @@ import candidate_pair as pair
 import ci_packages
 from check_install import digest
 import macos_candidate as mac
+from native_cases import instructions
 import packaged_recovery as session
 
 
@@ -87,7 +88,7 @@ class MacPackages(unittest.TestCase):
             self.build(packages, arch=arch, probe=False)
             index = packages / "packages.json"
             dest = self.base / f"output-{arch}"
-            argv = ["packaged_recovery.py", str(index), str(dest), "--with-editing", "--conflict"]
+            argv = ["packaged_recovery.py", str(index), str(dest), "--with-editing", "--ime", "--conflict"]
             with (self.subTest(arch=arch), patch("sys.argv", argv), patch("builtins.print"),
                   patch.object(session.platform, "system", return_value="Darwin"),
                   patch.object(session.platform, "machine", return_value=arch),
@@ -97,7 +98,9 @@ class MacPackages(unittest.TestCase):
                 qt, _, system, backend, cases = run.call_args.args
                 self.assertTrue(run.call_args.kwargs["conflict"])
                 self.assertEqual((system, backend), ("Darwin", "cocoa"))
-                self.assertEqual(list(cases), ["words", "recovery"])
+                self.assertEqual(list(cases), ["words", "ime", "recovery"])
+                keys = instructions(system, cases["ime"][1][0][1])
+                self.assertEqual((keys[0], keys[-3]), ("Cmd+Arriba", "Fn+Retroceso"))
                 self.assertEqual(mac.executable(qt).read_bytes(), self.binary.read_bytes())
                 report = json.loads((dest / "report.json").read_bytes())
                 self.assertEqual(report["index"], digest(index))

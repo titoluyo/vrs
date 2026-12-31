@@ -20,6 +20,25 @@ def recovery_case():
     ]
 
 
+def ime_case():
+    # Suprimir tras cancelar permite distinguir una selección restaurada de
+    # una borrada o colapsada. Solo el segundo paso debe guardar 日.
+    rest = " café e\u0301 🌍\r\n" + "".join(f"{i:03} texto\r\n" for i in range(2, 201))
+    away = "Gira la rueda hasta ocultar la fila 1 sin hacer clic"
+    return "foo" + rest, [
+        ("vrs-qt", ["shift+Right"] * 3 + [away, "Empieza a componer 日",
+                                         "Cancela la composición sin confirmar", "Delete"], rest),
+        ("vrs-qt", [away, "Compón y confirma 日 al principio"], "日" + rest),
+        ("vrs-desktop", ["Delete"], rest),
+    ]
+
+
+IME_CHECKS = (
+    "¿Viste la composición en la primera fila y recuperaste la vista desplazada al cancelar?",
+    "¿Viste la composición en la primera fila antes de confirmar 日 con el IME?",
+)
+
+
 def tab_case():
     # A es el archivo. Con tres vistas A B C se distingue avanzar de retroceder.
     initial = "café e\u0301 👩🏽‍💻\r\n"
@@ -74,13 +93,15 @@ def instructions(system, keys):
             *(edit.get(key, key) for key in keys), f"{primary}+S", f"{primary}+Mayús+W"]
 
 
-def recovery_cases(with_editing, *, full_input=False):
+def recovery_cases(with_editing, *, full_input=False, ime=False):
     cases = {}
     if with_editing or full_input:
         cases["words"] = word_case()
     if full_input:
         cases["tabs"] = tab_case()
         cases["mouse"] = mouse_case()
+    if ime:
+        cases["ime"] = ime_case()
     cases["recovery"] = recovery_case()
     return cases
 
@@ -91,5 +112,8 @@ GUIDES = {
              "sesión 東京.txt. Si sigues en un archivo sin nombre, cierra sin escribir ni guardar."),
     "mouse": ("Selección con el ratón. En los arrastres mantén pulsado el segundo clic y suelta "
               "antes de escribir. Usa minúsculas. Si falla un gesto, cierra sin corregir el texto."),
+    "ime": ("Composición con IME. Usa un método que permita elegir 日, sin pegar. "
+            "Comprueba la fila de escritura y la posición al cancelar antes de borrar. "
+            "Tras cerrar cada ventana de Qt de esta sección, responde en la terminal."),
     "recovery": "Recuperación con egui",
 }
