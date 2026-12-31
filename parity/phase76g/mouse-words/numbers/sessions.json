@@ -1,0 +1,63 @@
+{
+  "binaries": {
+    "code": "1211cf04b2b83bd76856e971817272d6a2da79458b8eb6702261762e656b2bae",
+    "before": "95d9c07e0a5f31ac88f3bd456b75f7c2f4dbdeccfff7db314197ac771f055906",
+    "after": "f059b49790c553af6399e090bd34a96826192ca8e2363af425ac11ed97ba71f3"
+  },
+  "profiles": {
+    "x11": {
+      "ref1": {
+        "states": "f249b35bd1547b66db5f1ffff4cc39f3bf896ad0bed1eb469255d8f297f8ad3e",
+        "file": "eea5e98b0d972a13bc7711ed9a83bc2a7c08d15368c4d151f073573430b02f6f",
+        "difference": 0.0
+      },
+      "ref2": {
+        "states": "f249b35bd1547b66db5f1ffff4cc39f3bf896ad0bed1eb469255d8f297f8ad3e",
+        "file": "eea5e98b0d972a13bc7711ed9a83bc2a7c08d15368c4d151f073573430b02f6f",
+        "difference": 2.59195
+      },
+      "ref3": {
+        "states": "f249b35bd1547b66db5f1ffff4cc39f3bf896ad0bed1eb469255d8f297f8ad3e",
+        "file": "eea5e98b0d972a13bc7711ed9a83bc2a7c08d15368c4d151f073573430b02f6f",
+        "difference": 2.59195
+      },
+      "before": {
+        "states": "6cd3c74474df3e7e273d785d894360e9318dbfa483e9fc8d810d615a70ae35d1",
+        "file": "eea5e98b0d972a13bc7711ed9a83bc2a7c08d15368c4d151f073573430b02f6f",
+        "difference": 32.71264
+      },
+      "after": {
+        "states": "f249b35bd1547b66db5f1ffff4cc39f3bf896ad0bed1eb469255d8f297f8ad3e",
+        "file": "eea5e98b0d972a13bc7711ed9a83bc2a7c08d15368c4d151f073573430b02f6f",
+        "difference": 16.11494
+      }
+    },
+    "wayland": {
+      "ref1": {
+        "states": "f249b35bd1547b66db5f1ffff4cc39f3bf896ad0bed1eb469255d8f297f8ad3e",
+        "file": "eea5e98b0d972a13bc7711ed9a83bc2a7c08d15368c4d151f073573430b02f6f",
+        "difference": 0.0
+      },
+      "ref2": {
+        "states": "f249b35bd1547b66db5f1ffff4cc39f3bf896ad0bed1eb469255d8f297f8ad3e",
+        "file": "eea5e98b0d972a13bc7711ed9a83bc2a7c08d15368c4d151f073573430b02f6f",
+        "difference": 0.0
+      },
+      "ref3": {
+        "states": "f249b35bd1547b66db5f1ffff4cc39f3bf896ad0bed1eb469255d8f297f8ad3e",
+        "file": "eea5e98b0d972a13bc7711ed9a83bc2a7c08d15368c4d151f073573430b02f6f",
+        "difference": 0.0
+      },
+      "before": {
+        "states": "6cd3c74474df3e7e273d785d894360e9318dbfa483e9fc8d810d615a70ae35d1",
+        "file": "eea5e98b0d972a13bc7711ed9a83bc2a7c08d15368c4d151f073573430b02f6f",
+        "difference": 32.71264
+      },
+      "after": {
+        "states": "f249b35bd1547b66db5f1ffff4cc39f3bf896ad0bed1eb469255d8f297f8ad3e",
+        "file": "eea5e98b0d972a13bc7711ed9a83bc2a7c08d15368c4d151f073573430b02f6f",
+        "difference": 14.45402
+      }
+    }
+  }
+}

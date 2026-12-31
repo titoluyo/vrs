@@ -9,7 +9,10 @@ La ventana anterior sigue disponible mediante
 Abrir un archivo con `target/qt/vrs-qt ruta/al/archivo`. Se puede escribir
 antes de terminar de construir el índice. Usar las flechas, Inicio, Fin,
 Av Pág o Re Pág para navegar, Mayús para extender la selección y arrastrar
-con el ratón para seleccionar texto. Con el botón izquierdo pulsado,
+con el ratón para seleccionar texto. Pulsar un [número de línea](../parity/phase76g/mouse-words/numbers/README.md)
+selecciona la fila con su salto. Arrastrar desde el número selecciona filas
+completas. Mayús+clic amplía o reduce la selección desde el punto original.
+Con el botón izquierdo pulsado,
 [mantener el puntero fuera del editor](../parity/phase76g/mouse-words/ARRASTRE.md)
 amplía la selección. Volver al interior detiene el desplazamiento y
 permite ajustar el extremo. Soltar termina el gesto. Para comprobar el flujo

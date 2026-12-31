@@ -115,6 +115,7 @@ def main():
     mode.add_argument("--palette", action="store_true", help="Consultar atajos desde la paleta")
     mode.add_argument("--words", action="store_true", help="Seleccionar y borrar por palabra")
     mode.add_argument("--drag-scroll", action="store_true", help="Arrastrar fuera del editor")
+    mode.add_argument("--line-numbers", action="store_true", help="Seleccionar desde los números de línea")
     mode.add_argument("--mouse-words", action="store_true", help="Seleccionar palabras con el ratón")
     mode.add_argument("--split-scroll", action="store_true", help="Dividir con el cursor fuera de pantalla")
     mode.add_argument("--track", action="store_true", help="Saltar y arrastrar la barra del editor")
@@ -147,6 +148,10 @@ def main():
         import drag_scroll
         capture(args, drag_scroll.setup, drag_scroll.exercise)
         check = drag_scroll.validate
+    elif args.line_numbers:
+        import line_numbers
+        capture(args, line_numbers.setup, line_numbers.exercise)
+        check = line_numbers.validate
     elif args.mouse_words:
         import mouse_words
         capture(args, mouse_words.setup, mouse_words.exercise)

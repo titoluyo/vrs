@@ -241,6 +241,37 @@ static int selectWithMouse(const QTemporaryDir &dir) {
     press(editor, Qt::Key_Right);
     send(QEvent::MouseButtonPress, 6, 20010);
     CHECK(text->selectionCount() == 0 && sample.progress().bytes == size_t(bytes.size()));
+
+    const auto number = [&](QEvent::Type type, int offset, Qt::KeyboardModifiers modifiers = {}) {
+        const auto cell = text->characterRect(offset);
+        const QPoint point(text->characterRect(0).left() - 30, cell.center().y());
+        const auto button = type == QEvent::MouseMove ? Qt::NoButton : Qt::LeftButton;
+        QMouseEvent event(type, view->mapFromGlobal(point), point, button, Qt::LeftButton, modifiers);
+        QApplication::sendEvent(view, &event);
+    };
+    number(QEvent::MouseButtonPress, 0);
+    CHECK(selected() == QStringLiteral("uno  café.foo_bar\r\n"));
+    number(QEvent::MouseButtonDblClick, 0);
+    CHECK(selected() == QStringLiteral("uno  café.foo_bar\r\n"));
+    number(QEvent::MouseMove, 20);
+    CHECK(selected().toUtf8() == bytes);
+    number(QEvent::MouseButtonPress, 20);
+    CHECK(selected() == QStringLiteral("fin"));
+    number(QEvent::MouseMove, 0);
+    CHECK(selected().toUtf8() == bytes && text->cursorPosition() == 0);
+    number(QEvent::MouseButtonPress, 20, Qt::ShiftModifier);
+    CHECK(selected() == QStringLiteral("fin"));
+    press(editor, Qt::Key_Home, Qt::ControlModifier);
+    press(editor, Qt::Key_Right);
+    number(QEvent::MouseButtonPress, 20, Qt::ShiftModifier);
+    CHECK(selected() == QStringLiteral("no  café.foo_bar\r\nfin"));
+    number(QEvent::MouseMove, 0);
+    CHECK(text->selectionCount() == 0 && text->cursorPosition() == 1);
+    number(QEvent::MouseButtonPress, 0);
+    press(editor, Qt::Key_Delete);
+    CHECK(text->text(0, text->characterCount()) == QStringLiteral("fin"));
+    press(editor, Qt::Key_Z, Qt::ControlModifier);
+    CHECK(text->text(0, text->characterCount()).toUtf8() == bytes);
     CHECK(sample.close());
     return 0;
 }

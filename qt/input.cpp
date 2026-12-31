@@ -261,9 +261,9 @@ bool Window::selectAt(size_t token, vrs::Point position, bool extend) {
     }
 }
 
-bool Window::selectSpan(size_t token, vrs::Point anchor, vrs::Point head, bool lines) {
+bool Window::selectSpan(size_t token, vrs::Point anchor, vrs::Point head, vrs::PointerSpan span) {
     try {
-        session->select_span(token, anchor, head, lines);
+        session->select_span(token, anchor, head, span);
         refresh(false);
         return true;
     } catch (const std::exception &error) {

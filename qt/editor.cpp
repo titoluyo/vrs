@@ -95,6 +95,14 @@ int Editor::step() const { return std::max(19, fontMetrics().height()); }
 int Editor::gutter() const {
     return std::max(70, fontMetrics().horizontalAdvance(QString::number(rows)) + numberInset + numberGap);
 }
+bool Editor::onLineNumber(QPoint pixel) const {
+    if (pixel.x() < numberInset || pixel.x() >= gutter() - numberGap)
+        return false;
+    const auto offset = viewportScroll();
+    const int y = pixel.y() - textTop + offset.clipped;
+    return y >= 0 && y / step() < rows - offset.row;
+}
+
 int Editor::pageSize() const { return std::max(1, (viewport()->height() - textTop) / step()); }
 
 void Editor::sync(const vrs::Pane &pane, bool reveal, bool tick) {
@@ -113,6 +121,7 @@ void Editor::sync(const vrs::Pane &pane, bool reveal, bool tick) {
     if (changed || !pane.active)
         cancelMouseSelection();
     if (changed || moved || !pane.active) {
+        lineAnchor.reset();
         context.reset();
         clearPreedit();
     }
@@ -503,7 +512,9 @@ void Editor::paintEvent(QPaintEvent *) {
         const auto x = std::max<qreal>(numberInset, margin - numberGap - metrics.horizontalAdvance(number));
         painter.drawText(QPointF(x, y + fontMetrics().ascent()), number);
         painter.save();
-        painter.setClipRect(margin, 0, viewport()->width(), viewport()->height());
+        // Una fuente de sustitución puede superar la altura de la cuadrícula.
+        // Respetar la misma fila que usan el ratón y el lector de pantalla.
+        painter.setClipRect(margin, y, viewport()->width(), step());
         painter.setPen(QColor::fromRgb(colors.foreground));
         if (caret && composing()) {
             drawPreedit(painter, QPointF(left, y), *layout);

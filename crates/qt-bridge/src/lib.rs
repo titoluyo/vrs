@@ -34,6 +34,12 @@ mod generated {
             column: usize,
         }
 
+        enum PointerSpan {
+            Words,
+            Lines,
+            ToLine,
+        }
+
         #[derive(Default)]
         struct RowUpdate {
             single: bool,
@@ -397,7 +403,7 @@ mod generated {
                 token: usize,
                 anchor: Point,
                 head: Point,
-                lines: bool,
+                span: PointerSpan,
             ) -> Result<()>;
             fn point(self: &mut Session, token: usize, position: Point, extend: bool)
             -> Result<()>;

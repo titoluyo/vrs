@@ -1,0 +1,100 @@
+[
+  {
+    "name": "single",
+    "focus": true,
+    "clipboard": "uno  café.foo_bar  ++  élan\r\n",
+    "highlighted": []
+  },
+  {
+    "name": "down",
+    "focus": true,
+    "clipboard": "uno  café.foo_bar  ++  élan\r\ndos  👩🏽‍💻  東京 fin\r\ntres",
+    "highlighted": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "name": "up",
+    "focus": true,
+    "clipboard": "afé.foo_bar  ++  élan\r\ndos  👩🏽‍💻  東京 fin\r\n",
+    "highlighted": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "name": "double",
+    "focus": true,
+    "clipboard": "uno",
+    "highlighted": [
+      1
+    ]
+  },
+  {
+    "name": "extend",
+    "focus": true,
+    "clipboard": "dos  👩🏽‍💻  東京 fin\r\n",
+    "highlighted": [
+      2,
+      3
+    ]
+  },
+  {
+    "name": "reverse",
+    "focus": true,
+    "clipboard": "uno  café.foo_bar  ++  élan\r\n",
+    "highlighted": [
+      1
+    ]
+  },
+  {
+    "name": "again",
+    "focus": true,
+    "clipboard": "dos  👩🏽‍💻  東京 fin\r\n",
+    "highlighted": [
+      2,
+      3
+    ]
+  },
+  {
+    "name": "from-text",
+    "focus": true,
+    "clipboard": "  👩🏽‍💻  東京 fin\r\n",
+    "highlighted": [
+      2,
+      3
+    ]
+  },
+  {
+    "name": "up-from-text",
+    "focus": true,
+    "clipboard": "uno  café.foo_bar  ++  élan\r\ndos",
+    "highlighted": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "name": "same-row",
+    "focus": true,
+    "clipboard": "dos",
+    "highlighted": [
+      2,
+      3
+    ]
+  },
+  {
+    "name": "up-from-line",
+    "focus": true,
+    "clipboard": "uno  café.foo_bar  ++  élan\r\ndos  👩🏽‍💻  東京 fin\r\n",
+    "highlighted": [
+      1,
+      2,
+      3
+    ]
+  }
+]

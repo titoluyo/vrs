@@ -30,7 +30,7 @@ public:
     void pastePrimary(Editor &editor, vrs::Point point);
     void publishPrimary(size_t token);
     bool selectAt(size_t token, vrs::Point position, bool extend);
-    bool selectSpan(size_t token, vrs::Point anchor, vrs::Point head, bool lines);
+    bool selectSpan(size_t token, vrs::Point anchor, vrs::Point head, vrs::PointerSpan span);
     void explore(uint64_t generation, size_t row, bool permanent);
     void reload();
     void tab(size_t token, vrs::TabAction action);

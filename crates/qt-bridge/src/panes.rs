@@ -158,28 +158,33 @@ impl Session {
         token: usize,
         anchor: ffi::Point,
         head: ffi::Point,
-        lines: bool,
+        span: ffi::PointerSpan,
     ) -> Result<(), Error> {
         self.ready()?;
         let view = self.view(token).ok_or(Closed)?;
         let editor = self.tabs.editor(view.document()).ok_or(Closed)?;
-        let selection = if lines {
+        let at = |p: ffi::Point| {
             editor
+                .line(p.row)
+                .and_then(|line| line.at_utf16(p.column))
+                .ok_or(Error::Position)
+        };
+        let selection = match span {
+            ffi::PointerSpan::Lines => editor
                 .line_selection(anchor.row, head.row)
-                .ok_or(Error::Position)?
-        } else {
-            let at = |p: ffi::Point| {
-                editor
-                    .line(p.row)
-                    .and_then(|line| line.at_utf16(p.column))
-                    .ok_or(Error::Position)
-            };
-            let start = at(anchor)?;
-            let end = if head == anchor { start } else { at(head)? };
-            editor.word_selection(Selection {
-                anchor: start,
-                head: end,
-            })?
+                .ok_or(Error::Position)?,
+            ffi::PointerSpan::ToLine => editor
+                .selection_to_line(at(anchor)?, head.row)
+                .ok_or(Error::Position)?,
+            ffi::PointerSpan::Words => {
+                let start = at(anchor)?;
+                let end = if head == anchor { start } else { at(head)? };
+                editor.word_selection(Selection {
+                    anchor: start,
+                    head: end,
+                })?
+            }
+            _ => return Err(Error::Position),
         };
         self.focus_pointer(view)?;
         self.tabs.select(selection)?;

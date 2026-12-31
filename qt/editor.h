@@ -56,6 +56,8 @@ private:
     void mouseMoveEvent(QMouseEvent *) override;
     void mouseReleaseEvent(QMouseEvent *) override;
     bool viewportEvent(QEvent *) override;
+    bool onLineNumber(QPoint pixel) const;
+    void startSpan(QMouseEvent *event, vrs::Point origin, vrs::Point point, vrs::PointerSpan span);
     void stopDrag();
     void cancelMouseSelection();
     void extendDrag();
@@ -66,9 +68,11 @@ private:
         vrs::Point origin;
         QPoint pixel;
         quint64 timestamp;
-        bool lines;
+        vrs::PointerSpan span;
     };
     std::optional<MouseSelection> mouseSelection;
+    // Mayús puede invertir el arrastre aun después de soltar y copiar.
+    std::optional<vrs::Point> lineAnchor;
     int step() const;
     EditorScroll viewportScroll() const;
     int rowTop(int row) const;

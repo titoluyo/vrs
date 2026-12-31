@@ -123,6 +123,18 @@ impl Editor {
         })
     }
 
+    /// Desde un cursor dentro del texto, extender hasta el borde lejano
+    /// de la fila pulsada. Volver a su propia fila cancela la extensión.
+    pub fn selection_to_line(&self, anchor: Position, row: usize) -> Option<Selection> {
+        let origin = self.doc.utf16_position(anchor).ok()?.line;
+        let head = if origin == row {
+            anchor
+        } else {
+            self.line_selection(origin, row)?.head
+        };
+        Some(Selection { anchor, head })
+    }
+
     pub fn cursor(&self) -> Result<(usize, usize), Error> {
         let head = self.selection().head;
         let row = self.doc.utf16_position(head)?.line;

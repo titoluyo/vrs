@@ -8,6 +8,15 @@
 #include <algorithm>
 #include <cstdlib>
 
+void Editor::startSpan(QMouseEvent *event, vrs::Point origin, vrs::Point point, vrs::PointerSpan span) {
+    if (!owner.selectSpan(id, origin, point, span))
+        return;
+    mouseSelection = MouseSelection{origin, event->pos(), event->timestamp(), span};
+    dragPoint = event->pos();
+    if (span == vrs::PointerSpan::Lines)
+        lineAnchor = origin;
+}
+
 void Editor::mousePressEvent(QMouseEvent *event) {
     if (retired)
         return;
@@ -15,15 +24,23 @@ void Editor::mousePressEvent(QMouseEvent *event) {
     cancelMouseSelection();
     if (event->button() == Qt::LeftButton) {
         const auto point = hit(event->pos());
+        const auto modifiers = event->modifiers();
+        if (!composing() && (!modifiers || modifiers == Qt::ShiftModifier) && onLineNumber(event->pos())) {
+            if (!modifiers)
+                startSpan(event, point, point, vrs::PointerSpan::Lines);
+            else if (lineAnchor)
+                startSpan(event, *lineAnchor, point, vrs::PointerSpan::Lines);
+            else
+                startSpan(event, anchor, point, vrs::PointerSpan::ToLine);
+            return;
+        }
+        lineAnchor.reset();
         // Qt entrega el tercer clic como una pulsación normal.
         const auto *hints = QGuiApplication::styleHints();
-        if (previous && !previous->lines && !event->modifiers() &&
+        if (previous && previous->span == vrs::PointerSpan::Words && !modifiers &&
             event->timestamp() - previous->timestamp <= quint64(hints->mouseDoubleClickInterval()) &&
             (event->pos() - previous->pixel).manhattanLength() <= hints->mouseDoubleClickDistance()) {
-            if (owner.selectSpan(id, point, point, true)) {
-                mouseSelection = MouseSelection{point, event->pos(), event->timestamp(), true};
-                dragPoint = event->pos();
-            }
+            startSpan(event, point, point, vrs::PointerSpan::Lines);
         } else if (owner.selectAt(id, point, event->modifiers().testFlag(Qt::ShiftModifier))) {
             dragPoint = event->pos();
         }
@@ -33,16 +50,13 @@ void Editor::mousePressEvent(QMouseEvent *event) {
 }
 
 void Editor::mouseDoubleClickEvent(QMouseEvent *event) {
-    if (event->button() != Qt::LeftButton || event->modifiers() || composing())
-        return mousePressEvent(event);
     if (retired)
         return;
+    if (event->button() != Qt::LeftButton || event->modifiers() || composing() || onLineNumber(event->pos()))
+        return mousePressEvent(event);
     cancelMouseSelection();
     const auto point = hit(event->pos());
-    if (owner.selectSpan(id, point, point, false)) {
-        dragPoint = event->pos();
-        mouseSelection = MouseSelection{point, event->pos(), event->timestamp(), false};
-    }
+    startSpan(event, point, point, vrs::PointerSpan::Words);
 }
 
 void Editor::stopDrag() {
@@ -89,12 +103,14 @@ void Editor::extendDrag() {
                        std::clamp(dragPoint->y(), 0, bounds.bottom()));
     const auto point = hit(pixel);
     const bool accepted = mouseSelection
-        ? owner.selectSpan(id, mouseSelection->origin, point, mouseSelection->lines)
+        ? owner.selectSpan(id, mouseSelection->origin, point, mouseSelection->span)
         : owner.selectAt(id, point, true);
     if (!accepted) {
         cancelMouseSelection();
         return;
     }
+    if (mouseSelection && mouseSelection->span == vrs::PointerSpan::Lines)
+        lineAnchor = mouseSelection->origin;
     if (!dragPoint || bounds.contains(*dragPoint))
         dragTimer->stop();
     else if (!dragTimer->isActive())
@@ -123,8 +139,9 @@ void Editor::scrollDrag() {
     const auto position = *dragPoint;
     const bool vertical = advance(verticalScrollBar(), position.y(), viewport()->height(),
                                   grid.singleStep());
-    const bool horizontal = advance(horizontalScrollBar(), position.x(), viewport()->width(),
-                                    std::max(1, fontMetrics().horizontalAdvance(' ')) * 4);
+    const bool horizontal = (!mouseSelection || mouseSelection->span == vrs::PointerSpan::Words) &&
+        advance(horizontalScrollBar(), position.x(), viewport()->width(),
+                std::max(1, fontMetrics().horizontalAdvance(' ')) * 4);
     if (vertical || horizontal)
         extendDrag();
     else

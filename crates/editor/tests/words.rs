@@ -141,3 +141,32 @@ fn line_selection_uses_real_endings_and_keeps_the_index_progressive() -> Result 
     assert!(large.document().advance_index(0) < large.document().text().len());
     Ok(())
 }
+
+#[test]
+fn line_extension_keeps_the_text_anchor_and_reverses_at_line_boundaries() -> Result {
+    let mut editor = Editor::new(Document::new("abc\r\n👩🏽‍💻e\u{301}x\r\nfin".into()));
+    let anchor = Position(5);
+    for (row, head, text) in [(2, 11, "e\u{301}x\r\nfin"), (0, 0, "abc\r\n👩🏽‍💻"), (1, 5, "")]
+    {
+        let range = editor
+            .selection_to_line(anchor, row)
+            .ok_or("fila ausente")?;
+        assert_eq!(range, selection(5, head));
+        editor.select(range)?;
+        assert_eq!(editor.selected()?, text);
+    }
+    assert_eq!(
+        editor.selection_to_line(Position(11), 2),
+        Some(selection(11, 11))
+    );
+    assert!(editor.selection_to_line(anchor, 3).is_none());
+    assert!(editor.selection_to_line(Position(12), 2).is_none());
+    assert_eq!(editor.revision(), 0);
+    let large = Editor::new(Document::new("uno dos\r\n".repeat(100_000)));
+    assert_eq!(
+        large.selection_to_line(Position(3), 1),
+        Some(selection(3, 16))
+    );
+    assert!(large.document().advance_index(0) < large.document().text().len());
+    Ok(())
+}

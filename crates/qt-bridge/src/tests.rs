@@ -1861,6 +1861,7 @@ fn mac_bracket_shortcuts_switch_views_without_inserting_text() -> Result {
 
 #[test]
 fn pointer_spans_validate_both_endpoints_before_changing_view() -> Result {
+    use ffi::PointerSpan;
     let mut s = session();
     let first = s.tabs.active().token();
     s.insert(first, "👩🏽‍💻 café\r\nfin")?;
@@ -1870,18 +1871,35 @@ fn pointer_spans_validate_both_endpoints_before_changing_view() -> Result {
     let cafe = point(0, 9);
     let last = point(1, 1);
     for invalid in [point(0, 1), point(0, 4), point(1, 4), point(2, 0)] {
-        assert!(s.select_span(first, cafe, invalid, false).is_err());
+        assert!(
+            s.select_span(first, cafe, invalid, PointerSpan::Words)
+                .is_err()
+        );
         assert_eq!(s.tabs.active().token(), second);
     }
-    s.select_span(first, cafe, cafe, false)?;
+    assert!(
+        s.select_span(first, point(0, 1), last, PointerSpan::ToLine)
+            .is_err()
+    );
+    assert!(
+        s.select_span(first, cafe, point(2, 0), PointerSpan::ToLine)
+            .is_err()
+    );
+    assert_eq!(s.tabs.active().token(), second);
+    s.select_span(first, cafe, last, PointerSpan::ToLine)?;
+    assert_eq!(s.selected(first)?, "afé\r\nfin");
+    s.select_span(first, cafe, cafe, PointerSpan::Words)?;
     assert_eq!(s.selected(first)?, "café");
     assert_eq!(s.selected(second)?, "");
-    s.select_span(first, last, cafe, false)?;
+    s.select_span(first, last, cafe, PointerSpan::Words)?;
     assert_eq!(s.selected(first)?, "café\r\nfin");
     assert_eq!(s.panes(false)?[0].head.column, 8);
-    s.select_span(first, point(0, 0), cafe, true)?;
+    s.select_span(first, point(0, 0), cafe, PointerSpan::Lines)?;
     assert_eq!(s.selected(first)?, "👩🏽‍💻 café\r\n");
-    assert!(s.select_span(usize::MAX, last, last, false).is_err());
+    assert!(
+        s.select_span(usize::MAX, last, last, PointerSpan::Words)
+            .is_err()
+    );
     assert_eq!(s.selected(first)?, "👩🏽‍💻 café\r\n");
     Ok(())
 }
