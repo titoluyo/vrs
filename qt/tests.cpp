@@ -440,7 +440,10 @@ static int indexPaints(const QTemporaryDir &dir) {
     CHECK(pane.state.lines == 12001);
     Editor editor(owner, *session, pane.token);
     editor.resize(640, 240);
-    pane.state.lines = 1000;
+    // Aislar el área de texto de los repintados de la barra superpuesta.
+    // La barra oculta conserva el rango y sigue permitiendo desplazarse.
+    editor.setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    pane.state.lines = 1011;
     editor.sync(pane, false, false);
     editor.show();
     QApplication::processEvents();
@@ -459,17 +462,27 @@ static int indexPaints(const QTemporaryDir &dir) {
         QApplication::sendPostedEvents(nullptr, QEvent::UpdateRequest);
         return observer.painted;
     };
-    CHECK(!tick(1000));
-    CHECK(!tick(2000));
-    // Una cifra adicional puede ensanchar el margen.
-    const auto metrics = editor.fontMetrics();
-    if (metrics.horizontalAdvance("10000") > std::max(25, metrics.horizontalAdvance("2000")))
-        CHECK(tick(10000));
+    // Una fuente de sustitución puede dar anchos distintos a 1000 y 2000.
+    // Conservar los mismos dígitos y pares para probar el margen constante.
+    auto *horizontal = editor.horizontalScrollBar();
+    const auto width = horizontal->pageStep();
+    const auto limit = editor.verticalScrollBar()->maximum();
+    CHECK(!tick(1011));
+    CHECK(!tick(1101));
+    CHECK(horizontal->pageStep() == width && editor.verticalScrollBar()->maximum() > limit);
+    // Usar el espacio disponible para comprobar también los cambios de un píxel.
+    for (const size_t lines : {2000, 10111}) {
+        const auto before = horizontal->pageStep();
+        const auto painted = tick(lines);
+        CHECK(painted == (horizontal->pageStep() != before));
+    }
     editor.verticalScrollBar()->triggerAction(QAbstractSlider::SliderToMaximum);
     QApplication::processEvents();
     const auto row = editor.scrollPosition().row;
     CHECK(row > 0);
-    CHECK(tick(pane.state.lines + 1));
+    const auto before = horizontal->pageStep();
+    CHECK(tick(11011));
+    CHECK(horizontal->pageStep() == before);
     CHECK(editor.scrollPosition().row == row);
     return 0;
 }

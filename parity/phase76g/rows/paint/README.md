@@ -142,3 +142,62 @@ FreeType se ejecutaron ventana, edición y la prueba de indexación con
 filas de 128 bytes y teclado. Wine registró avisos de integración del
 menú y de Bluetooth. Las cifras de Wine quedan fuera de la comparación.
 Se requiere una sesión gráfica real en cada destino para cerrar 7.6G.
+
+## Regresión visual del repintado
+
+Se repitieron P01–P06 en Linux x64 con Qt 6.8.2 en release, Xvfb y
+Sway 1.10.1 anidado sin XWayland. En cada perfil coinciden byte a byte
+las 46 capturas y las seis trazas de Qt antes y después de la optimización.
+El [inventario de SHA-256](captures.csv) identifica cada par. Las capturas
+se recogieron antes de confirmar los cambios en Git. El campo de revisión
+local aún señalaba al control. Se distinguieron los ejecutables por su hash.
+
+| Código | SHA-256 de vrs-qt |
+|---|---|
+| b5fde1e | `67c4b209801877e7a409e3a00e611b165dd2b369b6d4e11653c48dcc77c78773` |
+| 813cc98 | `dbff907ecf8200f7b9fb0ada213e3cacf56ce55999f7ada9da15cb7c5fa7bddb` |
+
+Para cada versión se ejecutó [check_state.py](../../../check_state.py)
+con `--qt-input` frente a las tres repeticiones de VS Code 1.151.1
+del mismo perfil. Coincidieron entradas, archivos, portapapeles, foco de
+ventana, documento y marca de cambios. Quedan fuera de esta comprobación
+el foco interno, la selección y los anuncios del lector de pantalla.
+
+La tabla muestra la mediana del porcentaje de píxeles RGB distintos
+frente a la primera referencia. [compare.py](../../../compare.py) calcula
+además la mayor variación entre pares de referencias de cada paso.
+Los 46 pasos de cada perfil la superaron. Los resultados de las dos
+versiones de Qt coincidieron también en las 324 comparaciones regionales
+por perfil. Persisten las diferencias visuales con VS Code en los seis casos.
+
+| Caso | Pasos | [X11](x11-results.csv) | [Wayland](wayland-results.csv) |
+|---|---:|---:|---:|
+| P01 | 9 | 10,61 % | 12,01 % |
+| P02 | 6 | 8,48 % | 10,82 % |
+| P03 | 8 | 9,74 % | 11,04 % |
+| P04 | 8 | 11,27 % | 12,35 % |
+| P05 | 7 | 12,64 % | 12,70 % |
+| P06 | 8 | 11,50 % | 11,58 % |
+| Total | 46 | 10,63 % | 11,56 % |
+
+Para repetir, generar un directorio por ejecutable con
+[x11.py](../../../x11.py) o [sway_flow.py](../../../sway_flow.py) en modo
+`qt`. Usar las referencias `ref1`, `ref2` y `ref3` de `parity/linux` o
+`parity/phase76g/sway` respectivamente. Ejecutar [regions.py](../../../regions.py)
+con esas tres referencias para obtener las tablas de
+[X11](x11-regions.csv) y [Wayland](wayland-regions.csv).
+
+## Portabilidad de la prueba
+
+La [primera ejecución](https://github.com/titoluyo/vrs/actions/runs/52948149344)
+falló en `lifecycle` en macOS Intel y Apple Silicon. Al pasar de 1000 a 2000
+filas se registró un repintado. La prueba suponía que el margen permanecía
+igual y que la barra vertical podía cambiar sin invalidar el área de texto.
+El registro de ese intento carece de medidas para distinguir ambas causas.
+
+Ahora la prueba oculta la barra vertical y comprueba que su rango crece.
+Usa los mismos dígitos en distinto orden al verificar un margen constante,
+y contrasta el repintado con el espacio horizontal efectivo al cambiar
+a 2000 y 10111 filas. Al fondo exige un repintado con el mismo margen
+y la misma posición de desplazamiento. El cambio se limita a la prueba.
+Pasó tres veces seguidas en Linux y también a escalas de 125 % y 200 %.
