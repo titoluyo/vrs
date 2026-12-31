@@ -80,8 +80,20 @@ bool Window::openFile(const QString &path) {
     }
 }
 
-void Window::refresh(bool reveal, bool tick) {
-    if (reveal)
+void Window::refresh(bool reveal, bool tick, std::optional<size_t> splitFrom) {
+    std::optional<EditorScroll> inherited;
+    if (splitFrom) {
+        // Capturar antes de redistribuir los grupos. El botón también puede
+        // dividir una vista que no tenía el foco de teclado.
+        for (int i = 0; i < groupCount(); ++i) {
+            auto *source = editorAt(i);
+            if (source && source->token() == *splitFrom) {
+                inherited = source->scrollPosition();
+                break;
+            }
+        }
+    }
+    if (reveal || splitFrom)
         shell->restorePanel();
     // El temporizador avanza el índice. Una tecla solo necesita las filas
     // iniciales de un documento nuevo y las posiciones que haya solicitado.
@@ -109,7 +121,8 @@ void Window::refresh(bool reveal, bool tick) {
     int index = 0;
     for (const auto &pane : panes) {
         auto *group = groupAt(index);
-        if (!group || group->id() != pane.group) {
+        const bool added = !group || group->id() != pane.group;
+        if (added) {
             group = new Group(*this, *session, pane.group);
             groups->insertWidget(index, group);
             group->show();
@@ -117,6 +130,8 @@ void Window::refresh(bool reveal, bool tick) {
         }
         ++index;
         group->sync(pane, reveal, tick);
+        if (added && pane.active && inherited)
+            group->editor()->restoreScroll(*inherited);
         const auto &state = pane.state;
         pending |= state.indexed < state.bytes;
         if (!pane.active)

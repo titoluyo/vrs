@@ -29,7 +29,32 @@ def validate(states):
         previous = line
 
 
-def exercise(code, window, pid, out):
+def validate_split(states):
+    right, left, again = states
+    # Comprobar primero que el grupo original alcanzó la línea de control.
+    for step, state in (("left", left), ("right", right), ("return", again)):
+        if (state["step"] != step or not state["focus"]
+                or not state["title"].startswith("a.txt ") or state["line"] != STEPS[0][-1]):
+            raise ValueError(f"Se esperaba la misma fila en {step}. Se obtuvo {state}")
+
+
+def split_views(screen, out, sample):
+    xd("mousemove", 938, 50, "click", 1)
+    sleep(0.8)
+    screen.capture(out / "split.png")
+    states = []
+    for step, x in (("right", 785), ("left", 470), ("return", 785)):
+        screen.seed(b"pendiente")
+        sleep(0.2)
+        xd("mousemove", x, sample, "click", 1)
+        xd("key", "--delay", 100, "Home", "shift+End", "ctrl+c")
+        sleep(0.4)
+        states.append(dict(step=step, focus=screen.focused(), title=screen.title(),
+                           line=screen.clipboard()))
+    return states
+
+
+def exercise(code, window, pid, out, *, split=False):
     del pid
     screen = X11(window) if isinstance(window, str) else window
     if code:
@@ -46,6 +71,9 @@ def exercise(code, window, pid, out):
         xd("mouseup", 1)
         sleep(0.65)
         screen.capture(out / f"{step}.png")
+        if split:
+            states = split_views(screen, out, sample)
+            break
         state = dict(step=step, focus=screen.focused(), title=screen.title())
         screen.seed(b"pendiente")
         sleep(0.2)

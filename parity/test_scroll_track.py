@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import unittest
 
-from scroll_track import validate
+from scroll_track import validate, validate_split
 
 
 def read(name):
@@ -13,6 +13,27 @@ def read(name):
 
 
 class ScrollTrackTest(unittest.TestCase):
+    def test_split_clones_the_scrolled_view(self):
+        validate_split(read("split-ref"))
+        validate_split(read("split-after"))
+        with self.assertRaisesRegex(ValueError, "right"):
+            validate_split(read("split-before"))
+
+    def test_split_distinguishes_a_missed_scroll_in_the_original(self):
+        states = read("split-ref")
+        for state in states:
+            state["line"] = "008 texto"
+        with self.assertRaisesRegex(ValueError, "left"):
+            validate_split(states)
+
+    def test_split_requires_focus_and_a_return_to_the_new_group(self):
+        states = read("split-after")
+        with self.assertRaises(ValueError):
+            validate_split(states[:2])
+        states[1]["focus"] = False
+        with self.assertRaisesRegex(ValueError, "left"):
+            validate_split(states)
+
     def test_jump_and_drag(self):
         validate(read("ref"))
         validate(read("after"))

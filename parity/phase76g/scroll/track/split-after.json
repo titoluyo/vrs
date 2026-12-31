@@ -1,0 +1,20 @@
+[
+  {
+    "step": "right",
+    "focus": true,
+    "title": "a.txt — VRS",
+    "line": "108 texto"
+  },
+  {
+    "step": "left",
+    "focus": true,
+    "title": "a.txt — VRS",
+    "line": "108 texto"
+  },
+  {
+    "step": "return",
+    "focus": true,
+    "title": "a.txt — VRS",
+    "line": "108 texto"
+  }
+]

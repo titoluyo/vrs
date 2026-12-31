@@ -51,6 +51,46 @@ fn alt_shortcuts_do_not_type_the_fallback_character() -> Result {
 }
 
 #[test]
+fn split_targets_the_requested_view_even_in_an_inactive_group() -> Result {
+    use ffi::TabAction;
+
+    let mut s = session();
+    let first = s.tabs.active();
+    s.insert(first.token(), "origen 🦀")?;
+    s.press(first.token(), shortcut(Button::A))?;
+    let keyboard = s.press(first.token(), shortcut(Button::Backslash))?;
+    assert_eq!(keyboard.task, Task::Split);
+    assert_eq!(keyboard.split_from, first.token());
+    let right = s.tabs.active();
+    s.command("workbench.action.files.newUntitledFile")?;
+    let other = s.tabs.active();
+    s.insert(other.token(), "otro")?;
+
+    let button = s.tab(first.token(), TabAction::Split)?;
+    assert_eq!(button.task, Task::Split);
+    assert_eq!(button.split_from, first.token());
+    let middle = s.tabs.active();
+    assert_ne!(middle, first);
+    assert_eq!(middle.document(), first.document());
+    assert_eq!(s.selected(middle.token())?, "origen 🦀");
+    let panes = s.panes(false)?;
+    assert_eq!(panes.len(), 3);
+    assert_eq!(panes[1].token, middle.token());
+    assert_eq!(panes[2].token, other.token());
+    assert_eq!(s.visible(other.token(), 0, 1), ["otro"]);
+
+    s.tab(middle.token(), TabAction::Close)?;
+    s.tab(right.token(), TabAction::Focus)?;
+    assert!(s.tab(middle.token(), TabAction::Split).is_err());
+    assert_eq!(s.tabs.active(), right);
+    assert_eq!(s.tabs.groups().len(), 2);
+    let menu = s.command("workbench.action.splitEditor")?;
+    assert_eq!(menu.task, Task::Split);
+    assert_eq!(menu.split_from, right.token());
+    Ok(())
+}
+
+#[test]
 fn p05_split_edits_and_saved_bytes_use_the_same_document() -> Result {
     let dir = tempfile::tempdir()?;
     let file = dir.path().join("a.txt");

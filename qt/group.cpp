@@ -37,8 +37,7 @@ Group::Group(Window &owner, vrs::Session &session, size_t group)
     connect(split, &QToolButton::clicked, this, [this] {
         if (!isEnabled())
             return;
-        window.tab(current->token(), vrs::TabAction::Focus);
-        window.command("workbench.action.splitEditor");
+        window.tab(current->token(), vrs::TabAction::Split);
     });
     connect(tabs, &QTabBar::tabBarClicked, this, [this](int i) {
         if (i >= 0 && i < tabs->count())

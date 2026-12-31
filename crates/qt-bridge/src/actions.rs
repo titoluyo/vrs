@@ -74,6 +74,7 @@ impl From<Task> for Directive {
             task,
             question: 0,
             saved: false,
+            split_from: 0,
         }
     }
 }
@@ -104,9 +105,9 @@ impl Session {
             }
         };
         Ok(Directive {
-            task,
             question,
             saved: result.saved,
+            ..task.into()
         })
     }
 }
@@ -174,7 +175,12 @@ impl Session {
 
     pub(super) fn dispatch(&mut self, action: Action) -> Result<Directive, Error> {
         use vrs_app::Dispatch;
+        let source = self.tabs.active();
         match self.documents.action(&mut self.tabs, action)? {
+            Dispatch::Group { .. } if action == Action::Split => Ok(Directive {
+                split_from: source.token(),
+                ..Task::Split.into()
+            }),
             Dispatch::Document(outcome) => self.adapt(outcome),
             Dispatch::Edited | Dispatch::Group { reveal: true } => Ok(Task::Reveal.into()),
             Dispatch::Group { reveal: false } => Ok(Task::Refresh.into()),

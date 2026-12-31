@@ -1,6 +1,7 @@
 #pragma once
 #include <QMainWindow>
 #include <exception>
+#include <optional>
 #include "vrs-qt-bridge/src/lib.rs.h"
 
 class Editor;
@@ -50,7 +51,7 @@ private:
     void dragEnterEvent(QDragEnterEvent *) override;
     void dropEvent(QDropEvent *) override;
     Editor *dropTarget(const QDropEvent &event) const;
-    void refresh(bool reveal, bool tick = false);
+    void refresh(bool reveal, bool tick = false, std::optional<size_t> splitFrom = {});
     void perform(vrs::Directive directive);
     vrs::Choice confirmSave(const QString &target);
     bool resolveDialogs(vrs::Directive directive);

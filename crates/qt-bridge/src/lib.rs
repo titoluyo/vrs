@@ -86,6 +86,7 @@ mod generated {
             Pin,
             Close,
             CloseRecent,
+            Split,
         }
 
         struct Clip {
@@ -186,6 +187,7 @@ mod generated {
             Ignored,
             Refresh,
             Reveal,
+            Split,
             Find,
             FindProject,
             CloseSearch,
@@ -340,6 +342,8 @@ mod generated {
             task: Task,
             question: u64,
             saved: bool,
+            // Solo Task::Split identifica la vista de origen. Cero también es válido.
+            split_from: usize,
         }
         enum Choice {
             Cancel,

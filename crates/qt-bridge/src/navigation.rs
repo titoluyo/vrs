@@ -291,11 +291,14 @@ impl Session {
         match action {
             ffi::TabAction::Close => return self.request(Intent::CloseTab(view)),
             ffi::TabAction::Pin => self.tabs.pin(view),
-            ffi::TabAction::Focus => {}
+            ffi::TabAction::Focus | ffi::TabAction::Split => {}
             _ => return Err(vrs_app::Error::InvalidReply.into()),
         }
         if !self.tabs.focus(view) {
             return Err(Closed.into());
+        }
+        if action == ffi::TabAction::Split {
+            return self.dispatch(vrs_commands::Action::Split);
         }
         Ok(ffi::Task::Refresh.into())
     }

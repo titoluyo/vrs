@@ -133,3 +133,82 @@ selección original sigue activa. Al cambiar la altura de la ventana y la
 escala del escritorio, las coordenadas de la tabla dejan de ser aplicables.
 Registra el resultado de `editing-test`, el tipo de puntero y la escala.
 Esta comprobación complementa el [recorrido de recuperación](../../paired-keys/README.md).
+
+## Dividir con la selección fuera de pantalla
+
+En P05, seleccionar `001` en la primera línea y hacer clic en la pista
+vertical en (971, 429). La selección queda fuera de pantalla. Al pulsar
+el botón de división en (938, 50), la nueva vista de `df86272` mostraba
+el principio del archivo. En VS Code conservaba la posición de lectura.
+
+La [prueba de escritorio](../../../scroll_track.py) hace clic en y = 240
+en el grupo derecho, luego en el izquierdo y vuelve al derecho. En cada
+paso reemplaza el portapapeles con un marcador, selecciona la línea
+desde Inicio hasta Fin y comprueba el texto copiado, el título y el foco.
+También verifica las huellas de los archivos. Se usa una pantalla privada.
+
+| Versión | Derecha | Izquierda | Vuelta a la derecha |
+|---|---|---|---|
+| [VS Code 1.151.1](split-ref.json) | 108 texto | 108 texto | 108 texto |
+| [Qt anterior](split-before.json) | 008 texto | 108 texto | 008 texto |
+| [Qt actual](split-after.json) | 108 texto | 108 texto | 108 texto |
+
+El [puente de Rust](../../../../crates/qt-bridge/src/navigation.rs)
+recibe el identificador de vista del grupo pulsado, valida su vigencia y
+despacha la misma acción que el atajo y la paleta. Así evita una entrega
+intermedia de foco a Qt entre elegir el origen y dividir. La respuesta
+identifica el origen de la división. [Qt](../../../../qt/window.cpp)
+lee la primera fila visible, su recorte y el desplazamiento horizontal
+antes de cambiar los anchos. Los restaura una sola vez en el grupo nuevo.
+Los demás comandos que abren archivos en otro grupo conservan su propio
+comportamiento. El modelo Rust sigue gestionando la selección y el texto.
+
+La [prueba de ventana](../../../../qt/tests.cpp) usa un archivo con CRLF,
+desplazamiento horizontal de 121 píxeles y siete píxeles de recorte
+vertical. Divide con el teclado, desplaza la nueva vista y pulsa el botón
+de la original sin devolverle antes el foco. Comprueba los tres grupos,
+la independencia de sus selecciones y la igualdad de los bytes al cerrar.
+La [prueba del puente](../../../../crates/qt-bridge/src/tests.rs) cubre
+también un segundo documento y una solicitud para una vista cerrada.
+
+Para repetir en Linux con las dependencias del recorrido anterior
+
+```sh
+out=$(mktemp -d)
+VRS_PRIVATE_XVFB=1 xvfb-run -a -s '-screen 0 1440x960x24 -dpi 96 -noreset' \
+    python3 parity/quick_files.py --split-scroll qt target/qt/vrs-qt "$out/x11"
+VRS_PRIVATE_XVFB=1 xvfb-run -a -s '-screen 0 1440x960x24 -dpi 96 -noreset' \
+    python3 parity/quick_files.py --split-scroll qt target/qt/vrs-qt "$out/sway" --wayland
+```
+
+### Evidencia de la división
+
+En Xvfb y Sway anidado, tres recorridos completos de VS Code y tres
+de Qt por perfil produjeron los JSON de la tabla. Se probó el binario
+anterior una vez por perfil. En un intento adicional con VS Code en
+Sway, la captura anterior a la división seguía en la primera fila y
+las tres lecturas dieron 008. El verificador exige que la izquierda
+alcance la fila de control y rechaza ese intento. Se repitió la prueba
+con un perfil nuevo.
+
+Huellas SHA-256 de los ejecutables de Linux x64
+
+| Aplicación | SHA-256 |
+|---|---|
+| VS Code | `1211cf04b2b83bd76856e971817272d6a2da79458b8eb6702261762e656b2bae` |
+| Qt anterior | `4113dd6700d464883553fd03720cb4c78d74c2f7b948ed33e83fff601e15797c` |
+| Qt actual | `6a9992eb463c4a28ab57bf21905c7a447c607e85a1385b76feb0809fe30f1e9a` |
+
+Por perfil, el recorrido general P01–P06 mantuvo idénticas las 46
+capturas, las seis trazas y los CSV de regiones y diferencias frente
+a `df86272`. Se mantienen las diferencias previas con VS Code.
+
+En Linux pasaron las 19 pruebas de CTest con Qt 6.8.2 y 6.10.3.
+La prueba de ventana pasó también con xcb, Wayland sobre Weston y
+`offscreen` a 100, 125, 150 y 200 %. Pasaron formato, Clippy, la
+verificación de arquitectura, 266 pruebas del workspace con las
+integraciones activadas y 472 de Python. Se compiló el producto con
+MinGW desde Linux y se ejecutaron las pruebas de ventana, entrada,
+navegación y edición en Wine. Se comprobó el núcleo y el modelo de
+edición con `cargo check` para ambas arquitecturas de macOS y Windows
+MSVC. Sigue pendiente la validación gráfica en los cinco destinos.

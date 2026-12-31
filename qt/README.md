@@ -20,6 +20,12 @@ permite ajustar el extremo. Soltar termina el gesto. Para comprobar el flujo
 3. Pulsar Ctrl+2 y deshacer con Ctrl+Z. Volver al primero, editar y cerrar
    esa vista con Ctrl+W. Ctrl+S guarda el documento desde el segundo grupo.
 
+Al dividir con el atajo, el menú o el botón, el grupo nuevo conserva
+la selección y la [posición visible](../parity/phase76g/scroll/track/README.md#dividir-con-la-selección-fuera-de-pantalla)
+del editor de origen. Se puede seguir leyendo en el mismo sitio incluso
+si el cursor quedó fuera de pantalla. Desplazar una vista después de
+dividirla deja la otra en su posición.
+
 Al pulsar la pista de la barra vertical u horizontal, el editor salta
 al punto indicado. Sin soltar el botón izquierdo se puede continuar el
 [arrastre](../parity/phase76g/scroll/track/README.md) sin cambiar la selección.

@@ -100,7 +100,10 @@ bool Window::resolveDialogs(vrs::Directive directive) {
             || directive.task == Task::Find || directive.task == Task::FindProject
             || directive.task == Task::GoLine)
             shell->restorePanel();
-        refresh(directive.task == Task::Reveal);
+        if (directive.task == Task::Split)
+            refresh(false, false, directive.split_from);
+        else
+            refresh(directive.task == Task::Reveal);
         if (directive.saved)
             showOutcome(statusBar(), tr("Guardado"), 2500);
         auto choice = Choice::Cancel;

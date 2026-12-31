@@ -321,6 +321,55 @@ static int middleClose(const QTemporaryDir &dir) {
     return 0;
 }
 
+// El desplazamiento pertenece a la vista. Duplicarlo una vez incluso
+// cuando la selección está fuera de pantalla y el foco está en otro grupo.
+static int splitViewport(const QTemporaryDir &dir) {
+    QFile file(dir.filePath("split.txt"));
+    const auto bytes = (QByteArray("café ") + QByteArray(240, 'z') + "\r\n").repeated(200);
+    CHECK(file.open(QIODevice::WriteOnly) && file.write(bytes) == bytes.size());
+    file.close();
+    Window window;
+    CHECK(window.openFile(file.fileName()));
+    window.show();
+    QApplication::processEvents();
+    auto *first = window.editorAt(0);
+    auto *selection = QAccessible::queryAccessibleInterface(first)->textInterface();
+    CHECK(selection);
+    selection->setSelection(0, 0, 4);
+    first->restoreScroll({121, 48, 7});
+    const auto aligned = [](Editor *pane) {
+        const auto pos = pane->scrollPosition();
+        return pos.left == 121 && pos.row == 48 && pos.clipped == 7;
+    };
+    CHECK(aligned(first));
+    QKeyEvent split(QEvent::KeyPress, Qt::Key_Backslash, Qt::ControlModifier);
+    QApplication::sendEvent(first, &split);
+    QApplication::processEvents();
+    CHECK(window.groupCount() == 2);
+    auto *right = window.editorAt(1);
+    CHECK(aligned(first) && aligned(right) && window.focusWidget() == right);
+    right->restoreScroll({0, 3, 0});
+    CHECK(aligned(first) && right->scrollPosition().row == 3);
+    QToolButton *button = nullptr;
+    for (auto *item : first->parentWidget()->findChildren<QToolButton *>()) {
+        if (item->accessibleName() == "Dividir el editor")
+            button = item;
+    }
+    CHECK(button && button->isVisible());
+    button->click();
+    QApplication::processEvents();
+    CHECK(window.groupCount() == 3 && window.editorAt(2) == right);
+    auto *middle = window.editorAt(1);
+    CHECK(window.focusWidget() == middle && aligned(middle) && aligned(first));
+    CHECK(right->scrollPosition().row == 3 && right->scrollPosition().left == 0);
+    auto *copy = QAccessible::queryAccessibleInterface(middle)->textInterface();
+    CHECK(copy && copy->selectionCount() == 1 && copy->cursorPosition() == 4);
+    copy->setCursorPosition(0);
+    CHECK(selection->selectionCount() == 1 && aligned(first));
+    CHECK(window.close() && file.open(QIODevice::ReadOnly) && file.readAll() == bytes);
+    return 0;
+}
+
 static int retiredGroup(const QTemporaryDir &dir) {
     Window window;
     CHECK(window.openFile(dir.filePath("primera.txt")));
@@ -518,6 +567,7 @@ int main(int argc, char **argv) {
     CHECK(middleClose(dir) == 0);
     CHECK(overflowingTabs(dir) == 0);
     CHECK(retiredGroup(dir) == 0);
+    CHECK(splitViewport(dir) == 0);
     const auto path = dir.filePath(QStringLiteral("edición-例.txt"));
     const auto line = QStringLiteral("é 👩🏽‍💻\r\n");
     const auto bytes = line.toUtf8().repeated(50000);
