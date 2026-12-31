@@ -3,6 +3,7 @@
 #include <QAccessible>
 #include <QApplication>
 #include <QFile>
+#include <QInputMethodEvent>
 #include <QKeyEvent>
 #include <QLabel>
 #include <QLineEdit>
@@ -126,10 +127,18 @@ int main(int argc, char **argv) {
     QApplication::sendEvent(resources, &back);
     CHECK(window.focusWidget() == editor);
     CHECK(resources->isVisible());
+    const auto lateCommit = [&](const QString &value) {
+        QInputMethodEvent commit;
+        commit.setCommitString(value);
+        QApplication::sendEvent(filter, &commit);
+        return !commit.isAccepted() && filter->text() == "testfn" && window.focusWidget() == editor;
+    };
+    CHECK(lateCommit("東京") && resources->isVisible());
     CHECK(first.isValid() && resources->currentItem());
     const auto toggle = [&window] { window.command("workbench.action.toggleSidebarVisibility"); };
     toggle();
     CHECK(!resources->isVisible());
+    CHECK(lateCommit("🌍"));
     toggle();
     CHECK(first.isValid() && resources->isVisible() && resources->currentItem());
     CHECK(resources->currentItem()->text().contains("Prueba unitaria"));

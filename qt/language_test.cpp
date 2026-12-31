@@ -11,6 +11,7 @@
 #include <QStatusBar>
 #include <QTemporaryDir>
 #include <QThread>
+#include <QToolButton>
 #include <cstdio>
 
 #define CHECK(test) do { if (!(test)) { std::fprintf(stderr, "Fallo en %d: %s\n", __LINE__, #test); return 1; } } while (false)
@@ -85,6 +86,18 @@ int main(int argc, char **argv) {
     }
     CHECK(until(window, [list] { return list->isVisible() && list->count(); }));
     list->setCurrentRow(0);
+    list->setFocus();
+    editor->setFocus();
+    const auto before = editor->cursor();
+    press(list, Qt::Key_Return);
+    CHECK(window.focusWidget() == editor && before.row == editor->cursor().row
+          && before.column == editor->cursor().column);
+    list->setFocus();
+    auto *secondary = window.findChild<QToolButton *>("toggleSecondary");
+    CHECK(secondary && window.focusWidget() == list);
+    const bool visible = secondary->isChecked();
+    press(list, Qt::Key_B, Qt::ControlModifier | Qt::AltModifier);
+    CHECK(window.focusWidget() == list && secondary->isChecked() != visible);
     press(list, Qt::Key_Return);
     CHECK(editor->cursor().row == 0 && editor->cursor().column > 0);
     window.command("undo");
@@ -94,11 +107,16 @@ int main(int argc, char **argv) {
     window.command("editor.action.triggerSuggest");
     CHECK(until(window, [menu] { return menu->isVisible() && menu->count(); }));
     const auto matches = menu->findItems("saludo", Qt::MatchStartsWith);
-    CHECK(!matches.isEmpty());
+    CHECK(!matches.isEmpty() && window.focusWidget() == menu);
     menu->setCurrentItem(matches.first());
     press(menu, Qt::Key_Return);
     auto *text = QAccessible::queryAccessibleInterface(editor)->textInterface();
     CHECK(text && text->text(0, -1).contains("🌍\"; saludo"));
+    CHECK(!menu->isVisible() && window.focusWidget() == editor);
+    const auto revision = window.progress().revision;
+    press(menu, Qt::Key_Tab);
+    CHECK(window.focusWidget() == editor && window.progress().revision == revision);
+    CHECK(window.statusBar()->currentMessage().isEmpty());
     window.selectAt(editor->token(), {0, size_t(prefix.size())}, false);
     press(editor, Qt::Key_F12);
     CHECK(until(window, [editor] { return editor->cursor().row == 1; }));

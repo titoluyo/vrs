@@ -1,6 +1,7 @@
 #include "language.h"
 #include "controls.h"
 #include "editor.h"
+#include "input_focus.h"
 #include "shell.h"
 #include "window.h"
 #include <QKeyEvent>
@@ -104,6 +105,9 @@ void LanguageTools::suggestions(const vrs::LanguageUpdate &update) {
 }
 
 bool LanguageTools::eventFilter(QObject *control, QEvent *event) {
+    if ((control == menu || control == issues)
+        && discardLateInput(*static_cast<QWidget *>(control), event))
+        return true;
     if (control == menu && event->type() == QEvent::FocusOut) {
         model.dismiss_suggestions();
         menu->hide();

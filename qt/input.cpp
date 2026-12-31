@@ -1,5 +1,6 @@
 #include "window.h"
 #include "shortcut_key.h"
+#include "input_focus.h"
 #include "shell.h"
 #include "editor.h"
 #include <QKeyEvent>
@@ -142,11 +143,15 @@ vrs::Input translate(const QKeyEvent &event, int page) {
 
 // Solo interceptamos las acciones resueltas para el contexto del campo.
 bool Window::eventFilter(QObject *object, QEvent *event) {
+    auto *target = qobject_cast<QWidget *>(object);
+    // El panel también recibe las teclas que sus controles dejan propagar.
+    const bool propagated = event->type() == QEvent::KeyPress && target
+        && target->objectName() == "panel" && target->isAncestorOf(focusWidget());
+    if (target && !propagated && discardLateInput(*target, event))
+        return true;
     if (event->type() != QEvent::KeyPress)
         return QMainWindow::eventFilter(object, event);
-    const bool extension = shell->extensionControl(qobject_cast<QWidget *>(object));
-    if (extension && focusWidget() != object)
-        return true;
+    const bool extension = shell->extensionControl(target);
     try {
         const auto &key = *static_cast<QKeyEvent *>(event);
         const auto directive = [&] {

@@ -62,6 +62,9 @@ Windows 11 y los teclados físicos en los cinco destinos.
 La [prueba del selector](SELECTOR.md) cubre la entrega de un evento
 de composición tras cancelar Ctrl+P y el portapapeles de Atajos.
 
+La [prueba de los paneles](PANELES.md) cubre el árbol de archivos,
+el filtro de extensiones, los diagnósticos y las sugerencias de lenguaje.
+
 ## Repetir en Omarchy
 
 Desde la raíz con las [dependencias de Arch](../../../packaging/arch/README.md#preparar-el-equipo).

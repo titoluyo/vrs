@@ -1365,6 +1365,11 @@ impide que una confirmación tardía del IME anule la secuencia para
 abrir Atajos y provoque un guardado involuntario. También se comprueba
 que la tabla de Atajos solo copie una asignación cuando tiene el foco.
 
+En el [Explorador, Extensiones y Problemas](parity/phase76g/late-input/PANELES.md)
+se comprueba que al volver al editor los eventos pendientes no cambien
+la barra secundaria, el filtro ni la posición de edición. La prueba
+con rust-analyzer verifica también la navegación con la lista enfocada.
+
 El [ensayo de búsqueda](parity/phase76g/BUSQUEDA.md) comprueba que un
 resultado tardío no cambie el archivo ni el foco del editor. Recorre
 257 coincidencias por lotes, la cancelación con Escape y la llegada de

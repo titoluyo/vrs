@@ -758,7 +758,16 @@ int panelButtons(const QTemporaryDir &dir) {
         QApplication::processEvents();
         return consistent() && right->isChecked() != initial && window.focusWidget() == source;
     };
+    const auto lateToggle = [&](QWidget *source) {
+        const bool initial = right->isChecked();
+        QKeyEvent event(QEvent::KeyPress, Qt::Key_B, secondaryKeys);
+        QApplication::sendEvent(source, &event);
+        return event.isAccepted() && consistent() && right->isChecked() == initial
+            && window.focusWidget() == editor;
+    };
     CHECK(from(files) && from(files));
+    editor->setFocus();
+    CHECK(lateToggle(files));
     window.command("actions.find");
     auto *search = window.findChild<QLineEdit *>("searchText");
     CHECK(search && search->isVisible() && from(search) && from(search));
@@ -777,6 +786,7 @@ int panelButtons(const QTemporaryDir &dir) {
     }
     key(window, Qt::Key_B, Qt::ControlModifier);
     CHECK(consistent() && !left->isChecked());
+    CHECK(lateToggle(files));
     click(left, left->rect().center());
     CHECK(consistent() && left->isChecked());
     click(close, close->rect().center());
@@ -787,6 +797,7 @@ int panelButtons(const QTemporaryDir &dir) {
     CHECK(consistent() && bottom->isChecked());
     CHECK(from(panel) && from(panel));
     editor->setFocus();
+    CHECK(lateToggle(panel));
     window.command("workbench.action.toggleMaximizedPanel");
     CHECK(consistent() && !left->isChecked() && !right->isChecked() && bottom->isChecked());
     window.command("workbench.action.toggleMaximizedPanel");
