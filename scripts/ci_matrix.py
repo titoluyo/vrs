@@ -50,14 +50,28 @@ def reason(event, payload, ref):
     return None
 
 
+def package_retry(event, payload):
+    if event != "workflow_dispatch":
+        return None
+    runner = payload.get("inputs", {}).get("retry_package", "none")
+    if runner == "none":
+        return None
+    if runner not in ("windows-latest", "macos-15", INTEL):
+        raise ValueError("Destino sin prueba de paquetes nativos")
+    return runner
+
+
 def main():
     payload = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text("utf-8"))
-    why = reason(os.environ["GITHUB_EVENT_NAME"], payload, os.environ["GITHUB_REF"])
-    runners = STANDARD + ([INTEL] if why else [])
+    event = os.environ["GITHUB_EVENT_NAME"]
+    retry = package_retry(event, payload)
+    why = "Repetición de paquete" if retry else reason(event, payload, os.environ["GITHUB_REF"])
+    runners = [retry] if retry else STANDARD + ([INTEL] if why else [])
     print(why or "Validación habitual", runners)
     with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
         print("runners=" + json.dumps(runners), file=output)
-        print("full=" + json.dumps(bool(why)), file=output)
+        print("full=" + json.dumps(bool(why) and not retry), file=output)
+        print("package_only=" + json.dumps(bool(retry)), file=output)
 
 
 if __name__ == "__main__":

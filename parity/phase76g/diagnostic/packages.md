@@ -36,3 +36,31 @@ de formato y de inventario. Falta la comprobación nativa del paquete MSVC.
 Para repetir el ensayo, consultar la [matriz y los requisitos](../../../FASE76.md#integración-continua).
 Los paquetes se eliminan al completar el ensayo. Ninguna de las ejecuciones
 publica binarios ni crea una Release.
+
+## Error al comprobar los nombres del ZIP
+
+En la [segunda matriz con paquetes](https://github.com/titoluyo/vrs/actions/runs/52897748255),
+revisión `15c105f`, volvieron a pasar nueve trabajos. El cómputo estándar
+público sumó 39 minutos redondeados. Los dos Mac repitieron el empaquetado
+con los nuevos ejecutables y arrancaron desde el segundo par.
+
+| Arquitectura | SHA-256 de packages.json |
+|---|---|
+| [Apple Silicon](https://github.com/titoluyo/vrs/actions/runs/52897748255/job/163765016651) | `cd31ae6cd2d9a8b8b1e1e501a4b76d66df21bc92a0def25cd88b0858908c0fca` |
+| [Intel](https://github.com/titoluyo/vrs/actions/runs/52897748255/job/163765016468) | `40dd48e963b7de18c32aa92fb9815a9b864f9e92a637ed51543f87b1b1a13c96` |
+
+La [anotación del trabajo MSVC](https://github.com/titoluyo/vrs/actions/runs/52897748255/job/163765016499)
+localizó un `AttributeError` en la línea 44 de `windows_candidate.py`
+al validar la primera ruta. La instalación de Qt puede activar otro
+Python después de configurar 3.12. En Wine con Python x64 3.15.1 para
+Windows se reprodujo la misma excepción con `vrs-qt/bin/vrs-qt.exe`.
+Ese intérprete ya carece de `PureWindowsPath.is_reserved()`.
+
+El [empaquetador](../../../scripts/windows_candidate.py) usa
+`ntpath.isreserved` cuando está disponible, también en las compilaciones
+cruzadas. En Python 3.12 mantiene el método original. Se conservan las
+restricciones sobre nombres de dispositivo, caracteres de control,
+separadores, rutas relativas y duplicados sin distinguir mayúsculas.
+Pasaron las 17 pruebas en Wine con los intérpretes x64 de Windows 3.12.10
+y 3.15.1. Actions repite las pruebas de ZIP con el intérprete activo
+después de instalar Qt y antes de compilar el paquete.

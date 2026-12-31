@@ -240,7 +240,10 @@ class WindowsCandidateTests(unittest.TestCase):
     def test_windows_paths_and_duplicate_names(self):
         seen = set()
         candidate.check_name("vrs-qt/bin/Qt6Gui.dll", "vrs-qt", seen)
+        candidate.check_name("vrs-qt/bin/com10.txt", "vrs-qt", seen)
+        candidate.check_name("vrs-qt/bin/東京.txt", "vrs-qt", seen)
         for name in ("bin/qt6gui.dll", "../escape", "a//b", "C:/data", "CON.txt",
+                     "nul.txt", "COM1 .txt", "bin/lpt9", "LPT².txt", "conout$", "a/aux/b",
                      "folder./item", "a\\b", "bin/Qt6Core.dll:stream", "bin/*"):
             with self.subTest(path=name), self.assertRaises(ValueError):
                 candidate.check_name("vrs-qt/" + name, "vrs-qt", seen)

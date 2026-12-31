@@ -13,6 +13,11 @@ on:
         description: Repetir empaquetado interno y arranque desde ZIP y tar.gz
         type: boolean
         default: false
+      retry_package:
+        description: Repetir solo la prueba de distribución del destino indicado
+        type: choice
+        default: none
+        options: [none, windows-latest, macos-15, macos-15-intel]
 
 permissions:
   contents: read
@@ -28,6 +33,7 @@ jobs:
     outputs:
       runners: ${{ steps.select.outputs.runners }}
       full: ${{ steps.select.outputs.full }}
+      package_only: ${{ steps.select.outputs.package_only }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
@@ -45,6 +51,7 @@ jobs:
 
   check:
     needs: plan
+    if: needs.plan.outputs.package_only != 'true'
     strategy:
       fail-fast: false
       matrix:
@@ -120,6 +127,11 @@ jobs:
           workspaces: . -> target/qt/cargo
           cache-bin: false
           save-if: ${{ github.ref == 'refs/heads/main' }}
+      - name: Verificar nombres y archivos ZIP con el Python activo tras instalar Qt
+        if: runner.os == 'Windows' && (inputs.packages || needs.plan.outputs.package_only == 'true')
+        run: |
+          python --version
+          python -X utf8 -m unittest discover -s scripts -p test_windows_candidate.py
       - run: cmake -S qt -B target/qt -DCMAKE_BUILD_TYPE=Release
       - name: Anotar fallos de pruebas y despliegue en la revisión
         shell: bash
@@ -158,7 +170,7 @@ jobs:
           done
 
       - name: Verificar los paquetes de Qt y egui sin distribuirlos
-        if: runner.os != 'Linux' && inputs.packages
+        if: runner.os != 'Linux' && (inputs.packages || needs.plan.outputs.package_only == 'true')
         run: python -X utf8 scripts/ci_packages.py target/install --arch ${{ steps.host.outputs.arch }}
 
   usage:

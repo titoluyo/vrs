@@ -226,7 +226,7 @@ Windows exige que el proceso Qt y el sistema coincidan con ese destino.
 Linux usa el SDK en la CI y comprueba la reubicación por separado en Debian.
 
 Para validar cambios importantes de distribución con la matriz completa,
-usar `gh workflow run ci.yml --ref main -f packages=true`. Solo esta opción
+usar `gh workflow run ci.yml --ref main -f packages=true`. Esta opción
 añade la compilación release de egui y el
 [ensayo de empaquetado](scripts/ci_packages.py) a los trabajos Qt de macOS y
 Windows. Cada uno crea dos pares desde los mismos binarios, verifica los
@@ -237,6 +237,15 @@ Los [textos de Qt Base](packaging/qtbase/README.md)
 corresponden al SDK 6.8.2. El ensayo mide la repetibilidad del empaquetado
 con entradas idénticas. Quedan por comprobar las compilaciones independientes,
 la recuperación interactiva con egui y las instalaciones en equipos sin SDK.
+
+Para comprobar una corrección exclusiva de un paquete en un SHA nuevo,
+usar `gh workflow run ci.yml --ref main -f retry_package=windows-latest`.
+También admite `macos-15` y `macos-15-intel`. Esta opción manual tiene
+prioridad sobre `packages` y ejecuta la preparación, el trabajo Qt completo
+del destino con la prueba de distribución y el resumen de consumo. Omite
+el trabajo de Rust que ya se ejecutó en la matriz de referencia. Para
+cerrar una etapa sigue siendo necesaria la matriz completa. Las opciones
+manuales no cambian la selección automática de pushes y PR.
 
 La caché de dependencias compiladas distingue sistema, arquitectura, versión
 de Rust y entradas de Cargo. Solo se guarda desde `main` tras una validación

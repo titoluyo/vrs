@@ -1,6 +1,7 @@
 """Crear y verificar un par de ZIP internos de VRS para Windows x64."""
 
 import argparse
+import ntpath
 from pathlib import PureWindowsPath
 import shutil
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
@@ -36,12 +37,20 @@ def installed(prefix, target):
     return paths
 
 
+def reserved(part):
+    # Aplicar las reglas de Windows también al preparar los ZIP desde Linux.
+    if hasattr(ntpath, "isreserved"):
+        return ntpath.isreserved(part)
+    # Python 3.12 aún no incluye ntpath.isreserved.
+    return PureWindowsPath(part).is_reserved()
+
+
 def check_name(name, product, seen):
     parts = name.split("/")
     if parts[0] != product or len(parts) < 2 or any(part in ("", ".", "..") for part in parts):
         raise ValueError(f"Ruta fuera del paquete · {name}")
     if name.casefold() in seen or any(
-        PureWindowsPath(part).is_reserved() or part.endswith((" ", "."))
+        reserved(part) or part.endswith((" ", "."))
         or any(ch in '<>:"\\|?*' or ord(ch) < 32 for ch in part)
         for part in parts
     ):

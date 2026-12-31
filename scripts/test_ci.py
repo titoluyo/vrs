@@ -194,6 +194,17 @@ class MatrixTests(unittest.TestCase):
         ):
             self.assertRegex(path, ci_matrix.PLATFORM)
 
+    def test_package_retry_requires_an_explicit_supported_manual_target(self):
+        for runner in ("windows-latest", "macos-15", "macos-15-intel"):
+            payload = {"inputs": {"retry_package": runner}}
+            self.assertEqual(ci_matrix.package_retry("workflow_dispatch", payload), runner)
+            for event in ("push", "pull_request"):
+                self.assertIsNone(ci_matrix.package_retry(event, payload))
+        for runner in ("self-hosted", "ubuntu-latest", "unknown"):
+            with self.assertRaises(ValueError):
+                ci_matrix.package_retry("workflow_dispatch", {"inputs": {"retry_package": runner}})
+        self.assertIsNone(ci_matrix.package_retry("workflow_dispatch", {"inputs": {"retry_package": "none"}}))
+
     def test_output_contract(self):
         with tempfile.TemporaryDirectory() as tmp:
             event = Path(tmp) / "event"
@@ -219,6 +230,15 @@ class MatrixTests(unittest.TestCase):
                     expected.append("macos-15-intel")
                 self.assertEqual(json.loads(values["runners"]), expected)
                 self.assertEqual(json.loads(values["full"]), bool(reason))
+                self.assertFalse(json.loads(values["package_only"]))
+            event.write_text(json.dumps({"inputs": {"retry_package": "windows-latest"}}))
+            output.write_text("")
+            with patch.dict(os.environ, env):
+                ci_matrix.main()
+            result = dict(line.split("=", 1) for line in output.read_text().splitlines())
+            self.assertEqual(json.loads(result["runners"]), ["windows-latest"])
+            self.assertEqual(result["full"], "false")
+            self.assertEqual(result["package_only"], "true")
 
 
 class UsageTests(unittest.TestCase):
