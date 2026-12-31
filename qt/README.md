@@ -502,6 +502,8 @@ El [laboratorio de rendimiento de Qt](../parity/phase76g/steady/README.md)
 usa el destino opcional `steady-bench`. La medición incluye el primer
 repintado tras escribir, la edición y paginación con el índice completo,
 el consumo de CPU en reposo y el máximo observado de RSS.
+El [modo opcional `--isolated`](../parity/phase76g/steady/isolated/README.md)
+mide únicamente el proceso de Qt, sin depender de psutil.
 
 ## Pruebas de servicios de 7.6F
 

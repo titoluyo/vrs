@@ -141,6 +141,11 @@ jobs:
         run: Write-Output "::add-matcher::.github/msvc.json"
       - run: cmake --build target/qt --config Release --parallel 2
       - run: ctest --test-dir target/qt -C Release --output-on-failure
+      - name: Comprobar los contadores nativos de Qt sin pantalla
+        if: needs.plan.outputs.full == 'true' && needs.plan.outputs.package_only != 'true'
+        run: |
+          cmake --build target/qt --target steady-bench --config Release --parallel 2
+          python -X utf8 -S parity/steady_smoke.py target/qt ${{ steps.host.outputs.arch }}
       - run: cmake --install target/qt --config Release --prefix target/install
       - id: inspect
         run: python scripts/check_install.py target/install

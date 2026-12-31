@@ -1,6 +1,7 @@
 // Laboratorio. El lanzador genera un archivo temporal y mide desde otro proceso.
 #include "editor.h"
 #include "index_latency.h"
+#include "process_usage.h"
 #include "window.h"
 #include <QAccessible>
 #include <QCryptographicHash>
@@ -40,7 +41,10 @@ bool sendStep(IndexProbe &app, Editor &pane, int step, qint64 indexed) {
 
 int main(int argc, char **argv) {
     IndexProbe app(argc, argv);
-    const auto args = app.arguments();
+    auto args = app.arguments();
+    const bool isolated = args.value(1) == "--isolated";
+    if (isolated)
+        args.removeAt(1);
     if (args.size() != 2 && args.size() != 3)
         return 2;
     const auto receipt = args[1] + ".done";
@@ -67,6 +71,38 @@ int main(int argc, char **argv) {
             app.exit(1);
         }
     });
+    QJsonObject usage;
+    const auto ready = [&] {
+        if (!announce("idle")) {
+            app.exit(1);
+            return;
+        }
+        // Con muestreo externo, esperar antes de consultar la señal del lanzador.
+        QTimer::singleShot(isolated ? 0 : 1500, &app, [&] { receiptTimer.start(200); });
+    };
+    const auto measureIdle = [&] {
+        if (!isolated) {
+            ready();
+            return;
+        }
+        const auto before = ProcessUsage::read();
+        if (!before) {
+            app.exit(1);
+            return;
+        }
+        const auto start = clock.nsecsElapsed();
+        QTimer::singleShot(1000, Qt::PreciseTimer, &app, [&, start, before] {
+            const auto after = ProcessUsage::read();
+            if (!after || after->cpuUs < before->cpuUs || after->peakKiB <= 0) {
+                app.exit(1);
+                return;
+            }
+            usage = QJsonObject{{"cpu_us", after->cpuUs - before->cpuUs},
+                                {"elapsed_ns", clock.nsecsElapsed() - start},
+                                {"peak_kib", after->peakKiB}};
+            ready();
+        });
+    };
     QTimer poll;
     poll.setTimerType(Qt::PreciseTimer);
     QObject::connect(&poll, &QTimer::timeout, &app, [&] {
@@ -88,15 +124,7 @@ int main(int argc, char **argv) {
             return;
         if (step == editCount + (state.lines > 40 ? pageCount : 0)) {
             poll.stop();
-            // Dejar de sondear durante la lectura de CPU del proceso padre.
-            QTimer::singleShot(400, &app, [&] {
-                if (!announce("idle")) {
-                    app.exit(1);
-                    return;
-                }
-                // Si el muestreo tarda más de lo previsto, esperar la confirmación.
-                QTimer::singleShot(1500, &app, [&] { receiptTimer.start(200); });
-            });
+            QTimer::singleShot(400, &app, measureIdle);
             return;
         }
         if (now < next)
@@ -118,12 +146,14 @@ int main(int argc, char **argv) {
         return 1;
     const auto content = node->textInterface()->text(0, -1).toUtf8();
     const auto hash = QCryptographicHash::hash(content, QCryptographicHash::Sha256).toHex();
-    const QJsonObject result{
+    QJsonObject result{
         {"aurora", args.size() == 3}, {"qpa", app.platformName()}, {"qt", qVersion()},
         {"arch", QSysInfo::buildCpuArchitecture()},
         {"scale", window.devicePixelRatioF()}, {"width", window.width()}, {"height", window.height()},
         {"document", QString::fromLatin1(hash)}, {"samples", app.samples()}
     };
+    if (isolated)
+        result.insert("process", usage);
     if (!window.close())
         return 1;
     return announce(QJsonDocument(result).toJson(QJsonDocument::Compact).constData()) ? 0 : 1;

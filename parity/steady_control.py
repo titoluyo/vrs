@@ -1,34 +1,15 @@
 """Repetir el caso de 10 MiB con Aurora con y sin el muestreo externo de RSS en X11."""
 
 import argparse
-from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
 import json
 import os
 from pathlib import Path
-import subprocess
 from tempfile import TemporaryDirectory
 
 from process_metrics import document
-from steady import AURORA, metadata, observe, read_marker
+from steady import AURORA, metadata, observe
 from steady_report import latency
-
-
-def unmonitored(cmd, env, receipt):
-    with ThreadPoolExecutor(max_workers=1) as pool, subprocess.Popen(
-        cmd, env=env, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE
-    ) as process:
-        try:
-            read_marker(process, pool, b"first")
-            read_marker(process, pool, b"idle")
-            receipt.touch(exist_ok=False)
-            output, _ = process.communicate(timeout=15)
-            if process.returncode:
-                raise subprocess.CalledProcessError(process.returncode, cmd)
-            return json.loads(output)
-        finally:
-            if process.poll() is None:
-                process.kill()
 
 
 def repeat(binary):
@@ -40,8 +21,7 @@ def repeat(binary):
         with TemporaryDirectory() as tmp:
             path = Path(tmp) / "medición 東京.txt"
             path.write_bytes(content)
-            run = observe if monitor else unmonitored
-            data = run([binary, path, AURORA], env, path.with_suffix(".txt.done"))
+            data = observe([binary, path, AURORA], env, path.with_suffix(".txt.done"), monitor=monitor)
             if (path.read_bytes() != content or data["document"] != sha256(content).hexdigest()
                     or data["qpa"] != "xcb" or not data["aurora"] or len(data["samples"]) != 42):
                 raise ValueError("La ejecución difiere del caso previsto")

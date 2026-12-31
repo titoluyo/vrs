@@ -1352,7 +1352,9 @@ La [prueba de rendimiento para los cinco destinos](parity/phase76g/steady/README
 registra primera edición, repintados al editar y pasar páginas, CPU y
 RSS del árbol con los seis documentos Unicode. Se repiten los perfiles
 base y Aurora. La salida conserva los intervalos de muestreo y verifica
-el texto en memoria y en disco después de cada proceso. La comparación
+el texto en memoria y en disco después de cada proceso.
+El [control de memoria del proceso](parity/phase76g/steady/isolated/README.md)
+permite repetir la serie sin enumerar procesos al editar. La comparación
 con egui y VS Code sigue requiriendo el mismo equipo y método de medida.
 
 Las [consultas de accesibilidad desde el cursor](parity/phase76g/reader-lines/paragraphs.md)

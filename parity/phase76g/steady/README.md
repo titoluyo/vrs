@@ -15,6 +15,10 @@ comprobar la dependencia ejecutar `python3 -c "import psutil"`.
 En otros sistemas usar el intérprete que tenga instalada la biblioteca.
 Configurar `CMAKE_PREFIX_PATH` si CMake no localiza Qt.
 
+Para medir solo la CPU y el máximo residente del proceso de Qt, usar
+[`--isolated`](isolated/README.md). Esta variante funciona sin psutil.
+Conservar ambas series por separado.
+
 Ejecutar desde la raíz en una sesión gráfica con espacio para una
 ventana de 1280 × 800 píxeles lógicos. Mantener la ventana visible
 y en la misma pantalla. Evitar escribir, cambiar el foco, mover la

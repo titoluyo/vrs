@@ -26,8 +26,27 @@ def positive(value):
     return type(value) in (int, float) and isfinite(value) and value > 0
 
 
+def check_resources(row, scope):
+    tree_keys = {"rss_kib", "rss_samples", "max_gap_ms", "cpu_pct"}
+    if scope == "process":
+        usage = row.get("process")
+        if (tree_keys.intersection(row) or not isinstance(usage, dict)
+                or any(type(usage.get(k)) is not int for k in ("cpu_us", "elapsed_ns", "peak_kib"))
+                or usage["cpu_us"] < 0 or usage["elapsed_ns"] < 950_000_000 or usage["peak_kib"] <= 0):
+            raise ValueError("Contadores de proceso inválidos")
+    elif (scope != "tree" or "process" in row or not tree_keys.issubset(row)
+          or type(row["rss_kib"]) is not int or row["rss_kib"] <= 0
+          or type(row["rss_samples"]) is not int or row["rss_samples"] < 2
+          or not positive(row["max_gap_ms"]) or type(row["cpu_pct"]) not in (int, float)
+          or not isfinite(row["cpu_pct"]) or row["cpu_pct"] < 0):
+        raise ValueError("Medición del árbol de procesos inválida")
+
+
 def check(data):
     info, rows = data["metadata"], data["rows"]
+    scope = info.get("scope", "tree")
+    if scope == "process" and "psutil" in info:
+        raise ValueError("Los contadores del proceso no usan psutil")
     if info["qpa"] not in PLATFORMS.get(info["system"], ()):
         raise ValueError("La plataforma Qt no corresponde al sistema")
     if not info["aurora"] or any(not re.fullmatch("[a-f0-9]{64}", value) for value in (
@@ -48,11 +67,10 @@ def check(data):
             row[k] != rows[0][k] for k in ("arch", "qt", "scale", "width", "height")
         ):
             raise ValueError("Mezcla de plataformas, tamaños o bibliotecas")
-        if (not all(positive(row[k]) for k in ("first_ms", "max_gap_ms", "scale"))
-                or any(type(row[k]) is not int or row[k] <= 0 for k in ("width", "height", "rss_kib"))
-                or type(row["rss_samples"]) is not int or row["rss_samples"] < 2
-                or type(row["cpu_pct"]) not in (int, float) or not isfinite(row["cpu_pct"]) or row["cpu_pct"] < 0):
-            raise ValueError("Medición de recursos inválida")
+        check_resources(row, scope)
+        if (not all(positive(row[k]) for k in ("first_ms", "scale"))
+                or any(type(row[k]) is not int or row[k] <= 0 for k in ("width", "height"))):
+            raise ValueError("Tiempo de apertura o geometría inválidos")
         size = kib * 1024
         if len(row["samples"]) != (42 if size // width > 40 else 22):
             raise ValueError("Faltan repintados de edición o desplazamiento")
@@ -77,14 +95,23 @@ def report(rows):
     groups = defaultdict(list)
     for row in rows:
         groups[row["kib"], row["line_bytes"], row["aurora"]].append(row)
+    isolated = "process" in rows[0]
+    columns = "CPU_proceso_% RSS_proceso_MiB" if isolated else "CPU_árbol_% RSS_árbol_MiB intervalo_max_ms"
     yield ("KiB bytes tema primera_ms tecla50_ms tecla95_ms página50_ms página95_ms "
-           "CPU_% RSS_MiB intervalo_max_ms")
+           + columns)
     for (kib, width, aurora), group in sorted(groups.items()):
         editing = [s for row in group for s in row["samples"][2:22]]
         pages = [s for row in group for s in row["samples"][22:]]
+        if isolated:
+            usage = [r["process"] for r in group]
+            resources = (round(median(100_000 * u["cpu_us"] / u["elapsed_ns"] for u in usage), 3),
+                         round(median(u["peak_kib"] for u in usage) / 1024, 2))
+        else:
+            resources = (median(r["cpu_pct"] for r in group),
+                         round(median(r["rss_kib"] for r in group) / 1024, 2),
+                         max(r["max_gap_ms"] for r in group))
         values = (kib, width, "Aurora" if aurora else "base", median(r["first_ms"] for r in group),
-                  *latency(editing), *latency(pages), median(r["cpu_pct"] for r in group),
-                  round(median(r["rss_kib"] for r in group) / 1024, 2), max(r["max_gap_ms"] for r in group))
+                  *latency(editing), *latency(pages), *resources)
         yield " ".join(map(str, values))
 
 

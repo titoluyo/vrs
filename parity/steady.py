@@ -25,19 +25,23 @@ def read_marker(process, executor, expected):
         raise ValueError(f"La sonda no alcanzó {expected!r}, recibió {line[:80]!r}")
 
 
-def observe(cmd, env, receipt):
+def observe(cmd, env, receipt, *, monitor=True):
     with ThreadPoolExecutor(max_workers=2) as executor:
         start = monotonic()
         with subprocess.Popen(cmd, env=env, stdout=subprocess.PIPE, stdin=subprocess.DEVNULL) as process:
             try:
-                tree = Tree(process.pid, executor)
+                tree = Tree(process.pid, executor) if monitor else None
                 try:
                     read_marker(process, executor, b"first")
                     first = round(1000 * (monotonic() - start), 3)
                     read_marker(process, executor, b"idle")
                 finally:
-                    tree.stop()
-                cpu = tree.idle()
+                    if tree is not None:
+                        tree.stop()
+                resources = {}
+                if tree is not None:
+                    resources.update(cpu_pct=tree.idle(), rss_kib=tree.peak, rss_samples=tree.count,
+                                     max_gap_ms=round(1000 * tree.max_gap, 3))
                 if process.poll() is not None:
                     raise ValueError("La sonda terminó antes de completar el muestreo de CPU")
                 receipt.touch(exist_ok=False)
@@ -45,15 +49,14 @@ def observe(cmd, env, receipt):
                 if process.returncode:
                     raise subprocess.CalledProcessError(process.returncode, cmd)
                 result = json.loads(output)
-                return dict(result, first_ms=first, cpu_pct=cpu, rss_kib=tree.peak,
-                            rss_samples=tree.count, max_gap_ms=round(1000 * tree.max_gap, 3))
+                return dict(result, first_ms=first, **resources)
             finally:
                 if process.poll() is None:
                     process.kill()
                     process.wait()
 
 
-def measure(binary, qpa, width, kib, aurora):
+def measure(binary, qpa, width, kib, aurora, *, isolated=False):
     env = dict(os.environ, QT_QPA_PLATFORM=qpa)
     if qpa == "wayland":
         env.pop("DISPLAY", None)
@@ -61,8 +64,15 @@ def measure(binary, qpa, width, kib, aurora):
         path = Path(tmp) / "medición 東京.txt"
         content = document(width, kib)
         path.write_bytes(content)
-        cmd = [binary, path, *([AURORA] if aurora else [])]
-        row = observe(cmd, env, path.with_suffix(".txt.done"))
+        cmd = [binary]
+        if isolated:
+            cmd.append("--isolated")
+        cmd.append(path)
+        if aurora:
+            cmd.append(AURORA)
+        row = observe(cmd, env, path.with_suffix(".txt.done"), monitor=not isolated)
+        if ("process" in row) != isolated:
+            raise ValueError("La sonda no devolvió el modo solicitado")
         if path.read_bytes() != content or row["document"] != hashlib.sha256(content).hexdigest():
             raise ValueError("El texto en memoria o el archivo de prueba cambió")
     if row["qpa"] != qpa or row["aurora"] is not aurora:
@@ -70,22 +80,25 @@ def measure(binary, qpa, width, kib, aurora):
     return row
 
 
-def metadata(binary, qpa):
-    import psutil
-
-    return dict(system=platform.system(), os_version=platform.release(), machine=platform.machine(),
-                psutil=psutil.__version__, qpa=qpa, binary=digest(binary), aurora=files(AURORA),
+def metadata(binary, qpa, isolated=False):
+    info = dict(system=platform.system(), os_version=platform.release(), machine=platform.machine(),
+                scope="process" if isolated else "tree", qpa=qpa, binary=digest(binary), aurora=files(AURORA),
                 probe=digest(Path(__file__)), metrics=digest(Path(__file__).with_name("process_metrics.py")))
+    if not isolated:
+        import psutil
+
+        info["psutil"] = psutil.__version__
+    return info
 
 
-def run(binary, qpa, output):
-    info = metadata(binary, qpa)
+def run(binary, qpa, output, *, isolated=False):
+    info = metadata(binary, qpa, isolated)
     rows = []
     for n, width, kib, aurora in schedule():
         print(n, kib, width, "Aurora" if aurora else "base", flush=True)
-        row = measure(binary, qpa, width, kib, aurora)
+        row = measure(binary, qpa, width, kib, aurora, isolated=isolated)
         rows.append(dict(row, line_bytes=width, kib=kib, round=n))
-    if metadata(binary, qpa) != info:
+    if metadata(binary, qpa, isolated) != info:
         raise ValueError("El entorno o los binarios cambiaron durante la serie")
     data = dict(metadata=info, rows=rows)
     check(data)
@@ -100,7 +113,9 @@ if __name__ == "__main__":
     parser.add_argument("binary", type=Path)
     parser.add_argument("qpa", choices=PLATFORMS.get(platform.system(), ()))
     parser.add_argument("output", type=Path)
+    parser.add_argument("--isolated", action="store_true",
+                        help="Consultar CPU y máximo residente del proceso de Qt sin sondear su árbol")
     args = parser.parse_args()
     if args.output.exists():
         parser.error("Indica un archivo nuevo")
-    run(args.binary.resolve(strict=True), args.qpa, args.output)
+    run(args.binary.resolve(strict=True), args.qpa, args.output, isolated=args.isolated)
