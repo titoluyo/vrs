@@ -62,8 +62,8 @@ ejecutables y los documentos, y los 72 cierres devolvieron cero.
 
 En esa revisión, CTest pasó 19 de 19 pruebas con 6.8.2 y 18 de 19 con
 6.10.3. El lector exponía un extremo cero al pedir el elemento anterior
-desde dentro de la primera unidad de texto. Este resultado se registra
-por separado del ensayo de guardado. Siguen pendientes las sesiones
+desde dentro de la primera unidad de texto. La [corrección del lector](../reader-lines/words.md#antes-de-la-primera-unidad-de-texto)
+se comprobó después con las dos versiones de Qt. Siguen pendientes las sesiones
 físicas y la revisión de la versión de Qt para distribución.
 
 ## Validación nativa de 93fa2da

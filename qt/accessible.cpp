@@ -240,10 +240,9 @@ private:
             } else {
                 if (query == vrs::LineQuery::Following && span.start < 0)
                     return {};
-                if (query == vrs::LineQuery::Previous && span.end <= 0) {
-                    *end = 0;
+                // Si no hay palabra anterior, ambos extremos siguen en -1.
+                if (query == vrs::LineQuery::Previous && span.end <= 0)
                     return {};
-                }
                 const int left = std::max(0, span.start);
                 const int right = span.end < 0 ? width : span.end;
                 if (left >= right)
@@ -288,12 +287,8 @@ private:
         int left = int(finder.position());
         if (query == vrs::LineQuery::Previous) {
             if (!left) {
-                // Qt conserva el extremo 0 al preguntar desde el interior
-                // de la primera unidad del documento.
-                if (!base) {
-                    *end = 0;
+                if (!base)
                     return {};
-                }
                 return readUnit(base - 1, boundary, vrs::LineQuery::Current, start, end);
             }
             left = int(finder.toPreviousBoundary());

@@ -58,6 +58,10 @@ int checkBoundaries(QAccessibleTextInterface *text, const QString &value, const 
             CHECK_READER(start == left && end == right);
             const auto previous = text->QAccessibleTextInterface::textBeforeOffset(
                 at, boundary, &left, &right);
+            // Qt 6.8.2 devuelve (-1, 0) dentro de la primera unidad.
+            // Exigir el intervalo ausente completo, como en Qt 6.10.3.
+            if (previous.isEmpty() && left == -1 && right == 0)
+                right = -1;
             CHECK_READER(text->textBeforeOffset(at, boundary, &start, &end) == previous);
             CHECK_READER(start == left && end == right);
             const auto following = text->QAccessibleTextInterface::textAfterOffset(
@@ -107,7 +111,17 @@ int complexBoundaries(const QTemporaryDir &dir) {
     CHECK_READER(window.openFile(file.fileName()));
     auto *node = QAccessible::queryAccessibleInterface(window.editorAt(0));
     CHECK_READER(node && node->textInterface());
-    CHECK_READER(checkBoundaries(node->textInterface(), value, QStringLiteral("👩🏽‍💻")) == 0);
+    auto *text = node->textInterface();
+    const auto initial = QStringLiteral("👩🏽‍💻");
+    for (auto boundary : {QAccessible::CharBoundary, QAccessible::WordBoundary,
+                          QAccessible::SentenceBoundary}) {
+        for (int at = 0; at < initial.size(); ++at) {
+            int start = 7, end = 9;
+            CHECK_READER(text->textBeforeOffset(at, boundary, &start, &end).isEmpty());
+            CHECK_READER(start == -1 && end == -1);
+        }
+    }
+    CHECK_READER(checkBoundaries(text, value, initial) == 0);
     CHECK_READER(window.close());
     CHECK_READER(file.open(QIODevice::ReadOnly) && file.readAll() == bytes);
     return 0;

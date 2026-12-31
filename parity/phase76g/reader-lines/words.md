@@ -190,3 +190,58 @@ El cómputo en runners estándar del repositorio público fue de 0 USD.
 Se omitió la tarea opcional de preparar y probar los dos paquetes juntos.
 El runner Windows no acredita un escritorio físico de Windows 11. Esta
 entrega de evidencia usa `[skip ci]` y conserva el código comprobado.
+
+## Antes de la primera unidad de texto
+
+Durante la [sustitución dinámica en 93fa2da](../runtime/PORTAPAPELES.md)
+pasaron las 19 pruebas de Qt con las bibliotecas 6.8.2. Con el mismo
+ejecutable y las bibliotecas 6.10.3 falló `reader`. Al consultar el
+elemento anterior desde dentro del primero, las cadenas eran idénticas
+y vacías. Cambiaba el extremo final del intervalo.
+
+Se instrumentó el recorrido completo del [control](../../../qt/reader_test.cpp)
+para registrar cada discrepancia con el algoritmo general de la biblioteca
+cargada. Las 50 consultas distintas bajo 6.10.3 se concentraron en
+`textBeforeOffset`. La muestra de 14 unidades UTF-16 se visita dos veces
+porque se abre de nuevo al cerrar la segunda pestaña.
+
+| Unidad solicitada | Consultas con diferencia | VRS anterior y Qt 6.8.2 | Qt 6.10.3 y VRS corregido |
+|---|---:|---|---|
+| Grafema | 6 | (-1, 0) | (-1, -1) |
+| Palabra | 10 | (-1, 0) | (-1, -1) |
+| Oración | 34 | (-1, 0) | (-1, -1) |
+
+El [adaptador](../../../qt/accessible.cpp) conserva los dos extremos
+inválidos cuando falta la unidad anterior. Es la misma respuesta que
+al preguntar desde el inicio del documento. Se mantienen la búsqueda
+por línea, la selección del modelo y los intervalos de texto válidos.
+El test exige explícitamente texto vacío y dos extremos iguales a -1
+en cada posición UTF-16 del primer emoji compuesto `👩🏽‍💻`, incluidos
+los desplazamientos entre sustitutos. Para la comparación con el SDK
+solo se normaliza la respuesta vacía con extremos (-1, 0).
+
+### Repetir el control
+
+Después de [compilar](../../../qt/README.md#construcción-nativa), ejecutar
+
+```sh
+ctest --test-dir target/qt -C Release -R '^reader$' --output-on-failure
+```
+
+En Linux, para [sustituir Qt en el proceso](../runtime/README.md) con una
+copia de confianza, conservar el mismo ejecutable y repetir
+
+```bash
+qt="$PWD/target/prueba-qt/PySide6/Qt"
+LD_LIBRARY_PATH="$qt/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" \
+    QT_PLUGIN_PATH="$qt/plugins" target/qt/reader-test -platform offscreen
+```
+
+Tras la corrección pasaron las 19 pruebas CTest con cada versión de Qt.
+Se completaron tres repeticiones de `reader` en cada combinación de
+Qt 6.8.2 y 6.10.3 con Xvfb y Weston anidado. Los clientes Wayland
+se ejecutaron sin DISPLAY. SHA-256 del ejecutable de prueba de Linux
+`4d8d5a703ccc19a1eed788f5007299d86b895ca9fbd5dfebcdeedd010484eaaa`.
+También se compiló para Windows x64 con MinGW. Para esta corrección
+quedan pendientes la ejecución nativa en macOS y Windows y la lectura
+con Orca, VoiceOver y Narrador en equipos físicos.
