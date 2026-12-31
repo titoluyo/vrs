@@ -700,6 +700,9 @@ Ctrl+G. Tras el salto a la línea 150 la diferencia del editor bajó
 de 13,690 a 10,215 % en Xvfb y de 14,856 a 11,456 % en Sway anidado.
 El [ensayo de rueda](parity/phase76g/scroll/RUEDA.md) verifica el destino
 de cada giro y registra la latencia y la memoria de ambos ejecutables.
+La [prueba de la barra](parity/phase76g/scroll/track/README.md) verifica
+el salto directo y el arrastre en los dos ejes. Los cinco gestos verticales
+coincidieron con la referencia en Xvfb y Sway anidado.
 La [medición de pintura](parity/phase76g/scroll/PINTURA.md) separa
 la espera de Qt del dibujo y compara el coste de pedir al puente solo
 las filas nuevas al desplazar la vista.

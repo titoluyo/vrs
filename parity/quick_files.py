@@ -115,6 +115,7 @@ def main():
     mode.add_argument("--palette", action="store_true", help="Consultar atajos desde la paleta")
     mode.add_argument("--words", action="store_true", help="Seleccionar y borrar por palabra")
     mode.add_argument("--mouse-words", action="store_true", help="Seleccionar palabras con el ratón")
+    mode.add_argument("--track", action="store_true", help="Saltar y arrastrar la barra del editor")
     mode.add_argument("--columns", action="store_true", help="Redimensionar las barras laterales")
     mode.add_argument("--shortcut-size", action="store_true", help="Maximizar y restaurar los atajos")
     mode.add_argument("--order", action="store_true", help="Ordenar y limpiar la búsqueda de atajos")
@@ -148,6 +149,10 @@ def main():
         import words
         capture(args, words.setup, words.exercise)
         check = words.validate
+    elif args.track:
+        import scroll_track
+        capture(args, None, scroll_track.exercise)
+        check = scroll_track.validate
     elif args.columns:
         import column_widths
         capture(args, None, column_widths.exercise)

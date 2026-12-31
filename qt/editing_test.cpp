@@ -15,6 +15,7 @@
 #include <QMessageBox>
 #include <QMenuBar>
 #include <QScrollBar>
+#include <QStyleOptionSlider>
 #include <QSplitter>
 #include <QTemporaryDir>
 #include <QTimer>
@@ -28,6 +29,44 @@ static void press(Editor *editor, int key, Qt::KeyboardModifiers mods = {}, cons
     QKeyEvent event(QEvent::KeyPress, key, mods, text);
     QApplication::sendEvent(editor, &event);
     QApplication::processEvents();
+}
+
+// Una pulsación en la pista centra el control. El mismo gesto permite
+// seguir arrastrándolo sin tener que soltar y volver a pulsar.
+static int scrollTrack(QScrollBar *bar) {
+    CHECK(bar->isVisible() && bar->maximum() > 0);
+    const bool vertical = bar->orientation() == Qt::Vertical;
+    const auto middle = bar->rect().center();
+    const auto towardStart = middle - (vertical ? QPoint(0, bar->height() / 4)
+                                               : QPoint(bar->width() / 4, 0));
+    const auto send = [bar](QEvent::Type type, QPoint point) {
+        const auto button = type == QEvent::MouseMove ? Qt::NoButton : Qt::LeftButton;
+        const auto buttons = type == QEvent::MouseButtonRelease ? Qt::NoButton : Qt::LeftButton;
+        QMouseEvent event(type, point, bar->mapToGlobal(point), button, buttons, {});
+        QApplication::sendEvent(bar, &event);
+    };
+    const int start = bar->value();
+    send(QEvent::MouseButtonPress, middle);
+    const double fraction = double(bar->value()) / bar->maximum();
+    send(QEvent::MouseMove, towardStart);
+    send(QEvent::MouseButtonRelease, towardStart);
+    CHECK(fraction > 0.46 && fraction < 0.54);
+    CHECK(bar->value() > 0 && bar->value() < bar->maximum() / 3);
+    QStyleOptionSlider option;
+    option.initFrom(bar);
+    option.orientation = bar->orientation();
+    if (!vertical)
+        option.state |= QStyle::State_Horizontal;
+    option.minimum = bar->minimum();
+    option.maximum = bar->maximum();
+    option.pageStep = bar->pageStep();
+    option.sliderPosition = bar->sliderPosition();
+    const auto thumb = bar->style()->subControlRect(QStyle::CC_ScrollBar, &option,
+                                                    QStyle::SC_ScrollBarSlider, bar);
+    const auto error = thumb.center() - towardStart;
+    CHECK(qAbs(vertical ? error.y() : error.x()) <= 1);
+    bar->setValue(start);
+    return 0;
 }
 
 // Consultar también el intervalo entre el cierre en Rust y deleteLater en Qt.
@@ -249,6 +288,11 @@ int main(int argc, char **argv) {
     press(second, Qt::Key_Down);
     press(second, Qt::Key_Down);
     CHECK(second->cursor().row == 2 && first->cursor().row == 0);
+    const auto revisionBeforeScroll = window.progress().revision;
+    auto *focused = window.focusWidget();
+    CHECK(scrollTrack(second->verticalScrollBar()) == 0);
+    CHECK(window.focusWidget() == focused && window.progress().revision == revisionBeforeScroll);
+    CHECK(first->scrollPosition().row == 0 && second->cursor().row == 2);
     const auto snapshot = [](Editor *pane) { return pane->viewport()->grab().toImage(); };
     const auto originalFirst = snapshot(first);
     CHECK(first->horizontalScrollBar()->maximum() == 0);
@@ -510,6 +554,8 @@ int main(int argc, char **argv) {
     auto *wideBar = wideEditor->horizontalScrollBar();
     // Inspeccionar el rango antes de que el temporizador mida más segmentos.
     const int fullWidth = wideBar->maximum();
+    CHECK(scrollTrack(wideBar) == 0);
+    CHECK(wideEditor->cursor().column == size_t(wide.size()));
     press(wideEditor, Qt::Key_Home);
     QKeyEvent insertAtStart(QEvent::KeyPress, Qt::Key_X, {}, "x");
     QApplication::sendEvent(wideEditor, &insertAtStart);

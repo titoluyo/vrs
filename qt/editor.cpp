@@ -33,6 +33,13 @@ Editor::Editor(Window &window, vrs::Session &session, size_t token)
     setFocusPolicy(Qt::StrongFocus);
     setAttribute(Qt::WA_InputMethodEnabled);
     setFrameShape(QFrame::NoFrame);
+    // El margen cero alinea la pista con el control. De otro modo Qt
+    // reserva espacio para flechas ocultas al calcular el arrastre.
+    for (auto *bar : {verticalScrollBar(), horizontalScrollBar()})
+        bar->setStyleSheet("QScrollBar {margin:0; scrollbar-leftclick-absolute-position:1;}"
+                           "QScrollBar:vertical {border-top:1px solid #1f1f1f; border-bottom:1px solid #252526;}"
+                           "QScrollBar::handle {border-radius:4px;}"
+                           "QScrollBar::handle:hover {background:#4f4f4f;}");
     setAccessibleName(tr("Editor de texto"));
     setObjectName("editor-" + QString::number(qulonglong(token)));
     if (QGuiApplication::clipboard()->supportsSelection()) {

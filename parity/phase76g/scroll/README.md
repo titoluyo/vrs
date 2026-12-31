@@ -49,6 +49,8 @@ previsto para la fase 9. Los seis casos siguen parciales.
 
 La [medición con rueda sobre texto Unicode](RUEDA.md) compara los dos
 ejecutables instalados y comprueba los destinos y el regreso al origen.
+El [ensayo con la barra](track/README.md) contrasta el salto directo,
+el arrastre hacia arriba y abajo y el regreso a la primera línea.
 
 ## Pruebas y reproducción
 

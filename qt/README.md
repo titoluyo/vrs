@@ -17,6 +17,10 @@ con el ratón para seleccionar texto. Para comprobar el flujo
 3. Pulsar Ctrl+2 y deshacer con Ctrl+Z. Volver al primero, editar y cerrar
    esa vista con Ctrl+W. Ctrl+S guarda el documento desde el segundo grupo.
 
+Al pulsar la pista de la barra vertical u horizontal, el editor salta
+al punto indicado. Sin soltar el botón izquierdo se puede continuar el
+[arrastre](../parity/phase76g/scroll/track/README.md) sin cambiar la selección.
+
 Usar Ctrl+N para crear, Ctrl+O para abrir, Ctrl+Mayús+S para guardar
 como y Ctrl+A para seleccionar todo. Desde el editor, Ctrl+Mayús+W cierra
 la ventana tras resolver los cambios pendientes de cada documento.

@@ -1,0 +1,37 @@
+[
+  {
+    "step": "middle",
+    "focus": true,
+    "title": "a.txt — VRS",
+    "selection": "001",
+    "line": "044 texto"
+  },
+  {
+    "step": "thumb",
+    "focus": true,
+    "title": "a.txt — VRS",
+    "selection": "044 texto",
+    "line": "080 texto"
+  },
+  {
+    "step": "hold",
+    "focus": true,
+    "title": "a.txt — VRS",
+    "selection": "080 texto",
+    "line": "115 texto"
+  },
+  {
+    "step": "bottom",
+    "focus": true,
+    "title": "a.txt — VRS",
+    "selection": "115 texto",
+    "line": "144 texto"
+  },
+  {
+    "step": "top",
+    "focus": true,
+    "title": "a.txt — VRS",
+    "selection": "144 texto",
+    "line": "108 texto"
+  }
+]

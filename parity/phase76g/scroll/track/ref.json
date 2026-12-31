@@ -1,0 +1,37 @@
+[
+  {
+    "step": "middle",
+    "focus": true,
+    "title": "a.txt - project - Visual Studio Code",
+    "selection": "001",
+    "line": "108 texto"
+  },
+  {
+    "step": "thumb",
+    "focus": true,
+    "title": "a.txt - project - Visual Studio Code",
+    "selection": "108 texto",
+    "line": "063 texto"
+  },
+  {
+    "step": "hold",
+    "focus": true,
+    "title": "a.txt - project - Visual Studio Code",
+    "selection": "063 texto",
+    "line": "176 texto"
+  },
+  {
+    "step": "bottom",
+    "focus": true,
+    "title": "a.txt - project - Visual Studio Code",
+    "selection": "176 texto",
+    "line": "200 texto"
+  },
+  {
+    "step": "top",
+    "focus": true,
+    "title": "a.txt - project - Visual Studio Code",
+    "selection": "200 texto",
+    "line": "001 café é 🌍"
+  }
+]
