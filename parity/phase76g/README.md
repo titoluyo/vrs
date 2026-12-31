@@ -20,6 +20,13 @@ sin SDK. Para comprobar la geometría con escalas del escritorio, usar
 [dos monitores](ESCALA.md#ida-y-vuelta-entre-dos-monitores) después de
 compilar las pruebas de Qt. Se necesitan escritorios reales para cerrar G.
 
+La [matriz de `eb12733`](https://github.com/titoluyo/vrs/actions/runs/52929338413)
+pasó los diez trabajos después de [separar las flechas de las pestañas](middle-close/CLIP.md#verificación-del-cambio-de-geometría)
+en macOS. En Linux se verificaron el [selector de sangría](indent-width/README.md)
+con los ocho anchos, la voz sintetizada de Orca y cuatro recorridos de
+recuperación en Debian sin SDK. La comprobación física con lectores y
+la validación de rendimiento siguen pendientes.
+
 La [primera matriz pública](https://github.com/titoluyo/vrs/actions/runs/52894832335)
 de `39a12d8` pasó los diez trabajos. En Linux x64, Windows MSVC x64 y
 macOS Intel y Apple Silicon se probaron Rust, rust-analyzer, Qt y la

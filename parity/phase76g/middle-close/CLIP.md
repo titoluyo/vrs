@@ -165,3 +165,31 @@ Con los nuevos límites pasaron los doce recorridos de ratón de la tabla
 anterior, los 19 casos de CTest en cada versión, arquitectura, actionlint
 y 425 pruebas Python. Las pruebas con el estilo Windows de Linux y Wine
 son distintas de la compilación nativa con MSVC.
+
+### Verificación del cambio de geometría
+
+En `eb12733` pasó la prueba de ventana en Linux a escala 1, 1,25 y 2
+con Qt 6.8.2 y 6.10.3, además de las ejecuciones con los estilos Windows
+y Fusion de 6.8.2. Se repitieron los recorridos completos en Xvfb y Sway.
+Los 46 pasos en cada una de las cuatro series conservaron estado,
+capturas RGB e informes de regiones respecto de `cb539b7`. Esta comparación
+sirve para detectar regresiones. Los seis casos de paridad siguen abiertos.
+
+Se prepararon dos veces los paquetes de esta revisión en Linux x64.
+Coincidieron ambos directorios y el índice SHA-256
+`088adb2bd6b4fc0d53df27a9b9e21898134cf95d0b9a46e5b5d83d1475dac608`.
+La [recuperación en Debian 13.8](../indent-width/README.md#recuperación-en-debian-138)
+con el nuevo Qt y con egui de la misma revisión y de `c6fa4dc` conservó
+los tamaños y las huellas de los doce guardados del [control](../indent-width/recovery.json).
+Los doce procesos terminaron con código cero. Los cuatro recorridos
+recuperaron el contenido del primer guardado de Qt.
+
+La [matriz de `eb12733`](https://github.com/titoluyo/vrs/actions/runs/52929338413)
+pasó los diez trabajos. Se verificaron Rust y Qt en Linux x64, Windows
+MSVC x64 y macOS Intel y Apple Silicon. En ambos Mac pasó la identificación
+de cada flecha con la geometría nativa. La instalación pasó en las cuatro
+máquinas y el arranque reubicado en Windows y en los dos Mac. La matriz
+sumó 24 minutos redondeados de cómputo estándar público. Las cuatro
+ejecuciones de esta investigación sumaron 82 minutos y 0 USD de cómputo.
+El cálculo excluye almacenamiento. Queda la validación gráfica física
+en los cinco destinos.
