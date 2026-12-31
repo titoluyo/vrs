@@ -183,7 +183,8 @@ pruebas CTest pasaron en Linux con Qt 6.8.2 y con el runtime 6.10.3.
 Entrada, ventana, edición y navegación se ejecutaron en Xvfb y en Weston
 anidado. En Weston falló una vez la comparación visual de dos vistas tras
 deshacer en `editing-test`. Pasó en las cuatro repeticiones consecutivas
-con el mismo binario. Queda pendiente aislar la causa de esa variación.
+con el mismo binario. El [ensayo de activación](#activación-de-wayland-al-deshacer) reproduce
+la variación con una entrega tardía del foco.
 
 Se comprobó la instalación cruzada de Windows x64 con MinGW y se ejecutaron
 esas cuatro pruebas bajo Wine. Para ambos macOS y Windows MSVC se comprobó
@@ -195,3 +196,47 @@ referencias de cada perfil. En comparación con `46e6d21` coincidieron
 las [52 capturas por perfil](../rows/paint/captures.csv), las seis trazas
 y las tablas de diferencias globales y por regiones, tanto en Xvfb como en
 Sway anidado. Se mantienen las diferencias visuales previas con VS Code.
+
+### Activación de Wayland al deshacer
+
+En la [prueba de edición](../../../qt/editing_test.cpp) la ventana
+recordaba la segunda vista como destino del teclado antes de que Weston
+le diera el foco. Si la activación llegaba después de la captura inicial,
+al deshacer aparecía el cursor. En las 61 diferencias reproducidas solo
+cambió un rectángulo de 2 × 16 píxeles en (70, 40) de la segunda vista.
+Las dos superficies siguieron midiendo 299 × 679 y ambas conservaron
+el desplazamiento vertical en cero.
+
+Para aislarlo se instrumentó temporalmente el tramo de apertura, división,
+escritura Unicode y deshacer de `editing-test` en Linux x64 con Qt 6.8.2.
+Se registraron el foco de la segunda vista, el tamaño de las superficies
+y el rectángulo mínimo de píxeles distintos. En cada ronda se abrió una
+ventana nueva en Weston anidado sobre Xvfb, con Pixman y salida 1280 × 800.
+Las series con retardo pausaron el compositor privado al recibir el primer
+evento de exposición de la ventana, de 3 a 161 ms en pasos de 2 ms.
+
+| Variante | Diferencias / rondas |
+|---|---:|
+| `a484b47`, sin retardo adicional | 0 / 80 |
+| `a484b47`, con retardo | 61 / 80 |
+| Enviar ambas teclas sin procesar explícitamente la cola, con retardo | 38 / 80 |
+| Esperar el foco efectivo antes de la primera captura, con retardo | 0 / 80 |
+
+En otras 12 rondas con 220 ms de retardo se activó la espera en nueve.
+Pasaron las doce. Los recuentos dependen de la planificación del sistema.
+La prueba integrada espera la señal de foco en Wayland si todavía hace
+falta y falla a los cinco segundos si el editor sigue sin foco. Mantiene
+las comparaciones exactas de las dos vistas y verifica también las
+posiciones de ambos cursores, el foco interno y el tamaño del documento.
+
+Para repetir la prueba integrada en una sesión Wayland de laboratorio
+con las dependencias indicadas arriba
+
+```sh
+cmake --build target/qt --target editing-test --parallel 2
+target/qt/editing-test -platform wayland
+```
+
+La prueba también pasó en Xvfb, Weston anidado y Wine con MinGW x64.
+El SHA-256 de la aplicación Linux se mantuvo idéntico al de `a484b47`.
+Esta corrección del ensayo deja pendientes las pruebas físicas de G.

@@ -398,15 +398,34 @@ int main(int argc, char **argv) {
     CHECK(scrollTrack(second->verticalScrollBar()) == 0);
     CHECK(window.focusWidget() == focused && window.progress().revision == revisionBeforeScroll);
     CHECK(first->scrollPosition().row == 0 && second->cursor().row == 2);
+    // En Wayland, la ventana puede recordar el editor antes de recibir el
+    // foco del compositor. Esperar al cursor visible antes de comparar píxeles.
+    CHECK(window.focusWidget() == second);
+    if (app.platformName().startsWith("wayland") && !second->hasFocus()) {
+        QEventLoop activation;
+        QObject::connect(&app, &QApplication::focusChanged, &activation,
+                         [&](QWidget *, QWidget *next) {
+            if (next == second)
+                activation.quit();
+        });
+        QTimer::singleShot(5000, &activation, &QEventLoop::quit);
+        activation.exec();
+        CHECK(second->hasFocus());
+    }
     const auto snapshot = [](Editor *pane) { return pane->viewport()->grab().toImage(); };
     const auto originalFirst = snapshot(first);
     CHECK(first->horizontalScrollBar()->maximum() == 0);
     CHECK(second->horizontalScrollBar()->maximum() == 0);
     const auto originalSecond = snapshot(second);
-    press(second, Qt::Key_unknown, {}, QStringLiteral("東京 é"));
+    const auto inserted = QStringLiteral("東京 é");
+    press(second, Qt::Key_unknown, {}, inserted);
+    CHECK(second->cursor().column == size_t(inserted.size()));
     CHECK(snapshot(first) != originalFirst && snapshot(second) != originalSecond);
     press(second, Qt::Key_Z, primary);
     CHECK(snapshot(first) == originalFirst && snapshot(second) == originalSecond);
+    CHECK(window.focusWidget() == second && window.progress().bytes == size_t(bytes.size()));
+    CHECK(first->cursor().row == 0 && first->cursor().column == 0);
+    CHECK(second->cursor().row == 2 && second->cursor().column == 0);
     press(second, Qt::Key_Home, primary);
     press(second, Qt::Key_G, control);
     auto *jump = window.findChild<QLineEdit *>("query");
