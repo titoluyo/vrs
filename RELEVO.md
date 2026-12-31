@@ -1,7 +1,6 @@
 # Relevo de VRS · 7.6G en curso
 
-El propietario pidió cerrar el paso de grupos y detener el trabajo por
-cuota. Para retomar, usar el repositorio público `titoluyo/vrs`, rama
+El trabajo se retomó el 31 de diciembre de 2026 en Omarchy. Para continuar, usar el repositorio público `titoluyo/vrs`, rama
 `main`. El respaldo privado y su historial se quedan separados. Leer
 [AGENTS.md](AGENTS.md), [PLAN.md](PLAN.md), [FASE76.md](FASE76.md#matriz-de-validación),
 [PARIDAD.md](PARIDAD.md), las [ADR](docs/adr/) y la
@@ -41,6 +40,16 @@ cierra hasta dejar uno. La prueba narrowSplit busca en el proyecto y
 guarda «東京abc» desde el grupo opuesto. Un compositor puede imponer otro
 tamaño. La prueba aislada de arrastre a 1280 usa WA_DontShowOnScreen.
 
+- `fe659b9` permite recortar los rótulos laterales. En Windows impedían
+  reducir la ventana a 640 puntos. [Causa y prueba](parity/phase76g/columns/README.md#dos-grupos-y-búsqueda-a-640-en-windows).
+- `eae247b` adapta los ensayos de lector a [Orca 51](parity/phase76g/orca/README.md#orca-51).
+- `7057f47` corrige el orden de lectura de los grupos y deja de declarar a
+  la vista los que quedan recortados. [Ensayo con 15 grupos](parity/phase76g/tab-reader/GRUPOS.md#quince-grupos-abiertos-a-la-vez).
+- `98c0ae8` hace que la prueba de grupos espere el tamaño que asigna Hyprland.
+
+Los [resultados en Omarchy](parity/phase76g/omarchy/README.md) separan lo
+ejecutado en la sesión física de lo simulado y enumeran lo que falta.
+
 ## Repetir en una copia limpia
 
 Para Omarchy, sigue la [guía de validación física](OMARCHY.md). Incluye
@@ -77,6 +86,9 @@ registros bajo target/g76/overflow no estarán en otro clon.
 
 ## Siguiente paso al reanudar
 
+0. Completar en Omarchy lo que requiere a una persona, según la
+   [lista de pendientes](parity/phase76g/omarchy/README.md#pendiente-en-este-equipo).
+   Decidir también si VRS debe caber en un mosaico de 375 puntos.
 1. Probar el desplazamiento manual y por teclado con varios grupos en
    Omarchy. En un proyecto temporal abrir un archivo largo, dividir con
    Ctrl+\\, abrir Buscar en archivos y repetir las divisiones hasta ver
@@ -103,7 +115,7 @@ registros bajo target/g76/overflow no estarán en otro clon.
    Solo después aplicar los [criterios de H](FASE76.md#paso-a-la-fase-8),
    actualizar grafo y CI, y comprobar que el producto solo distribuya Qt.
 
-## Evidencia del último paso
+## Evidencia del paso de grupos
 
 Base `935317c`, Linux x64, Qt 6.8.2 Release. El SHA-256 del ejecutable
 medido es `4e97a1626b565a61c5d20fd72503d02f7ef047e59f7d3e67e86d8491e53e300f`.
@@ -117,7 +129,7 @@ medido es `4e97a1626b565a61c5d20fd72503d02f7ef047e59f7d3e67e86d8491e53e300f`.
 - El ensayo independiente de Orca y AT-SPI en Xvfb y Weston anidado
   (`VRS_FILES=group` con [orca.sh](parity/orca.sh)) verificó los cambios
   de foco 0 → 4 → 0 → 5 → 0 → 6 → 0. Este ensayo abre y cierra grupos
-  sucesivamente. Falta probar la lectura de 15 grupos simultáneos.
+  sucesivamente. La lectura de 15 grupos simultáneos se probó después.
 - MinGW compiló la prueba de navegación y pasó bajo Wine con FreeType.
   Hubo avisos de winemenubuilder y winebth. Falta ejecución nativa en
   Windows 11 con MSVC y en ambos macOS para esta revisión.

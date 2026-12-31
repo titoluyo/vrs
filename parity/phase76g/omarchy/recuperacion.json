@@ -1,0 +1,110 @@
+{
+ "xvfb": {
+  "recovery": [
+   {
+    "product": "vrs-qt",
+    "exit_code": 0,
+    "binary": "136388c002057c43da3e721b51fea13663d2218ca5a1d36aa48fdee8b44e9f08",
+    "before": "1c6db160dc55de11f1976c85ddc1c7df7e72c84c6cfdec127978def9f9f97988",
+    "after": "16833858976892892291e0bf4df1a5443e421e89534f9928105cba9b3868d5f2",
+    "bytes": 6786
+   },
+   {
+    "product": "vrs-desktop",
+    "exit_code": 0,
+    "binary": "42026eb346210f9ea6073f8cbee72d41fbf7e1e17a2ab8721652cae0aa38caa4",
+    "before": "16833858976892892291e0bf4df1a5443e421e89534f9928105cba9b3868d5f2",
+    "after": "7598cd74248bd9311ff2c2fc341d9cec1a5914c40c6dcf8768e2958e4881f8ac",
+    "bytes": 6787
+   },
+   {
+    "product": "vrs-qt",
+    "exit_code": 0,
+    "binary": "136388c002057c43da3e721b51fea13663d2218ca5a1d36aa48fdee8b44e9f08",
+    "before": "7598cd74248bd9311ff2c2fc341d9cec1a5914c40c6dcf8768e2958e4881f8ac",
+    "after": "16833858976892892291e0bf4df1a5443e421e89534f9928105cba9b3868d5f2",
+    "bytes": 6786
+   }
+  ],
+  "clipboard": [
+   {
+    "product": "vrs-qt",
+    "exit_code": 0,
+    "binary": "136388c002057c43da3e721b51fea13663d2218ca5a1d36aa48fdee8b44e9f08",
+    "before": "0dda8c51b23966f0982c73472a1e8a490784570a819ce7fe83c934a9b3422267",
+    "after": "84321419c904e6d35d335ca7ce26baa1c6211ba480e9cb5dde06dd9fa9c84bea",
+    "bytes": 51
+   },
+   {
+    "product": "vrs-desktop",
+    "exit_code": 0,
+    "binary": "42026eb346210f9ea6073f8cbee72d41fbf7e1e17a2ab8721652cae0aa38caa4",
+    "before": "84321419c904e6d35d335ca7ce26baa1c6211ba480e9cb5dde06dd9fa9c84bea",
+    "after": "098e941b446c56656e692dd79b6fcb1a5f7e14c19256255cc10fdd51b319cfc9",
+    "bytes": 37
+   },
+   {
+    "product": "vrs-qt",
+    "exit_code": 0,
+    "binary": "136388c002057c43da3e721b51fea13663d2218ca5a1d36aa48fdee8b44e9f08",
+    "before": "098e941b446c56656e692dd79b6fcb1a5f7e14c19256255cc10fdd51b319cfc9",
+    "after": "0dda8c51b23966f0982c73472a1e8a490784570a819ce7fe83c934a9b3422267",
+    "bytes": 36
+   }
+  ]
+ },
+ "weston": {
+  "recovery": [
+   {
+    "product": "vrs-qt",
+    "exit_code": 0,
+    "binary": "136388c002057c43da3e721b51fea13663d2218ca5a1d36aa48fdee8b44e9f08",
+    "before": "1c6db160dc55de11f1976c85ddc1c7df7e72c84c6cfdec127978def9f9f97988",
+    "after": "16833858976892892291e0bf4df1a5443e421e89534f9928105cba9b3868d5f2",
+    "bytes": 6786
+   },
+   {
+    "product": "vrs-desktop",
+    "exit_code": 0,
+    "binary": "42026eb346210f9ea6073f8cbee72d41fbf7e1e17a2ab8721652cae0aa38caa4",
+    "before": "16833858976892892291e0bf4df1a5443e421e89534f9928105cba9b3868d5f2",
+    "after": "7598cd74248bd9311ff2c2fc341d9cec1a5914c40c6dcf8768e2958e4881f8ac",
+    "bytes": 6787
+   },
+   {
+    "product": "vrs-qt",
+    "exit_code": 0,
+    "binary": "136388c002057c43da3e721b51fea13663d2218ca5a1d36aa48fdee8b44e9f08",
+    "before": "7598cd74248bd9311ff2c2fc341d9cec1a5914c40c6dcf8768e2958e4881f8ac",
+    "after": "16833858976892892291e0bf4df1a5443e421e89534f9928105cba9b3868d5f2",
+    "bytes": 6786
+   }
+  ],
+  "clipboard": [
+   {
+    "product": "vrs-qt",
+    "exit_code": 0,
+    "binary": "136388c002057c43da3e721b51fea13663d2218ca5a1d36aa48fdee8b44e9f08",
+    "before": "0dda8c51b23966f0982c73472a1e8a490784570a819ce7fe83c934a9b3422267",
+    "after": "84321419c904e6d35d335ca7ce26baa1c6211ba480e9cb5dde06dd9fa9c84bea",
+    "bytes": 51
+   },
+   {
+    "product": "vrs-desktop",
+    "exit_code": 0,
+    "binary": "42026eb346210f9ea6073f8cbee72d41fbf7e1e17a2ab8721652cae0aa38caa4",
+    "before": "84321419c904e6d35d335ca7ce26baa1c6211ba480e9cb5dde06dd9fa9c84bea",
+    "after": "098e941b446c56656e692dd79b6fcb1a5f7e14c19256255cc10fdd51b319cfc9",
+    "bytes": 37
+   },
+   {
+    "product": "vrs-qt",
+    "exit_code": 0,
+    "binary": "136388c002057c43da3e721b51fea13663d2218ca5a1d36aa48fdee8b44e9f08",
+    "before": "098e941b446c56656e692dd79b6fcb1a5f7e14c19256255cc10fdd51b319cfc9",
+    "after": "0dda8c51b23966f0982c73472a1e8a490784570a819ce7fe83c934a9b3422267",
+    "bytes": 36
+   }
+  ]
+ }
+}
