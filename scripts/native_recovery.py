@@ -79,7 +79,7 @@ def session_context(system):
     return context
 
 
-def _guided(prefix, output, system, qpa, cases, desktop, conflict):
+def _guided(prefix, output, system, qpa, cases, desktop, conflict, operate=None):
     """Comparte la verificación de copias y perfiles entre recorridos nativos."""
     if output.is_relative_to(prefix):
         raise ValueError("El destino de prueba debe estar fuera del paquete")
@@ -94,7 +94,9 @@ def _guided(prefix, output, system, qpa, cases, desktop, conflict):
     if binaries.get("vrs-desktop") == binaries["vrs-qt"]:
         raise ValueError("La recuperación requiere un ejecutable de egui distinto de Qt")
     diagnostic = smoke(prefix, system, qpa)
-    validate_host(diagnostic, apps.get("vrs-desktop"))
+    # Una máquina de CI registra su sistema real sin acreditar un equipo de usuario.
+    if operate is None:
+        validate_host(diagnostic, apps.get("vrs-desktop"))
 
     def verify_installation():
         if (diagnostic["binary"] != binaries["vrs-qt"]
@@ -103,20 +105,21 @@ def _guided(prefix, output, system, qpa, cases, desktop, conflict):
                 or any(digest(path) != binaries[name] for name, path in apps.items())):
             raise ValueError("La instalación difiere del diagnóstico inicial")
 
-    report = dict(mode="guided", diagnostic=diagnostic, binaries=binaries, session=session_context(system))
+    report = dict(mode="automated" if operate else "guided", diagnostic=diagnostic, binaries=binaries, session=session_context(system))
     for name, case in cases.items():
         directory = output
         if len(cases) > 1:
             directory = output / name
             directory.mkdir()
-        print(GUIDES[name])
+        print(GUIDES[name] if operate is None else name, flush=True)
         report[name] = play_case(directory, system, qpa, case, apps, verify_installation,
-                                 conflict=conflict and name == "recovery", ime=name == "ime")
+                                 conflict=conflict and name == "recovery", ime=name == "ime", operate=operate)
     verify_installation()
     return report
 
 
-def play_case(output, system, qpa, case, apps, verify_installation, *, conflict=False, ime=False):
+def play_case(output, system, qpa, case, apps, verify_installation, *, conflict=False, ime=False,
+              operate=None):
     path = output / "sesión 東京.txt"
     previous, steps = case
     with path.open("xb") as stream:
@@ -140,12 +143,14 @@ def play_case(output, system, qpa, case, apps, verify_installation, *, conflict=
             if conflict and i == 1:
                 attempt = run_conflict(path, system, qpa, apps, home, env, sequence, previous,
                                        verify_installation)
+            elif operate is not None:
+                operate([apps[name], path], home, env, keys)
             else:
                 print(f"{i}/{len(steps)} · {name} · Pulsa en el editor de {path.name} y ejecuta", flush=True)
                 print(spoken(sequence), flush=True)
                 subprocess.run([apps[name], path], cwd=home, env=env, check=True)
             # Un archivo modificado nunca se repite. Podría ocultar una pérdida de datos.
-            if attempt is not None or path.read_bytes() != previous.encode() or not repeat(i):
+            if attempt is not None or path.read_bytes() != previous.encode() or operate or not repeat(i):
                 break
             repeats += 1
             verify_installation()

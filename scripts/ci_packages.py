@@ -10,6 +10,7 @@ import traceback
 
 from cargo_notices import ROOT
 from check_install import digest
+import ci_session
 import macos_candidate as mac
 from packaged_recovery import extracted
 import smoke_install
@@ -79,6 +80,17 @@ def main():
         print(json.dumps(result, sort_keys=True))
         print(f"::notice::Dos pares idénticos y arranque de Qt {QT} · {target} · "
               f"SHA-256 de packages.json {result['index']}")
+        recovered = work / "edición 東京"
+        executable = (windows if system == "Windows" else mac).executable(recovered / "vrs-desktop")
+        qpa = "windows" if system == "Windows" else "cocoa"
+        session = ci_session.run(recovered / "vrs-qt", executable, work / "sesión", system, qpa)
+        print("INFORME", json.dumps(session, ensure_ascii=False, sort_keys=True), flush=True)
+        failed = [name for name, case in session["cases"].items() if not case["passed"]]
+        for name in failed:
+            print(f"::error::Recorrido {name} · {session['cases'][name]['error']}")
+        if failed:
+            raise RuntimeError("Recorridos con entrada del sistema sin completar")
+        print(f"::notice::Entrada del sistema correcta · {', '.join(session['cases'])}")
 
 
 def diagnostic(error):
