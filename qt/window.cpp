@@ -13,6 +13,7 @@
 #include <QAccessible>
 #include <QKeyEvent>
 #include <QLabel>
+#include <QScopeGuard>
 #include <QShortcut>
 #include <QSplitter>
 #include <QStatusBar>
@@ -47,14 +48,15 @@ Window::Window(QSettings *preferences)
     });
 #ifdef Q_OS_MACOS
     // Entregar el atajo como tecla para conservar un solo resolvedor.
-    for (const auto &[key, mods] : {std::pair{Qt::Key_Tab, Qt::KeyboardModifiers(Qt::MetaModifier)},
-             std::pair{Qt::Key_Tab, Qt::MetaModifier | Qt::ShiftModifier},
-             std::pair{Qt::Key_Backtab, Qt::MetaModifier | Qt::ShiftModifier}}) {
-        auto *shortcut = new QShortcut(QKeySequence(QKeyCombination(mods, key)), this);
-        connect(shortcut, &QShortcut::activated, this, [this, key = key, mods = mods] {
-            auto *target = focusWidget() ? focusWidget() : this;
-            QKeyEvent press(QEvent::KeyPress, key, mods);
-            QCoreApplication::sendEvent(target, &press);
+    // Qt también busca Tab con Mayús cuando recibe Backtab.
+    for (const auto mods : {Qt::KeyboardModifiers(Qt::MetaModifier), Qt::MetaModifier | Qt::ShiftModifier}) {
+        auto *shortcut = new QShortcut(QKeySequence(QKeyCombination(mods, Qt::Key_Tab)), this);
+        connect(shortcut, &QShortcut::activated, this, [this, shortcut, mods] {
+            // Qt vuelve a ofrecer como atajo una tecla enviada por el programa.
+            shortcut->setEnabled(false);
+            const auto restore = qScopeGuard([shortcut] { shortcut->setEnabled(true); });
+            QKeyEvent press(QEvent::KeyPress, Qt::Key_Tab, mods);
+            QCoreApplication::sendEvent(focusWidget() ? focusWidget() : this, &press);
         });
     }
 #endif

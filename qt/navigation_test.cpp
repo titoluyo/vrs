@@ -1514,6 +1514,10 @@ int main(int argc, char **argv) {
     });
     CHECK(cycle != shortcuts.end());
     emit (*cycle)->activated();
+    CHECK(recent->currentRow() == 1);
+    key(window, Qt::Key_Backtab, ctrl | Qt::ShiftModifier);
+    CHECK(recent->currentRow() == 0 && (*cycle)->isEnabled());
+    key(window, Qt::Key_Tab, ctrl);
 #else
     key(window, Qt::Key_Tab, ctrl);
 #endif
