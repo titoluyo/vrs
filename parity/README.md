@@ -82,3 +82,40 @@ una carpeta por ejecución. El comparador y las pruebas unitarias son portables.
   referencias. inputs incluye diferencias de coordenadas e idioma previstas.
   Revisar también el orden de acciones y los títulos originales. El resultado
   exige revisión humana y nunca aprueba automáticamente un caso.
+
+## Verificar los ZIP de macOS y Windows
+
+Se mantienen la versión y el commit de [reference.json](reference.json).
+Las [huellas de los ZIP](reference_archives.json) proceden de las revisiones
+de Homebrew para Monterey y posteriores y de Scoop para Windows x64.
+En Windows se verifica el ZIP portátil, que tiene un SHA-256 diferente
+del instalador. El cliente Windows 11 ARM64 usa el ejecutable x64 emulado,
+igual que VRS en ese destino.
+
+Con Python 3.12, elegir `darwin` para Intel, `darwin-arm64` para Apple
+Silicon o `win32-x64-archive` para Windows. La URL apunta al servidor oficial.
+Este ejemplo usa Bash y una carpeta nueva.
+
+```sh
+set -eu
+target=darwin-arm64
+out=$(mktemp -d)
+url=$(python3 -S parity/reference_archive.py "$target")
+curl --proto '=https' --proto-redir '=https' -fsSL "$url" -o "$out/code.zip"
+python3 -S parity/reference_archive.py "$target" "$out/code.zip" > "$out/inventory.json"
+```
+
+El [verificador](reference_archive.py) calcula el SHA-256 antes de leer
+el índice ZIP. Exige una única raíz de recursos y coteja versión y commit
+con el mismo código que verifica una copia instalada. No extrae archivos
+ni ejecuta la aplicación. El inventario incluye las huellas de los
+manifiestos integrados en cada plataforma. Verificar de nuevo los recursos
+extraídos con `fixture.py` antes de iniciar un ensayo.
+
+Cuando la red del laboratorio impide consultar el servidor oficial,
+el [flujo manual de referencias](../.github/workflows/references.yml)
+comprueba los tres ZIP en un único runner Linux. No sube los archivos.
+La anotación contiene los cambios respecto de [builtin-linux.json](builtin-linux.json),
+con `null` para las bajas, y la huella del inventario completo serializado
+con `json.dumps(manifests, sort_keys=True).encode()`. Esta validación de
+los medios de instalación no acredita una sesión gráfica.

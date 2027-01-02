@@ -43,7 +43,7 @@ def verify(resources):
         raise ValueError(f"Referencia incorrecta: {version} {commit}")
     return {
         p.parent.name: digest(p)
-        for p in sorted((resources / "extensions").glob("*/package.json"))
+        for p in sorted((resources / "extensions").glob("*/package.json"), key=lambda item: item.parent.name)
     }
 
 
