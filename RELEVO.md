@@ -72,6 +72,9 @@ y el portapapeles permanecen intactos en los seis intentos de cada perfil anidad
   de `4c826fd` pasó con egui actual y con el de `9dcced9`. Se conservan
   los pares internos en `target/g76/current-recovery/one` y
   `target/g76/split-source/packages`. No se han publicado binarios.
+- La [matriz de Xvfb con los ejecutables de P04](parity/phase76g/compare-groups/MATRIZ.md)
+  completó 216 arranques. Qt registró 43 de 1440 teclas por encima de
+  100 ms. Hubo siete intentos incompletos de Code con el perfil reutilizado.
 - La [serie nativa de Qt](parity/phase76g/steady/native/README.md)
   tiene resultados para los cinco destinos y Windows Server. Se conservan
   las muestras locales y los resúmenes de Actions con sus huellas. El

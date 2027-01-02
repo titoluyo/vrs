@@ -1,5 +1,8 @@
 # Rendimiento de edición en Xvfb
 
+La [matriz de Xvfb con los binarios de P04](compare-groups/MATRIZ.md)
+completó las 24 condiciones con los dos temas y las tres rondas.
+
 La [repetición piloto tras los cambios de grupos](compare-groups/README.md)
 incluye los máximos de tecla por proceso en Xvfb y Sway.
 

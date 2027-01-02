@@ -94,6 +94,17 @@ class TransitionTests(unittest.TestCase):
             with patch.object(Path, "read_bytes", side_effect=files), self.assertRaises(ValueError):
                 read_pilot(root)
 
+    def test_integrated_matrix_matches_keyboard_runs_and_table(self):
+        root = Path(__file__).parent / "phase76g"
+        data = json.loads((root / "compare-groups/serie-xcb.json").read_bytes())
+        meta, rows = data["metadata"], data["rows"]
+        for app in APPS:
+            control = json.loads((root / f"quick/xcb/{app}.json").read_bytes())
+            self.assertEqual(meta["binaries"][app], control["binary"])
+        check(rows)
+        self.assertEqual(list(report(rows, meta)), (root / "GRUPOS-X11.md").read_text("utf8").splitlines())
+        self.assertEqual(sum(len(row["samples_ms"]) for row in rows), 4320)
+
     def test_wayland_series_uses_recovery_binaries(self):
         root = Path(__file__).parent / "phase76g"
         data = json.loads((root / "wayland.json").read_text("utf8"))
