@@ -1,0 +1,159 @@
+{
+  "run_id": 53280760712,
+  "id": 165002832622,
+  "head_sha": "7126c88217827d07cf144a4a53fd3d021de07094",
+  "labels": [
+    "macos-15-intel"
+  ],
+  "started_at": "2027-01-02T09:51:05Z",
+  "completed_at": "2027-01-02T10:08:14Z",
+  "conclusion": "success",
+  "index": "5f7f8b6bc15c82389ea67a3a3a8fc6cad51f51832650c63edd55418ab729ecf5",
+  "records": [
+    {
+      "editor": "egui",
+      "binary": "678e49c8ccd8fc4dfa114797dac5986540d18d9cccdb06f8c10c90d7ce0bdc55",
+      "index": "5f7f8b6bc15c82389ea67a3a3a8fc6cad51f51832650c63edd55418ab729ecf5",
+      "reference": "fefeda8bc56185c816290a444ec71713c9e3f4d1c32c609ba05a5dd73f57d1af",
+      "arch": "x86_64",
+      "qpa": "cocoa",
+      "isolated_desktop": false,
+      "rows": [
+        {
+          "selection_attempts": 2,
+          "repeat_attempts": 1,
+          "ready_ms": 3849.687,
+          "first_save_ms": 14236.649,
+          "saves_ms": [
+            654.867,
+            596.156,
+            670.674
+          ],
+          "idle_pct": 98.95,
+          "peak_kib": 71876,
+          "samples": 203,
+          "gap_ms": 148.117,
+          "final": "e3f656c7e427e75f28c784bf41680d9fad27af65468f31d30782865f1f7c422e",
+          "profile": "new"
+        },
+        {
+          "selection_attempts": 2,
+          "repeat_attempts": 1,
+          "ready_ms": 3415.232,
+          "first_save_ms": 13734.032,
+          "saves_ms": [
+            767.35,
+            576.149,
+            717.752
+          ],
+          "idle_pct": 98.67,
+          "peak_kib": 71832,
+          "samples": 182,
+          "gap_ms": 141.564,
+          "final": "e3f656c7e427e75f28c784bf41680d9fad27af65468f31d30782865f1f7c422e",
+          "profile": "reuse"
+        }
+      ]
+    },
+    {
+      "editor": "code",
+      "binary": "ef7fe127b4171771186066bb61dd75a43316926887018ecd3f429fc3aa11a12e",
+      "index": "5f7f8b6bc15c82389ea67a3a3a8fc6cad51f51832650c63edd55418ab729ecf5",
+      "reference": "fefeda8bc56185c816290a444ec71713c9e3f4d1c32c609ba05a5dd73f57d1af",
+      "arch": "x86_64",
+      "qpa": "cocoa",
+      "isolated_desktop": false,
+      "rows": [
+        {
+          "selection_attempts": 1,
+          "repeat_attempts": 1,
+          "dirty_ms": [
+            906.303,
+            924.029,
+            657.796
+          ],
+          "ready_ms": 12344.243,
+          "first_save_ms": 22912.164,
+          "saves_ms": [
+            1349.726,
+            1378.253,
+            1218.923
+          ],
+          "idle_pct": 0.68,
+          "peak_kib": 1547276,
+          "samples": 275,
+          "gap_ms": 240.955,
+          "final": "e3f656c7e427e75f28c784bf41680d9fad27af65468f31d30782865f1f7c422e",
+          "profile": "new"
+        },
+        {
+          "selection_attempts": 1,
+          "repeat_attempts": 1,
+          "dirty_ms": [
+            648.423,
+            795.37,
+            666.104
+          ],
+          "ready_ms": 4453.334,
+          "first_save_ms": 14010.821,
+          "saves_ms": [
+            1022.625,
+            1184.107,
+            1035.741
+          ],
+          "idle_pct": 0.39,
+          "peak_kib": 1350464,
+          "samples": 203,
+          "gap_ms": 212.247,
+          "final": "e3f656c7e427e75f28c784bf41680d9fad27af65468f31d30782865f1f7c422e",
+          "profile": "reuse"
+        }
+      ]
+    },
+    {
+      "editor": "qt",
+      "binary": "e88c6ecabb8355643ac6d2446b061212d9519f1917f7114343a28970f5ba3c32",
+      "index": "5f7f8b6bc15c82389ea67a3a3a8fc6cad51f51832650c63edd55418ab729ecf5",
+      "reference": "fefeda8bc56185c816290a444ec71713c9e3f4d1c32c609ba05a5dd73f57d1af",
+      "arch": "x86_64",
+      "qpa": "cocoa",
+      "isolated_desktop": false,
+      "rows": [
+        {
+          "selection_attempts": 2,
+          "repeat_attempts": 1,
+          "ready_ms": 2771.853,
+          "first_save_ms": 12736.776,
+          "saves_ms": [
+            611.044,
+            756.709,
+            605.739
+          ],
+          "idle_pct": 0.05,
+          "peak_kib": 81772,
+          "samples": 182,
+          "gap_ms": 140.895,
+          "final": "e3f656c7e427e75f28c784bf41680d9fad27af65468f31d30782865f1f7c422e",
+          "profile": "new"
+        },
+        {
+          "selection_attempts": 2,
+          "repeat_attempts": 1,
+          "ready_ms": 2547.198,
+          "first_save_ms": 12533.306,
+          "saves_ms": [
+            579.898,
+            712.417,
+            717.61
+          ],
+          "idle_pct": 0.06,
+          "peak_kib": 85136,
+          "samples": 175,
+          "gap_ms": 141.247,
+          "final": "e3f656c7e427e75f28c784bf41680d9fad27af65468f31d30782865f1f7c422e",
+          "profile": "reuse"
+        }
+      ]
+    }
+  ]
+}

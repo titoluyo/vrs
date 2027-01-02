@@ -84,6 +84,22 @@ class SaveReportTests(unittest.TestCase):
         data["rounds"][0][2]["rows"][0]["idle_pct"] = 10
         self.assertFalse(any(line.startswith("Revisar new CPU") for line in report(data)))
 
+    def test_native_architectures_do_not_interchange_receipts(self):
+        for runner, other in (("macos-15", "macos-15-intel"), ("macos-15-intel", "macos-15")):
+            data = json.loads((ROOT / f"{runner}.json").read_bytes())
+            self.assertEqual(data["labels"], [runner])
+            self.assertEqual(len(list(report(data))), 7)
+            with self.assertRaises(ValueError):
+                list(report(data | {"labels": [other]}))
+
+    def test_mac_requires_both_selections_and_reference_title(self):
+        for editor, key in ((0, "selection_attempts"), (1, "dirty_ms"), (2, "repeat_attempts")):
+            data = json.loads((ROOT / "macos-15.json").read_bytes())
+            self.assertEqual(len(list(report(data))), 7)
+            data["records"][editor]["rows"][0].pop(key)
+            with self.assertRaises(ValueError):
+                list(report(data))
+
     def test_windows_client_unresolved_intervals_remain_visible(self):
         data = json.loads((ROOT / "windows-11-arm.json").read_bytes())
         self.assertEqual(data["labels"], ["windows-11-arm"])

@@ -35,9 +35,8 @@ def check_records(records, width=128, kib=100, rotation=0):
                     or not all(type(t) in (int, float) and isfinite(t) and t > 0 for t in times)
                     or not all(type(t) in (int, float) and isfinite(t) and t >= 0 for t in saves)):
                 raise ValueError("Duración incorrecta o serie incompleta")
-            if "selection_attempts" in row:
-                attempts = row["selection_attempts"]
-                if type(attempts) is not int or attempts not in (1, 2, 3):
+            for field in ("selection_attempts", "repeat_attempts"):
+                if field in row and (type(row[field]) is not int or row[field] not in (1, 2, 3)):
                     raise ValueError("Cantidad de selecciones incorrecta")
             if "dirty_ms" in row:
                 dirty = row["dirty_ms"]
@@ -67,6 +66,14 @@ def verify_job(job):
         if (r["reference"] != ARCHIVES[target]["sha256"] or r["qpa"] != qpa or r["arch"] != arch
                 or r["index"] != job["index"] or r["isolated_desktop"] is not (runner == "windows-11-arm")):
             raise ValueError("El trabajo no corresponde al destino o al par verificado")
+        for row in r["rows"]:
+            if qpa == "cocoa" and not {"selection_attempts", "repeat_attempts"} <= row.keys():
+                raise ValueError("Falta comprobar la estabilidad de la selección en macOS")
+            if r["editor"] == "code":
+                if qpa == "cocoa" and "dirty_ms" not in row:
+                    raise ValueError("Falta la señal de edición de la referencia en macOS")
+                if runner == "windows-11-arm" and type(row.get("focused_at_close")) is not bool:
+                    raise ValueError("Falta el estado de foco de la referencia en Windows 11")
 
 
 def check_rounds(data):

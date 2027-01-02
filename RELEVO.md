@@ -73,6 +73,13 @@ y el portapapeles permanecen intactos en los seis intentos.
   El cómputo en runners estándar públicos es gratuito. El cálculo no
   incluye almacenamiento. No se cambiaron los presupuestos.
 
+- Los [pilotos de guardado de Mac](parity/phase76g/save-trial/NATIVOS.md)
+  pasaron en Intel y Apple Silicon en `7126c88`. Qt llegó antes al primer
+  guardado, con un pico de RSS superior al de egui en ambos perfiles.
+  Repetir con orden rotado para medir la variación. Las pruebas nuevas de
+  los 46 pasos en Linux y la incidencia de egui están en
+  [la secuencia de paridad](parity/README.md#secuencia-p01p06).
+
 ## Últimos cambios y fallos reproducidos
 
 - `ee03a32` conserva la selección de Problemas al recibir de nuevo los

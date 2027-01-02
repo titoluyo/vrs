@@ -18,6 +18,11 @@ No incluye binarios ni perfiles.
 
 ## Resultados
 
+El protocolo de macOS incluye dos comprobaciones de selección y una
+espera adicional. Cada verificación del foco pasa por System Events.
+Comparar únicamente dentro del mismo trabajo. Los perfiles de Code
+en Mac llevan también la sonda de título que se describe más abajo.
+
 | Trabajo | Editor | Primer guardado nuevo (ms) | Reutilizado (ms) | RSS nuevo (MiB) | Reutilizado (MiB) |
 |---|---|---:|---:|---:|---:|
 | [Windows Server](windows-latest.json) | egui | 1502,87 | 1365,80 | 64,08 | 63,30 |
@@ -26,6 +31,12 @@ No incluye binarios ni perfiles.
 | [Windows 11](windows-11-arm.json) | egui | 2172 | 2063 | 98,96 | 99,38 |
 | Windows 11 | VS Code | 12109 | 7672 | 1866,46 | 2152,32 |
 | Windows 11 | Qt | 1562 | 1516 | 73,18 | 72,90 |
+| [Apple Silicon](macos-15.json) | egui | 10671,72 | 9805,15 | 98,52 | 97,80 |
+| Apple Silicon | VS Code | 19707,63 | 15749,44 | 1655,09 | 1532,53 |
+| Apple Silicon | Qt | 8647,40 | 7877,75 | 114,39 | 114,61 |
+| [Mac Intel](macos-15-intel.json) | egui | 14236,65 | 13734,03 | 70,19 | 70,15 |
+| Mac Intel | VS Code | 22912,16 | 14010,82 | 1511,01 | 1318,81 |
+| Mac Intel | Qt | 12736,78 | 12533,31 | 79,86 | 83,14 |
 
 En la [repetición del cliente](https://github.com/titoluyo/vrs/actions/runs/53277002121)
 de `ddb2791` se verificaron los 18 guardados y seis cierres. Code conservó
@@ -141,3 +152,31 @@ un segundo en los tres editores de macOS. En Code se usa Escape y ⌘1 para
 volver al primer grupo antes de esa segunda comprobación. Los recuentos
 se conservan en `selection_attempts` y `repeat_attempts`. No se repite la
 edición ni se envía Guardar en Code sin observar el indicador.
+
+La [prueba de referencia](https://github.com/titoluyo/vrs/actions/runs/53280584222)
+de `7126c88` pasó con ambos perfiles en Apple Silicon en dos minutos
+redondeados. El [trabajo con paquetes](https://github.com/titoluyo/vrs/actions/runs/53280755634)
+de la misma revisión pasó los cinco recorridos y 18 guardados en 12 minutos
+redondeados. En Code, la primera selección requirió tres intentos en
+ambos perfiles y la segunda, uno. En Qt y egui bastó siempre uno.
+
+El pico de RSS de Qt superó al de egui en 15,87 MiB con perfil nuevo
+y 16,81 MiB con el reutilizado. Se anotan los valores mostrados en la tabla.
+El primer guardado se completó antes en Qt en los dos procesos. Falta
+repetir con el orden rotado y medir el margen del control antes de
+atribuir estas diferencias a una regresión reproducible.
+
+El [trabajo Intel](https://github.com/titoluyo/vrs/actions/runs/53280760712)
+de `7126c88` también pasó la entrada del sistema y 18 guardados. Sumó
+20 minutos redondeados. En ambos perfiles Qt y egui necesitaron dos
+intentos para la primera selección y uno para la segunda. En Code bastó
+siempre uno. Qt superó el pico de egui en 9,67 y 12,99 MiB. En las dos
+arquitecturas el intervalo de CPU tras guardar llegó casi a un núcleo
+en egui y se mantuvo por debajo del 1 % en Qt. Esa observación duró un
+segundo y puede incluir trabajo de arranque.
+
+Las trece ejecuciones de esta página, incluidos los intentos interrumpidos
+y los diagnósticos aislados, suman 150 minutos al redondear cada trabajo
+con `scripts/ci_usage.py`. Se usaron runners estándar del repositorio
+público. El cálculo de cómputo es de 0 USD y no incluye almacenamiento.
+No se cambiaron los presupuestos.
