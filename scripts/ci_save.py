@@ -16,6 +16,13 @@ from save_trial import pair
 from smoke_install import environment
 
 
+def mac_title(base):
+    settings = base / "profile/User/settings.json"
+    options = json.loads(settings.read_bytes())
+    options["window.title"] = "${dirty}${activeEditorShort}"
+    settings.write_text(json.dumps(options), "utf8")
+
+
 def mac_binary(resources):
     contents = resources.parent.parent
     metadata = plistlib.loads((contents / "Info.plist").read_bytes())
@@ -79,8 +86,11 @@ def run(work, system, arch, qt, egui, graphics, desktop, index):
         home.mkdir()
         env = environment(home, system, qpa)
         env.pop("VRS_INSTALL_REPORT")
+        confirm = system == "Darwin" and name == "code"
+        if confirm:
+            mac_title(base)
         try:
-            rows = pair(driver, system, desktop, name, binary, base, data, env, Tree)
+            rows = pair(driver, system, desktop, name, binary, base, data, env, Tree, confirm=confirm)
         except Exception as error:
             message = str(error) if isinstance(error, (RuntimeError, TimeoutError)) else type(error).__name__
             print(f"::error::Guardado {name} · {message}", flush=True)

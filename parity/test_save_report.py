@@ -26,6 +26,8 @@ class SaveReportTests(unittest.TestCase):
             lambda data: data[1]["rows"][1].update(final="a" * 64),
             lambda data: data[1]["rows"][1].update(profile="new"),
             lambda data: data[2]["rows"][0].update(peak_kib=0),
+            lambda data: data[0]["rows"][0].update(selection_attempts=4),
+            lambda data: data[1]["rows"][0].update(dirty_ms=[1, 2, 100000]),
             lambda data: data[2]["rows"][1].update(idle_pct=float("nan")),
             lambda data: data[0]["rows"][0].update(first_save_ms=500),
             lambda data: data[0]["rows"][0]["saves_ms"].pop(),
@@ -72,6 +74,16 @@ class SaveReportTests(unittest.TestCase):
         self.assertTrue(any(line.startswith("Revisar new CPU") for line in report(data)))
         data["rounds"][0][2]["rows"][0]["idle_pct"] = 10
         self.assertFalse(any(line.startswith("Revisar new CPU") for line in report(data)))
+
+    def test_windows_client_unresolved_intervals_remain_visible(self):
+        data = json.loads((ROOT / "windows-11-arm.json").read_bytes())
+        self.assertEqual(data["labels"], ["windows-11-arm"])
+        self.assertEqual(sum(line.count("sin_resolver") for line in report(data)), 2)
+        code = data["records"][1]
+        self.assertTrue(all(row["focused_at_close"] for row in code["rows"]))
+        code["rows"][0]["saves_ms"][1] = -1
+        with self.assertRaises(ValueError):
+            list(report(data))
 
     def test_windows_server_is_not_windows_client(self):
         records = json.loads((ROOT / "xcb.json").read_bytes())

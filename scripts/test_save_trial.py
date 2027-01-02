@@ -4,7 +4,7 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import Mock, patch
 
-from save_trial import close_reference, mac_ready, measure, pair, saved, send
+from save_trial import close_reference, selection_ready, measure, pair, saved, send, wait_title
 
 
 class SaveTrialTests(unittest.TestCase):
@@ -71,16 +71,31 @@ class SaveTrialTests(unittest.TestCase):
         driver.clipboard.side_effect = ["VRS", "0"]
         with patch.dict("os.environ", RUNNER_ENVIRONMENT="self-hosted"):
             with self.assertRaises(RuntimeError):
-                mac_ready(driver, app, True)
+                selection_ready(driver, app, True, "Darwin")
             driver.press.assert_not_called()
         with (patch.dict("os.environ", RUNNER_ENVIRONMENT="github-hosted"),
               patch("save_trial.sleep"), patch("save_trial.subprocess.run") as clear):
-            self.assertEqual(mac_ready(driver, app, True), 2)
+            self.assertEqual(selection_ready(driver, app, True, "Darwin"), 2)
             self.assertEqual(clear.call_count, 2)
             driver.press.assert_called_with([], "Left")
             driver.clipboard.side_effect = ["VRS"] * 3
             with self.assertRaises(TimeoutError):
-                mac_ready(driver, app, False)
+                selection_ready(driver, app, False, "Darwin")
+
+    def test_wait_for_document_state_with_focus(self):
+        app = Mock(pid=32)
+        app.poll.return_value = None
+        driver = Mock()
+        driver.focused.return_value = True
+        driver.title.side_effect = ["a.txt", "*b.txt", "● a.txt", "*a.txt", "a.txt"]
+        with patch("native_input.time.sleep"):
+            wait_title(driver, app, "a.txt", True)
+            wait_title(driver, app, "a.txt", False)
+        self.assertEqual(driver.title.call_count, 5)
+        driver.focused.return_value = False
+        with self.assertRaises(RuntimeError):
+            wait_title(driver, app, "a.txt", True)
+        driver.press.assert_not_called()
 
     def test_timeout_reports_the_step_without_file_contents(self):
         with TemporaryDirectory() as folder:

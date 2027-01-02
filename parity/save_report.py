@@ -30,10 +30,20 @@ def check_records(records, width=128, kib=100, rotation=0):
             if row["final"] != expected:
                 raise ValueError("El contenido final no corresponde al piloto")
             times = [row[key] for key in ("ready_ms", "first_save_ms", "gap_ms")]
-            if len(row["saves_ms"]) != 3 or not all(
-                type(t) in (int, float) and isfinite(t) and t > 0 for t in times + row["saves_ms"]
-            ):
+            saves = row["saves_ms"]
+            if (len(saves) != 3
+                    or not all(type(t) in (int, float) and isfinite(t) and t > 0 for t in times)
+                    or not all(type(t) in (int, float) and isfinite(t) and t >= 0 for t in saves)):
                 raise ValueError("Duración incorrecta o serie incompleta")
+            if "selection_attempts" in row:
+                attempts = row["selection_attempts"]
+                if type(attempts) is not int or attempts not in (1, 2, 3):
+                    raise ValueError("Cantidad de selecciones incorrecta")
+            if "dirty_ms" in row:
+                dirty = row["dirty_ms"]
+                if len(dirty) != 3 or not all(type(t) in (int, float) and 0 < t <= total
+                                              for t, total in zip(dirty, saves)):
+                    raise ValueError("El indicador de cambios debe preceder al guardado")
             if row["first_save_ms"] < row["ready_ms"] + row["saves_ms"][0] + 999:
                 raise ValueError("Falta la estabilización antes del primer guardado")
             cpu = row["idle_pct"]
@@ -65,11 +75,15 @@ def check_rounds(data):
         raise ValueError("Documento o cantidad de rondas incorrectos")
     for i, records in enumerate(data["rounds"]):
         check_records(records, width, kib, i)
-        packages = {r["editor"]: (r["binary"], r["qpa"]) for r in records}
+        protocols = {("dirty_ms" in row, "selection_attempts" in row)
+                     for r in records for row in r["rows"]}
+        if len(protocols) != 1:
+            raise ValueError("Se mezclaron protocolos de entrada")
+        packages = {r["editor"]: (r["binary"], r["qpa"], protocols) for r in records}
         if i == 0:
             first = packages
         elif packages != first:
-            raise ValueError("Se cambiaron los ejecutables o el escritorio entre rondas")
+            raise ValueError("Se cambió de ejecutable, escritorio o protocolo entre rondas")
 
 
 def samples_for(rounds, editor, profile):
@@ -99,7 +113,7 @@ def regressions(rounds):
                                     for r in rows]
         labels = ("primer_guardado_ms", "RSS_KiB", "CPU_%", "insertar_ms", "borrar_ms", "reinsertar_ms")
         for label, control, qt in zip(labels, zip(*observations["egui"]), zip(*observations["qt"]), strict=True):
-            if min(qt) > max(control):
+            if (label == "CPU_%" or min(*qt, *control) > 0) and min(qt) > max(control):
                 yield f"Revisar {profile} {label} · mínimo Qt {min(qt)} > máximo egui {max(control)}"
 
 
@@ -124,7 +138,7 @@ def table(data):
     for item in data:
         for row in item["rows"]:
             yield " ".join(map(str, (item["editor"], row["profile"], row["ready_ms"], row["first_save_ms"],
-                                     *row["saves_ms"], row["idle_pct"], round(row["peak_kib"] / 1024, 2),
+                                     *(t or "sin_resolver" for t in row["saves_ms"]), row["idle_pct"], round(row["peak_kib"] / 1024, 2),
                                      row["gap_ms"])))
 
 

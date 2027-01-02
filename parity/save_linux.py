@@ -20,7 +20,18 @@ from native_input import X11, wait
 from save_trial import pair
 
 
+class PrivateX11(X11):
+    def seed(self, value):
+        subprocess.run(["xclip", "-selection", "clipboard"], input=value, check=True, timeout=5)
+
+
 class Wayland(X11):
+    def seed(self, value):
+        self.screen.seed(value)
+
+    def clipboard(self):
+        return self.screen.clipboard()
+
     def __init__(self, screen):
         self.screen = screen
 
@@ -69,10 +80,10 @@ def session(args, binaries, data, names):
             for var in ("WAYLAND_DISPLAY", "SWAYSOCK", "I3SOCK"):
                 env.pop(var, None)
             with nested(base, Path(tmp), env) if args.wayland else nullcontext() as screen:
-                driver = Wayland(screen) if screen else X11()
+                driver = Wayland(screen) if screen else PrivateX11()
                 print(name, flush=True)
                 rows = pair(driver, "Linux", None, name, binary, base, data, env, Tree,
-                            container=args.container)
+                            container=args.container, confirm=args.confirm)
                 records.append(dict(editor=name, binary=digest(binary), qpa=env["QT_QPA_PLATFORM"], rows=rows))
     return records
 
@@ -83,6 +94,7 @@ if __name__ == "__main__":
         parser.add_argument(item, type=Path)
     parser.add_argument("--container", action="store_true", help="Solo en un contenedor desechable aislado")
     parser.add_argument("--wayland", action="store_true")
+    parser.add_argument("--confirm", action="store_true", help="Esperar el indicador de edición antes de guardar")
     parser.add_argument("--rotate", action="store_true", help="Tres rondas rotando el primer editor")
     parser.add_argument("--kib", type=int, choices=(100, 1024, 10240), default=100)
     parser.add_argument("--width", type=int, choices=(128, 65536), default=128)

@@ -23,6 +23,22 @@ No incluye binarios ni perfiles.
 | [Windows Server](windows-latest.json) | egui | 1502,87 | 1365,80 | 64,08 | 63,30 |
 | Windows Server | VS Code | 5702,00 | 2394,37 | 1659,88 | 1687,13 |
 | Windows Server | Qt | 1224,72 | 1170,08 | 52,50 | 51,54 |
+| [Windows 11](windows-11-arm.json) | egui | 2172 | 2063 | 98,96 | 99,38 |
+| Windows 11 | VS Code | 12109 | 7672 | 1866,46 | 2152,32 |
+| Windows 11 | Qt | 1562 | 1516 | 73,18 | 72,90 |
+
+En la [repetición del cliente](https://github.com/titoluyo/vrs/actions/runs/53277002121)
+de `ddb2791` se verificaron los 18 guardados y seis cierres. Code conservó
+el foco en los dos cierres. No se reprodujo el bloqueo del archivo temporal.
+La ejecución sumó 17 minutos redondeados. El binario x64 se ejecutó bajo
+emulación en Windows 11 ARM64. No extrapolar a Windows 11 x64 nativo.
+
+Con perfil nuevo el tercer guardado de egui y de Qt cayó en el mismo
+tick de `time.monotonic()` de Python 3.12 para Windows. Se preservan
+ambos ceros en las muestras. El informe los muestra como `sin_resolver`
+y omite las alertas de ese intervalo si faltó resolución. No se usan
+como tiempos instantáneos. El piloto pasa a `time.perf_counter()` para
+el cronometraje de edición y guardado.
 
 ## Comprobación independiente en GitHub
 
@@ -97,3 +113,18 @@ detecta el indicador. Al fallar compara el archivo con los tres estados
 conocidos y en caso de diferencia registra la variación de tamaño y el
 primer desplazamiento distinto. Esta consulta extra solo se usa en el
 diagnóstico. Sus tiempos no se mezclan con el piloto.
+
+El [tercer diagnóstico de Apple Silicon](https://github.com/titoluyo/vrs/actions/runs/53278804548)
+en `6e7fe5a` pasó con ambos perfiles. Sumó dos minutos redondeados.
+En los dos arranques la marca del portapapeles quedó intacta durante
+los dos primeros intentos de selección y la consulta del título no
+identificó el archivo en ese momento. La copia fue correcta en el tercer
+intento. Esto es compatible con un control superpuesto, sin identificar
+cuál. No se atribuye el fallo a una causa confirmada.
+
+A partir de aquí el piloto de macOS usa ese formato de título en Code
+y espera el indicador de cambio antes del guardado y su desaparición
+después. Se comprueba además el contenido como en los ensayos anteriores.
+Las filas de Code incluyen el coste extra de consultar el título con
+System Events. No comparar su latencia de guardado con los otros editores
+como si se hubieran usado las mismas sondas.

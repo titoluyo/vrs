@@ -1,6 +1,5 @@
 """Diagnosticar la entrada de la referencia sin recompilar VRS ni publicar el escritorio."""
 
-import json
 import os
 from pathlib import Path
 import platform
@@ -10,7 +9,7 @@ from tempfile import TemporaryDirectory
 
 from cargo_notices import ROOT
 from ci_packages import diagnostic
-from ci_save import reference
+from ci_save import mac_title, reference
 from native_input import Mac
 from save_trial import pair
 from smoke_install import environment
@@ -94,14 +93,11 @@ def main():
         home.mkdir()
         env = environment(home, "Darwin", "cocoa")
         env.pop("VRS_INSTALL_REPORT")
-        settings = base / "profile/User/settings.json"
-        options = json.loads(settings.read_bytes())
-        options["window.title"] = "${dirty}${activeEditorShort}"
-        settings.write_text(json.dumps(options), "utf8")
+        mac_title(base)
         driver = Probe()
         data = document(128, 100)
         try:
-            rows = pair(driver, "Darwin", None, "code", binary, base, data, env, Tree)
+            rows = pair(driver, "Darwin", None, "code", binary, base, data, env, Tree, confirm=True)
         except Exception:
             current = (base / "project/a.txt").read_bytes()
             print(f"::error::Arranque {driver.launches} · última acción {driver.last} · "

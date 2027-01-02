@@ -1,0 +1,139 @@
+{
+  "run_id": 53277002121,
+  "id": 164990699223,
+  "head_sha": "ddb2791f419a1c18a1e787666c9f27f7cab939f7",
+  "labels": [
+    "windows-11-arm"
+  ],
+  "started_at": "2027-01-02T09:14:26Z",
+  "completed_at": "2027-01-02T09:30:35Z",
+  "conclusion": "success",
+  "index": "9c7a7e1a49e581ccd74670ae20f313997b67d316a9e8582b3d54733c62bfaf6d",
+  "records": [
+    {
+      "editor": "egui",
+      "binary": "19e5f217d30b76dc82c681fcf7203e85fb55a3bf2661b4f1d09de1d21968286f",
+      "index": "9c7a7e1a49e581ccd74670ae20f313997b67d316a9e8582b3d54733c62bfaf6d",
+      "reference": "4e6ab3d7468ea9c0aeb743c81a38af44031605be9e410f62d6f830ed5e46d75a",
+      "arch": "x86_64",
+      "qpa": "windows",
+      "isolated_desktop": true,
+      "rows": [
+        {
+          "ready_ms": 1125.0,
+          "first_save_ms": 2172.0,
+          "saves_ms": [
+            31.0,
+            16.0,
+            0.0
+          ],
+          "idle_pct": 334.29,
+          "peak_kib": 101332,
+          "samples": 49,
+          "gap_ms": 110.0,
+          "final": "e3f656c7e427e75f28c784bf41680d9fad27af65468f31d30782865f1f7c422e",
+          "profile": "new"
+        },
+        {
+          "ready_ms": 1000.0,
+          "first_save_ms": 2063.0,
+          "saves_ms": [
+            32.0,
+            16.0,
+            16.0
+          ],
+          "idle_pct": 328.1,
+          "peak_kib": 101768,
+          "samples": 48,
+          "gap_ms": 109.0,
+          "final": "e3f656c7e427e75f28c784bf41680d9fad27af65468f31d30782865f1f7c422e",
+          "profile": "reuse"
+        }
+      ]
+    },
+    {
+      "editor": "code",
+      "binary": "687df4b5cb1ba3858099dbeabe15e1b2b564ceae2b9533c59fcc709aa5b6806f",
+      "index": "9c7a7e1a49e581ccd74670ae20f313997b67d316a9e8582b3d54733c62bfaf6d",
+      "reference": "4e6ab3d7468ea9c0aeb743c81a38af44031605be9e410f62d6f830ed5e46d75a",
+      "arch": "x86_64",
+      "qpa": "windows",
+      "isolated_desktop": true,
+      "rows": [
+        {
+          "focused_at_close": true,
+          "ready_ms": 10515.0,
+          "first_save_ms": 12109.0,
+          "saves_ms": [
+            515.0,
+            312.0,
+            110.0
+          ],
+          "idle_pct": 318.63,
+          "peak_kib": 1911256,
+          "samples": 175,
+          "gap_ms": 391.0,
+          "final": "e3f656c7e427e75f28c784bf41680d9fad27af65468f31d30782865f1f7c422e",
+          "profile": "new"
+        },
+        {
+          "focused_at_close": true,
+          "ready_ms": 6250.0,
+          "first_save_ms": 7672.0,
+          "saves_ms": [
+            375.0,
+            562.0,
+            625.0
+          ],
+          "idle_pct": 354.69,
+          "peak_kib": 2203980,
+          "samples": 144,
+          "gap_ms": 172.0,
+          "final": "e3f656c7e427e75f28c784bf41680d9fad27af65468f31d30782865f1f7c422e",
+          "profile": "reuse"
+        }
+      ]
+    },
+    {
+      "editor": "qt",
+      "binary": "4949b57e467e05428906a55270d430e696f68ae1d6bba4505486829561a9b8bc",
+      "index": "9c7a7e1a49e581ccd74670ae20f313997b67d316a9e8582b3d54733c62bfaf6d",
+      "reference": "4e6ab3d7468ea9c0aeb743c81a38af44031605be9e410f62d6f830ed5e46d75a",
+      "arch": "x86_64",
+      "qpa": "windows",
+      "isolated_desktop": true,
+      "rows": [
+        {
+          "ready_ms": 531.0,
+          "first_save_ms": 1562.0,
+          "saves_ms": [
+            31.0,
+            16.0,
+            0.0
+          ],
+          "idle_pct": 0.0,
+          "peak_kib": 74940,
+          "samples": 52,
+          "gap_ms": 78.0,
+          "final": "e3f656c7e427e75f28c784bf41680d9fad27af65468f31d30782865f1f7c422e",
+          "profile": "new"
+        },
+        {
+          "ready_ms": 485.0,
+          "first_save_ms": 1516.0,
+          "saves_ms": [
+            31.0,
+            15.0,
+            16.0
+          ],
+          "idle_pct": 0.0,
+          "peak_kib": 74648,
+          "samples": 51,
+          "gap_ms": 78.0,
+          "final": "e3f656c7e427e75f28c784bf41680d9fad27af65468f31d30782865f1f7c422e",
+          "profile": "reuse"
+        }
+      ]
+    }
+  ]
+}

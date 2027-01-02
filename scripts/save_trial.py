@@ -5,7 +5,7 @@ from contextlib import contextmanager
 import hashlib
 import os
 import subprocess
-from time import monotonic, sleep
+from time import perf_counter, sleep
 
 from native_input import shortcut, wait
 import windows_desktop
@@ -35,8 +35,8 @@ def editor(command, home, env, desktop):
 
 
 def saved(app, path, expected):
-    deadline = monotonic() + 30
-    while monotonic() < deadline:
+    deadline = perf_counter() + 30
+    while perf_counter() < deadline:
         if app.poll() is not None:
             raise RuntimeError("El editor terminó durante el guardado")
         try:
@@ -49,22 +49,25 @@ def saved(app, path, expected):
     raise TimeoutError("No se observaron los bytes esperados")
 
 
-def mac_ready(driver, app, code):
+def selection_ready(driver, app, code, system):
     # Solo en el escritorio desechable del piloto. No copiar datos del usuario.
-    if os.environ.get("RUNNER_ENVIRONMENT") != "github-hosted":
+    if system == "Darwin" and os.environ.get("RUNNER_ENVIRONMENT") != "github-hosted":
         raise RuntimeError("La sonda de selección requiere un runner desechable")
     for attempt in range(1, 4):
         if code and attempt == 3:
-            send(driver, app, "Darwin", "Escape")
+            send(driver, app, system, "Escape")
         if code and attempt > 1:
-            send(driver, app, "Darwin", "cmd+1")
-        send(driver, app, "Darwin", "ctrl+Home")
-        send(driver, app, "Darwin", "shift+Right")
-        subprocess.run(["pbcopy"], input=b"VRS", check=True, timeout=5)
-        send(driver, app, "Darwin", "ctrl+c")
+            send(driver, app, system, "ctrl+1")
+        send(driver, app, system, "ctrl+Home")
+        send(driver, app, system, "shift+Right")
+        if system == "Darwin":
+            subprocess.run(["pbcopy"], input=b"VRS", check=True, timeout=5)
+        else:
+            driver.seed(b"VRS")
+        send(driver, app, system, "ctrl+c")
         sleep(0.35)
         if driver.focused(app.pid) and driver.clipboard() == "0":
-            send(driver, app, "Darwin", "Left")
+            send(driver, app, system, "Left")
             return attempt
         sleep(1)
     raise TimeoutError("El editor no copió el primer carácter del documento")
@@ -83,17 +86,27 @@ def close_reference(driver, app, window, filename):
     return focused
 
 
-def measure(driver, system, desktop, command, home, env, path, data, monitor):
+def wait_title(driver, app, filename, dirty):
+    def matches():
+        if app.poll() is not None or not driver.focused(app.pid):
+            raise RuntimeError("Se perdió la ventana al observar los cambios")
+        title = driver.title(app.pid)
+        return filename in title and ("●" in title or title.startswith("*")) == dirty
+
+    wait(matches, "El título no indicó " + ("edición" if dirty else "guardado"), 30)
+
+
+def measure(driver, system, desktop, command, home, env, path, data, monitor, *, confirm=False):
     path.write_bytes(data)
     with ThreadPoolExecutor(max_workers=1) as executor:
-        start = monotonic()
+        start = perf_counter()
         with editor([*command, path], home, env, desktop) as app:
             tree = monitor(app.pid, executor)
             try:
                 driver.focus(app.pid)
                 wait(lambda: driver.focused(app.pid) and path.name in driver.title(app.pid),
                      "La ventana no identificó el documento", 40)
-                ready = monotonic()
+                ready = perf_counter()
                 private_code = desktop and system == "Windows" and "--new-window" in command
                 if private_code:
                     window = driver.user.GetForegroundWindow()
@@ -101,13 +114,16 @@ def measure(driver, system, desktop, command, home, env, path, data, monitor):
                         raise RuntimeError("No se identificó la ventana de referencia")
                 sleep(1)
                 probe = {}
-                if system == "Darwin":
-                    probe["selection_attempts"] = mac_ready(driver, app, "--new-window" in command)
+                if system == "Darwin" or confirm:
+                    probe["selection_attempts"] = selection_ready(driver, app, "--new-window" in command, system)
                 send(driver, app, system, "ctrl+Home")
                 times = []
                 for key, expected in (("x", b"x" + data), ("BackSpace", data), ("z", b"z" + data)):
-                    before = monotonic()
+                    before = perf_counter()
                     send(driver, app, system, key)
+                    if confirm:
+                        wait_title(driver, app, path.name, True)
+                        probe.setdefault("dirty_ms", []).append(round(1000 * (perf_counter() - before), 3))
                     send(driver, app, system, "ctrl+s")
                     try:
                         saved(app, path, expected)
@@ -116,9 +132,11 @@ def measure(driver, system, desktop, command, home, env, path, data, monitor):
                         state = ("original" if actual == data else "inserción previa"
                                  if actual == b"x" + data else "otro contenido")
                         raise TimeoutError(f"Guardado de {key} · {state} · {len(actual)} bytes") from error
-                    times.append(round(1000 * (monotonic() - before), 3))
+                    times.append(round(1000 * (perf_counter() - before), 3))
                     if len(times) == 1:
-                        first = monotonic()
+                        first = perf_counter()
+                    if confirm:
+                        wait_title(driver, app, path.name, False)
                     sleep(0.1)
                 sleep(0.4)
                 idle = tree.idle()
@@ -142,7 +160,7 @@ def measure(driver, system, desktop, command, home, env, path, data, monitor):
                 gap_ms=round(tree.max_gap * 1000, 3), final=hashlib.sha256(path.read_bytes()).hexdigest())
 
 
-def pair(driver, system, desktop, name, binary, base, data, env, monitor, *, container=False):
+def pair(driver, system, desktop, name, binary, base, data, env, monitor, *, container=False, confirm=False):
     home = base / "home"
     command = [binary]
     if name == "code":
@@ -157,7 +175,7 @@ def pair(driver, system, desktop, name, binary, base, data, env, monitor, *, con
     rows = []
     for profile in ("new", "reuse"):
         try:
-            row = measure(driver, system, desktop, command, home, env, path, data, monitor)
+            row = measure(driver, system, desktop, command, home, env, path, data, monitor, confirm=confirm)
         except TimeoutError as error:
             raise TimeoutError(f"{name} · {profile} · {error}") from error
         rows.append(dict(row, profile=profile))

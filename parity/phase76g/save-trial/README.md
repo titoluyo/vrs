@@ -124,3 +124,12 @@ identifica el perfil, la tecla y el tamaño sin publicar texto del archivo.
 Los [resultados de Actions](NATIVOS.md) distinguen los trabajos completos
 de los ensayos interrumpidos y permiten verificar las muestras publicadas
 contra las anotaciones de cada trabajo.
+
+En Linux, añadir `--confirm` activa un protocolo separado para los tres
+editores. En la pantalla privada se selecciona el primer carácter, se
+comprueba que se copió y se cancela la selección. Se necesitan `xclip`
+en Xvfb y `wl-copy` y `wl-paste` en Sway. Después de cada edición se
+espera el indicador en el título, se guarda una sola vez y se comprueban
+tanto los bytes como la desaparición del indicador antes de continuar.
+`dirty_ms` mide hasta la señal del título, sin garantizar que se haya
+repintado el texto. No mezclar estas muestras con las del piloto inicial.
