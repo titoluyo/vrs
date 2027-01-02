@@ -1,0 +1,49 @@
+from copy import deepcopy
+import json
+from pathlib import Path
+import unittest
+
+from group_receipt import collect, validate
+from save_receipt import FIELDS, INPUT
+
+ROOT = Path(__file__).parent / "phase76g"
+
+
+class Receipts(unittest.TestCase):
+    def setUp(self):
+        saved = json.loads((ROOT / "save-trial/windows-11-arm.json").read_bytes())
+        self.job = {k: saved[k] for k in FIELDS}
+        self.records = []
+        for name in ("qt", "egui"):
+            row = json.loads((ROOT / f"groups/{name}.json").read_bytes())
+            row.update(editor=name, qpa="windows", arch="x86_64", index=saved["index"], isolated_desktop=True)
+            self.records.append(row)
+        self.package = "Dos pares idénticos y arranque de Qt 6.8.2 · SHA-256 de packages.json " + saved["index"]
+
+    def notices(self):
+        messages = [INPUT, self.package] + ["VRS groups " + json.dumps(row) for row in self.records]
+        return [dict(annotation_level="notice", message=m) for m in messages]
+
+    def test_independent_evidence(self):
+        notes = self.notices()
+        data = collect(self.job, notes)
+        self.assertEqual([r["editor"] for r in data["records"]], ["egui", "qt"])
+        for i in range(len(notes)):
+            with self.assertRaises(ValueError):
+                collect(self.job, notes[:i] + notes[i + 1:])
+            with self.assertRaises(ValueError):
+                collect(self.job, [*notes, notes[i]])
+        with self.assertRaises(ValueError):
+            collect(self.job | {"conclusion": "failure"}, notes)
+
+    def test_reject_changes_to_platform_or_position(self):
+        data = collect(self.job, self.notices())
+        for change in (dict(arch="arm64"), dict(isolated_desktop=False), dict(qpa="cocoa"),
+                       dict(index="e" * 64), dict(binary=data["records"][1]["binary"])):
+            altered = deepcopy(data)
+            altered["records"][0].update(change)
+            with self.assertRaises(ValueError):
+                validate(altered)
+        self.records[0]["steps"][2]["line"] = 1
+        with self.assertRaises(ValueError):
+            collect(self.job, self.notices())

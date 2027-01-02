@@ -52,7 +52,7 @@ def check_records(records, width=128, kib=100, rotation=0):
                 raise ValueError("Medición incompleta del árbol de procesos")
 
 
-def verify_job(job):
+def package_target(job):
     runner, = job["labels"]
     qpa, arch, target = {
         "windows-11-arm": ("windows", "x86_64", "win32-x64-archive"),
@@ -63,9 +63,17 @@ def verify_job(job):
     if job["conclusion"] != "success" or not re.fullmatch("[0-9a-f]{64}", job["index"]):
         raise ValueError("Falta la verificación del paquete")
     for r in job["records"]:
-        if (r["reference"] != ARCHIVES[target]["sha256"] or r["qpa"] != qpa or r["arch"] != arch
+        if (r["qpa"] != qpa or r["arch"] != arch
                 or r["index"] != job["index"] or r["isolated_desktop"] is not (runner == "windows-11-arm")):
             raise ValueError("El trabajo no corresponde al destino o al par verificado")
+    return runner, qpa, target
+
+
+def verify_job(job):
+    runner, qpa, target = package_target(job)
+    for r in job["records"]:
+        if r["reference"] != ARCHIVES[target]["sha256"]:
+            raise ValueError("No corresponde al archivo de referencia")
         for row in r["rows"]:
             if qpa == "cocoa" and not {"selection_attempts", "repeat_attempts"} <= row.keys():
                 raise ValueError("Falta comprobar la estabilidad de la selección en macOS")

@@ -80,3 +80,16 @@ python3 parity/group_trial.py "$CODE" target/grupos-code-wayland.json --code --w
 python3 parity/group_trial.py target/qt/vrs-qt target/grupos-qt-wayland.json --wayland
 python3 parity/group_trial.py target/release/vrs-desktop target/grupos-egui-wayland.json --wayland
 ```
+
+Para recuperar las anotaciones públicas, indicar el identificador del
+trabajo de empaquetado. Si el archivo existe, se coteja sin modificarlo.
+
+```sh
+python3 -S parity/group_receipt.py "$JOB_ID" target/p05.json
+```
+
+El [verificador](../../group_receipt.py) exige que pasen los cinco
+recorridos, que se verifique el mismo índice de paquetes y que los dos
+ejecutables correspondan al escritorio y arquitectura del trabajo.
+Compara los siete estados lógicos con Code en Linux. No demuestra
+paridad visual ni sustituye una referencia de cada sistema.

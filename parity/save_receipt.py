@@ -12,7 +12,7 @@ FIELDS = ("run_id", "id", "head_sha", "labels", "started_at", "completed_at", "c
 INPUT = "Entrada del sistema correcta · words, tabs, mouse, clipboard, recovery"
 
 
-def verify(saved, job, annotations):
+def package_notices(saved, job, annotations):
     if any(saved[key] != job[key] for key in FIELDS):
         raise ValueError("La identificación del trabajo difiere del informe")
     notices = [a["message"] for a in annotations if a["annotation_level"] == "notice"]
@@ -21,6 +21,11 @@ def verify(saved, job, annotations):
     packages = [m for m in notices if m.startswith("Dos pares idénticos y arranque de Qt 6.8.2 · ")]
     if len(packages) != 1 or not packages[0].endswith("SHA-256 de packages.json " + saved["index"]):
         raise ValueError("El índice del informe difiere del par recuperado")
+    return notices
+
+
+def verify(saved, job, annotations):
+    notices = package_notices(saved, job, annotations)
     if saved.get("qpa") == "cocoa":
         list(memory_report(saved))
         series = [json.loads(m.removeprefix("VRS memory ")) for m in notices if m.startswith("VRS memory ")]
