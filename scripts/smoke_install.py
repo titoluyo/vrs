@@ -111,7 +111,18 @@ def check_native(runtime, system, expected_arch=None):
         runtime["host_os"] = windows_host(sys.getwindowsversion())
 
 
-def run(root, system, qpa, expected_arch=None):
+def check_windows_arm(runtime, version, cpu):
+    # Bajo emulación, el proceso puede ver AMD64 aunque el procesador sea ARM64.
+    host = windows_host(version)
+    if not host["windows_11"] or cpu != "12":  # Win32_Processor.Architecture
+        raise ValueError("Se requiere Windows 11 cliente sobre ARM64")
+    if (runtime["qpa"] != "windows" or runtime["abi"] != "msvc"
+            or runtime["qt_arch"] != "x86_64" or runtime["system_arch"] not in ("arm64", "x86_64")):
+        raise ValueError("Se requiere el paquete de Qt MSVC x64 bajo emulación")
+    runtime["host_os"] = dict(host, architecture="arm64", emulation="x86_64")
+
+
+def run(root, system, qpa, expected_arch=None, *, windows_arm=False):
     with tempfile.TemporaryDirectory() as directory:
         work = Path(directory).resolve()
         home = work / "profile"
@@ -129,7 +140,16 @@ def run(root, system, qpa, expected_arch=None):
             check=True,
         )
         runtime = read_report(home, qpa)
-        check_native(runtime, system, expected_arch)
+        if windows_arm:
+            if system != "Windows" or expected_arch not in (None, "x86_64"):
+                raise ValueError("Destino incompatible con la sesión de Windows 11 ARM")
+            cpu = subprocess.check_output([
+                "powershell.exe", "-NoProfile", "-NonInteractive", "-Command",
+                "Get-CimInstance Win32_Processor | Select-Object -ExpandProperty Architecture -Unique",
+            ], text=True, timeout=30).strip()
+            check_windows_arm(runtime, sys.getwindowsversion(), cpu)
+        else:
+            check_native(runtime, system, expected_arch)
         if digest(binary) != initial or qt_modules(paths) != modules:
             raise ValueError("La instalación cambió durante la prueba")
         return dict(

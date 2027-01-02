@@ -31,7 +31,7 @@ def native_target(system, arch):
     raise ValueError(f"Sin par nativo para {system} {arch}")
 
 
-def verify_pair(prefix, desktop, work, system, arch):
+def verify_pair(prefix, desktop, work, system, arch, *, windows_arm=False):
     target = native_target(system, arch)
     qpa = "windows" if system == "Windows" else "cocoa"
     binary = digest(desktop)
@@ -51,7 +51,7 @@ def verify_pair(prefix, desktop, work, system, arch):
     with extracted(package("second"), root, target) as (data, checksum):
         if control != checksum:
             raise ValueError("Los índices de los dos pares de paquetes difieren")
-        result = smoke_install.run(root / "vrs-qt", system, qpa, arch)
+        result = smoke_install.run(root / "vrs-qt", system, qpa, arch, windows_arm=windows_arm)
         if result["binary"] != data["packages"]["vrs-qt"]["binary"]:
             raise ValueError("Qt se ejecutó con otro binario")
         runtime = result["runtime"]
@@ -74,8 +74,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("prefix", type=Path)
     parser.add_argument("--arch", required=True, choices=("arm64", "x86_64"))
+    parser.add_argument("--windows-11-arm", action="store_true",
+                        help="Exigir Windows 11 ARM64 y probar el paquete x64 emulado")
     args = parser.parse_args()
     system = platform.system()
+    if args.windows_11_arm and system != "Windows":
+        parser.error("El recorrido de Windows 11 requiere Windows")
     target = native_target(system, args.arch)
     prefix = args.prefix.resolve(strict=True)
     # El inventario de avisos usa los metadatos del workspace sin acceso a la red.
@@ -88,7 +92,7 @@ def main():
         ], cwd=ROOT, check=True)
         executable = "vrs-desktop.exe" if system == "Windows" else "vrs-desktop"
         desktop = work / "cargo" / target / "release" / executable
-        result = verify_pair(prefix, desktop, work, system, args.arch)
+        result = verify_pair(prefix, desktop, work, system, args.arch, windows_arm=args.windows_11_arm)
         print(json.dumps(result, sort_keys=True))
         print(f"::notice::Dos pares idénticos y arranque de Qt {QT} · {target} · "
               f"SHA-256 de packages.json {result['index']}")
@@ -97,7 +101,10 @@ def main():
         qpa = "windows" if system == "Windows" else "cocoa"
         graphics = software_graphics(work / "gráficos") if system == "Windows" else None
         session = ci_session.run(recovered / "vrs-qt", executable, work / "sesión", system, qpa,
-                                 graphics=graphics)
+                                 graphics=graphics, windows_arm=args.windows_11_arm)
+        if args.windows_11_arm:
+            session.update(host="arm64", emulation="x86_64", index=result["index"],
+                           revision=result["inventory"]["inventory_revision"])
         print("INFORME", json.dumps(session, ensure_ascii=False, sort_keys=True), flush=True)
         failed = [name for name, case in session["cases"].items() if not case["passed"]]
         for name in failed:

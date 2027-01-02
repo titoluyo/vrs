@@ -117,7 +117,7 @@ def session_cases():
     return recovery_cases(True, clipboard=True, full_input=True)
 
 
-def run(prefix, desktop, output, system, qpa, only=None, graphics=None):
+def run(prefix, desktop, output, system, qpa, only=None, graphics=None, *, windows_arm=False):
     """Ejecutar cada caso por separado para conservar los demás resultados si uno falla."""
     output.mkdir(parents=True, exist_ok=False)
     driver = DRIVERS[system]()
@@ -127,7 +127,7 @@ def run(prefix, desktop, output, system, qpa, only=None, graphics=None):
             continue
         try:
             report = _guided(prefix, output / name, system, qpa, {name: case}, desktop, False,
-                             operator(driver, system, graphics=graphics))
+                             operator(driver, system, graphics=graphics), windows_arm=windows_arm)
             results[name] = dict(passed=True, steps=report[name], runtime=report["diagnostic"]["runtime"],
                                  binaries=report["binaries"])
         except (OSError, RuntimeError, TimeoutError, ValueError, subprocess.SubprocessError) as error:

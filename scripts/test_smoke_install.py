@@ -112,6 +112,27 @@ class SmokeTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "trabajo requiere"):
                 smoke.check_native(report, "Darwin", other)
 
+    def test_windows_11_arm_is_separate_from_native(self):
+        client = SimpleNamespace(product_type=1, platform_version=(10, 0, 26100))
+        for arch in ("x86_64", "arm64"):
+            report = diagnostic(qpa="windows", abi="msvc", system_arch=arch)
+            smoke.check_windows_arm(report, client, "12")
+            self.assertEqual(report["host_os"], dict(build=26100, product_type=1,
+                             windows_11=True, architecture="arm64", emulation="x86_64"))
+
+    def test_windows_arm_rejects_server_windows_10_x64_and_unexpected_binaries(self):
+        for product, build, cpu, changes in [
+            (3, 26100, "12", {}), (1, 19045, "12", {}), (1, 26100, "9", {}),
+            (1, 26100, "12", dict(abi="mingw")), (1, 26100, "12", dict(qt_arch="arm64")),
+            (1, 26100, "12", dict(qpa="offscreen")), (1, 26100, "12", dict(system_arch="i386")),
+        ]:
+            version = SimpleNamespace(product_type=product, platform_version=(10, 0, build))
+            report = diagnostic(qpa="windows", abi="msvc")
+            report.update(changes)
+            with self.subTest(product=product, build=build, cpu=cpu, changes=changes):
+                with self.assertRaises(ValueError):
+                    smoke.check_windows_arm(report, version, cpu)
+
     def test_emulated_binary_is_not_a_native_run(self):
         report = diagnostic(qpa="windows", abi="msvc", system_arch="arm64")
         with self.assertRaisesRegex(ValueError, "sistema arm64"):

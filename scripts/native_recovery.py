@@ -79,7 +79,7 @@ def session_context(system):
     return context
 
 
-def _guided(prefix, output, system, qpa, cases, desktop, conflict, operate=None):
+def _guided(prefix, output, system, qpa, cases, desktop, conflict, operate=None, *, windows_arm=False):
     """Comparte la verificación de copias y perfiles entre recorridos nativos."""
     if output.is_relative_to(prefix):
         raise ValueError("El destino de prueba debe estar fuera del paquete")
@@ -93,7 +93,7 @@ def _guided(prefix, output, system, qpa, cases, desktop, conflict, operate=None)
     binaries = {name: digest(path) for name, path in apps.items()}
     if binaries.get("vrs-desktop") == binaries["vrs-qt"]:
         raise ValueError("La recuperación requiere un ejecutable de egui distinto de Qt")
-    diagnostic = smoke(prefix, system, qpa)
+    diagnostic = smoke(prefix, system, qpa, windows_arm=windows_arm)
     # Una máquina de CI registra su sistema real sin acreditar un equipo de usuario.
     if operate is None:
         validate_host(diagnostic, apps.get("vrs-desktop"))

@@ -58,7 +58,7 @@ class WindowsCandidateTests(unittest.TestCase):
             runtime = {"qt": ci_packages.QT, "qt_build": ci_packages.QT}
             smoke.return_value = dict(binary=digest(self.bin / "vrs-qt.exe"), runtime=runtime)
             result = ci_packages.verify_pair(self.qt, self.egui, self.work, "Windows", "x86_64")
-            smoke.assert_called_once_with(self.work / "edición 東京/vrs-qt", "Windows", "windows", "x86_64")
+            smoke.assert_called_once_with(self.work / "edición 東京/vrs-qt", "Windows", "windows", "x86_64", windows_arm=False)
             self.assertEqual(result["inventory"]["target"], candidate.MSVC)
             self.assertEqual(result["index"], digest(self.work / "first/packages.json"))
             revision.side_effect = ["a" * 40, "b" * 40]

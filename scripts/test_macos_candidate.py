@@ -68,7 +68,7 @@ class MacPackages(unittest.TestCase):
             runtime = {"qt": ci_packages.QT, "qt_build": ci_packages.QT}
             smoke.return_value = dict(binary=digest(self.binary), runtime=runtime)
             result = ci_packages.verify_pair(self.qt, self.desktop, self.copy, "Darwin", "arm64")
-            smoke.assert_called_once_with(self.copy / "edición 東京/vrs-qt", "Darwin", "cocoa", "arm64")
+            smoke.assert_called_once_with(self.copy / "edición 東京/vrs-qt", "Darwin", "cocoa", "arm64", windows_arm=False)
             self.assertFalse(result["inventory"]["static_probe"])
             self.assertEqual(result["inventory"]["target"], self.target)
             runtime["qt"] = "6.9.0"

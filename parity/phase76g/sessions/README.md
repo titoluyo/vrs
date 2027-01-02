@@ -45,3 +45,21 @@ Linux con AddressSanitizer y se corrigió en `4d03451`.
 
 No se probaron VoiceOver, Narrador, métodos de entrada, AltGr, escalado,
 varias pantallas ni el rendimiento.
+
+## Cliente Windows 11 ARM64
+
+`scripts/ci_packages.py target/install --arch x86_64 --windows-11-arm`
+comprueba el paquete MSVC x64 bajo emulación. Es una prueba para una
+sesión exclusiva de CI porque envía entrada del sistema y usa el portapapeles.
+El modo exige Windows cliente (tipo de producto 1, versión 10.0 desde la
+compilación 22000) y procesador ARM64 (código 12 de Win32_Processor).
+Bajo emulación Qt puede ver el procesador como x86_64 o arm64. Se conserva
+la arquitectura que comunica Qt y se registra por separado la emulación.
+Las comprobaciones nativas habituales mantienen el rechazo de arquitecturas
+distintas. El informe incluye la revisión del inventario y la suma del índice.
+
+La aceptación requiere cinco casos correctos con SendInput, cierre normal
+y bytes comprobados. La validación local de los controles de plataforma
+cubre Windows Server, Windows 10, CPU x64, ABI incorrecta, Qt ARM y
+complemento sin pantalla como casos negativos. Falta ejecutar el recorrido
+en el cliente. Los paquetes temporales son de uso interno.
