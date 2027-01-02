@@ -1,0 +1,214 @@
+{
+  "run_id": 53303428675,
+  "id": 165074330634,
+  "head_sha": "57960cfd1c230e9fcc7d580ddfedc0daa26f5491",
+  "labels": [
+    "macos-15"
+  ],
+  "started_at": "2027-01-02T13:24:32Z",
+  "completed_at": "2027-01-02T13:35:25Z",
+  "conclusion": "success",
+  "records": [
+    {
+      "binary": "213b8becd459a6a1011a6d21256cd88d5c5a60fe89c55b7fe4e5a50810411b2b",
+      "qpa": "cocoa",
+      "steps": [
+        {
+          "step": "A",
+          "dirty": false,
+          "file": "e3673c35632eec8195fe8511912ce4bd977ca4b671da4ca89d71cedf4ed7780c",
+          "line": 1,
+          "column": 1
+        },
+        {
+          "step": "split",
+          "dirty": false,
+          "file": "e3673c35632eec8195fe8511912ce4bd977ca4b671da4ca89d71cedf4ed7780c",
+          "line": 1,
+          "column": 1
+        },
+        {
+          "step": "jump",
+          "dirty": false,
+          "file": "e3673c35632eec8195fe8511912ce4bd977ca4b671da4ca89d71cedf4ed7780c",
+          "line": 150,
+          "column": 1
+        },
+        {
+          "step": "edited",
+          "dirty": true,
+          "file": "e3673c35632eec8195fe8511912ce4bd977ca4b671da4ca89d71cedf4ed7780c",
+          "line": 1,
+          "column": 2
+        },
+        {
+          "step": "undo",
+          "dirty": false,
+          "file": "e3673c35632eec8195fe8511912ce4bd977ca4b671da4ca89d71cedf4ed7780c",
+          "line": 1,
+          "column": 1
+        },
+        {
+          "step": "closed",
+          "dirty": true,
+          "file": "e3673c35632eec8195fe8511912ce4bd977ca4b671da4ca89d71cedf4ed7780c",
+          "line": 1,
+          "column": 2
+        },
+        {
+          "step": "save",
+          "dirty": false,
+          "file": "c8de9083115cc51a0a1e7c87a9620d907515140743d82dabae463533e6478119",
+          "line": 1,
+          "column": 2
+        }
+      ],
+      "editor": "egui",
+      "arch": "arm64",
+      "index": "415706b9c34126a424a1066cafc3ec5320b08f51bb8f4325b5ab9f00be28d467",
+      "isolated_desktop": false,
+      "quick": [
+        {
+          "step": "A",
+          "file": "a.txt",
+          "edit_undo": true
+        },
+        {
+          "step": "query-cancel",
+          "file": "a.txt",
+          "filter": "c.txt"
+        },
+        {
+          "step": "cancel",
+          "file": "a.txt",
+          "edit_undo": true
+        },
+        {
+          "step": "query-open",
+          "file": "a.txt",
+          "filter": "c.txt"
+        },
+        {
+          "step": "open",
+          "file": "c.txt",
+          "edit_undo": true
+        },
+        {
+          "step": "palette",
+          "file": "c.txt"
+        },
+        {
+          "step": "filtered",
+          "file": "c.txt",
+          "filter": "explorador"
+        },
+        {
+          "step": "action",
+          "file": "c.txt",
+          "edit_undo": true
+        }
+      ]
+    },
+    {
+      "binary": "4b674af11f0be6b5c9116622e822cf464655310dc8ee9e971661125ca409f4c0",
+      "qpa": "cocoa",
+      "steps": [
+        {
+          "step": "A",
+          "dirty": false,
+          "file": "e3673c35632eec8195fe8511912ce4bd977ca4b671da4ca89d71cedf4ed7780c",
+          "line": 1,
+          "column": 1
+        },
+        {
+          "step": "split",
+          "dirty": false,
+          "file": "e3673c35632eec8195fe8511912ce4bd977ca4b671da4ca89d71cedf4ed7780c",
+          "line": 1,
+          "column": 1
+        },
+        {
+          "step": "jump",
+          "dirty": false,
+          "file": "e3673c35632eec8195fe8511912ce4bd977ca4b671da4ca89d71cedf4ed7780c",
+          "line": 150,
+          "column": 1
+        },
+        {
+          "step": "edited",
+          "dirty": true,
+          "file": "e3673c35632eec8195fe8511912ce4bd977ca4b671da4ca89d71cedf4ed7780c",
+          "line": 1,
+          "column": 2
+        },
+        {
+          "step": "undo",
+          "dirty": false,
+          "file": "e3673c35632eec8195fe8511912ce4bd977ca4b671da4ca89d71cedf4ed7780c",
+          "line": 1,
+          "column": 1
+        },
+        {
+          "step": "closed",
+          "dirty": true,
+          "file": "e3673c35632eec8195fe8511912ce4bd977ca4b671da4ca89d71cedf4ed7780c",
+          "line": 1,
+          "column": 2
+        },
+        {
+          "step": "save",
+          "dirty": false,
+          "file": "c8de9083115cc51a0a1e7c87a9620d907515140743d82dabae463533e6478119",
+          "line": 1,
+          "column": 2
+        }
+      ],
+      "editor": "qt",
+      "arch": "arm64",
+      "index": "415706b9c34126a424a1066cafc3ec5320b08f51bb8f4325b5ab9f00be28d467",
+      "isolated_desktop": false,
+      "quick": [
+        {
+          "step": "A",
+          "file": "a.txt",
+          "edit_undo": true
+        },
+        {
+          "step": "query-cancel",
+          "file": "a.txt",
+          "filter": "c.txt"
+        },
+        {
+          "step": "cancel",
+          "file": "a.txt",
+          "edit_undo": true
+        },
+        {
+          "step": "query-open",
+          "file": "a.txt",
+          "filter": "c.txt"
+        },
+        {
+          "step": "open",
+          "file": "c.txt",
+          "edit_undo": true
+        },
+        {
+          "step": "palette",
+          "file": "c.txt"
+        },
+        {
+          "step": "filtered",
+          "file": "c.txt",
+          "filter": "Toggle Primary Side Bar Visibility"
+        },
+        {
+          "step": "action",
+          "file": "c.txt",
+          "edit_undo": true
+        }
+      ]
+    }
+  ],
+  "index": "415706b9c34126a424a1066cafc3ec5320b08f51bb8f4325b5ab9f00be28d467"
+}

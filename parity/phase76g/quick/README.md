@@ -32,7 +32,7 @@ u ocultó. Este control no acredita el historial, las dimensiones ni la
 lista de resultados. Los cambios y el uso del portapapeles se intercalan
 en la secuencia, por lo que se conserva también el [recorrido gráfico](../../README.md#secuencia-p01p06).
 Los códigos de tecla para macOS y Windows cuentan con pruebas de cobertura.
-Falta ejecutar P04 en macOS. El resultado de Windows figura más abajo.
+Las ejecuciones de Windows y macOS se describen a continuación.
 
 ## Repetición
 
@@ -82,3 +82,24 @@ python3 -S parity/group_receipt.py 165067301673 parity/phase76g/quick/native/win
 
 El trabajo usó 19 minutos redondeados según scripts/ci_usage.py.
 Se estiman 0 USD de cómputo estándar público, sin almacenar paquetes.
+
+## macOS 15
+
+En [Apple Silicon](https://github.com/titoluyo/vrs/actions/runs/53303428675)
+con `57960cf` se verificaron los paquetes, los cinco casos de entrada del
+sistema y los 15 pasos de teclado en ambos editores. Los [informes de
+Cocoa](native/macos-15.json) coinciden con los pasos esperados para cada
+editor, incluido el filtro distinto de egui. Se comprobó el índice del
+par de paquetes y se contabilizaron 13 minutos redondeados.
+
+```sh
+python3 -S parity/group_receipt.py 165074330634 parity/phase76g/quick/native/macos-15.json --quick
+```
+
+En [Intel](https://github.com/titoluyo/vrs/actions/runs/53304759020)
+con la misma revisión se verificaron los paquetes pero falló el quinto
+paso de ratón. El recorrido guardó 53 bytes en vez de 46. El trabajo
+se detuvo antes de P04 y P05 y consumió 19 minutos redondeados. En ambos
+trabajos se estiman 0 USD de cómputo público estándar. El resultado
+[histórico de P05](../groups/README.md#resultados-de-los-paquetes-recuperados)
+en Intel corresponde a otra revisión.

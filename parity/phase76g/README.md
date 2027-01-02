@@ -16,7 +16,8 @@ paridad, la accesibilidad y la validación de rendimiento.
 
 El [control de P04](quick/README.md) comprobó las consultas y el retorno
 del foco en Xvfb y Sway con los tres editores y en Windows 11 ARM64 con
-Qt y egui x64 emulados. La acción de egui difiere.
+Qt y egui x64 emulados. También pasó en Apple Silicon. En Intel se detuvo
+antes de P04 por el triple clic. La acción de egui difiere.
 El [control de P05](groups/README.md) añadió siete posiciones y comprobaciones
 de guardado en ambos editores en los cinco destinos, con Xvfb, Sway anidado,
 ambas arquitecturas de macOS y Windows 11 ARM64 con x64 emulado.
