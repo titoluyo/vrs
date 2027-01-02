@@ -1,0 +1,49 @@
+name: Windows 11 ARM64 con VRS x64
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows11-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  client:
+    if: github.ref == 'refs/heads/main'
+    runs-on: windows-11-arm
+    timeout-minutes: 60
+    env:
+      RUSTUP_TOOLCHAIN: stable-x86_64-pc-windows-msvc
+      CARGO_INCREMENTAL: '0'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Comprobar Windows cliente y el procesador del runner
+        run: |
+          $os = Get-CimInstance Win32_OperatingSystem
+          $cpu = Get-CimInstance Win32_Processor | Select-Object -ExpandProperty Architecture -Unique
+          if ($os.ProductType -ne 1 -or [int]$os.BuildNumber -lt 22000 -or $cpu -ne 12) {
+            throw "Se requiere Windows 11 cliente en ARM64"
+          }
+          Write-Output "Windows 11 ARM64, build $($os.BuildNumber), VRS MSVC x64 emulado"
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          architecture: x64
+      - name: Preparar herramientas x64 y Qt Widgets
+        run: |
+          rustup toolchain install stable-x86_64-pc-windows-msvc --profile minimal --force-non-host
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python -m pip install aqtinstall==3.3.0
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python -m aqt install-qt windows desktop 6.8.2 win64_msvc2022_64 --archives qtbase -O "$env:RUNNER_TEMP/Qt"
+      - name: Compilar e instalar Qt con el puente MSVC x64
+        run: cmake -S qt -B target/qt -A x64 -DBUILD_TESTING=OFF "-DCMAKE_PREFIX_PATH=$env:RUNNER_TEMP/Qt/6.8.2/msvc2022_64"
+      - run: cmake --build target/qt --config Release --parallel 2
+      - run: cmake --install target/qt --config Release --prefix target/install
+      - name: Verificar los ZIP y los cinco casos con SendInput
+        run: python -X utf8 scripts/ci_packages.py target/install --arch x86_64 --windows-11-arm
