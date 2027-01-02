@@ -23,6 +23,26 @@ class WorkbenchTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             boxes("P01", "820", (1280, 800))
 
+    def test_held_switcher_rows_follow_reference_highlight(self):
+        from PIL import Image
+
+        size = (1280, 800)
+        held = boxes("P03", "held", size)
+        self.assertNotIn("switcher-selected", boxes("P03", "released", size))
+        for profile in ("linux", "phase76g/sway"):
+            for n in range(1, 4):
+                path = Path(__file__).parent / profile / f"ref{n}/P03/held.png"
+                with Image.open(path) as image:
+                    self.assertEqual(image.size, size)
+                    rgb = image.convert("RGB")
+                    for row in ("first", "selected", "last"):
+                        bounds = held[f"switcher-{row}"]
+                        crop = rgb.crop(bounds)
+                        self.assertEqual(crop.size, (588, 22))
+                        border = (0, 120, 212) if row == "selected" else (34, 34, 34)
+                        for point in ((294, 0), (294, 21), (0, 11), (587, 11)):
+                            self.assertEqual(crop.getpixel(point), border)
+
     def test_rejects_omitted_click_wrong_tab_or_selection_on_cancel(self):
         ref = Path(__file__).parent / "linux" / "ref1"
         with tempfile.TemporaryDirectory() as temp:

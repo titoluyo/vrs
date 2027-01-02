@@ -65,3 +65,34 @@ y la plataforma gráfica entre P03, P04 y P05. En el control de Xvfb
 con un índice simulado de 64 dígitos, coincidieron los 23 pasos por
 editor con los ensayos separados. Las anotaciones midieron 1805 bytes
 en Qt y 1783 en egui. Falta probar el conjunto en Windows 11 y macOS.
+
+## Selector en el recorrido gráfico de Linux
+
+Con los binarios de `7126c88` y los recorridos de 1280 × 800, se
+midieron las regiones de P03/held. Las tres referencias de cada
+perfil coincidieron píxel a píxel en las cuatro regiones. Los resultados
+de Xvfb y Sway anidado fueron iguales. Se cuentan píxeles con al menos
+un canal RGB distinto de la referencia, sin realinear imágenes.
+
+| Región de VS Code | Tamaño | Qt | egui |
+|---|---|---:|---:|
+| Selector completo | 602 × 84 | 6,84820 % | 99,95847 % |
+| b.txt | 588 × 22 | 2,22635 % | 99,97681 % |
+| a.txt seleccionado | 588 × 22 | 3,59462 % | 100 % |
+| src/c.txt | 588 × 22 | 4,51453 % | 99,86085 % |
+
+En Qt el borde azul de la segunda fila empieza en (346, 33), un píxel
+a la izquierda de (347, 33) en VS Code. Coinciden el color del borde
+`#0078d4` y el relleno `#04395e`. En egui el fondo y la posición de las
+filas difieren. El porcentaje incluye esas diferencias aunque el título
+al soltar Control sea el correcto. Sigue pendiente la igualdad visual.
+
+Para repetir, indicar en CANDIDATO el directorio completo de cada
+[recorrido](../../README.md#secuencia-p01p06) con su meta.json y
+elegir una salida nueva por perfil y editor. Para Sway sustituir
+`parity/linux` por `parity/phase76g/sway`.
+
+```sh
+python3 parity/regions.py "$SALIDA" "$CANDIDATO" parity/linux/ref{1,2,3}
+grep '^P03,held,switcher' "$SALIDA"
+```

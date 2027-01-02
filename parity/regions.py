@@ -37,6 +37,9 @@ def boxes(case, step, size):
         regions["panel"] = left, end, right, bottom
     if (case, step) == ("P03", "held"):
         regions["switcher"] = 340, 6, 942, 90
+        # Tres filas de la referencia. Incluir el borde de la selección.
+        for name, top in (("first", 11), ("selected", 33), ("last", 55)):
+            regions[f"switcher-{name}"] = 347, top, 935, top + 22
     return regions
 
 
