@@ -24,19 +24,25 @@ def rss_mib(sample, compact):
     return median(readings) / 1024
 
 
-def check_host(data, *, allow_sway=False):
-    if data["qpa"] == "wayland" and allow_sway:
+def check_host(data, *, growth=False):
+    if data["qpa"] == "wayland" and growth:
         if (data.get("compositor") != "sway" or data.get("xwayland") is not False
                 or data.get("initial_size") != [1280, 800] or data.get("query_verified") is not True):
             raise ValueError("Perfil de Sway incompleto")
     elif any(k in data for k in ("compositor", "xwayland", "initial_size")):
         raise ValueError("Perfil gráfico mezclado")
+    elif data["qpa"] == "windows" and growth:
+        if (data.get("labels") != ["windows-11-arm"] or data.get("arch") != "x86_64"
+                or data.get("isolated_desktop") is not True or data.get("software_graphics") is not True
+                or data.get("query_verified") is not True):
+            raise ValueError("Perfil de Windows 11 incompleto")
     elif data["qpa"] not in ("xcb", "cocoa"):
         raise ValueError("Escritorio no reconocido")
     if data["qpa"] == "cocoa":
         labels = {"arm64": "macos-15", "x86_64": "macos-15-intel"}
         if data["arch"] not in labels or data["labels"] != [labels[data["arch"]]]:
             raise ValueError("El Mac no corresponde a la arquitectura")
+    if data["qpa"] in ("windows", "cocoa"):
         if (data["conclusion"] != "success" or not re.fullmatch("[a-f0-9]{40}", data["head_sha"])
                 or not re.fullmatch("[a-f0-9]{64}", data["index"])):
             raise ValueError("Trabajo sin completar o sin identificar")

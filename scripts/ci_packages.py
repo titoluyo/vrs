@@ -97,10 +97,13 @@ def main():
     parser.add_argument("--compare", action="store_true", help="Comparar guardados con VS Code en el runner")
     parser.add_argument("--groups", action="store_true", help="Comprobar pestañas, filtros y grupos de P03 a P05")
     memory = parser.add_mutually_exclusive_group()
+    memory.add_argument("--windows-growth", action="store_true", help="Medir RSS en el escritorio de Windows 11")
     memory.add_argument("--mac-growth", action="store_true", help="Medir el incremento del RSS en un Mac")
     memory.add_argument("--mac-memory", action="store_true", help="Medir RSS en un Mac desechable")
     args = parser.parse_args()
     system = platform.system()
+    if args.windows_growth and not args.windows_11_arm:
+        parser.error("El ensayo de memoria requiere el escritorio de Windows 11 ARM64")
     if args.windows_11_arm and system != "Windows":
         parser.error("El recorrido de Windows 11 requiere Windows")
     target = native_target(system, args.arch)
@@ -136,7 +139,7 @@ def main():
         if failed:
             raise RuntimeError("Recorridos con entrada del sistema sin completar")
         print(f"::notice::Entrada del sistema correcta · {', '.join(session['cases'])}")
-        if args.groups or args.compare:
+        if args.groups or args.compare or args.windows_growth:
             executable = prepare_egui(work, executable, graphics)
             qt = (windows if system == "Windows" else mac).executable(recovered / "vrs-qt")
         if args.groups:
@@ -146,19 +149,24 @@ def main():
 
             with runner_desktop() if args.windows_11_arm else nullcontext() as startup:
                 trial_session.compare(work, system, args.arch, qt, executable, startup, result["index"])
-        if args.mac_memory or args.mac_growth:
+        if args.mac_memory or args.mac_growth or args.windows_growth:
             print("Inicio del control de memoria", flush=True)
-            if system != "Darwin":
-                raise ValueError("Se requiere macOS para el control de memoria de CI")
             sys.path.insert(0, str(ROOT / "parity"))
             from memory_notices import notices
 
-            if args.mac_growth:
-                from memory_growth import run
-            else:
-                from memory_trial import run
+            if args.windows_growth:
+                from growth_windows import run
 
-            data = run(work, system, executable, mac.executable(recovered / "vrs-qt"))
+                with runner_desktop() as startup:
+                    data = run(work, executable, qt, startup)
+            else:
+                if system != "Darwin":
+                    raise ValueError("Se requiere macOS para el control de memoria de CI")
+                if args.mac_growth:
+                    from memory_growth import run
+                else:
+                    from memory_trial import run
+                data = run(work, system, executable, mac.executable(recovered / "vrs-qt"))
             data.update(arch=args.arch, index=result["index"])
             for message in notices(data):
                 print("::notice::" + message, flush=True)

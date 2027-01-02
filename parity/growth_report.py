@@ -12,7 +12,7 @@ from process_metrics import document
 
 
 def report(data):
-    check_host(data, allow_sway=True)
+    check_host(data, growth=True)
     if "query_verified" in data and data["query_verified"] is not True:
         raise ValueError("No se verificó el filtro de Acceso rápido")
     expected = {str(k): sha256(document(128, k)).hexdigest() for k in SIZES}

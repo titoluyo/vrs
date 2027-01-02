@@ -11,6 +11,10 @@ on:
         description: Comprobar P03, P04 y P05 con Qt y egui en un solo destino de empaquetado
         type: boolean
         default: false
+      growth:
+        description: Medir RSS al abrir una segunda pestaña Unicode con Qt y egui
+        type: boolean
+        default: false
       compare:
         description: Comparar guardados de Qt, egui y VS Code con los paquetes verificados
         type: boolean
@@ -59,7 +63,7 @@ jobs:
       - name: Medir P03 en la referencia verificada
         if: inputs.switch_reference
         run: |
-          if ("${{ inputs.compare || inputs.groups || inputs.timing }}" -eq "true") {
+          if ("${{ inputs.compare || inputs.groups || inputs.timing || inputs.growth }}" -eq "true") {
             throw "La referencia de P03 se mide por separado"
           }
           python -m pip install --only-binary=":all:" psutil==7.2.2
@@ -80,11 +84,11 @@ jobs:
         run: cmake --build target/qt --config Release --parallel 2
       - if: ${{ !inputs.switch_reference }}
         run: cmake --install target/qt --config Release --prefix target/install
-      - if: inputs.compare
+      - if: inputs.compare || inputs.growth
         run: python -m pip install --only-binary=":all:" psutil==7.2.2
       - name: Verificar los ZIP y los cinco casos con SendInput
         if: ${{ !inputs.switch_reference }}
-        run: python -X utf8 scripts/ci_packages.py target/install --arch x86_64 --windows-11-arm ${{ inputs.compare && '--compare' || '' }} ${{ inputs.groups && '--groups' || '' }}
+        run: python -X utf8 scripts/ci_packages.py target/install --arch x86_64 --windows-11-arm ${{ inputs.compare && '--compare' || '' }} ${{ inputs.groups && '--groups' || '' }} ${{ inputs.growth && '--windows-growth' || '' }}
       - name: Preparar la sonda para Windows 11 x64 emulado
         if: inputs.timing
         run: |

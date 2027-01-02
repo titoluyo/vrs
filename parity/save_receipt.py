@@ -28,7 +28,7 @@ def package_notices(saved, job, annotations):
 
 def verify(saved, job, annotations):
     notices = package_notices(saved, job, annotations)
-    if saved.get("qpa") == "cocoa":
+    if saved.get("qpa") == "cocoa" or (saved.get("qpa") == "windows" and "documents" in saved):
         validate = growth_report if "documents" in saved else memory_report
         list(validate(saved))
         if series(notices) != {key: value for key, value in saved.items() if key not in FIELDS}:

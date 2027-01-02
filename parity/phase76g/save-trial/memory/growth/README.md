@@ -193,3 +193,30 @@ de Xvfb y psutil 7.2.2. Indicar una salida nueva.
 python3 parity/growth_wayland.py target/release/vrs-desktop target/qt/vrs-qt target/growth-wayland.json
 python3 -S parity/growth_report.py target/growth-wayland.json
 ```
+
+## Protocolo de Windows 11
+
+El [trabajo manual](../../../../../.github/workflows/windows11.yml) usa
+los paquetes de MSVC x64 en Windows 11 ARM64 con emulación. Ejecuta los
+cinco recorridos de entrada del sistema antes de la medición. Mantiene
+la copia de egui con OpenGL por software y abre un escritorio temporal
+para la serie. El control de tamaño usa SetWindowPos sin cambiar la
+activación ni el orden de ventanas. Se comprueba el PID y el identificador
+de ventana en cada lectura de geometría. GetWindowRect incluye el marco.
+Las muestras proceden del conjunto residente del árbol según psutil 7.2.2.
+El coste de las bibliotecas gráficas y la emulación forma parte de la
+medición. No extrapolar a un equipo x64 con GPU.
+
+La prueba requiere confirmar la marca VRS en el portapapeles antes de
+copiar el filtro y comprobar que devuelve z. Se envían las teclas por
+SendInput, con comprobación de foco antes de cada acción. Las lecturas
+se publican en cuatro anotaciones y se verifican contra el índice de
+los paquetes y la arquitectura del trabajo. Para repetir, comprobar el
+SHA de main y el presupuesto. Usar el identificador del trabajo client
+en JOB y un archivo de salida nuevo.
+
+```sh
+gh workflow run windows11.yml --ref main -f growth=true
+python3 -S parity/save_receipt.py target/growth-win.json --memory-job "$JOB"
+python3 -S parity/growth_report.py target/growth-win.json
+```

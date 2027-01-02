@@ -28,7 +28,12 @@ def open_target(driver, app, system, *, wayland=False):
         sleep(1)
     if not driver.focused(app.pid):
         raise RuntimeError("Se perdió el foco del selector")
-    if wayland:
+    if system == "Windows":
+        subprocess.run(["powershell", "-NoProfile", "-Command", "Set-Clipboard -Value VRS -ErrorAction Stop"],
+                       check=True, timeout=30)
+        if driver.clipboard() != "VRS":
+            raise RuntimeError("No se pudo preparar el portapapeles de Windows")
+    elif wayland:
         driver.seed(b"VRS")
     else:
         seed = ["pbcopy"] if system == "Darwin" else ["xclip", "-selection", "clipboard"]
@@ -53,7 +58,7 @@ def run(work, system, egui, qt):
     return measure(work, system, egui, qt, driver, qpa, lambda home: profile(home, system, qpa))
 
 
-def measure(work, system, egui, qt, driver, qpa, prepare):
+def measure(work, system, egui, qt, driver, qpa, prepare, *, desktop=None):
     import psutil
 
     binaries = dict(egui=egui, qt=qt)
@@ -68,7 +73,7 @@ def measure(work, system, egui, qt, driver, qpa, prepare):
         blank, target = project / "a.txt", project / "z.txt"
         blank.write_bytes(b"")
         target.write_bytes(texts[kib])
-        with editor([binaries[name], project, blank], home, env, None) as app:
+        with editor([binaries[name], project, blank], home, env, desktop) as app:
             process = psutil.Process(app.pid)
             driver.focus(app.pid)
             wait(lambda: driver.focused(app.pid) and blank.name in driver.title(app.pid),
@@ -81,8 +86,8 @@ def measure(work, system, egui, qt, driver, qpa, prepare):
                 open_target(driver, app, system, wayland=qpa == "wayland")
                 stage = "Segunda pestaña"
                 after = sample(driver, app, process, compact=False)
-            except (RuntimeError, TimeoutError, subprocess.SubprocessError) as error:
-                if system == "Darwin":
+            except Exception as error:
+                if system in ("Darwin", "Windows"):
                     print(f"::error::{type(error).__name__} · {stage} · proceso {i + 1} · {name} · {kib} KiB", flush=True)
                 raise
             if after["size"] != list(SIZE) or target.name not in driver.title(app.pid):
