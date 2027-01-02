@@ -78,6 +78,7 @@ def main():
     parser.add_argument("--arch", required=True, choices=("arm64", "x86_64"))
     parser.add_argument("--windows-11-arm", action="store_true",
                         help="Exigir Windows 11 ARM64 y probar el paquete x64 emulado")
+    parser.add_argument("--compare", action="store_true", help="Comparar guardados con VS Code en el runner")
     args = parser.parse_args()
     system = platform.system()
     if args.windows_11_arm and system != "Windows":
@@ -115,6 +116,12 @@ def main():
         if failed:
             raise RuntimeError("Recorridos con entrada del sistema sin completar")
         print(f"::notice::Entrada del sistema correcta · {', '.join(session['cases'])}")
+        if args.compare:
+            import ci_save
+
+            qt = (windows if system == "Windows" else mac).executable(recovered / "vrs-qt")
+            with runner_desktop() if args.windows_11_arm else nullcontext() as startup:
+                ci_save.run(work, system, args.arch, qt, executable, graphics, startup, result["index"])
 
 
 def diagnostic(error):

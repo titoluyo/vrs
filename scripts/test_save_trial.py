@@ -1,0 +1,70 @@
+from contextlib import nullcontext
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import Mock, patch
+
+from save_trial import measure, pair, saved, send
+
+
+class SaveTrialTests(unittest.TestCase):
+    def test_no_input_without_focus_or_after_exit(self):
+        driver = Mock()
+        app = Mock(pid=22)
+        for status, focus in ((None, False), (0, True)):
+            app.poll.return_value = status
+            driver.focused.return_value = focus
+            with self.assertRaises(RuntimeError):
+                send(driver, app, "Windows", "x")
+        driver.press.assert_not_called()
+
+    def test_wait_checks_contents_even_at_matching_size(self):
+        path = Mock()
+        path.stat.return_value.st_size = 3
+        path.read_bytes.side_effect = [PermissionError(), b"xyz", b"abc"]
+        app = Mock()
+        app.poll.return_value = None
+        with patch("save_trial.sleep"):
+            saved(app, path, b"abc")
+        self.assertEqual(path.read_bytes.call_count, 3)
+        app.poll.return_value = 0
+        with self.assertRaises(RuntimeError):
+            saved(app, path, b"abc")
+
+    def test_reuse_of_one_profile_in_both_processes(self):
+        base = Path("case")
+        with patch("save_trial.measure", return_value={}) as observed:
+            rows = pair(None, "Windows", None, "code", Path("Code.exe"), base,
+                        b"short", {}, None)
+        self.assertEqual(rows, [{"profile": "new"}, {"profile": "reuse"}])
+        first, second = observed.call_args_list
+        self.assertEqual(first, second)
+        self.assertIn("--user-data-dir=" + str(base / "profile"), first.args[3])
+        self.assertNotIn("--no-sandbox", first.args[3])
+
+    def test_close_must_preserve_final_bytes(self):
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / "a.txt"
+            app = Mock(pid=11, returncode=0)
+            app.poll.return_value = None
+            driver = Mock()
+            driver.title.return_value = "a.txt"
+            driver.focused.return_value = True
+            tree = Mock(peak=30, count=2, max_gap=0.05)
+            tree.idle.return_value = 0
+            writes = iter((b"xa", b"a", b"za"))
+
+            def press(mods, key):
+                if key == "s":
+                    path.write_bytes(next(writes))
+                if key == "w":
+                    app.poll.return_value = 0
+                    path.write_bytes(b"bad")
+
+            driver.press.side_effect = press
+            with patch("save_trial.sleep"), patch("save_trial.editor", return_value=nullcontext(app)):
+                with self.assertRaisesRegex(RuntimeError, "Cierre"):
+                    measure(driver, "Windows", None, ["editor"], path.parent, {},
+                            path, b"a", Mock(return_value=tree))
+            self.assertEqual(driver.focused.call_count, 9)
+            tree.stop.assert_called_once()

@@ -1359,6 +1359,9 @@ Los [informes de las sesiones guiadas](parity/phase76g/paired-keys/README.md#ent
 distinguen el complemento Qt de los indicios disponibles sobre la sesión
 gráfica del equipo. Hace falta identificar por separado el hardware físico.
 
+El [piloto de guardado con entrada del sistema](parity/phase76g/save-trial/README.md)
+contrasta el resultado de cada edición en disco para Qt, egui y VS Code.
+
 La [prueba de rendimiento para los cinco destinos](parity/phase76g/steady/README.md)
 registra primera edición, repintados al editar y pasar páginas, CPU y
 RSS del árbol con los seis documentos Unicode. Se repiten los perfiles

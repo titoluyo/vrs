@@ -68,7 +68,7 @@ def timing_retry(event, payload):
     selected = inputs.get("retry_timing", "none")
     if selected == "none":
         return []
-    if package_retry(event, payload) or inputs.get("packages") == "true":
+    if package_retry(event, payload) or inputs.get("packages") == "true" or inputs.get("compare") == "true":
         raise ValueError("Separar las repeticiones de rendimiento del empaquetado")
     if selected == "both-macs":
         return ["macos-15", INTEL]

@@ -223,7 +223,7 @@ class MatrixTests(unittest.TestCase):
         self.assertEqual(ci_matrix.timing_retry("workflow_dispatch", payload), ["macos-15", "macos-15-intel"])
         for runner in ("windows-latest", "macos-15", "macos-15-intel"):
             self.assertEqual(ci_matrix.timing_retry("workflow_dispatch", {"inputs": {"retry_timing": runner}}), [runner])
-        for change in (dict(retry_timing="self-hosted"), dict(retry_package="macos-15"), dict(packages="true")):
+        for change in (dict(retry_timing="self-hosted"), dict(retry_package="macos-15"), dict(packages="true"), dict(compare="true")):
             with self.assertRaises(ValueError):
                 ci_matrix.timing_retry("workflow_dispatch", {"inputs": payload["inputs"] | change})
 

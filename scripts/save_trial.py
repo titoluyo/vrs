@@ -1,0 +1,102 @@
+"""Piloto con perfiles sintéticos y entrada real en una sesión de pruebas aislada."""
+
+from concurrent.futures import ThreadPoolExecutor
+from contextlib import contextmanager
+import hashlib
+import subprocess
+from time import monotonic, sleep
+
+from native_input import shortcut, wait
+import windows_desktop
+
+
+def send(driver, app, system, key):
+    if app.poll() is not None:
+        raise RuntimeError(f"El editor terminó antes de {key}")
+    if not driver.focused(app.pid):
+        raise RuntimeError(f"Se perdió el foco antes de {key}")
+    driver.press(*shortcut(system, key))
+
+
+@contextmanager
+def editor(command, home, env, desktop):
+    if desktop:
+        with windows_desktop.launch(command, home, env, desktop) as app:
+            yield app
+    else:
+        with subprocess.Popen(command, cwd=home, env=env, stdin=subprocess.DEVNULL,
+                              stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL) as app:
+            try:
+                yield app
+            finally:
+                if app.poll() is None:
+                    app.kill()
+
+
+def saved(app, path, expected):
+    deadline = monotonic() + 30
+    while monotonic() < deadline:
+        if app.poll() is not None:
+            raise RuntimeError("El editor terminó durante el guardado")
+        try:
+            if path.stat().st_size == len(expected) and path.read_bytes() == expected:
+                return
+        except (FileNotFoundError, PermissionError):
+            # Reemplazo mediante un temporal o archivo aún abierto en Windows.
+            pass
+        sleep(0.005)
+    raise TimeoutError("No se observaron los bytes esperados")
+
+
+def measure(driver, system, desktop, command, home, env, path, data, monitor):
+    path.write_bytes(data)
+    with ThreadPoolExecutor(max_workers=1) as executor:
+        start = monotonic()
+        with editor([*command, path], home, env, desktop) as app:
+            tree = monitor(app.pid, executor)
+            try:
+                driver.focus(app.pid)
+                wait(lambda: driver.focused(app.pid) and path.name in driver.title(app.pid),
+                     "La ventana no identificó el documento", 40)
+                ready = monotonic()
+                sleep(1)
+                send(driver, app, system, "ctrl+Home")
+                times = []
+                for key, expected in (("x", b"x" + data), ("BackSpace", data), ("z", b"z" + data)):
+                    before = monotonic()
+                    send(driver, app, system, key)
+                    send(driver, app, system, "ctrl+s")
+                    saved(app, path, expected)
+                    times.append(round(1000 * (monotonic() - before), 3))
+                    if len(times) == 1:
+                        first = monotonic()
+                    sleep(0.1)
+                sleep(0.4)
+                idle = tree.idle()
+            finally:
+                tree.stop()
+            close = "ctrl+q" if system != "Windows" and "--new-window" in command else "ctrl+shift+w"
+            send(driver, app, system, close)
+            wait(lambda: app.poll() is not None, "El editor no se cerró", 25)
+            if app.returncode or path.read_bytes() != b"z" + data:
+                raise RuntimeError("Cierre incorrecto o archivo alterado al cerrar")
+    return dict(ready_ms=round(1000 * (ready - start), 3), first_save_ms=round(1000 * (first - start), 3),
+                saves_ms=times, idle_pct=idle, peak_kib=tree.peak, samples=tree.count,
+                gap_ms=round(tree.max_gap * 1000, 3), final=hashlib.sha256(path.read_bytes()).hexdigest())
+
+
+def pair(driver, system, desktop, name, binary, base, data, env, monitor, *, container=False):
+    home = base / "home"
+    command = [binary]
+    if name == "code":
+        command.extend(["--new-window", "--disable-gpu", "--skip-welcome", "--skip-release-notes",
+                        "--locale=en", "--user-data-dir=" + str(base / "profile"),
+                        "--extensions-dir=" + str(base / "addons")])
+        if container and system == "Linux":
+            command.append("--no-sandbox")
+    path = base / "project" / "a.txt"
+    rows = []
+    for profile in ("new", "reuse"):
+        row = measure(driver, system, desktop, command, home, env, path, data, monitor)
+        rows.append(dict(row, profile=profile))
+    return rows

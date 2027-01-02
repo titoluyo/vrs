@@ -9,6 +9,10 @@ on:
     paths-ignore: ['**/*.md']
   workflow_dispatch:
     inputs:
+      compare:
+        description: Comparar guardados de Qt, egui y VS Code con los paquetes verificados
+        type: boolean
+        default: false
       timing:
         description: Medir los seis documentos Unicode con Qt y guardar solo el JSON durante un día
         type: boolean
@@ -138,7 +142,7 @@ jobs:
           cache-bin: false
           save-if: ${{ github.ref == 'refs/heads/main' }}
       - name: Verificar nombres y archivos ZIP con el Python activo tras instalar Qt
-        if: runner.os == 'Windows' && (inputs.packages || needs.plan.outputs.package_only == 'true')
+        if: runner.os == 'Windows' && (inputs.packages || inputs.compare || needs.plan.outputs.package_only == 'true')
         run: |
           python --version
           python -X utf8 -m unittest discover -s scripts -p test_windows_candidate.py
@@ -184,9 +188,11 @@ jobs:
               END {print "::notice::" file info}'
           done
 
+      - if: inputs.compare && runner.os != 'Linux'
+        run: python -m pip install --only-binary=":all:" psutil==7.2.2
       - name: Verificar los paquetes de Qt y egui sin distribuirlos
-        if: runner.os != 'Linux' && (inputs.packages || needs.plan.outputs.package_only == 'true')
-        run: python -X utf8 scripts/ci_packages.py target/install --arch ${{ steps.host.outputs.arch }}
+        if: runner.os != 'Linux' && (inputs.packages || inputs.compare || needs.plan.outputs.package_only == 'true')
+        run: python -X utf8 scripts/ci_packages.py target/install --arch ${{ steps.host.outputs.arch }} ${{ inputs.compare && '--compare' || '' }}
 
       - name: Medir el árbol de procesos de Qt en el escritorio del runner
         if: (inputs.timing || needs.plan.outputs.timing_only == 'true') && runner.os != 'Linux' && needs.plan.outputs.package_only != 'true'
