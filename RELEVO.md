@@ -39,6 +39,9 @@ G está abierta. No retirar egui en H hasta validar los cinco destinos.
 - En `1d14e1b` se [repitió el avance por páginas](parity/phase76g/steady/after-groups/README.md)
   con 72 procesos entre Xvfb y Weston. El pico de 81,693 ms en el p95
   de Weston no se reprodujo. Vigilar la escritura en líneas de 64 KiB.
+- El [piloto con los tres editores](parity/phase76g/compare-groups/README.md)
+  detectó una pausa de 340,36 ms en Qt en Xvfb que queda fuera del p95.
+  Investigar esa pausa antes de repetir la matriz completa.
 
 ## Últimos cambios y fallos reproducidos
 

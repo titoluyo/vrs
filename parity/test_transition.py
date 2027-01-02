@@ -10,6 +10,7 @@ from varied_report import report as column_report
 from PIL import Image
 from transition import APPS, CASES, Tree, changed, document, schedule
 from sway_session import CONFIG
+from transition_pilot import read_pilot, report as pilot_report
 from transition_report import PROFILES, check, compare, display_profile, metrics, report
 
 
@@ -69,6 +70,29 @@ class TransitionTests(unittest.TestCase):
         ):
             with self.assertRaises(ValueError):
                 display_profile({**metadata, **change})
+
+    def test_pilots_preserve_binaries_and_peaks_without_certifying_a_matrix(self):
+        root = Path(__file__).parent / "phase76g/compare-groups"
+        first, rows = read_pilot(root / "xcb")
+        second, _ = read_pilot(root / "wayland")
+        self.assertEqual(first, {k: v for k, v in second.items() if k not in ("sway", "compositor", "config")})
+        with self.assertRaises(ValueError):
+            check(rows)
+        with self.assertRaises(ValueError):
+            display_profile(first)
+        table = [*pilot_report(root / "xcb"), "", *pilot_report(root / "wayland")]
+        self.assertEqual(table, (root / "TABLA.md").read_text("utf8").splitlines())
+        self.assertIn("14,69 | 340,36 | 9 |", table[9])
+
+    def test_pilot_rejects_mismatched_pairs_and_invalid_measurements(self):
+        root = Path(__file__).parent / "phase76g/compare-groups/xcb"
+        meta, rows = read_pilot(root)
+        for change in (dict(profile="reuse"), dict(samples_ms=[True] * 20),
+                       dict(cpu_pct=False), dict(app="code"), dict(page_ms=None)):
+            files = [json.dumps(value) for value in
+                     (meta, [rows[0] | change, rows[1]], rows[2:4], rows[4:])]
+            with patch.object(Path, "read_bytes", side_effect=files), self.assertRaises(ValueError):
+                read_pilot(root)
 
     def test_wayland_series_uses_recovery_binaries(self):
         root = Path(__file__).parent / "phase76g"

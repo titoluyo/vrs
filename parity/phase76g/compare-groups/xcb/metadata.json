@@ -1,0 +1,43 @@
+{
+  "binaries": {
+    "egui": "7da826c448293730aa104ef855c7fd99e24b70f2233111d16f7c178101cc8e68",
+    "code": "1211cf04b2b83bd76856e971817272d6a2da79458b8eb6702261762e656b2bae",
+    "qt": "efe1a3eaa9c6c296323bf178e280928eacd93fc14d41708fff1330196155c23f"
+  },
+  "aurora": {
+    "package.json": "1acc746e619d89cd5432678609c15fb0e69cab1f82f69844fdb42fdf48aff200",
+    "snippets/rust.json": "c6c6e9d9cf7558e68e355070d16027b2d427df36d3232414490d2b800fd4936e",
+    "themes/aurora.json": "3a8dfc3bfeec5f56ebfc54a7bfe673b8ff457ef2652a4ef520cd8428e65cc44d"
+  },
+  "pilot": [
+    65536,
+    10240
+  ],
+  "container": true,
+  "reference": {
+    "version": "1.151.1",
+    "commit": "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d",
+    "linux_x64": {
+      "url": "https://packages.microsoft.com/repos/code/pool/main/c/code/code_1.151.1-1797643246_amd64.deb",
+      "sha256": "a640c30d7111d6d0bddf9e8aa3ebec9a9a541a43d2299453eb75ad77123f7d93"
+    },
+    "settings": {
+      "workbench.startupEditor": "none",
+      "workbench.colorTheme": "Dark Modern",
+      "workbench.iconTheme": "vs-seti",
+      "editor.fontFamily": "DejaVu Sans Mono",
+      "editor.cursorBlinking": "solid",
+      "workbench.editor.enablePreview": true,
+      "update.mode": "none",
+      "telemetry.telemetryLevel": "off",
+      "extensions.autoCheckUpdates": false,
+      "extensions.autoUpdate": false,
+      "window.zoomLevel": 0,
+      "window.restoreWindows": "none",
+      "workbench.tips.enabled": false
+    }
+  },
+  "probe": "ed92dfb687291ba36b11b8008685d946d74d0cd34e30e363ec266d2e08379e85",
+  "metrics": "f11b285e8ca74b3918cca157ab3397e471cebd9ce9719101fc1d6d0ced02594a",
+  "x11": "18a3470a61921198f7df4be1b9b29eda133e208bf9f8724e85df0c173b0cf5cf"
+}

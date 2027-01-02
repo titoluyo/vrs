@@ -1,5 +1,8 @@
 # Rendimiento de edición en Xvfb
 
+La [repetición piloto tras los cambios de grupos](compare-groups/README.md)
+incluye los máximos de tecla por proceso en Xvfb y Sway.
+
 Ensayo de Linux x64 con renderizado por software. Las tres aplicaciones
 usan la misma máquina, el mismo tamaño de ventana (1280 × 800) y una
 pantalla privada de 1440 × 960 a 96 ppp. La prueba mide la respuesta

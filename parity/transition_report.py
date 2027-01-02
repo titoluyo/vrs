@@ -16,6 +16,10 @@ METRICS = ("edición", "p50", "p95", "AvPág", "CPU", "RSS")
 
 def check(rows):
     expected = [(*key, profile) for key in schedule() for profile in PROFILES]
+    check_rows(rows, expected)
+
+
+def check_rows(rows, expected):
     fields = ("round", "width", "kib", "theme", "app", "profile")
     if [tuple(row[name] for name in fields) for row in rows] != expected:
         raise ValueError("Serie incompleta, duplicada o en otro orden")
@@ -28,7 +32,8 @@ def check(rows):
             times.append(page)
         if (
             len(row["samples_ms"]) != 20
-            or not all(isfinite(v) and v > 0 for v in times)
+            or not all(type(v) in (int, float) and isfinite(v) and v > 0 for v in times)
+            or type(row["cpu_pct"]) not in (int, float)
             or not isfinite(row["cpu_pct"])
             or row["cpu_pct"] < 0
         ):
@@ -78,6 +83,10 @@ def format_number(value):
 def display_profile(metadata):
     if metadata.get("pilot") is not None:
         raise ValueError("Una prueba piloto no cubre la matriz")
+    return compositor_name(metadata)
+
+
+def compositor_name(metadata):
     if not {"compositor", "config", "sway"}.intersection(metadata):
         return "Xvfb"
     if (
