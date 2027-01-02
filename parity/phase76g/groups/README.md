@@ -25,8 +25,8 @@ archivos tras cada operación y de nuevo al salir. Al deshacer en el
 segundo grupo la posición activa vuelve a la primera línea.
 
 Estas sondas alteran la selección y el portapapeles. Complementan el
-recorrido gráfico original de 46 pasos. Quedan por validar el desplazamiento visual
-de la vista inactiva, las capturas y la ejecución en otros sistemas.
+recorrido gráfico original de 46 pasos. La última sección mide el desplazamiento visual
+de la vista inactiva en Linux.
 Usar los [requisitos de X11](../../README.md#captura-y-medida-en-linux-x11)
 con dbus-run-session, xclip y rutas de salida nuevas.
 
@@ -110,8 +110,7 @@ Se comprueba el indicador de cambios de la ventana tras cada cambio de
 grupo y se leen las posiciones por selección y copia. Se vuelve al grupo
 de partida sin repetir el salto. Así se distingue una posición de edición
 compartida por error de dos posiciones independientes. El resultado se
-limita al cursor y al documento. Sigue pendiente cotejar los píxeles del
-desplazamiento de la vista inactiva.
+limita al cursor y al documento.
 
 ## Resultados de los paquetes recuperados
 
@@ -124,3 +123,37 @@ planificación cuando procede. El cómputo estándar público se estima en
 | Destino | Revisión | Trabajo | Registro verificado | Minutos |
 |---|---|---|---|---:|
 | Windows 11 ARM64 con x64 emulado | `6bb1b06` | [165013377658](https://github.com/titoluyo/vrs/actions/runs/53284118272) | [Qt y egui](native/windows-11-arm.json) | 17 |
+
+## Posición visible en las capturas sin sondas
+
+En las capturas de 1280 × 800 de Xvfb y Sway anidado se comparó el
+texto de la segunda vista entre `jump` y `edited`. Los [resultados RGB](scroll.json)
+fueron iguales entre ambos escritorios para cada editor. La primera línea
+visible se leyó manualmente. El programa identifica 28 bandas de texto
+con un paso de 19 píxeles y calcula la altura de la línea 150 a partir
+de esa lectura. Las coordenadas de la tabla empiezan en cero e incluyen
+ambos extremos.
+
+| Editor | Primera línea | Píxeles verticales con tinta en la línea 150 | Cambio al editar en el otro grupo |
+|---|---:|---:|---|
+| VS Code | 132 | 433–442 | Solo el resaltado de 150 |
+| Qt | 132 | 433–442 | Ninguno en la franja |
+| egui | 133 | 415–423 | Ninguno en la franja |
+
+Se midieron 74 columnas de píxeles desde x=738 en Code y Qt y x=902 en
+egui entre y=90 e y=616. Las bandas se detectan en `edited` por luminancia
+de al menos 140 sobre 255. El control exige igualdad RGB salvo el
+resaltado de Code en x=738–760, y=429–447. Las seis referencias de
+Code coinciden. Los valores de Qt están tomados de las capturas locales
+de la [secuencia](../../README.md#secuencia-p01p06) y se conservan sus
+huellas. Coincidir en altura no acredita tipografía ni paridad del panel.
+
+Para repetir después del recorrido de 46 pasos, indicar la carpeta del
+editor y el escritorio correspondientes. El programa rechaza cualquier
+cambio de las huellas calibradas, incluida una variación en ambas imágenes.
+
+```sh
+python3 parity/group_scroll.py code parity/linux/ref1/P05
+python3 parity/group_scroll.py qt "$QT_RUN/P05"
+python3 parity/group_scroll.py egui parity/phase76g/sway/egui/P05
+```
