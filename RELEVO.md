@@ -99,6 +99,8 @@ y el portapapeles permanecen intactos en los seis intentos.
   los 46 pasos en Linux y la incidencia de egui están en
   [la secuencia de paridad](parity/README.md#secuencia-p01p06).
 
+- [P04 por teclado](parity/phase76g/quick/README.md) verificó consultas y edición
+  tras cancelar, abrir y confirmar en la paleta en los dos perfiles Linux.
 - [P05 por teclado](parity/phase76g/groups/README.md) verificó siete posiciones
   del cursor, cambios y guardado con ambos editores y VS Code en Xvfb y Sway anidado.
 

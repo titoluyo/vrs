@@ -1,0 +1,45 @@
+{
+  "binary": "82642c54462e5d2bb0504124d1fcfa3c145473f98b23e7751041fcaf167c0a5b",
+  "qpa": "xcb",
+  "steps": [
+    {
+      "step": "A",
+      "file": "a.txt",
+      "edit_undo": true
+    },
+    {
+      "step": "query-cancel",
+      "file": "a.txt",
+      "filter": "c.txt"
+    },
+    {
+      "step": "cancel",
+      "file": "a.txt",
+      "edit_undo": true
+    },
+    {
+      "step": "query-open",
+      "file": "a.txt",
+      "filter": "c.txt"
+    },
+    {
+      "step": "open",
+      "file": "c.txt",
+      "edit_undo": true
+    },
+    {
+      "step": "palette",
+      "file": "c.txt"
+    },
+    {
+      "step": "filtered",
+      "file": "c.txt",
+      "filter": "explorador"
+    },
+    {
+      "step": "action",
+      "file": "c.txt",
+      "edit_undo": true
+    }
+  ]
+}

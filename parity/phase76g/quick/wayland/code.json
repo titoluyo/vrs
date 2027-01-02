@@ -1,0 +1,45 @@
+{
+  "binary": "1211cf04b2b83bd76856e971817272d6a2da79458b8eb6702261762e656b2bae",
+  "qpa": "wayland",
+  "steps": [
+    {
+      "step": "A",
+      "file": "a.txt",
+      "edit_undo": true
+    },
+    {
+      "step": "query-cancel",
+      "file": "a.txt",
+      "filter": "c.txt"
+    },
+    {
+      "step": "cancel",
+      "file": "a.txt",
+      "edit_undo": true
+    },
+    {
+      "step": "query-open",
+      "file": "a.txt",
+      "filter": "c.txt"
+    },
+    {
+      "step": "open",
+      "file": "c.txt",
+      "edit_undo": true
+    },
+    {
+      "step": "palette",
+      "file": "c.txt"
+    },
+    {
+      "step": "filtered",
+      "file": "c.txt",
+      "filter": "Toggle Primary Side Bar Visibility"
+    },
+    {
+      "step": "action",
+      "file": "c.txt",
+      "edit_undo": true
+    }
+  ]
+}

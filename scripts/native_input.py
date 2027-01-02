@@ -78,7 +78,7 @@ class X11:
 class Windows:
     KEYS = {"Home": 0x24, "End": 0x23, "Left": 0x25, "Up": 0x26, "Right": 0x27, "Down": 0x28,
             "Prior": 0x21, "Next": 0x22, "Delete": 0x2E, "BackSpace": 0x08, "Tab": 0x09, "Escape": 0x1B,
-            "Return": 0x0D, "backslash": 0xDC}
+            "Return": 0x0D, "backslash": 0xDC, "F1": 0x70, "period": 0xBE, "space": 0x20}
     MODS = {"ctrl": 0x11, "shift": 0x10, "alt": 0x12}
     # Sin la marca extendida, estas teclas llegan como las del teclado numérico.
     EXTENDED = {"Home", "End", "Left", "Up", "Right", "Down", "Prior", "Next", "Delete"}
@@ -213,6 +213,8 @@ class Mac:
     KEYS = {"Left": 123, "Right": 124, "Down": 125, "Up": 126, "Delete": 117, "BackSpace": 51, "Tab": 48,
             "Escape": 53, "bracketleft": 33, "bracketright": 30, "1": 18, "k": 40, "n": 45, "q": 12,
             "Return": 36, "p": 35, "backslash": 42, "2": 19, "5": 23, "0": 29, "g": 5,
+            "period": 47, "F1": 122, "space": 49, "a": 0, "b": 11, "d": 2, "e": 14, "i": 34,
+            "l": 37, "m": 46, "o": 31, "t": 17,
             "c": 8, "r": 15, "s": 1, "v": 9, "w": 13, "x": 7, "y": 16, "z": 6}
     MODS = {"shift": (56, 1 << 17), "ctrl": (59, 1 << 18), "alt": (58, 1 << 19), "cmd": (55, 1 << 20)}
 
