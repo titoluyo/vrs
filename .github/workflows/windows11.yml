@@ -34,6 +34,11 @@ jobs:
         with:
           python-version: '3.12'
           architecture: x64
+      - name: Verificar el escritorio de prueba antes de compilar
+        run: |
+          python -m pip install pywin32==311
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python -X utf8 scripts/windows_desktop.py
       - name: Preparar herramientas x64 y Qt Widgets
         run: |
           rustup toolchain install stable-x86_64-pc-windows-msvc --profile minimal --force-non-host

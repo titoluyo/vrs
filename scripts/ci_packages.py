@@ -104,7 +104,7 @@ def main():
         graphics = software_graphics(work / "gráficos") if system == "Windows" else None
         with runner_desktop() if args.windows_11_arm else nullcontext() as startup:
             session = ci_session.run(recovered / "vrs-qt", executable, work / "sesión", system, qpa,
-                                     graphics=graphics, windows_arm=args.windows_11_arm, startupinfo=startup)
+                                     graphics=graphics, windows_arm=args.windows_11_arm, input_desktop=startup)
         if args.windows_11_arm:
             session.update(isolated_desktop=True, host="arm64", emulation="x86_64", index=result["index"],
                            revision=result["inventory"]["inventory_revision"])

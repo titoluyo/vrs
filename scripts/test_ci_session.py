@@ -140,7 +140,7 @@ class SessionTests(unittest.TestCase):
             diagnostic = dict(binary=recovery.digest(binary), modules={}, system="Linux", runtime={})
             expected = {name: iter([step[2] for step in case[1]]) for name, case in session.session_cases().items()}
 
-            def operator(driver, system, graphics=None, startupinfo=None):
+            def operator(driver, system, graphics=None, input_desktop=None):
                 def operate(command, home, env, sequence):
                     name = home.parent.name
                     text = next(expected[name])

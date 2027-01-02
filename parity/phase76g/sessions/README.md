@@ -72,6 +72,13 @@ primer plano en los cinco casos. Ninguno acredita la entrada.
 
 Para repetir, ejecutar `gh workflow run windows11.yml --ref main` desde
 este repositorio. El recorrido usa ahora un escritorio temporal del runner
-hospedado por GitHub. Solo los editores heredan el escritorio de prueba.
+hospedado por GitHub. Los editores se inician en el escritorio de prueba.
 Se mantiene la comprobación del foco por proceso y al salir se restaura el
 escritorio original. Los paquetes siguen siendo internos.
+
+El [segundo ensayo](https://github.com/titoluyo/vrs/actions/runs/53264933588)
+abrió el escritorio temporal pero no encontró las ventanas de VRS con el
+manejador heredado. La siguiente versión especifica el escritorio por
+nombre en `STARTUPINFO.lpDesktop`. Usa pywin32 311 solo en el runner de
+Windows 11 y comprueba antes de compilar que puede abrir y enfocar una
+ventana de prueba. El sondeo no sustituye los cinco casos con VRS.
