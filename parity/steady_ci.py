@@ -3,12 +3,13 @@
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import platform
 import subprocess
 
 from steady import run
-from steady_report import PLATFORMS, check, report
+from steady_report import PLATFORMS, PlatformMismatch, check, report
 
 
 def summary(raw, qpa, arch):
@@ -36,12 +37,16 @@ def main():
     if args.output.exists():
         parser.error("Indica una ruta de salida nueva")
     program = "Release/steady-bench.exe" if args.qpa == "windows" else "steady-bench"
+    if args.qpa == "cocoa":
+        os.environ["VRS_STEADY_COMPACT"] = "1"
     try:
         run((args.build / program).resolve(strict=True), args.qpa, args.output)
         lines = list(summary(args.output.read_bytes(), args.qpa, args.arch))
     except (OSError, ValueError, subprocess.SubprocessError) as error:
         # No incluir rutas del runner ni la línea de órdenes en la anotación.
         detail = type(error).__name__
+        if isinstance(error, PlatformMismatch):
+            detail = str(error).replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
         if isinstance(error, subprocess.CalledProcessError):
             detail += f" salida {error.returncode}"
         print(f"::error::Falló steady-bench en {args.qpa} {args.arch} · {detail}")

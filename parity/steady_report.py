@@ -65,6 +65,17 @@ def check_metadata(info):
     return scope
 
 
+class PlatformMismatch(ValueError):
+    """Datos comparables solo si la plataforma y la geometría permanecen constantes."""
+
+
+def check_platform(first, row, qpa):
+    for field in ("qpa", "arch", "qt", "scale", "width", "height"):
+        expected = qpa if field == "qpa" else first[field]
+        if row[field] != expected:
+            raise PlatformMismatch(f"Cambió {field} de {expected} a {row[field]}")
+
+
 def check_series(info, rows, sequence):
     """Validaciones comunes a las series ordinarias y a las de avance continuo."""
     scope = check_metadata(info)
@@ -78,10 +89,7 @@ def check_series(info, rows, sequence):
                 or (row["round"], row["line_bytes"], row["kib"]) != (n, width, kib)
                 or row["aurora"] is not aurora or row["document"] != hashes[width, kib]):
             raise ValueError("Orden, tema o documento inesperado")
-        if row["qpa"] != info["qpa"] or any(
-            row[k] != rows[0][k] for k in ("arch", "qt", "scale", "width", "height")
-        ):
-            raise ValueError("Mezcla de plataformas, tamaños o bibliotecas")
+        check_platform(rows[0], row, info["qpa"])
         check_resources(row, scope)
         if (not all(positive(row[k]) for k in ("first_ms", "scale"))
                 or any(type(row[k]) is not int or row[k] <= 0 for k in ("width", "height"))):

@@ -59,6 +59,10 @@ int main(int argc, char **argv) {
         return 1;
     const auto bytes = window.progress().bytes;
     auto *pane = window.editorAt(0);
+    // Fijar el área del cliente en pantallas pequeñas de CI para ambos temas.
+    const bool compact = qEnvironmentVariableIsSet("VRS_STEADY_COMPACT");
+    if (compact)
+        window.setFixedSize(960, 640);
     window.show();
     int step = 0;
     int pageRows = 0;
@@ -117,6 +121,10 @@ int main(int argc, char **argv) {
         const auto now = clock.elapsed();
         if (now > 45000 || !app.valid() || window.editorAt(0) != pane
             || state.bytes != bytes + (step < editCount ? step % 2 : 0)) {
+            app.exit(1);
+            return;
+        }
+        if (compact && window.size() != QSize(960, 640)) {
             app.exit(1);
             return;
         }

@@ -61,16 +61,36 @@ def package_retry(event, payload):
     return runner
 
 
+def timing_retry(event, payload):
+    if event != "workflow_dispatch":
+        return []
+    inputs = payload.get("inputs", {})
+    selected = inputs.get("retry_timing", "none")
+    if selected == "none":
+        return []
+    if package_retry(event, payload) or inputs.get("packages") == "true":
+        raise ValueError("Separar las repeticiones de rendimiento del empaquetado")
+    if selected == "both-macs":
+        return ["macos-15", INTEL]
+    if selected not in ("windows-latest", "macos-15", INTEL):
+        raise ValueError("Destino sin sonda de escritorio")
+    return [selected]
+
+
 def main():
     payload = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text("utf-8"))
     event = os.environ["GITHUB_EVENT_NAME"]
     retry = package_retry(event, payload)
     why = "Repetición de paquete" if retry else reason(event, payload, os.environ["GITHUB_REF"])
     runners = [retry] if retry else STANDARD + ([INTEL] if why else [])
+    timing = timing_retry(event, payload)
+    if timing:
+        why, runners = "Repetición de rendimiento", timing
     print(why or "Validación habitual", runners)
     with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
         print("runners=" + json.dumps(runners), file=output)
         print("full=" + json.dumps(bool(why) and not retry), file=output)
+        print("timing_only=" + json.dumps(bool(timing)), file=output)
         print("package_only=" + json.dumps(bool(retry)), file=output)
 
 

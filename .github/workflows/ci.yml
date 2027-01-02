@@ -17,6 +17,11 @@ on:
         description: Repetir empaquetado interno y arranque desde ZIP y tar.gz
         type: boolean
         default: false
+      retry_timing:
+        description: Repetir la sonda de Qt solo en estos escritorios
+        type: choice
+        default: none
+        options: [none, windows-latest, macos-15, macos-15-intel, both-macs]
       retry_package:
         description: Repetir solo la prueba de distribución del destino indicado
         type: choice
@@ -38,6 +43,7 @@ jobs:
       runners: ${{ steps.select.outputs.runners }}
       full: ${{ steps.select.outputs.full }}
       package_only: ${{ steps.select.outputs.package_only }}
+      timing_only: ${{ steps.select.outputs.timing_only }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
@@ -55,7 +61,7 @@ jobs:
 
   check:
     needs: plan
-    if: needs.plan.outputs.package_only != 'true'
+    if: needs.plan.outputs.package_only != 'true' && needs.plan.outputs.timing_only != 'true'
     strategy:
       fail-fast: false
       matrix:
@@ -183,7 +189,7 @@ jobs:
         run: python -X utf8 scripts/ci_packages.py target/install --arch ${{ steps.host.outputs.arch }}
 
       - name: Medir el árbol de procesos de Qt en el escritorio del runner
-        if: inputs.timing && runner.os != 'Linux' && needs.plan.outputs.package_only != 'true'
+        if: (inputs.timing || needs.plan.outputs.timing_only == 'true') && runner.os != 'Linux' && needs.plan.outputs.package_only != 'true'
         uses: ./.github/actions/steady
         with:
           arch: ${{ steps.host.outputs.arch }}

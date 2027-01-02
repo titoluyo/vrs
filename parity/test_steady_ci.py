@@ -4,6 +4,7 @@ from contextlib import redirect_stdout
 import hashlib
 from io import StringIO
 import json
+import os
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
@@ -46,16 +47,31 @@ class NativeTimingTests(unittest.TestCase):
                     row.update(arch=arch, qpa=qpa)
                 raw = json.dumps(data).encode()
                 args = ["steady_ci.py", folder, arch, qpa, str(output)]
-                with patch("steady_ci.platform.system", return_value=system), \
+                with patch.dict(os.environ), patch("steady_ci.platform.system", return_value=system), \
                      patch.object(sys, "argv", args), redirect_stdout(StringIO()) as captured, \
                      patch("steady_ci.run", side_effect=lambda *a: output.write_bytes(raw)) as run:
                     main()
+                    if system == "Darwin":
+                        self.assertEqual(os.environ["VRS_STEADY_COMPACT"], "1")
                 run.assert_called_once_with(binary.resolve(), qpa, output)
                 notice = captured.getvalue().splitlines()
                 self.assertEqual(len(notice), 1)
                 self.assertTrue(notice[0].startswith(f"::notice::VRS steady {qpa} {arch}"))
                 self.assertEqual(notice[0].count("%0A"), 13)
                 self.assertIn("CPU_árbol_%25", notice[0])
+
+    def test_rejects_geometry_changes_before_running_the_remaining_documents(self):
+        import steady
+
+        data = json.loads((ROOT / "xcb.json").read_bytes())
+        first, second = data["rows"][:2]
+        with TemporaryDirectory() as folder, patch("steady.metadata", return_value=data["metadata"]), \
+                patch("steady.measure", side_effect=[first, second | {"width": 999}]) as probe:
+            output = Path(folder) / "partial.json"
+            with self.assertRaisesRegex(ValueError, "width.*999"):
+                steady.run(Path("probe"), "xcb", output)
+            self.assertEqual(probe.call_count, 2)
+            self.assertFalse(output.exists())
 
     def test_refuses_wrong_target_and_partial_data(self):
         baseline = (ROOT / "xcb.json").read_bytes()

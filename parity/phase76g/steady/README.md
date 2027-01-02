@@ -252,3 +252,30 @@ del escritorio. Estas cifras permiten detectar casos para investigar.
 Siguen pendientes las comparaciones de los tres editores en el mismo
 equipo y con el mismo punto de observación. La entrada del sistema se
 comprueba por separado según la [ADR 0002](../../../docs/adr/0002-acreditacion-automatizada.md).
+
+### Reintento en un escritorio de CI
+
+En la [primera matriz](https://github.com/titoluyo/vrs/actions/runs/53271284284)
+el trabajo de Apple Silicon rechazó la serie por una diferencia de
+plataforma, escala o geometría. La anotación no precisaba el campo.
+Windows Server comunicó 1028 × 749 puntos pese a los 1280 × 800
+solicitados. No se puede asumir que el escritorio acepte ese tamaño.
+
+En macOS el lanzador de CI activa `VRS_STEADY_COMPACT` para fijar la ventana
+de laboratorio en 960 × 640 puntos. El tamaño del producto no cambia. La
+prueba interrumpe el recorrido si la ventana cambia de tamaño. El lanzador
+comprueba la estabilidad de plataforma, Qt, arquitectura, escala y geometría
+después de cada apertura e identifica el primer campo que cambia. Con Xvfb
+de 1024 × 768 se verificaron cuatro aperturas compactas de 10 MiB, con
+ambos anchos y temas, y 42 repintados por apertura.
+
+Para repetir únicamente las pruebas de Qt y la medición de los dos Mac,
+sin reconstruir egui ni repetir Windows, se puede ejecutar
+
+```sh
+gh workflow run ci.yml --ref main -f retry_timing=both-macs
+```
+
+También se acepta un único destino entre `macos-15`, `macos-15-intel` y
+`windows-latest`. Las repeticiones de paquetes y de rendimiento deben
+solicitarse por separado. La matriz habitual de pushes y PR no cambia.

@@ -13,7 +13,7 @@ from time import monotonic
 
 from fixture import digest, files
 from process_metrics import Tree, document
-from steady_report import PLATFORMS, check, report, schedule
+from steady_report import PLATFORMS, check, check_platform, report, schedule
 
 
 AURORA = Path(__file__).resolve().parents[1] / "examples/aurora"
@@ -99,6 +99,8 @@ def run(binary, qpa, output, *, isolated=False):
     for n, width, kib, aurora in schedule():
         print(n, kib, width, "Aurora" if aurora else "base", flush=True)
         row = measure(binary, qpa, width, kib, aurora, isolated=isolated)
+        if rows:
+            check_platform(rows[0], row, qpa)
         rows.append(dict(row, line_bytes=width, kib=kib, round=n))
     if metadata(binary, qpa, isolated) != info:
         raise ValueError("El entorno o los binarios cambiaron durante la serie")

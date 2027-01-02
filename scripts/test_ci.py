@@ -216,6 +216,17 @@ class MatrixTests(unittest.TestCase):
                 ci_matrix.package_retry("workflow_dispatch", {"inputs": {"retry_package": runner}})
         self.assertIsNone(ci_matrix.package_retry("workflow_dispatch", {"inputs": {"retry_package": "none"}}))
 
+    def test_timing_retry_never_reduces_push_or_pr_coverage(self):
+        payload = {"inputs": {"retry_timing": "both-macs"}}
+        for event in ("push", "pull_request"):
+            self.assertEqual(ci_matrix.timing_retry(event, payload), [])
+        self.assertEqual(ci_matrix.timing_retry("workflow_dispatch", payload), ["macos-15", "macos-15-intel"])
+        for runner in ("windows-latest", "macos-15", "macos-15-intel"):
+            self.assertEqual(ci_matrix.timing_retry("workflow_dispatch", {"inputs": {"retry_timing": runner}}), [runner])
+        for change in (dict(retry_timing="self-hosted"), dict(retry_package="macos-15"), dict(packages="true")):
+            with self.assertRaises(ValueError):
+                ci_matrix.timing_retry("workflow_dispatch", {"inputs": payload["inputs"] | change})
+
     def test_output_contract(self):
         with tempfile.TemporaryDirectory() as tmp:
             event = Path(tmp) / "event"
