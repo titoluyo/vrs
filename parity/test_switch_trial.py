@@ -3,7 +3,7 @@ from pathlib import Path
 import unittest
 from unittest.mock import Mock, call, patch
 
-from switch_trial import exercise, switch, SwitchTimeout
+from switch_trial import exercise, ready_reference, switch, SwitchTimeout
 from fixture import prepare
 from tempfile import TemporaryDirectory
 from native_input import Mac, Windows, shortcut
@@ -85,6 +85,20 @@ class SwitchTests(unittest.TestCase):
             close.assert_called_with(self.driver, self.app, 19, name)
             children.assert_called_with(self.app.pid)
             check.assert_called_with(["child"])
+
+    def test_only_recover_original_reference_window_before_input(self):
+        self.driver.owner.return_value = self.app.pid
+        self.driver.user.GetForegroundWindow.side_effect = [0, 19]
+        ready_reference(self.driver, self.app, 19)
+        self.driver.focus.assert_called_once_with(self.app.pid)
+        self.driver.user.GetForegroundWindow.side_effect = [0, 20]
+        with self.assertRaisesRegex(RuntimeError, "Cambió la ventana"):
+            ready_reference(self.driver, self.app, 19)
+        self.driver.reset_mock()
+        self.driver.owner.return_value = 18
+        with self.assertRaisesRegex(RuntimeError, "arranque"):
+            ready_reference(self.driver, self.app, 19)
+        self.driver.focus.assert_not_called()
 
     def test_control_is_not_command_on_mac(self):
         driver = Mock(KEYS=Mac.KEYS, MODS=Mac.MODS)

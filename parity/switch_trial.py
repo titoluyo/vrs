@@ -48,6 +48,16 @@ def switch(driver, app, observe, *, cancel, return_row=False):
         driver.control(False)
 
 
+def ready_reference(driver, app, window):
+    """Antes de la primera tecla exigir la ventana que mostró el título inicial."""
+    if app.poll() is not None or driver.owner(window) != app.pid:
+        raise RuntimeError("La referencia se cerró durante el arranque")
+    if driver.user.GetForegroundWindow() != window:
+        driver.focus(app.pid)
+    if driver.user.GetForegroundWindow() != window or driver.owner(window) != app.pid:
+        raise RuntimeError("Cambió la ventana de referencia durante el arranque")
+
+
 def child_processes(pid):
     import psutil
 
@@ -94,6 +104,9 @@ def exercise(root, command, system, driver, env, desktop, code, *, return_row=Fa
             if not desktop or not window or driver.owner(window) != app.pid:
                 raise RuntimeError("No se identificó la ventana de referencia")
         sleep(5 if code else 1)
+        if reference:
+            with checkpoint("ventana después del arranque", steps):
+                ready_reference(driver, app, window)
         for _ in range(2):
             current = active()
             if current == "c.txt":

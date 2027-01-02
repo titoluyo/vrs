@@ -187,3 +187,14 @@ del error sin títulos ni rutas locales. [El verificador](../../switch_reference
 exige un trabajo correcto, tres observaciones idénticas por gesto,
 el ZIP de referencia, el mismo ejecutable y deshacer sobre el documento
 observado.
+
+El [control con el mismo escritorio](https://github.com/titoluyo/vrs/actions/runs/53320651750)
+en `b274987` volvió a fallar en up2. Los otros cinco registros coincidieron
+con los anteriores. Se midieron cinco minutos redondeados. El diagnóstico
+localizó el error al consultar el documento tras cinco segundos de arranque
+de Code, antes de enviar la primera tecla de prueba. La ventana o el foco
+dejaron de estar disponibles. Se comprueba ahora que siga vivo el proceso
+y conserve la misma ventana que mostró el título inicial. Si hace falta,
+se pide el foco durante la preparación y se verifica el identificador de
+ventana. Una vez iniciado el recorrido, la pérdida de foco sigue siendo
+un error sin reintento.
