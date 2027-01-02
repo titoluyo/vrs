@@ -54,16 +54,19 @@ def compare(work, system, arch, qt, egui, desktop, index):
             try:
                 results[case] = trial.run(work / f"{case}-{name}", binary, system, desktop, **options)
             except Exception as error:
-                detail = str(error) if type(error) is group_trial.PositionError else type(error).__name__
+                safe = (group_trial.PositionError, switch_trial.SwitchTimeout)
+                detail = str(error) if type(error) in safe else type(error).__name__
                 print(f"::error::{case} {name} · {detail}", flush=True)
                 failures.append(f"{case} {name}")
-        if len(results) != len(trials):
+        if not {"P04", "P05"} <= results.keys():
             continue
         data = results["P05"]
         if any(data[k] != r[k] for r in results.values() for k in ("binary", "qpa")):
             raise ValueError("P03, P04 y P05 requieren el mismo binario y plataforma")
         data.update(editor=name, arch=arch, index=index, isolated_desktop=desktop is not None,
-                    quick=results["P04"]["steps"], switch=results["P03"]["steps"])
+                    quick=results["P04"]["steps"])
+        if "P03" in results:
+            data["switch"] = results["P03"]["steps"]
         notice = "VRS groups " + json.dumps(data, separators=(",", ":"))
         if len(notice.encode()) > 4096:
             raise ValueError("La anotación excede el límite de Actions")

@@ -96,3 +96,18 @@ elegir una salida nueva por perfil y editor. Para Sway sustituir
 python3 parity/regions.py "$SALIDA" "$CANDIDATO" parity/linux/ref{1,2,3}
 grep '^P03,held,switcher' "$SALIDA"
 ```
+
+## Diagnóstico de Windows 11
+
+En [Windows 11 ARM64 con x64 emulado](https://github.com/titoluyo/vrs/actions/runs/53313709303)
+en `cb67633` se verificaron los dos empaquetados y los cinco recorridos
+de entrada del sistema con egui restaurado por separado. P03 agotó
+el tiempo en los dos editores. El trabajo falló, sin anotaciones
+individuales de P04 o P05. No se puede deducir qué gesto falló. Se
+midieron 20 minutos redondeados de cómputo público estándar.
+
+Para la siguiente ejecución se identifica la espera, el número de pasos
+completados y, al observar una pestaña, el nombre sintético reconocido.
+Nunca se publica el título completo. Si termina P04 y P05 pero falla
+P03 se conservan sus pasos en la anotación de diagnóstico. El trabajo
+sigue fallando y su resultado no se acepta como evidencia de paridad.

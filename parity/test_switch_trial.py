@@ -3,7 +3,9 @@ from pathlib import Path
 import unittest
 from unittest.mock import Mock, call, patch
 
-from switch_trial import switch
+from switch_trial import exercise, switch, SwitchTimeout
+from fixture import prepare
+from tempfile import TemporaryDirectory
 from native_input import Mac, Windows, shortcut
 
 
@@ -34,6 +36,22 @@ class SwitchTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             switch(self.driver, self.app, self.driver.observe, cancel=False)
         self.driver.control.assert_called_with(False)
+
+    @patch("switch_trial.editor")
+    @patch("switch_trial.sleep")
+    @patch("switch_trial.send")
+    @patch("switch_trial.wait_title")
+    def test_cancel_timeout_reports_only_public_checkpoint(self, title, send, sleep, editor):
+        editor.return_value.__enter__.return_value = self.app
+        self.driver.title.return_value = "c.txt — privado"
+        title.side_effect = [None] * 6 + [TimeoutError("privado")]
+        with TemporaryDirectory() as tmp:
+            root = prepare(Path(tmp) / "case")
+            with self.assertRaisesRegex(SwitchTimeout, "cancel · se esperaba a.txt · 6/8 pasos completos · activo c.txt") as error:
+                exercise(root, ["vrs"], "Windows", self.driver, {}, "desktop", False)
+            self.assertNotIn("privado", str(error.exception))
+            self.driver.control.assert_called_with(False)
+            self.assertEqual(send.call_count, 2)
 
     def test_control_is_not_command_on_mac(self):
         driver = Mock(KEYS=Mac.KEYS, MODS=Mac.MODS)

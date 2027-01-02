@@ -82,6 +82,28 @@ class GroupTests(unittest.TestCase):
         self.assertEqual(report, dict(steps=[], editor="egui", arch="x86_64", index="index",
                                       isolated_desktop=True, switch=["P03"], quick=["P04"], binary="sample", qpa="windows"))
 
+    @patch("builtins.print")
+    @patch("group_trial.run")
+    @patch("quick_trial.run")
+    @patch("switch_trial.run")
+    def test_switch_timeout_preserves_prior_evidence_but_fails_job(self, switch, quick, run, output):
+        from switch_trial import SwitchTimeout
+
+        switch.side_effect = [SwitchTimeout("cancel · 6/8"), TimeoutError("privado")]
+        quick.return_value = dict(steps=["P04"], qpa="windows", binary="sample")
+        run.side_effect = [dict(steps=["P05"], qpa="windows", binary="sample") for _ in range(2)]
+        with self.assertRaisesRegex(RuntimeError, "P03 qt, P03 egui"):
+            compare(HERE, "Windows", "x86_64", "qt", "egui", "isolated", "index")
+        messages = [c.args[0] for c in output.call_args_list]
+        self.assertIn("::error::P03 qt · cancel · 6/8", messages)
+        self.assertNotIn("privado", str(messages))
+        reports = [json.loads(m.removeprefix("::notice::VRS groups ")) for m in messages if m.startswith("::notice::")]
+        self.assertEqual([r["editor"] for r in reports], ["qt", "egui"])
+        for report in reports:
+            self.assertNotIn("switch", report)
+            self.assertEqual(report["quick"], ["P04"])
+            self.assertEqual(report["steps"], ["P05"])
+
     @patch("group_trial.sleep")
     @patch("group_trial.send")
     @patch("group_trial.wait_title", side_effect=TimeoutError("privado"))
