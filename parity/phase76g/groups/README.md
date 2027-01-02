@@ -112,3 +112,15 @@ de partida sin repetir el salto. Así se distingue una posición de edición
 compartida por error de dos posiciones independientes. El resultado se
 limita al cursor y al documento. Sigue pendiente cotejar los píxeles del
 desplazamiento de la vista inactiva.
+
+## Resultados de los paquetes recuperados
+
+Estos trabajos anteriores al control opcional `--views` comprobaron los
+siete estados de P05, los dos pares de paquetes y los cinco recorridos de
+entrada y recuperación. Los minutos redondeados incluyen el trabajo de
+planificación cuando procede. El cómputo estándar público se estima en
+0 USD, sin incluir almacenamiento.
+
+| Destino | Revisión | Trabajo | Registro verificado | Minutos |
+|---|---|---|---|---:|
+| Windows 11 ARM64 con x64 emulado | `6bb1b06` | [165013377658](https://github.com/titoluyo/vrs/actions/runs/53284118272) | [Qt y egui](native/windows-11-arm.json) | 17 |

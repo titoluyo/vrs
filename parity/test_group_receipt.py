@@ -24,6 +24,14 @@ class Receipts(unittest.TestCase):
         messages = [INPUT, self.package] + ["VRS groups " + json.dumps(row) for row in self.records]
         return [dict(annotation_level="notice", message=m) for m in messages]
 
+    def test_published_reports(self):
+        folder = ROOT / "groups/native"
+        self.assertTrue((folder / "windows-11-arm.json").is_file())
+        for path in folder.glob("*.json"):
+            data = json.loads(path.read_bytes())
+            self.assertEqual(data["labels"], [path.stem])
+            validate(data)
+
     def test_independent_evidence(self):
         notes = self.notices()
         data = collect(self.job, notes)

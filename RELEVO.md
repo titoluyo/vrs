@@ -19,6 +19,9 @@ y el portapapeles permanecen intactos en los seis intentos.
 
 ## Comprobaciones de enero de 2027
 
+- [Windows 11 ARM64 con x64 emulado](parity/phase76g/groups/README.md#resultados-de-los-paquetes-recuperados)
+  pasó los cinco recorridos y P05 en ambos editores en `6bb1b06`.
+
 - `a7524bb` conserva el tamaño de un mosaico de 375 puntos al dividir y
   buscar. Pasó la [matriz con paquetes](https://github.com/titoluyo/vrs/actions/runs/53265025129)
   con diez trabajos y 44 minutos redondeados. Se repitió la entrada del
