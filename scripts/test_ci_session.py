@@ -168,6 +168,26 @@ class SessionTests(unittest.TestCase):
                     pointer.perform(gesture)
             self.assertEqual([call.args[1] for call in driver.button.call_args_list if call.args[0]], [1, 1, 2])
 
+    @patch.object(session.time, "sleep")
+    def test_triple_click_must_select_the_line_with_its_ending(self, sleep):
+        for copies, valid in [(("dos  y", "dos  y\r\n"), True), (("dos  y", "dos  y\n"), True),
+                              (("o",), False), (("dos  y", "dos  y"), False)]:
+            driver, path = Mock(), Mock()
+            driver.origin.return_value = (0, 0, 1)
+            path.read_bytes.return_value = b"uno\r\ndos  y\r\ntres"
+            driver.clipboard.side_effect = ["dos  y", "dos", *copies]
+            pointer = session.Pointer(driver, "Linux", 7, path)
+            gesture = "Fila 2 · triple clic en dos"
+            if valid:
+                pointer.perform(gesture)
+            else:
+                with self.assertRaisesRegex(RuntimeError, "fila 2 · intervalos"):
+                    pointer.perform(gesture)
+            self.assertEqual([c.args[1] for c in driver.button.call_args_list if c.args[0]],
+                             [1, 1, 2, 1, 2, 3])
+            shifts = [c.args[1] for c in driver.press.call_args_list if c.args[0] == ["shift"]]
+            self.assertEqual(shifts, ["End", "Left", "Right"][:1 + len(copies)])
+
     def test_interrupt_before_copy_never_reads_the_clipboard(self):
         driver = Mock()
         driver.origin.return_value = (0, 0, 1)

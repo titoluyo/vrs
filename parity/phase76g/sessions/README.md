@@ -161,3 +161,25 @@ al soltar cada arrastre. Un fallo detiene la operación antes de editar
 e informa del intervalo entre pulsaciones sin exponer el portapapeles.
 Se mantienen los cinco guardados y sus expectativas byte a byte.
 En Xvfb el informe completo coincidió con el [control previo](xcb/mouse-row.json).
+
+### Confirmación del triple clic antes de Suprimir
+
+En [Intel con `57960cf`](https://github.com/titoluyo/vrs/actions/runs/53304759020)
+el quinto paso de ratón guardó 53 bytes en vez de 46. El primer cambio
+afectó a la segunda fila. El archivo anterior tenía 54 bytes. El resultado
+es compatible con borrar un byte en lugar de la fila completa, pero faltan
+la selección original y los tiempos entre clics para determinar la causa.
+
+Ctrl+C también copia la fila si el cursor no tiene selección. Por eso el
+control adicional contrae la selección con Mayús+Izquierda, exige que la
+copia devuelva `dos  y` sin salto, la restaura con Mayús+Derecha y exige
+que la nueva copia incluya el salto. Se aceptan LF y CRLF al copiar. Los
+bytes originales del proyecto siguen exigiendo CRLF. Si una copia falla
+se informa de los intervalos de clic sin exponer el portapapeles. No se
+envía Suprimir ni se repite el gesto. Las dos selecciones y copias son
+instrumentación adicional al recorrido manual.
+
+En Linux x64, Qt 6.8.2 en Xvfb, los cinco pasos de ratón con estas
+comprobaciones dieron el mismo [informe JSON](xcb/mouse-row.json)
+que el control anterior, incluida la huella final de los 46 bytes.
+El cambio afecta al ensayo y no modifica la lógica del editor.

@@ -111,6 +111,8 @@ class Pointer:
         end = self.center(row, target) if target else None
         self.move(start, row)
         self.click(count, release=target is None)
+        if count == 3 and not target:
+            self.confirm_line(row)
         if target:
             try:
                 for i in range(1, 11):
@@ -123,9 +125,18 @@ class Pointer:
             first, last = sorted((word, target), key=line.index)
             self.confirm(row, line[line.index(first):line.index(last) + len(last)])
 
+    def confirm_line(self, row):
+        # Con el cursor vacío Ctrl+C también copia la fila. Contraer la
+        # selección por el CRLF y restaurarla distingue los dos casos.
+        line = self.path.read_bytes().decode().split("\r\n")[row - 1]
+        for key, expected in (("shift+Left", line), ("shift+Right", line + "\n")):
+            self.require_focus()
+            self.driver.press(*shortcut(self.system, key))
+            self.confirm(row, expected)
+
     def confirm(self, row, expected):
         time.sleep(0.1)
-        if self.copied() != expected:
+        if self.copied().replace("\r\n", "\n") != expected:
             raise RuntimeError(f"Selección incorrecta antes de editar la fila {row} · "
                                f"intervalos de clic en ms {self.intervals}")
 
