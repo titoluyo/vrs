@@ -7,7 +7,7 @@ from unittest.mock import Mock, patch
 from memory_report import report
 from private_memory import bounded, measure
 from save_receipt import FIELDS, INPUT, verify
-from memory_trial import Cocoa, private_sample, sample
+from memory_trial import Cocoa, frames, private_sample, sample
 
 ROOT = Path(__file__).parent / "phase76g/save-trial/memory"
 
@@ -84,6 +84,14 @@ class MemoryTests(unittest.TestCase):
         data["rows"][0]["compact"]["uss_kib"] = 512
         with self.assertRaises(ValueError):
             list(report(data))
+
+    @patch("memory_trial.private_sample", return_value=2048)
+    @patch("memory_trial.sample", side_effect=lambda *args, **kwargs: {})
+    def test_cocoa_keeps_the_rss_protocol(self, reading, private):
+        self.assertEqual(frames(None, None, None, "Darwin"), ({}, {}))
+        private.assert_not_called()
+        self.assertEqual(frames(None, None, None, "Linux"), ({}, {"uss_kib": 2048}))
+        self.assertEqual([c.kwargs["compact"] for c in reading.call_args_list], [False, True] * 2)
 
     def test_cocoa_only_resizes_the_target(self):
         driver = Mock()

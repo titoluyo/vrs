@@ -216,7 +216,8 @@ class MatrixTests(unittest.TestCase):
         for mac in ("macos-15", "macos-15-intel"):
             event = {"inputs": {"retry_package": mac, "mac_memory": "true"}}
             self.assertEqual(ci_matrix.package_retry("workflow_dispatch", event), mac)
-        for fields in ({}, dict(retry_package="windows-latest"), dict(retry_package="macos-15", compare="true")):
+        for fields in ({}, dict(retry_package="windows-latest"), dict(retry_package="macos-15", compare="true"),
+                       dict(retry_package="macos-15-intel", groups="true")):
             with self.assertRaises(ValueError):
                 ci_matrix.package_retry("workflow_dispatch", {"inputs": dict(mac_memory="true", **fields)})
 

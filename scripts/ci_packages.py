@@ -163,7 +163,7 @@ def diagnostic(error):
     frames = [
         f"{Path(frame.filename).name}:{frame.lineno} ({frame.name})"
         for frame in traceback.extract_tb(error.__traceback__)
-        if Path(frame.filename).parent == ROOT / "scripts"
+        if Path(frame.filename).parent in (ROOT / "scripts", ROOT / "parity")
     ]
     code = ""
     if isinstance(error, OSError):

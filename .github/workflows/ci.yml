@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       mac_memory:
-        description: Alternar Qt y egui con retry_package de un Mac y medir el RSS al igualar ventanas
+        description: Medir RSS con retry_package de un Mac, sin groups ni compare
         type: boolean
         default: false
       groups:

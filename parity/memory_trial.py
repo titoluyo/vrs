@@ -77,6 +77,15 @@ def private_sample(driver, app, process):
     return result
 
 
+def frames(driver, app, process, system):
+    normal = sample(driver, app, process, compact=False)
+    compact = sample(driver, app, process, compact=True)
+    # En Cocoa repetir el protocolo RSS ya verificado con los paquetes.
+    if system == "Linux":
+        compact["uss_kib"] = private_sample(driver, app, process)
+    return normal, compact
+
+
 def run(work, system, egui, qt):
     import psutil
 
@@ -106,9 +115,7 @@ def run(work, system, egui, qt):
             driver.focus(app.pid)
             wait(lambda: driver.focused(app.pid) and path.name in driver.title(app.pid),
                  "No se abrió el documento", 30)
-            normal = sample(driver, app, process, compact=False)
-            compact = sample(driver, app, process, compact=True)
-            compact["uss_kib"] = private_sample(driver, app, process)
+            normal, compact = frames(driver, app, process, system)
             send(driver, app, system, "ctrl+shift+w")
             wait(lambda: app.poll() is not None, "No se cerró el editor", 20)
             if app.returncode or path.read_bytes() != data:

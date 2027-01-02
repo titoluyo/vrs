@@ -77,7 +77,7 @@ python3 -S parity/save_receipt.py parity/phase76g/save-trial/memory/macos-15.jso
 
 ### Control de memoria exclusiva
 
-La siguiente ejecución añade una lectura de USS del árbol por proceso
+El control de Linux añade una lectura de USS del árbol por proceso
 después de ambas series de RSS, todavía a 960 × 640. Usa psutil 7.2.2 y
 comprueba que se mantengan el marco, el foco y los procesos. Si el sistema
 deniega la lectura se registra `access_denied` y se omite la mediana.
@@ -118,3 +118,25 @@ fueron las siguientes.
 Una segunda instancia altera qué páginas se cuentan como exclusivas
 del primer proceso. Comparar USS solo con la misma carga de fondo.
 La prueba no identifica qué páginas se comparten en macOS.
+
+### Límites del control de macOS
+
+En Cocoa se mantiene el protocolo de RSS de `d374eed`. La lectura
+adicional de USS se limita a Linux. Ejecutar `mac_memory` por separado
+de `groups` y `compare` para que un fallo de la sonda no deje a P05
+sin un trabajo correcto. El diagnóstico de CI incluye ahora también el
+archivo y número de línea de la sonda, sin argumentos ni rutas locales.
+
+El 2 de enero de 2027 se probaron ambas opciones juntas. Los tres intentos
+siguientes no acreditan memoria ni un trabajo completo de grupos.
+
+| Trabajo | Observación | Minutos redondeados |
+|---|---|---:|
+| [Apple Silicon](https://github.com/titoluyo/vrs/actions/runs/53284574384) | Cancelado tras superar 35 minutos en paquetes. Se recuperaron las dos anotaciones de P05 y coincidieron los 14 estados, sin serie de memoria | 39 |
+| [Intel](https://github.com/titoluyo/vrs/actions/runs/53285004650) | Cancelado tras superar 35 minutos en paquetes. Solo se recibió la anotación de cancelación | 45 |
+| [Apple Silicon con lectura acotada](https://github.com/titoluyo/vrs/actions/runs/53288559953) | Coincidieron otra vez los 14 estados. Venció una espera durante el primer proceso de egui antes de terminar el control de memoria | 14 |
+
+Las anotaciones no localizan la llamada que originó la demora. No se
+atribuye al editor ni a la consulta de USS. Los minutos incluyen los
+trabajos de planificación. Cómputo estándar público estimado en 0 USD,
+sin almacenamiento.
