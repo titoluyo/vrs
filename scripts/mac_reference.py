@@ -1,5 +1,6 @@
 """Diagnosticar la entrada de la referencia sin recompilar VRS ni publicar el escritorio."""
 
+import json
 import os
 from pathlib import Path
 import platform
@@ -38,6 +39,11 @@ class Probe(Mac):
 
     def press(self, mods, name):
         self.last = "+".join([*mods, name])
+        if self.last == "cmd+s":
+            title = self.title(self.pid)
+            print(f"::notice::Antes de guardar · documento {'a.txt' in title} · cambio {'●' in title}", flush=True)
+            if not self.focused(self.pid):
+                raise RuntimeError("Se perdió el foco al consultar el título")
         super().press(mods, name)
 
     def clipboard(self):
@@ -58,6 +64,19 @@ class Probe(Mac):
         print(f"::notice::Selección {state} · foco {role} · documento en título {title}", flush=True)
 
 
+def file_state(original, current):
+    if current == original:
+        return "original"
+    if current == b"x" + original:
+        return "inserción prevista"
+    if current == b"z" + original:
+        return "final previsto"
+    delta = len(current) - len(original)
+    first = next((i for i, (a, b) in enumerate(zip(original, current)) if a != b),
+                 min(len(original), len(current)))
+    return f"diferencia de tamaño {delta} · primer cambio {first}"
+
+
 def main():
     if (os.environ.get("RUNNER_ENVIRONMENT") != "github-hosted"
             or platform.system() != "Darwin" or platform.machine() != "arm64"):
@@ -75,11 +94,18 @@ def main():
         home.mkdir()
         env = environment(home, "Darwin", "cocoa")
         env.pop("VRS_INSTALL_REPORT")
+        settings = base / "profile/User/settings.json"
+        options = json.loads(settings.read_bytes())
+        options["window.title"] = "${dirty}${activeEditorShort}"
+        settings.write_text(json.dumps(options), "utf8")
         driver = Probe()
+        data = document(128, 100)
         try:
-            rows = pair(driver, "Darwin", None, "code", binary, base, document(128, 100), env, Tree)
+            rows = pair(driver, "Darwin", None, "code", binary, base, data, env, Tree)
         except Exception:
-            print(f"::error::Arranque {driver.launches} · última acción {driver.last}", flush=True)
+            current = (base / "project/a.txt").read_bytes()
+            print(f"::error::Arranque {driver.launches} · última acción {driver.last} · "
+                  f"archivo {file_state(data, current)}", flush=True)
             raise
         attempts = [row["selection_attempts"] for row in rows]
         print(f"::notice::Referencia {sha} · seis guardados · intentos {attempts}")

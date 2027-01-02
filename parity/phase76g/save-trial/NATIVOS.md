@@ -86,3 +86,14 @@ El diagnóstico ahora anota también el número de arranque, la última acción
 y los puntos de llamada de la causa original. Una selección correcta se
 anota por separado. No se publican el mensaje de la excepción ni los
 argumentos del proceso en estas anotaciones.
+
+En [la segunda prueba aislada](https://github.com/titoluyo/vrs/actions/runs/53278244247)
+de `9dbc861`, la selección fue correcta en el primer arranque. Se llegó
+a ⌘S y venció el plazo al verificar el contenido. Costó dos minutos
+redondeados. Para distinguir un cambio pendiente de una escritura en otra
+posición, la sonda aislada solicita ahora el indicador de cambios en el
+título de Code. Antes de guardar comprueba el foco de nuevo y anota si
+detecta el indicador. Al fallar compara el archivo con los tres estados
+conocidos y en caso de diferencia registra la variación de tamaño y el
+primer desplazamiento distinto. Esta consulta extra solo se usa en el
+diagnóstico. Sus tiempos no se mezclan con el piloto.

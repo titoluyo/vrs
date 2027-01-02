@@ -3,7 +3,7 @@ from io import StringIO
 import unittest
 from unittest.mock import Mock, patch
 
-from mac_reference import Probe, category, main
+from mac_reference import Probe, category, file_state, main
 
 
 class MacReferenceTests(unittest.TestCase):
@@ -26,10 +26,19 @@ class MacReferenceTests(unittest.TestCase):
 
     def test_tracks_the_last_key_and_launch_without_a_desktop(self):
         with (patch("mac_reference.Mac.__init__", return_value=None),
-              patch("mac_reference.Mac.focus"), patch("mac_reference.Mac.press")):
+              patch("mac_reference.Mac.focus"), patch("mac_reference.Mac.press"),
+              patch("mac_reference.Mac.title", return_value="a.txt"),
+              patch("mac_reference.Mac.focused", return_value=True)):
             probe = Probe()
             probe.focus(123)
-            probe.press(["cmd"], "s")
+            with redirect_stdout(StringIO()):
+                probe.press(["cmd"], "s")
             self.assertEqual((probe.launches, probe.last), (1, "cmd+s"))
             probe.focus(456)
             self.assertEqual((probe.launches, probe.last), (2, "título"))
+
+    def test_reports_offsets_without_printing_text(self):
+        self.assertEqual(file_state(b"abc", b"abc"), "original")
+        self.assertEqual(file_state(b"abc", b"xabc"), "inserción prevista")
+        self.assertEqual(file_state(b"abc", b"abxc"), "diferencia de tamaño 1 · primer cambio 2")
+        self.assertEqual(file_state(b"abc", b"ab"), "diferencia de tamaño -1 · primer cambio 2")
