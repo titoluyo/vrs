@@ -1335,7 +1335,10 @@ se mantiene la identidad del editor. Con dos pestañas, Orca recibió los
 Al [alternar más pestañas](parity/phase76g/tab-reader/MULTIPLES.md) cada
 grupo conserva hasta siete vistas ocultas con accesibilidad activa tras
 procesar los borrados pendientes. Al [cerrar una división](parity/phase76g/tab-reader/GRUPOS.md)
-la ventana conserva como máximo el último grupo retirado e inactivo.
+la ventana conserva hasta 15 grupos inactivos fuera del árbol visible
+solo con accesibilidad activa. Tras cinco segundos sin cierres solicita
+su eliminación. La prueba de ráfagas exige que Orca identifique los
+31 cambios de foco en orden sin consultas a rutas inexistentes.
 Se comprobaron tres cierres sucesivos con edición compartida en Xvfb y
 Weston anidado. Falta comprobar lectores lentos que superen estos límites.
 

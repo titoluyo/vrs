@@ -69,7 +69,6 @@ void Editor::retire() {
     clearFocus();
     hide();
     setEnabled(false);
-    setAccessibleName({});
     widthTimer->stop();
     if (primaryTimer)
         primaryTimer->stop();

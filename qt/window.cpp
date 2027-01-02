@@ -10,7 +10,7 @@
 #include "group.h"
 #include "controls.h"
 #include "reading.h"
-#include <QAccessible>
+#include "retired_groups.h"
 #include <QKeyEvent>
 #include <QLabel>
 #include <QScopeGuard>
@@ -23,11 +23,10 @@
 Window::Window(QSettings *preferences)
     : session(vrs::session()), shell(new Shell(*this, *session, preferences)),
       picker(new Picker(*this, *session, *shell)), search(new SearchPanel(*this, *session, shell)),
-      retired(new QWidget(this)), timer(new QTimer(this)), status(new EditorStatus(*this)) {
+      retired(new RetiredGroups(this)), timer(new QTimer(this)), status(new EditorStatus(*this)) {
     Editor::installAccessibility();
     Tabs::installAccessibility();
     setAcceptDrops(true);
-    retired->hide();
     statusBar()->addPermanentWidget(status);
     statusBar()->setFixedHeight(32);
     auto *space = new QWidget(this);
@@ -121,18 +120,29 @@ void Window::refresh(bool reveal, bool tick, std::optional<size_t> splitFrom) {
     }
     bool pending = false;
     auto *groups = shell->groups();
+    // Transferir el foco antes de ocultar la vista evita un segundo
+    // aviso de foco para el editor que se está cerrando. Si la nueva vista
+    // aún no existe, se enfocará al sincronizar el grupo.
+    const auto transferFocus = [&] {
+        const auto active = std::find_if(panes.begin(), panes.end(),
+                                         [](const auto &pane) { return pane.active; });
+        if (active == panes.end())
+            return;
+        for (int j = 0; j < groups->count(); ++j) {
+            auto *editor = editorAt(j);
+            if (editor->token() == active->token) {
+                editor->setFocus();
+                return;
+            }
+        }
+    };
     for (int i = groups->count() - 1; i >= 0; --i) {
         auto *group = groupAt(i);
         if (std::none_of(panes.begin(), panes.end(),
                          [group](const auto &pane) { return pane.group == group->id(); })) {
-            group->retire(retired);
-            // AT-SPI consulta el grupo y su editor después de ObjectHide.
-            // Mantener solo la última división y nunca volver a activarla.
-            if (lastClosed)
-                lastClosed->deleteLater();
-            lastClosed = QAccessible::isActive() ? group : nullptr;
-            if (!lastClosed)
-                group->deleteLater();
+            if (group->editor()->hasFocus())
+                transferFocus();
+            retired->retire(group);
         }
     }
     int index = 0;

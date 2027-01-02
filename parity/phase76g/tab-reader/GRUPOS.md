@@ -35,14 +35,15 @@ dependen de la planificación de ambos procesos.
 
 ## Duración y acciones pendientes
 
-La [ventana](../../../qt/window.cpp) conserva hasta una división cerrada
+La primera implementación de la [ventana](../../../qt/window.cpp) conservaba una división cerrada
 tras procesar las eliminaciones diferidas y solo con accesibilidad activa.
 El [grupo](../../../qt/group.cpp) desactiva el editor y sus controles,
 vacía la barra y descarta desplazamientos y vistas ocultas. Cada
 [barra](../../../qt/accessible_tabs.cpp) separa el último botón retirado
 de su fila antes de eliminarla y lo libera junto con la identidad anterior
 al siguiente cierre. El botón oculto carece de nombre y acciones. Un
-lector retrasado más de un cierre podría perder la referencia anterior.
+lector retrasado más de un cierre podía perder la referencia anterior. La
+[prueba en ráfaga](#cierres-consecutivos-y-ritmo-del-lector) reprodujo este caso.
 
 La [prueba de ventana](../../../qt/tests.cpp) invoca señales tardías de
 división y cierre e intenta escribir con la interfaz anterior. Sin la
@@ -154,3 +155,44 @@ de foco en `focus`, el mapa vacío `missing`, las cinco observaciones en
 `views` y los bytes guardados en `saved`. El lanzador cierra la aplicación
 antes de esperar a Orca también en estos dos recorridos para evitar que el
 lector se quede esperando una consulta al terminar.
+
+## Identidad durante una ráfaga
+
+Las consultas de Orca seguían llegando después del cierre siguiente.
+Demorar solo la destrucción dejó avisos de foco sin nombre. Mantener el
+nombre en el árbol abierto hizo aparecer editores ya cerrados sin interfaz
+de texto. Se descartaron ambas variantes.
+
+- Si ya existe la vista de destino, se le transfiere el foco antes de
+  ocultar la anterior. Así el lector no recibe un segundo aviso de foco
+  del editor que acaba de cerrarse.
+- [RetiredGroups](../../../qt/retired_groups.h) separa los grupos retirados
+  en una ventana oculta. Se mantiene el nombre accesible mientras llegan
+  consultas. El editor no ofrece interfaces de texto ni de edición.
+  Las pestañas inactivas de grupos abiertos siguen borrando el nombre.
+- Con accesibilidad activa se retienen hasta 15 grupos por ventana tras
+  procesar los borrados diferidos. El decimosexto desplaza al primero y
+  a los cinco segundos sin cierres se liberan los restantes. El límite
+  cubre la ráfaga del ensayo y no garantiza que un lector más lento o
+  una secuencia mayor terminen todas sus consultas.
+
+En Linux x64 con Qt 6.8.2 Release, el ejecutable
+`a695374068f929f461766977581360ccaedccc7ab7d70d3ef4c0fcd8fa5dcbf5`
+pasó `overflow` en Xvfb y Weston anidado. En ambos obtuvo los 31 cambios
+en orden sin consultas perdidas y guardó `zxuno`. Se midieron eventos
+con Orca y AT-SPI. Queda pendiente escuchar la voz en el equipo real.
+
+También pasó `overflow-paced` en ambos perfiles. En `group` con otras
+pruebas simultáneas aparecieron 24 consultas a ListItem inexistentes en
+cada perfil. Los tres cierres registraron cero pérdidas durante el cierre
+y el foco y el texto fueron correctos. En serie pasaron ambos perfiles
+tanto con el control de `1884f59` como con el candidato. La causa de las
+consultas a ListItem sigue sin aislarse.
+
+Pasaron los 19 CTest con Qt 6.8.2 y otra vez con el runtime 6.10.3.
+También pasó `window-test` en Xvfb con el bus AT-SPI activo. Comprueba
+la expulsión de la primera vista al cierre 16, la caducidad del último
+editor y que las señales tardías no alteran el documento. Frente al
+ajuste de mosaicos coincidieron las 92 capturas y las 12 trazas de Xvfb
+y Sway. Los 46 pasos por perfil pasaron los controles de estado contra
+las tres referencias correspondientes.

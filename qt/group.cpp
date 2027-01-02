@@ -118,6 +118,9 @@ void Group::switchEditor(size_t token) {
         offsets.insert(current->token(), current->scrollPosition());
         layout()->removeWidget(current);
         current->retire();
+        // Una pestaña inactiva sigue en el árbol del grupo y no debe
+        // confundirse con la activa. Una división cerrada sale del árbol.
+        current->setAccessibleName({});
         inactive.append(current);
     }
     // Se descarta primero la menos reciente, sin conservar texto ni diseños.

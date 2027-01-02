@@ -6,6 +6,7 @@
 
 class Editor;
 class Group;
+class RetiredGroups;
 class LanguageTools;
 class Picker;
 class SearchPanel;
@@ -63,8 +64,7 @@ private:
     Picker *picker;
     SearchPanel *search;
     LanguageTools *language;
-    QWidget *retired;
-    Group *lastClosed = nullptr;
+    RetiredGroups *retired;
     QMessageBox *lastPrompt = nullptr;
     QTimer *timer;
     EditorStatus *status;

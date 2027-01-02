@@ -93,7 +93,8 @@ Esto mide regresiones respecto a VRS. La paridad visual continúa abierta.
 En Xvfb con Orca y 15 grupos, el ensayo de cierres cada 250 ms perdió
 avisos de foco y hubo consultas a objetos ya retirados. Se reprodujo
 también con el ejecutable de control de `1884f59`. El archivo guardado
-fue correcto en ambos. El caso de accesibilidad sigue abierto.
+fue correcto en ambos. La [corrección posterior](../tab-reader/GRUPOS.md#identidad-durante-una-ráfaga)
+pasó la ráfaga en Xvfb y Weston. Falta la sesión física.
 
 ## Pendiente en este equipo
 

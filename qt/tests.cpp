@@ -382,6 +382,7 @@ static int retiredGroup(const QTemporaryDir &dir) {
     CHECK(window.groupCount() == 2);
     QPointer<Editor> second = window.editorAt(1);
     const auto token = second->token();
+    const auto name = second->accessibleName();
     auto *iface = QAccessible::queryAccessibleInterface(second);
     CHECK(iface && iface->textInterface() && iface->editableTextInterface());
     auto *edit = iface->editableTextInterface();
@@ -410,6 +411,30 @@ static int retiredGroup(const QTemporaryDir &dir) {
     CHECK(window.groupCount() == 2 && window.editorAt(1)->token() != token);
     window.tab(window.editorAt(1)->token(), vrs::TabAction::Close);
     QApplication::sendPostedEvents(nullptr, QEvent::DeferredDelete);
+    CHECK(window.groupCount() == 1 && bool(second) == QAccessible::isActive());
+    if (second) {
+        CHECK(second->accessibleName() == name && !name.isEmpty());
+        CHECK(second->window() != &window && !second->window()->isVisible());
+        CHECK(!iface->textInterface() && !iface->editableTextInterface());
+        QPointer<Editor> last;
+        // El cierre número 16 expulsa la primera identidad, aun en una ráfaga.
+        for (int i = 2; i < 16; ++i) {
+            window.command("workbench.action.splitEditor");
+            CHECK(window.groupCount() == 2);
+            last = window.editorAt(1);
+            window.tab(last->token(), vrs::TabAction::Close);
+            QApplication::sendPostedEvents(nullptr, QEvent::DeferredDelete);
+        }
+        CHECK(!second && last);
+        QElapsedTimer elapsed;
+        elapsed.start();
+        while (last && elapsed.elapsed() < 7000) {
+            QApplication::processEvents();
+            QApplication::sendPostedEvents(nullptr, QEvent::DeferredDelete);
+            QThread::msleep(10);
+        }
+        CHECK(!last);
+    }
     CHECK(!split && !second && window.groupCount() == 1 && window.close());
     return 0;
 }
