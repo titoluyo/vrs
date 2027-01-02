@@ -238,3 +238,25 @@ En Windows 11 con escritorio aislado se exige el resultado de ambos
 gestos en cada editor, con perfiles separados, edición y deshacer sobre
 el documento correspondiente. Son 31 pasos por editor incluidos P04 y
 P05. No se extiende esta medición a Windows Server ni a equipos físicos.
+
+### Resultado con ambos editores en Windows 11
+
+En [612bb51](https://github.com/titoluyo/vrs/actions/runs/53323095681)
+se verificaron los dos empaquetados de MSVC x64, la restauración de
+egui y los cinco recorridos de entrada del sistema mediante SendInput.
+Los [registros de ambos editores](native/windows-11-arm.json) coinciden
+con las dos ternas de Code. En un escritorio privado de Windows 11 ARM64
+con x64 emulado se completaron ocho pasos con Escape, ocho con ↑, ocho
+de P04 y siete de P05 por editor. El deshacer final se comprobó en
+b.txt con Escape y en a.txt con ↑. No se cambió el teclado del producto.
+
+```sh
+python3 -S parity/switch_reference.py 165133466684 parity/phase76g/switch/windows.json
+python3 -S parity/group_receipt.py 165136179503 parity/phase76g/switch/native/windows-11-arm.json --switch
+```
+
+El último trabajo consumió 18 minutos redondeados. Entre los tres
+trabajos con VRS en Windows, los cinco de referencia y los dos de Mac
+se midieron 122 minutos redondeados de cómputo público estándar, con
+0 USD estimados sin almacenamiento. No se subieron paquetes. Sigue
+pendiente verificar el respaldo descargable antes de retirar egui.

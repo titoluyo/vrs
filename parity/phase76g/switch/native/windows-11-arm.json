@@ -1,0 +1,350 @@
+{
+  "run_id": 53323095681,
+  "id": 165136179503,
+  "head_sha": "612bb510defaee68c28bb4be2078aa562634c526",
+  "labels": [
+    "windows-11-arm"
+  ],
+  "started_at": "2027-01-02T16:14:49Z",
+  "completed_at": "2027-01-02T16:32:49Z",
+  "conclusion": "success",
+  "records": [
+    {
+      "binary": "0a05dec41d14cc142f9edb83179a2a8c7536bfaea2bb7f25fdd7db75af40d115",
+      "qpa": "windows",
+      "steps": [
+        {
+          "step": "A",
+          "dirty": false,
+          "file": "e3673c35632eec8195fe8511912ce4bd977ca4b671da4ca89d71cedf4ed7780c",
+          "line": 1,
+          "column": 1
+        },
+        {
+          "step": "split",
+          "dirty": false,
+          "file": "e3673c35632eec8195fe8511912ce4bd977ca4b671da4ca89d71cedf4ed7780c",
+          "line": 1,
+          "column": 1
+        },
+        {
+          "step": "jump",
+          "dirty": false,
+          "file": "e3673c35632eec8195fe8511912ce4bd977ca4b671da4ca89d71cedf4ed7780c",
+          "line": 150,
+          "column": 1
+        },
+        {
+          "step": "edited",
+          "dirty": true,
+          "file": "e3673c35632eec8195fe8511912ce4bd977ca4b671da4ca89d71cedf4ed7780c",
+          "line": 1,
+          "column": 2
+        },
+        {
+          "step": "undo",
+          "dirty": false,
+          "file": "e3673c35632eec8195fe8511912ce4bd977ca4b671da4ca89d71cedf4ed7780c",
+          "line": 1,
+          "column": 1
+        },
+        {
+          "step": "closed",
+          "dirty": true,
+          "file": "e3673c35632eec8195fe8511912ce4bd977ca4b671da4ca89d71cedf4ed7780c",
+          "line": 1,
+          "column": 2
+        },
+        {
+          "step": "save",
+          "dirty": false,
+          "file": "c8de9083115cc51a0a1e7c87a9620d907515140743d82dabae463533e6478119",
+          "line": 1,
+          "column": 2
+        }
+      ],
+      "editor": "egui",
+      "arch": "x86_64",
+      "index": "0a5f3b3c99727020adc8bbde98e3281ef782eb42d71d62df01b6a76a5fc970ce",
+      "isolated_desktop": true,
+      "quick": [
+        {
+          "step": "A",
+          "file": "a.txt",
+          "edit_undo": true
+        },
+        {
+          "step": "query-cancel",
+          "file": "a.txt",
+          "filter": "c.txt"
+        },
+        {
+          "step": "cancel",
+          "file": "a.txt",
+          "edit_undo": true
+        },
+        {
+          "step": "query-open",
+          "file": "a.txt",
+          "filter": "c.txt"
+        },
+        {
+          "step": "open",
+          "file": "c.txt",
+          "edit_undo": true
+        },
+        {
+          "step": "palette",
+          "file": "c.txt"
+        },
+        {
+          "step": "filtered",
+          "file": "c.txt",
+          "filter": "explorador"
+        },
+        {
+          "step": "action",
+          "file": "c.txt",
+          "edit_undo": true
+        }
+      ],
+      "switch": [
+        {
+          "step": "C",
+          "file": "c.txt"
+        },
+        {
+          "step": "A",
+          "file": "a.txt"
+        },
+        {
+          "step": "before",
+          "file": "b.txt"
+        },
+        {
+          "step": "held",
+          "file": "b.txt"
+        },
+        {
+          "step": "released",
+          "file": "a.txt"
+        },
+        {
+          "step": "held-again",
+          "file": "a.txt"
+        },
+        {
+          "step": "escape",
+          "file": "b.txt"
+        },
+        {
+          "step": "undo",
+          "file": "b.txt"
+        }
+      ],
+      "up": [
+        {
+          "step": "C",
+          "file": "c.txt"
+        },
+        {
+          "step": "A",
+          "file": "a.txt"
+        },
+        {
+          "step": "before",
+          "file": "b.txt"
+        },
+        {
+          "step": "held",
+          "file": "b.txt"
+        },
+        {
+          "step": "released",
+          "file": "a.txt"
+        },
+        {
+          "step": "held-again",
+          "file": "a.txt"
+        },
+        {
+          "step": "return-row",
+          "file": "a.txt"
+        },
+        {
+          "step": "undo",
+          "file": "a.txt"
+        }
+      ]
+    },
+    {
+      "binary": "7aa820316ce81c4efede165ad434c484beeb567285e7ce0a738c8b15c47357b2",
+      "qpa": "windows",
+      "steps": [
+        {
+          "step": "A",
+          "dirty": false,
+          "file": "e3673c35632eec8195fe8511912ce4bd977ca4b671da4ca89d71cedf4ed7780c",
+          "line": 1,
+          "column": 1
+        },
+        {
+          "step": "split",
+          "dirty": false,
+          "file": "e3673c35632eec8195fe8511912ce4bd977ca4b671da4ca89d71cedf4ed7780c",
+          "line": 1,
+          "column": 1
+        },
+        {
+          "step": "jump",
+          "dirty": false,
+          "file": "e3673c35632eec8195fe8511912ce4bd977ca4b671da4ca89d71cedf4ed7780c",
+          "line": 150,
+          "column": 1
+        },
+        {
+          "step": "edited",
+          "dirty": true,
+          "file": "e3673c35632eec8195fe8511912ce4bd977ca4b671da4ca89d71cedf4ed7780c",
+          "line": 1,
+          "column": 2
+        },
+        {
+          "step": "undo",
+          "dirty": false,
+          "file": "e3673c35632eec8195fe8511912ce4bd977ca4b671da4ca89d71cedf4ed7780c",
+          "line": 1,
+          "column": 1
+        },
+        {
+          "step": "closed",
+          "dirty": true,
+          "file": "e3673c35632eec8195fe8511912ce4bd977ca4b671da4ca89d71cedf4ed7780c",
+          "line": 1,
+          "column": 2
+        },
+        {
+          "step": "save",
+          "dirty": false,
+          "file": "c8de9083115cc51a0a1e7c87a9620d907515140743d82dabae463533e6478119",
+          "line": 1,
+          "column": 2
+        }
+      ],
+      "editor": "qt",
+      "arch": "x86_64",
+      "index": "0a5f3b3c99727020adc8bbde98e3281ef782eb42d71d62df01b6a76a5fc970ce",
+      "isolated_desktop": true,
+      "quick": [
+        {
+          "step": "A",
+          "file": "a.txt",
+          "edit_undo": true
+        },
+        {
+          "step": "query-cancel",
+          "file": "a.txt",
+          "filter": "c.txt"
+        },
+        {
+          "step": "cancel",
+          "file": "a.txt",
+          "edit_undo": true
+        },
+        {
+          "step": "query-open",
+          "file": "a.txt",
+          "filter": "c.txt"
+        },
+        {
+          "step": "open",
+          "file": "c.txt",
+          "edit_undo": true
+        },
+        {
+          "step": "palette",
+          "file": "c.txt"
+        },
+        {
+          "step": "filtered",
+          "file": "c.txt",
+          "filter": "Toggle Primary Side Bar Visibility"
+        },
+        {
+          "step": "action",
+          "file": "c.txt",
+          "edit_undo": true
+        }
+      ],
+      "switch": [
+        {
+          "step": "C",
+          "file": "c.txt"
+        },
+        {
+          "step": "A",
+          "file": "a.txt"
+        },
+        {
+          "step": "before",
+          "file": "b.txt"
+        },
+        {
+          "step": "held",
+          "file": "b.txt"
+        },
+        {
+          "step": "released",
+          "file": "a.txt"
+        },
+        {
+          "step": "held-again",
+          "file": "a.txt"
+        },
+        {
+          "step": "escape",
+          "file": "b.txt"
+        },
+        {
+          "step": "undo",
+          "file": "b.txt"
+        }
+      ],
+      "up": [
+        {
+          "step": "C",
+          "file": "c.txt"
+        },
+        {
+          "step": "A",
+          "file": "a.txt"
+        },
+        {
+          "step": "before",
+          "file": "b.txt"
+        },
+        {
+          "step": "held",
+          "file": "b.txt"
+        },
+        {
+          "step": "released",
+          "file": "a.txt"
+        },
+        {
+          "step": "held-again",
+          "file": "a.txt"
+        },
+        {
+          "step": "return-row",
+          "file": "a.txt"
+        },
+        {
+          "step": "undo",
+          "file": "a.txt"
+        }
+      ]
+    }
+  ],
+  "index": "0a5f3b3c99727020adc8bbde98e3281ef782eb42d71d62df01b6a76a5fc970ce"
+}

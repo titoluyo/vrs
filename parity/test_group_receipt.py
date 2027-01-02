@@ -51,6 +51,16 @@ class Receipts(unittest.TestCase):
                 self.assertEqual(data["head_sha"], "cb67633bc5c14a047e4912198e5f32ace9560051")
                 validate(data, require_switch=True)
 
+    def test_windows_11_both_switch_gestures_and_other_trials(self):
+        data = json.loads((ROOT / "switch/native/windows-11-arm.json").read_bytes())
+        self.assertEqual(data["labels"], ["windows-11-arm"])
+        self.assertEqual(data["head_sha"], "612bb510defaee68c28bb4be2078aa562634c526")
+        validate(data, require_switch=True)
+        for row in data["records"]:
+            self.assertEqual(sum(len(row[k]) for k in ("steps", "quick", "switch", "up")), 31)
+            self.assertEqual(row["switch"][-1]["file"], "b.txt")
+            self.assertEqual(row["up"][-1]["file"], "a.txt")
+
     def test_independent_evidence(self):
         notes = self.notices()
         data = collect(self.job, notes)

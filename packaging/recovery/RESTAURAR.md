@@ -58,7 +58,9 @@ en macOS 15 Intel y Apple Silicon y Windows 11 ARM64 con x64 emulado
 usaron el archivo de egui del segundo empaquetado y la huella del índice
 del primero. Pasaron los cinco recorridos de entrada del sistema, incluida
 la recuperación. El [fallo posterior de P03 en Windows](../../parity/phase76g/switch/README.md#diagnóstico-de-windows-11)
-impidió aprobar ese trabajo completo. En estos tres destinos Qt y egui
+impidió aprobar ese trabajo completo. La [repetición en Windows](../../parity/phase76g/switch/README.md#resultado-con-ambos-editores-en-windows-11)
+con la referencia de su plataforma completó todos los controles.
+En estos tres destinos Qt y egui
 procedían de la misma revisión y el paquete de Qt seguía en el equipo.
 
 La prueba no publica binarios ni acredita una descarga. Antes de H

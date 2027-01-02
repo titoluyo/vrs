@@ -25,10 +25,13 @@ y el portapapeles permanecen intactos en los seis intentos de cada perfil anidad
   Se probó la restauración con paquetes de ambos Mac y Windows 11 ARM64.
   Aún falta la descarga del respaldo final.
 - [P03, P04 y P05](parity/phase76g/switch/README.md#dos-arquitecturas-de-macos-15)
-  pasaron en `cb67633` en ambos Mac con 23 pasos por editor. Windows 11
-  completó los cinco controles de entrada pero P03 agotó el tiempo en
-  Qt y egui. `ef8dacc` identifica el paso y conserva las observaciones
-  de P04 y P05 si falla P03.
+  pasaron en `cb67633` en ambos Mac con 23 pasos por editor. En
+  [Windows 11 ARM64 con x64 emulado](parity/phase76g/switch/README.md#resultado-con-ambos-editores-en-windows-11)
+  pasaron los cinco controles de entrada y 31 pasos por editor en
+  `612bb51`. La referencia de Windows explica la espera agotada al usar
+  la expectativa de Linux. Escape con Ctrl mantenido deja activo b.txt.
+  Para conservar a.txt, volver a la primera fila con ↑ y soltar Ctrl.
+  Las comparaciones no acreditan un escritorio físico de Windows.
 
 - [Windows 11 ARM64 con x64 emulado](parity/phase76g/groups/README.md#resultados-de-los-paquetes-recuperados)
   pasó los cinco recorridos y P05 en ambos editores en `6bb1b06`.
