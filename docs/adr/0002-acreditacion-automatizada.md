@@ -16,7 +16,7 @@ previo del sistema operativo.
 | Opción | Valoración |
 |---|---|
 | Runners de GitHub con entrada del sistema | Gratuitos en el repositorio público, con sesión gráfica y MSVC, Cocoa y arquitecturas nativas. Elegida |
-| `windows-11-arm` con el ejecutable x64 emulado | Windows 11 cliente real. Elegida como complemento. Requiere un flujo nuevo |
+| `windows-11-arm` con el ejecutable x64 emulado | Windows 11 cliente real. Elegida como complemento mediante [flujo propio](../../.github/workflows/windows11.yml) |
 | Máquina virtual local de Windows 11 x64 | Añade una imagen grande, una licencia de evaluación que caduca y mantenimiento manual |
 | Wine | Útil para depurar. No ejecuta MSVC ni el escritorio de Windows |
 | macOS virtual fuera de equipos de Apple | Descartada. La licencia de macOS no lo permite |

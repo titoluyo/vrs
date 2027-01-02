@@ -10,7 +10,7 @@ persona ni un equipo físico. El informe declara `mode: automated`.
 | [Windows Server 2025 x64](windows-server.json) | `e599f62` | [Cinco casos correctos](https://github.com/titoluyo/vrs/actions/runs/53043003358) |
 | [macOS 15 Apple Silicon](macos-arm64.json) | `4d03451` | [Cinco casos correctos](https://github.com/titoluyo/vrs/actions/runs/53045672491), sin Rosetta |
 | [macOS 15 Intel](macos-intel.json) | `4d03451` | [Cinco casos correctos](https://github.com/titoluyo/vrs/actions/runs/53045676481) |
-| Windows 11 ARM64 | `1884f59` | ZIP y arranque correctos. Entrada bloqueada por otra ventana |
+| [Windows 11 ARM64](../windows/windows11-job.json) | `7e3c3ec` | [Cinco casos correctos](https://github.com/titoluyo/vrs/actions/runs/53266301301), MSVC x64 emulado |
 
 La [matriz completa de `b81a7f7`](https://github.com/titoluyo/vrs/actions/runs/53047455514)
 repitió los cinco casos en los tres sistemas ejecutados y pasó sus diez trabajos.
@@ -61,9 +61,8 @@ distintas. El informe incluye la revisión del inventario y la suma del índice.
 La aceptación requiere cinco casos correctos con SendInput, cierre normal
 y bytes comprobados. La validación local de los controles de plataforma
 cubre Windows Server, Windows 10, CPU x64, ABI incorrecta, Qt ARM y
-complemento sin pantalla como casos negativos. Falta completar el recorrido
-en el cliente. Los paquetes temporales son de uso interno.
-
+complemento sin pantalla como casos negativos. Los paquetes temporales
+son de uso interno.
 
 En el [primer ensayo](https://github.com/titoluyo/vrs/actions/runs/53263339453)
 pasaron la comprobación del cliente, la construcción, la reproducción de los
@@ -97,3 +96,21 @@ sumaron 712 y 708 segundos, 12 minutos redondeados cada uno. El informe
 cuenta el tiempo de `windows-11-arm` incluso si falla. Separa la gratuidad
 del cómputo estándar público del precio hipotético en privado, que queda
 sin estimar para este runner.
+
+
+## Resultado de Windows 11
+
+En [la ejecución de `7e3c3ec`](https://github.com/titoluyo/vrs/actions/runs/53266301301)
+pasaron la sonda, la reproducción de los dos ZIP, el arranque de Qt 6.8.2
+y los cinco recorridos con entrada del sistema. El trabajo duró 946 segundos
+(16 minutos redondeados). Los tres intentos sumaron 40 minutos. El
+[extracto de GitHub](../windows/windows11-job.json) contiene los campos del trabajo y
+los dos avisos de la comprobación. La descarga del registro devolvió
+`Forbidden`, por lo que falta el informe detallado por paso.
+
+La validación acredita el recorrido automatizado de la ADR 0002 en el
+cliente Windows 11 ARM64 con el ejecutable x64 emulado. No acredita un
+procesador x64 nativo, una instalación en un equipo sin SDK, Narrador,
+AltGr, IME, DPI por monitor, rendimiento o la paridad de P01–P06.
+El refuerzo del control de foco del ratón de `0a45673` y el contorno de
+`f0f07bc` son posteriores a este ensayo.

@@ -1,0 +1,15 @@
+{
+  "run_id": 53266301301,
+  "id": 164956481222,
+  "head_sha": "7e3c3ecac2274725e6ac98164531c89ec6467a99",
+  "labels": [
+    "windows-11-arm"
+  ],
+  "started_at": "2027-01-02T07:28:54Z",
+  "completed_at": "2027-01-02T07:44:40Z",
+  "conclusion": "success",
+  "notices": [
+    "Entrada del sistema correcta · words, tabs, mouse, clipboard, recovery",
+    "Dos pares idénticos y arranque de Qt 6.8.2 · x86_64-pc-windows-msvc · SHA-256 de packages.json 4ae8153e701f132f56e9e6c0157d9ee77a0ff4c4315071a94630d0c0659d9bfd"
+  ]
+}

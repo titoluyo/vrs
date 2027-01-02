@@ -27,6 +27,15 @@ G está abierta. No retirar egui en H hasta validar los cinco destinos.
   recorrido de entrada. Pasaron los cinco gestos en Xvfb. Consultar las
   [sesiones automatizadas](parity/phase76g/sessions/README.md) para
   distinguir la ejecución en Windows 11 de la de Windows Server.
+- En `7e3c3ec` pasaron los cinco casos en [Windows 11 ARM64 con MSVC x64 emulado](parity/phase76g/sessions/README.md#resultado-de-windows-11).
+  Se verificaron los avisos del trabajo. La descarga del registro completo
+  devolvió Forbidden. No hace falta repetir el ensayo solo para obtenerlo.
+- `f0f07bc` mejora el [contorno de la barra de actividad](parity/phase76g/activity/outline/README.md).
+  Pasaron navegación y ventana con MinGW y Wine. Persisten los avisos
+  de winemenubuilder y winebth. Agrupar la comprobación nativa con la
+  próxima entrega importante. En `70644a4` pasaron 269 pruebas Rust del
+  workspace, una del laboratorio y 554 de Python, además de formato,
+  Clippy, arquitectura y actionlint.
 
 ## Últimos cambios y fallos reproducidos
 

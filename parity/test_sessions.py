@@ -29,6 +29,18 @@ class SessionTests(unittest.TestCase):
                     self.assertEqual([s["product"] for s in steps], ["vrs-qt", "vrs-desktop", "vrs-qt"])
                     self.assertTrue(all(a["after"] == b["before"] for a, b in zip(steps, steps[1:])))
 
+    def test_windows_client_job_notices(self):
+        # El extracto del trabajo acredita el conjunto de pruebas, sin trazas por paso.
+        job = json.loads((ROOT.parent / "windows/windows11-job.json").read_bytes())
+        self.assertEqual(job["labels"], ["windows-11-arm"])
+        self.assertEqual(job["conclusion"], "success")
+        self.assertRegex(job["head_sha"], r"^[0-9a-f]{40}$")
+        self.assertIn("Entrada del sistema correcta · words, tabs, mouse, clipboard, recovery",
+                      job["notices"])
+        self.assertRegex("\n".join(job["notices"]),
+                         r"Dos pares idénticos y arranque de Qt 6\.8\.2 · x86_64-pc-windows-msvc · "
+                         r"SHA-256 de packages\.json [0-9a-f]{64}\b")
+
     def test_server_is_not_windows_11(self):
         data = json.loads((ROOT / "windows-server.json").read_bytes())
         self.assertFalse(data["runtime"]["host_os"]["windows_11"])

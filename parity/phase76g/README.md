@@ -12,7 +12,7 @@ paridad, la accesibilidad y la validación de rendimiento.
 | Linux x64 Wayland | [46 pasos con Sway anidado](sway/README.md), 14 pruebas con Weston anidado, [selección entre procesos](SELECCION.md#wayland-anidado), [contraste](CONTRASTE.md) y [escalado del compositor](ESCALA.md#escalado-del-compositor), [arrastre de archivos](ARRASTRE.md), [selección con Orca](LECTORES.md), [recuperación sin DISPLAY](exit/wayland-recovery.json) y [Hyprland físico con entrada simulada](omarchy/README.md) | Recorrido guiado, el traslado manual entre pantallas, [confirmaciones consecutivas](composition/README.md) y Orca en sesión física |
 | macOS Intel | Rust, CTest y [arranque reubicado con Cocoa en CI](macos/README.md#ejecución-nativa-en-actions), [menú](macos/README.md#menú-global) [selección en AppKit](LECTORES.md) y [entrada del sistema automatizada](sessions/README.md) con recuperación | Retina, menú con teclado, IME, VoiceOver, firma y rendimiento |
 | macOS Apple Silicon | Rust, CTest y [arranque reubicado nativo sin Rosetta](macos/README.md#ejecución-nativa-en-actions), [menú](macos/README.md#menú-global) [selección en AppKit](LECTORES.md) y [entrada del sistema automatizada](sessions/README.md) con recuperación | Retina, menú con teclado, IME, VoiceOver, firma, rendimiento y prueba con dos pantallas |
-| Windows 11 x64 | [MSVC con instalación y arranque en CI](windows/README.md), [selección por UI Automation](LECTORES.md), [compilación cruzada con Qt y CXX usando MinGW](mingw/README.md) [ejecución bajo Wine](wine/README.md) y [entrada del sistema automatizada](sessions/README.md) en Windows Server 2025 con recuperación | Repetir en Windows 11 sin SDK. DPI por monitor, AltGr, IME, Narrador y rendimiento |
+| Windows 11 x64 | [MSVC con instalación y arranque en CI](windows/README.md), [selección por UI Automation](LECTORES.md), [compilación cruzada con Qt y CXX usando MinGW](mingw/README.md) [ejecución bajo Wine](wine/README.md) y [entrada del sistema automatizada](sessions/README.md) con recuperación en Windows Server 2025 x64 y Windows 11 ARM64 bajo emulación | Comprobar Windows 11 x64 nativo sin SDK. DPI por monitor, AltGr, IME, Narrador y rendimiento |
 
 El [ensayo de rendimiento de Qt](steady/README.md) incluye comandos para
 cada destino. Se puede enviar el JSON sin el proyecto ni capturas personales.
@@ -42,7 +42,7 @@ de `39a12d8` pasó los diez trabajos. En Linux x64, Windows MSVC x64 y
 macOS Intel y Apple Silicon se probaron Rust, rust-analyzer, Qt y la
 instalación. En Windows y ambos Mac también pasó el arranque reubicado.
 Los trabajos sumaron 43 minutos redondeados de cómputo estándar gratuito.
-El ensayo de Windows en Actions no acredita una sesión de Windows 11.
+La primera matriz usó Windows Server. La [prueba de Windows 11](sessions/README.md#resultado-de-windows-11) se ejecutó después.
 
 Las [pruebas nativas de distribución](diagnostic/packages.md)
 verificaron los dos tar.gz en cada arquitectura de macOS y ambos ZIP
