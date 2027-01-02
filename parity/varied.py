@@ -29,10 +29,10 @@ def varied(width=65536, rows=160):
 
 
 @contextmanager
-def session(binary, wayland):
+def session(binary, wayland, *, theme="aurora"):
     with TemporaryDirectory() as tmp:
         out = Path(tmp) / "out"
-        path, cmd, env = configure(out, "qt", binary.resolve(), "aurora", False)
+        path, cmd, env = configure(out, "qt", binary.resolve(), theme, False)
         with (nested(out, Path(tmp), env) if wayland else nullcontext()) as screen:
             yield path, cmd, env, screen
 

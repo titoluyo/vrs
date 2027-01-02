@@ -4,7 +4,7 @@ import unittest
 from unittest.mock import patch
 
 from pause_report import report
-from transition_pauses import Observer
+from transition_pauses import Observer, scenario
 
 ROOT = Path(__file__).parent / "phase76g/compare-groups"
 
@@ -48,3 +48,22 @@ class PauseTests(unittest.TestCase):
             mutate(data["rows"])
             with self.assertRaises(ValueError):
                 list(report(data))
+
+    def test_only_matrix_documents_with_scroll_can_be_traced(self):
+        self.assertEqual(scenario(None), ("aurora", 65536, 10240))
+        self.assertEqual(scenario([128, 1024]), ("base", 128, 1024))
+        for invalid in ([0, 1024], [512, 10240], [65536, 1024], [128, 99]):
+            with self.assertRaises(ValueError):
+                scenario(invalid)
+
+    def test_traces_match_the_measured_scenarios(self):
+        for name, profile, base in [("short", "wayland", [128, 1024]),
+                                    ("long", "wayland", [65536, 10240]), ("x11", "xcb", None)]:
+            data = json.loads((ROOT / f"pauses/repeat-{name}.json").read_bytes())
+            meta = data["metadata"]
+            original = json.loads((ROOT / f"serie-{profile}.json").read_bytes())["metadata"]
+            self.assertEqual(meta["qt"], original["binaries"]["qt"])
+            self.assertEqual(meta.get("config"), original.get("config"))
+            self.assertEqual((meta["theme"], meta["width"], meta["kib"]), scenario(base))
+            self.assertEqual(meta.get("aurora"), None if base else original["aurora"])
+            self.assertEqual(len(list(report(data))), 7)

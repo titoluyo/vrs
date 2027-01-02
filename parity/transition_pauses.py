@@ -10,7 +10,7 @@ from time import monotonic_ns
 
 from fixture import digest, files
 from sway_session import CONFIG
-from transition import AURORA, document, measure
+from transition import AURORA, CASES, document, measure
 from varied import session
 from x11 import run as command
 
@@ -43,13 +43,25 @@ class Observer:
                                  max_gap_ns=self.gap, polls=self.count))
 
 
-def run(binary, output, wayland):
+def scenario(base):
+    if base is None:
+        return "aurora", 65536, 10240
+    width, kib = base
+    if (width, kib) not in CASES or kib * 1024 // width <= 40:
+        raise ValueError("Elegir una carga de la matriz con avance de página")
+    return "base", width, kib
+
+
+def run(binary, output, wayland, base):
     from Xlib import display
 
-    data = document(65536, 10240)
+    theme, width, kib = scenario(base)
+    data = document(width, kib)
     sources = ("transition_pauses", "transition", "varied", "process_metrics", "x11")
-    meta = dict(qt=digest(binary), aurora=files(AURORA),
+    meta = dict(qt=digest(binary), theme=theme, width=width, kib=kib,
                 probes={name: digest(Path(__file__).with_name(name + ".py")) for name in sources})
+    if theme == "aurora":
+        meta["aurora"] = files(AURORA)
     if wayland:
         meta.update(compositor=command("sway", "-v"), config=CONFIG,
                     sway=digest(Path(__file__).with_name("sway_session.py")))
@@ -57,10 +69,10 @@ def run(binary, output, wayland):
     server = display.Display()
     try:
         for n in range(1, 4):
-            with session(binary, wayland) as (path, cmd, env, screen):
+            with session(binary, wayland, theme=theme) as (path, cmd, env, screen):
                 for profile in ("new", "reuse"):
                     observer = Observer()
-                    row = measure(server, cmd, env, path, data, "aurora", True, screen, observer=observer)
+                    row = measure(server, cmd, env, path, data, theme, True, screen, observer=observer)
                     rows.append(dict(round=n, profile=profile, trace=observer.samples, **row))
                     print(n, profile, max(row["samples_ms"]), flush=True)
     finally:
@@ -75,11 +87,17 @@ if __name__ == "__main__":
     parser.add_argument("binary", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--wayland", action="store_true")
+    parser.add_argument("--base", nargs=2, type=int, metavar=("WIDTH", "KIB"),
+                        help="Usar el tema base y un documento de la matriz con AvPág")
     args = parser.parse_args()
+    try:
+        scenario(args.base)
+    except ValueError as error:
+        parser.error(str(error))
     if args.output.exists():
         parser.error("Usar una ruta de salida nueva")
     if os.environ.get("VRS_PRIVATE_XVFB") == "1" and os.environ.get("XAUTHORITY"):
-        run(args.binary, args.output, args.wayland)
+        run(args.binary, args.output, args.wayland, args.base)
     else:
         subprocess.run(
             ["xvfb-run", "-a", "-s", "-screen 0 1440x960x24 -dpi 96", sys.executable, *sys.argv],

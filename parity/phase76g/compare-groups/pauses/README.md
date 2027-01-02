@@ -44,3 +44,29 @@ Para analizar los registros guardados con Python estándar en cualquier destino
 python3 -S parity/pause_report.py parity/phase76g/compare-groups/pauses/xcb.json
 python3 -S parity/pause_report.py parity/phase76g/compare-groups/pauses/wayland.json
 ```
+
+## Repetición de los máximos de la matriz integrada
+
+Tras la [serie de los tres editores](../MATRIZ.md), se repitieron con
+los mismos binarios de Qt las condiciones con la peor tecla de cada
+escritorio y el p95 que superó a egui en Sway. Cada fila representa
+tres parejas de arranques. El p95 agrupa las 60 teclas por perfil
+como en la matriz. Los tiempos se expresan en ms.
+
+| Escritorio y documento | Tema | p95 nuevo | p95 reutilizado | Máximo | CPU del hilo en el máximo | En cola | Mayor intervalo de lectura |
+|---|---|---:|---:|---:|---:|---:|---:|
+| [Sway, 1 MiB, 128 B](repeat-short.json) | Base | 27,33 | 25,20 | 53,58 | 30,689 | 1,951 | 9,761 |
+| [Sway, 10 MiB, 64 KiB](repeat-long.json) | Base | 41,54 | 41,16 | 68,17 | 9,168 | 0,000 | 34,459 |
+| [Xvfb, 10 MiB, 64 KiB](repeat-x11.json) | Aurora | 14,74 | 12,99 | 54,19 | 36,350 | 9,796 | 24,657 |
+
+Las 360 teclas quedaron por debajo de 100 ms. El p95 de 82,61 ms
+en Sway con 1 MiB y perfil nuevo tampoco se reprodujo. Esta ejecución
+incluye el coste de observar el hilo, sin intercalar egui ni Code.
+No permite descartar pausas en otras sesiones. El intervalo de 34,459 ms
+sin muestras en la peor tecla de Sway limita la resolución de la medida.
+
+```sh
+python3 parity/transition_pauses.py target/qt/vrs-qt target/short.json --wayland --base 128 1024
+python3 parity/transition_pauses.py target/qt/vrs-qt target/long.json --wayland --base 65536 10240
+python3 parity/transition_pauses.py target/qt/vrs-qt target/x11.json
+```

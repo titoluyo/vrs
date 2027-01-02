@@ -1,5 +1,8 @@
 # Rendimiento de los binarios de P04 y P05
 
+La [repetición con contadores](pauses/README.md#repetición-de-los-máximos-de-la-matriz-integrada)
+no reprodujo los máximos de tecla. Conservar los resultados de ambas series.
+
 ## Xvfb
 
 Linux x64 con cuatro CPU de cuota, renderizado por software y Qt 6.8.2.
