@@ -6,13 +6,15 @@ import json
 from math import isfinite
 from pathlib import Path
 import re
+from statistics import median
 
 from process_metrics import document
 from reference_archive import ARCHIVES
 
 
-def check_records(records):
-    if [r["editor"] for r in records] != ["egui", "code", "qt"]:
+def check_records(records, width=128, kib=100, rotation=0):
+    editors = ["egui", "code", "qt"]
+    if [r["editor"] for r in records] != editors[rotation:] + editors[:rotation]:
         raise ValueError("Falta un editor o se alteró el orden")
     if len({r["binary"] for r in records}) != 3 or not all(
         re.fullmatch("[0-9a-f]{64}", r["binary"]) for r in records
@@ -20,7 +22,7 @@ def check_records(records):
         raise ValueError("Binarios duplicados o sin identificar")
     if len({r["qpa"] for r in records}) != 1:
         raise ValueError("Se mezclaron escritorios")
-    expected = hashlib.sha256(b"z" + document(128, 100)).hexdigest()
+    expected = hashlib.sha256(b"z" + document(width, kib)).hexdigest()
     for record in records:
         if [r["profile"] for r in record["rows"]] != ["new", "reuse"]:
             raise ValueError("Falta el control de perfil")
@@ -57,11 +59,48 @@ def verify_job(job):
             raise ValueError("El trabajo no corresponde al destino o al par verificado")
 
 
+def check_rounds(data):
+    width, kib = data["width"], data["kib"]
+    if width not in (128, 65536) or kib not in (100, 1024, 10240) or len(data["rounds"]) != 3:
+        raise ValueError("Documento o cantidad de rondas incorrectos")
+    for i, records in enumerate(data["rounds"]):
+        check_records(records, width, kib, i)
+        packages = {r["editor"]: (r["binary"], r["qpa"]) for r in records}
+        if i == 0:
+            first = packages
+        elif packages != first:
+            raise ValueError("Se cambiaron los ejecutables o el escritorio entre rondas")
+
+
+def ranges(rounds):
+    yield "editor perfil primer_guardado_ms(min mediana máx) RSS_MiB(min mediana máx)"
+    for item in rounds[0]:
+        editor = item["editor"]
+        for profile in ("new", "reuse"):
+            rows = [row for records in rounds for r in records if r["editor"] == editor
+                    for row in r["rows"] if row["profile"] == profile]
+            values = []
+            for samples in ([r["first_save_ms"] for r in rows], [r["peak_kib"] / 1024 for r in rows]):
+                values.extend(f"{value:.2f}" for value in (min(samples), median(samples), max(samples)))
+            yield " ".join((editor, profile, *values))
+
+
 def report(data):
+    if isinstance(data, dict) and set(data) == {"rounds", "width", "kib"}:
+        check_rounds(data)
+        for i, records in enumerate(data["rounds"], 1):
+            yield f'Ronda {i} · {data["kib"]} KiB · líneas de {data["width"]} bytes'
+            yield from table(records)
+        yield from ranges(data["rounds"])
+        return
     if isinstance(data, dict):
         verify_job(data)
         data = data["records"]
     check_records(data)
+    yield from table(data)
+
+
+def table(data):
     yield "editor perfil ventana_ms primer_guardado_ms insertar_ms borrar_ms reinsertar_ms CPU_% RSS_MiB intervalo_ms"
     for item in data:
         for row in item["rows"]:

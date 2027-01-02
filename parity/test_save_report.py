@@ -35,6 +35,24 @@ class SaveReportTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 list(report(data))
 
+    def test_rotations_require_three_matching_rounds_and_document(self):
+        for mutate in (
+            lambda data: data["rounds"].pop(),
+            lambda data: data.update(kib=1024),
+            lambda data: data["rounds"][1].reverse(),
+            lambda data: data["rounds"][2][0].update(binary="c" * 64),
+            lambda data: data["rounds"][1][0].update(qpa="wayland"),
+        ):
+            rounds = []
+            for i in range(3):
+                records = json.loads((ROOT / "xcb.json").read_bytes())
+                rounds.append(records[i:] + records[:i])
+            data = dict(kib=100, width=128, rounds=rounds)
+            self.assertEqual(len(list(report(data))), 31)
+            mutate(data)
+            with self.assertRaises(ValueError):
+                list(report(data))
+
     def test_windows_server_is_not_windows_client(self):
         records = json.loads((ROOT / "xcb.json").read_bytes())
         for item in records:

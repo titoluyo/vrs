@@ -41,9 +41,22 @@ def run(args):
     inventory = verify(binaries["code"].parent / "resources/app")
     if inventory != json.loads(Path(__file__).with_name("builtin-linux.json").read_bytes()):
         raise ValueError("Extensiones de referencia distintas")
-    data = document(128, 100)
+    data = document(args.width, args.kib)
+    names = list(binaries)
+    if args.rotate:
+        rounds = [session(args, binaries, data, names[i:] + names[:i]) for i in range(3)]
+        records = dict(width=args.width, kib=args.kib, rounds=rounds)
+    else:
+        records = session(args, binaries, data, names)
+    with args.output.open("x", encoding="utf8") as stream:
+        json.dump(records, stream, indent=2)
+        stream.write("\n")
+
+
+def session(args, binaries, data, names):
     records = []
-    for name, binary in binaries.items():
+    for name in names:
+        binary = binaries[name]
         with TemporaryDirectory() as tmp:
             base = Path(tmp) / "case"
             prepare(base)
@@ -61,9 +74,7 @@ def run(args):
                 rows = pair(driver, "Linux", None, name, binary, base, data, env, Tree,
                             container=args.container)
                 records.append(dict(editor=name, binary=digest(binary), qpa=env["QT_QPA_PLATFORM"], rows=rows))
-    with args.output.open("x", encoding="utf8") as stream:
-        json.dump(records, stream, indent=2)
-        stream.write("\n")
+    return records
 
 
 if __name__ == "__main__":
@@ -72,7 +83,12 @@ if __name__ == "__main__":
         parser.add_argument(item, type=Path)
     parser.add_argument("--container", action="store_true", help="Solo en un contenedor desechable aislado")
     parser.add_argument("--wayland", action="store_true")
+    parser.add_argument("--rotate", action="store_true", help="Tres rondas rotando el primer editor")
+    parser.add_argument("--kib", type=int, choices=(100, 1024, 10240), default=100)
+    parser.add_argument("--width", type=int, choices=(128, 65536), default=128)
     args = parser.parse_args()
+    if not args.rotate and (args.width != 128 or args.kib != 100):
+        parser.error("Usar --rotate para variar el documento")
     if args.output.exists():
         parser.error("Indicar una salida nueva")
     if os.environ.get("VRS_PRIVATE_XVFB") == "1" and os.environ.get("XAUTHORITY"):

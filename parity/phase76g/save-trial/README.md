@@ -52,6 +52,9 @@ común de tecla a repintado y de desplazamiento.
 
 ## Linux con pantalla privada
 
+La [repetición con tres órdenes](ROTACION.md) comprueba la variación entre
+arranques con los mismos binarios y el mismo documento.
+
 El [lanzador](../../save_linux.py) crea un servidor Xvfb privado y un bus
 temporal por serie. En Wayland añade Sway con XWayland desactivado y
 comprueba además el PID de la superficie enfocada y la ventana del
