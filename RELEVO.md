@@ -33,6 +33,12 @@ y el portapapeles permanecen intactos en los seis intentos.
   y los [controles de ratón](parity/phase76g/sessions/README.md#comprobación-de-la-fila-antes-de-seleccionar)
   antes de repetir un trabajo.
 
+- Las cinco ejecuciones de [RSS con dos pestañas](parity/phase76g/save-trial/memory/growth/README.md)
+  sumaron 81 minutos redondeados, 0 USD estimados de cómputo estándar
+  público sin almacenamiento. Solo Apple Silicon entregó una serie
+  completa verificable en macOS. En Intel falta comprobar el ajuste
+  del marco después de un fallo de System Events en `0ff7181`.
+
 - `a7524bb` conserva el tamaño de un mosaico de 375 puntos al dividir y
   buscar. Pasó la [matriz con paquetes](https://github.com/titoluyo/vrs/actions/runs/53265025129)
   con diez trabajos y 44 minutos redondeados. Se repitió la entrada del

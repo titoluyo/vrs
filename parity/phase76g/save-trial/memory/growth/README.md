@@ -140,3 +140,22 @@ procesos. Con 10 MiB se midieron incrementos de 13,67 MiB en Qt y
 
 El [prototipo de Acceso rápido diferido](picker/README.md) se descartó
 en Linux por el coste de primera apertura y el escaso ahorro posterior.
+
+## Tercer intento en Intel
+
+En [`0ff7181`](https://github.com/titoluyo/vrs/actions/runs/53299697965)
+pasaron el empaquetado y los cinco controles de entrada y recuperación.
+System Events devolvió un error al fijar el marco de una de las ventanas
+a 960 × 640 antes de su primera serie. Las anotaciones disponibles no
+identifican el editor, el número de proceso ni el motivo de ese error.
+No se recuperaron las 480 lecturas. El trabajo sumó 15 minutos redondeados.
+
+La sonda ahora identifica la etapa, el proceso, el editor y el tamaño
+del documento en estos fallos. Si falla el ajuste en Cocoa, espera medio
+segundo y comprueba el foco del proceso original y el tamaño actual.
+Solo vuelve a solicitar el tamaño una vez si aún difiere. No reintenta
+ante los errores de permisos -1743 y -25211, cambios de foco o tiempos
+agotados. Sigue exigiendo el tamaño correcto antes y después de las
+lecturas. Se comprobaron estas ramas con dobles de prueba en Linux.
+Falta probar el ajuste en Intel. No sustituir los resultados de la
+[prueba de un solo documento](../README.md#intel) por esta serie incompleta.

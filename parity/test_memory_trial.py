@@ -114,3 +114,27 @@ class MemoryTests(unittest.TestCase):
         driver.size.side_effect = [(1040, 720), (1000, 720)]
         with self.assertRaises(RuntimeError):
             sample(driver, app, process, compact=False)
+
+    @patch("memory_trial.sleep")
+    def test_resize_rechecks_focus_and_size_before_one_retry(self, sleep):
+        for current, attempts in [((960, 640), 1), ((1280, 828), 2)]:
+            driver = Mock()
+            driver.size.return_value = current
+            driver.script.return_value.check_returncode.side_effect = [subprocess.CalledProcessError(1, "set"), None]
+            Cocoa.resize(driver, 543)
+            driver.focused.assert_called_once_with(543)
+            driver.size.assert_called_once_with(543)
+            self.assertEqual(driver.script.call_count, attempts)
+
+    @patch("memory_trial.sleep")
+    def test_resize_fails_closed_when_not_authorized_or_not_focused(self, sleep):
+        for reason in ("(-1743)", "(-25211)", "focus", "twice"):
+            driver = Mock()
+            driver.focused.return_value = reason != "focus"
+            error = subprocess.CalledProcessError(1, "set", stderr=reason)
+            driver.script.return_value.check_returncode.side_effect = error
+            with self.assertRaises(RuntimeError if reason == "focus" else subprocess.CalledProcessError):
+                Cocoa.resize(driver, 543)
+            self.assertEqual(driver.script.call_count, 2 if reason == "twice" else 1)
+            if reason != "twice":
+                driver.size.assert_not_called()

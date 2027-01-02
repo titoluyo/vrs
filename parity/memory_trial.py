@@ -31,8 +31,19 @@ class Cocoa(Mac):
         return width, height
 
     def resize(self, pid):
-        self.script(f"set size of window 1 of (first process whose unix id is {pid}) "
-                    f"to {{{SIZE[0]}, {SIZE[1]}}}").check_returncode()
+        command = (f"set size of window 1 of (first process whose unix id is {pid}) "
+                   f"to {{{SIZE[0]}, {SIZE[1]}}}")
+        try:
+            self.script(command).check_returncode()
+        except subprocess.CalledProcessError as error:
+            # System Events puede fallar después de aplicar el cambio. No repetir a ciegas.
+            if any(code in (error.stderr or "") for code in ("(-1743)", "(-25211)")):
+                raise
+            sleep(0.5)
+            if not self.focused(pid):
+                raise RuntimeError("Se perdió el foco al ajustar el marco") from error
+            if self.size(pid) != SIZE:
+                self.script(command).check_returncode()
 
 
 class Xcb(X11):
