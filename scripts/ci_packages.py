@@ -147,6 +147,8 @@ def main():
             if system != "Darwin":
                 raise ValueError("Se requiere macOS para el control de memoria de CI")
             sys.path.insert(0, str(ROOT / "parity"))
+            from memory_notices import notices
+
             if args.mac_growth:
                 from memory_growth import run
             else:
@@ -154,7 +156,8 @@ def main():
 
             data = run(work, system, executable, mac.executable(recovered / "vrs-qt"))
             data.update(arch=args.arch, index=result["index"])
-            print("::notice::VRS memory " + json.dumps(data, separators=(",", ":")), flush=True)
+            for message in notices(data):
+                print("::notice::" + message, flush=True)
         if args.compare:
             import ci_save
 

@@ -7,6 +7,7 @@ from unittest.mock import Mock, patch
 from growth_report import report
 from memory_growth import open_target, schedule
 from native_input import Mac, shortcut
+from memory_notices import notices, series
 from save_receipt import FIELDS, INPUT, verify
 
 ROOT = Path(__file__).parent / "phase76g/save-trial/memory/growth"
@@ -60,12 +61,27 @@ class GrowthTests(unittest.TestCase):
         for _, key in expected:
             self.assertIn(key, Mac.KEYS)
 
+    def test_segments_fit_actions_and_cannot_be_mixed(self):
+        parts = notices(self.data)
+        self.assertEqual(len(parts), 4)
+        self.assertLessEqual(max(len(p.encode()) for p in parts), 4096)
+        self.assertEqual(series(reversed(parts)), self.data)
+        alternate = notices(self.data | dict(qpa="cocoa"))
+        for invalid in (parts[:-1], parts + [parts[1]], [parts[0], *parts[:-1]],
+                        [alternate[0], *parts[1:]], [parts[0][:-1], *parts[1:]]):
+            with self.assertRaises(ValueError):
+                series(invalid)
+        with self.assertRaises(ValueError):
+            notices(self.data | dict(extra="x" * 4096))
+        with self.assertRaises(ValueError):
+            notices(self.data | dict(rows=self.data["rows"][:-1]))
+
     def test_mac_notice_must_match_every_reading(self):
         host = json.loads((ROOT.parent / "macos-15.json").read_bytes())
         job = {key: host[key] for key in FIELDS}
         payload = self.data | dict(qpa="cocoa", arch="arm64", index=host["index"])
         messages = [INPUT, "Dos pares idénticos y arranque de Qt 6.8.2 · SHA-256 de packages.json "
-                    + host["index"], "VRS memory " + json.dumps(payload)]
+                    + host["index"], *reversed(notices(payload))]
         notes = [dict(annotation_level="notice", message=m) for m in messages]
         data = deepcopy(payload) | job
         verify(data, job, notes)

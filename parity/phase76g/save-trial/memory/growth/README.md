@@ -62,3 +62,31 @@ En las cuatro repeticiones de 10 MiB el incremento de Qt quedó entre
 13,83 y 14,16 MiB y el de egui entre 19,17 y 19,28 MiB. La mayor parte
 de la diferencia de RSS total entre interfaces ya se observa con el
 documento vacío. Este resultado no estima la memoria de Cocoa.
+
+## Sincronización y recogida de resultados
+
+En `0fd4395` el [trabajo de Apple Silicon](https://github.com/titoluyo/vrs/actions/runs/53295098298)
+terminó correctamente, pero GitHub truncó a 4096 caracteres el informe.
+El [trabajo Intel](https://github.com/titoluyo/vrs/actions/runs/53295100817)
+agotó la espera del título de z.txt. Cada intento usó 15 minutos redondeados,
+0 USD estimados de cómputo público. Se excluyen ambos de la comparación.
+
+El listado de archivos se consulta en segundo plano. La repetición espera
+un segundo tras abrir Acceso rápido y otro tras escribir z, frente a 350 ms
+antes. No repite las teclas. El título de z.txt sigue siendo obligatorio.
+La [repetición en Xvfb](xcb-repeat.json) dio incrementos de 13,93 MiB
+para Qt y 19,24 MiB para egui con 10 MiB. En cada editor los intervalos de las cuatro
+mediciones se solapan con los de la primera ejecución.
+
+El informe se divide en cuatro anotaciones de seis procesos cada una,
+con las mismas huellas de documentos, binarios e índice de paquetes.
+Se comprueba el límite antes de emitirlas. La descarga comprueba la
+integridad, el orden de los 24 procesos y las 480 lecturas antes de
+crear el archivo. Para recuperar desde el identificador del trabajo
+y comparar después sin sobrescribir
+
+```sh
+python3 -S parity/save_receipt.py --memory-job "$JOB_ID" target/growth-mac.json
+python3 -S parity/save_receipt.py target/growth-mac.json
+python3 -S parity/growth_report.py target/growth-mac.json
+```

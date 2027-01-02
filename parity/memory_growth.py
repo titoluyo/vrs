@@ -24,7 +24,8 @@ def schedule():
 def open_target(driver, app, system):
     for key in ("ctrl+p", "z", "Return"):
         send(driver, app, system, key)
-        sleep(0.35)
+        # Esperar la apertura del selector y el filtrado del listado asíncrono.
+        sleep(1 if key != "Return" else 0.35)
     wait(lambda: driver.focused(app.pid) and "z.txt" in driver.title(app.pid),
          "No se abrió z.txt por acceso rápido", 30)
 
@@ -51,7 +52,12 @@ def run(work, system, egui, qt):
             wait(lambda: driver.focused(app.pid) and blank.name in driver.title(app.pid),
                  "No se abrió el archivo inicial", 30)
             before = sample(driver, app, process, compact=True)
-            open_target(driver, app, system)
+            try:
+                open_target(driver, app, system)
+            except TimeoutError:
+                if system == "Darwin":
+                    print(f"::error::Acceso rápido · proceso {i + 1} · {name} · {kib} KiB", flush=True)
+                raise
             after = sample(driver, app, process, compact=False)
             if after["size"] != list(SIZE) or target.name not in driver.title(app.pid):
                 raise RuntimeError("Cambió la geometría o el archivo durante la muestra")
