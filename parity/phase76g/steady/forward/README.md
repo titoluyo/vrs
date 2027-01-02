@@ -34,6 +34,31 @@ como en la [guía de escritorio](../README.md#repetición-en-un-equipo-de-prueba
 La medición usa los [contadores del proceso](../isolated/README.md) y
 funciona con la biblioteca estándar de Python.
 
+## Verificar una serie guardada
+
+El [informe de avance](../../../forward_report.py) acepta tanto el JSON de
+un solo ejecutable como una comparación por pares. Requiere únicamente
+Python 3.12 y el repositorio. Puede ejecutarse en otro sistema operativo
+sin tener Qt instalado.
+
+```bash
+python3 -S parity/forward_report.py parity/phase76g/omarchy/avance.json
+python3 -S parity/forward_report.py parity/phase76g/steady/first-span/xcb.json
+```
+
+El informe verifica las huellas declaradas, el orden de los procesos, el
+contenido sintético, las dimensiones, la escala, el tema, los contadores
+y las posiciones de cada salto. Las series emparejadas tienen que usar el
+mismo entorno y dos ejecutables distintos. Los datos de una sesión no
+demuestran por sí solos que el equipo o el ejecutable tengan la procedencia
+declarada.
+
+En cada escenario muestra la mediana de los primeros avances, el número
+de avances posteriores y su p50 y p95, en milisegundos. El RSS es la mediana
+de los máximos del proceso. El lanzador también conserva el resumen
+histórico que agrupa todos los avances. Para comparar pantallas completas
+usa las columnas `siguientes_p50_ms` y `siguientes_p95_ms`.
+
 ## Comparación
 
 Para contrastar dos compilaciones, indicar antes del ejecutable actual

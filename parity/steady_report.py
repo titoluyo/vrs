@@ -44,6 +44,15 @@ def check_resources(row, scope):
 
 def check(data):
     info, rows = data["metadata"], data["rows"]
+    if len(rows) != 36:
+        raise ValueError("Se requieren tres rondas completas")
+    check_series(info, rows, schedule())
+    for row in rows:
+        if len(row["samples"]) != (42 if row["kib"] * 1024 // row["line_bytes"] > 40 else 22):
+            raise ValueError("Faltan repintados de edición o desplazamiento")
+
+
+def check_metadata(info):
     scope = info.get("scope", "tree")
     if scope == "process" and "psutil" in info:
         raise ValueError("Los contadores del proceso no usan psutil")
@@ -53,13 +62,19 @@ def check(data):
         info["binary"], info["probe"], info["metrics"], *info["aurora"].values()
     )):
         raise ValueError("Faltan huellas del ejecutable, las sondas o Aurora")
-    if len(rows) != 36:
-        raise ValueError("Se requieren tres rondas completas")
-    if not rows[0]["qt"].startswith("6.") or not rows[0]["arch"]:
+    return scope
+
+
+def check_series(info, rows, sequence):
+    """Validaciones comunes a las series ordinarias y a las de avance continuo."""
+    scope = check_metadata(info)
+    if not rows or not rows[0]["qt"].startswith("6.") or not rows[0]["arch"]:
         raise ValueError("Falta la versión de Qt 6 o la arquitectura")
-    hashes = {(w, k): hashlib.sha256(document(w, k)).hexdigest() for w, k in CASES}
-    for row, (n, width, kib, aurora) in zip(rows, schedule(), strict=True):
-        if (type(row["round"]) is not int
+    sequence = list(sequence)
+    documents = {(w, k) for _, w, k, _ in sequence}
+    hashes = {(w, k): hashlib.sha256(document(w, k)).hexdigest() for w, k in documents}
+    for row, (n, width, kib, aurora) in zip(rows, sequence, strict=True):
+        if (any(type(row[key]) is not int for key in ("round", "line_bytes", "kib"))
                 or (row["round"], row["line_bytes"], row["kib"]) != (n, width, kib)
                 or row["aurora"] is not aurora or row["document"] != hashes[width, kib]):
             raise ValueError("Orden, tema o documento inesperado")
@@ -71,10 +86,7 @@ def check(data):
         if (not all(positive(row[k]) for k in ("first_ms", "scale"))
                 or any(type(row[k]) is not int or row[k] <= 0 for k in ("width", "height"))):
             raise ValueError("Tiempo de apertura o geometría inválidos")
-        size = kib * 1024
-        if len(row["samples"]) != (42 if size // width > 40 else 22):
-            raise ValueError("Faltan repintados de edición o desplazamiento")
-        check_samples(row["samples"], size)
+        check_samples(row["samples"], kib * 1024)
 
 
 def check_samples(samples, size):

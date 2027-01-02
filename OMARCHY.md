@@ -256,6 +256,18 @@ python3 parity/steady.py "$b/steady-bench" wayland "$out/steady.json"
 python3 parity/steady_pages.py --forward "$b/steady-bench" wayland "$out/avance.json"
 ```
 
+Para comprobar los dos informes sin repetir las mediciones, incluso en otro
+equipo, ejecuta desde la raíz del proyecto
+
+```bash
+python3 -S parity/steady_report.py "$out/steady.json"
+python3 -S parity/forward_report.py "$out/avance.json"
+```
+
+Conserva los dos JSON originales. El segundo resumen separa el primer
+avance de los siguientes, porque el primero desplaza aproximadamente media
+pantalla. Si falla la validación, adjunta el mensaje con el SHA probado.
+
 **Recuperación de una versión anterior.** Solo si guardaste un paquete
 de confianza de otra revisión con egui distinto y su carpeta completa.
 Usa el control básico del paso 4 con las mismas opciones y protocolo.

@@ -36,6 +36,9 @@ G está abierta. No retirar egui en H hasta validar los cinco destinos.
   próxima entrega importante. En `70644a4` pasaron 269 pruebas Rust del
   workspace, una del laboratorio y 554 de Python, además de formato,
   Clippy, arquitectura y actionlint.
+- En `1d14e1b` se [repitió el avance por páginas](parity/phase76g/steady/after-groups/README.md)
+  con 72 procesos entre Xvfb y Weston. El pico de 81,693 ms en el p95
+  de Weston no se reprodujo. Vigilar la escritura en líneas de 64 KiB.
 
 ## Últimos cambios y fallos reproducidos
 

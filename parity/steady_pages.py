@@ -5,33 +5,9 @@ import json
 from pathlib import Path
 import platform
 
+from forward_report import page_positions, report as forward_summary, trials
 from steady import measure, metadata
 from steady_report import PLATFORMS, check_resources, check_samples, latency, report
-
-
-def trials(*, with_control=True):
-    for repeat in range(2):
-        for width, aurora in ((128, False), (65536, False), (128, True)):
-            for variant in ("control", "candidate", "candidate", "control"):
-                if with_control or variant == "candidate":
-                    yield repeat, width, aurora, variant
-
-
-def page_positions(row):
-    step, positions = row.get("page_rows"), row.get("first_rows")
-    if type(step) is not int or step <= 0 or not isinstance(positions, list):
-        raise ValueError("Falta la geometría de las páginas")
-    lines = row["kib"] * 1024 // row["line_bytes"]
-    count = min(20, lines // step - 1)
-    if count < 1 or len(positions) != count or len(row["samples"]) != 22 + count:
-        raise ValueError("Serie de avance incompleta")
-    previous = 0
-    for i, first in enumerate(positions, 1):
-        cursor = i * step
-        if type(first) is not int or not previous < first <= cursor < first + step:
-            raise ValueError("El avance dejó de mostrar filas nuevas o perdió el cursor")
-        previous = first
-    return step, positions
 
 
 def compare(binaries, qpa, *, forward=False):
@@ -75,9 +51,12 @@ if __name__ == "__main__":
     if args.control:
         binaries["control"] = args.control.resolve(strict=True)
     result = compare(binaries, args.qpa, forward=args.forward)
+    pages = list(forward_summary(result)) if args.forward else []
     with args.output.open("x", encoding="utf8") as stream:
         json.dump(result, stream)
         stream.write("\n")
     for name in binaries:
         print(name)
         print(*report([r for r in result["rows"] if r["variant"] == name]), sep="\n")
+    if pages:
+        print(*pages, sep="\n")

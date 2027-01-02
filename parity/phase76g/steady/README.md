@@ -11,6 +11,9 @@ de reutilizar la composición de líneas breves y separa la primera visita
 de los desplazamientos posteriores.
 Para recorrer solo páginas nuevas usar [`--forward`](forward/README.md).
 Se puede probar una única compilación con doce aperturas.
+La [comparación posterior a los cambios de grupos](after-groups/README.md)
+repite el recorrido con el mismo ejecutable de referencia y separa el
+primer avance de los siguientes.
 
 El [primer tramo de una línea larga](first-span/README.md) se evalúa
 con el mismo protocolo de avance consecutivo.

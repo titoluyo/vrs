@@ -1378,6 +1378,10 @@ la paginación sin retroceder y registra las filas alcanzadas.
 La [primera composición de las filas largas](parity/phase76g/steady/first-span/README.md)
 aplaza parte de la medición horizontal al avanzar por páginas nuevas
 sin cambiar los límites del documento.
+La [repetición tras los cambios de grupos](parity/phase76g/steady/after-groups/README.md)
+coteja los recorridos y distingue los saltos de pantalla completa.
+El [informe sin interfaz](parity/forward_report.py) acepta también las
+mediciones de Omarchy de un solo ejecutable.
 
 Las [consultas de accesibilidad desde el cursor](parity/phase76g/reader-lines/paragraphs.md)
 usan el extremo activo de la selección. Se comprueban las seis unidades
