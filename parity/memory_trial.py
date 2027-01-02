@@ -86,9 +86,7 @@ def frames(driver, app, process, system):
     return normal, compact
 
 
-def run(work, system, egui, qt):
-    import psutil
-
+def screen(system):
     if system == "Darwin" and os.environ.get("RUNNER_ENVIRONMENT") == "github-hosted":
         driver, qpa = Cocoa(), "cocoa"
     elif (system == "Linux" and os.environ.get("VRS_PRIVATE_XVFB") == "1"
@@ -96,6 +94,22 @@ def run(work, system, egui, qt):
         driver, qpa = Xcb(), "xcb"
     else:
         raise RuntimeError("Se requiere un escritorio de prueba desechable")
+    return driver, qpa
+
+
+def profile(home, system, qpa):
+    home.mkdir()
+    env = environment(home, system, qpa)
+    env.pop("VRS_INSTALL_REPORT")
+    if system == "Linux":
+        env.update(LIBGL_ALWAYS_SOFTWARE="true", LP_NUM_THREADS="2", WINIT_UNIX_BACKEND="x11")
+    return env
+
+
+def run(work, system, egui, qt):
+    import psutil
+
+    driver, qpa = screen(system)
     binaries = dict(egui=egui, qt=qt)
     data = document(128, 100)
     rows = []
@@ -103,11 +117,7 @@ def run(work, system, egui, qt):
         if system == "Darwin":
             print(f"Inicio de memoria {n + 1}/{len(ORDER)} · {name}", flush=True)
         home = work / f"memory-{n}"
-        home.mkdir()
-        env = environment(home, system, qpa)
-        env.pop("VRS_INSTALL_REPORT")
-        if system == "Linux":
-            env.update(LIBGL_ALWAYS_SOFTWARE="true", LP_NUM_THREADS="2", WINIT_UNIX_BACKEND="x11")
+        env = profile(home, system, qpa)
         path = home / "a.txt"
         path.write_bytes(data)
         with editor([binaries[name], path], home, env, None) as app:
@@ -125,8 +135,8 @@ def run(work, system, egui, qt):
                 binaries={name: digest(binary) for name, binary in binaries.items()})
 
 
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
+def cli(trial, description):
+    parser = argparse.ArgumentParser(description=description)
     for item in ("egui", "qt", "output"):
         parser.add_argument(item, type=Path)
     args = parser.parse_args()
@@ -136,7 +146,11 @@ if __name__ == "__main__":
                        env=dict(os.environ, VRS_PRIVATE_XVFB="1"))
     else:
         with TemporaryDirectory() as tmp:
-            data = run(Path(tmp), "Linux", args.egui.resolve(strict=True), args.qt.resolve(strict=True))
+            data = trial(Path(tmp), "Linux", args.egui.resolve(strict=True), args.qt.resolve(strict=True))
         with args.output.open("x", encoding="utf8") as stream:
             json.dump(data, stream, indent=2)
             stream.write("\n")
+
+
+if __name__ == "__main__":
+    cli(run, __doc__)

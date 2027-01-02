@@ -7,6 +7,7 @@ import subprocess
 
 from save_report import report
 from memory_report import report as memory_report
+from growth_report import report as growth_report
 
 FIELDS = ("run_id", "id", "head_sha", "labels", "started_at", "completed_at", "conclusion")
 INPUT = "Entrada del sistema correcta · words, tabs, mouse, clipboard, recovery"
@@ -27,7 +28,8 @@ def package_notices(saved, job, annotations):
 def verify(saved, job, annotations):
     notices = package_notices(saved, job, annotations)
     if saved.get("qpa") == "cocoa":
-        list(memory_report(saved))
+        validate = growth_report if "documents" in saved else memory_report
+        list(validate(saved))
         series = [json.loads(m.removeprefix("VRS memory ")) for m in notices if m.startswith("VRS memory ")]
         if series != [{key: value for key, value in saved.items() if key not in FIELDS}]:
             raise ValueError("La serie de memoria difiere de la anotación")

@@ -212,7 +212,7 @@ class Windows:
 class Mac:
     KEYS = {"Left": 123, "Right": 124, "Down": 125, "Up": 126, "Delete": 117, "BackSpace": 51, "Tab": 48,
             "Escape": 53, "bracketleft": 33, "bracketright": 30, "1": 18, "k": 40, "n": 45, "q": 12,
-            "Return": 36, "backslash": 42, "2": 19, "5": 23, "0": 29, "g": 5,
+            "Return": 36, "p": 35, "backslash": 42, "2": 19, "5": 23, "0": 29, "g": 5,
             "c": 8, "r": 15, "s": 1, "v": 9, "w": 13, "x": 7, "y": 16, "z": 6}
     MODS = {"shift": (56, 1 << 17), "ctrl": (59, 1 << 18), "alt": (58, 1 << 19), "cmd": (55, 1 << 20)}
 

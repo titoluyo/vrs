@@ -212,6 +212,15 @@ class MatrixTests(unittest.TestCase):
             inputs = dict(groups="true", retry_package=runner)
             self.assertEqual(ci_matrix.package_retry("workflow_dispatch", {"inputs": inputs}), runner)
 
+    def test_growth_only_on_one_mac_and_without_other_probes(self):
+        for mac in ("macos-15", "macos-15-intel"):
+            inputs = dict(retry_package=mac, mac_growth="true")
+            self.assertEqual(ci_matrix.package_retry("workflow_dispatch", {"inputs": inputs}), mac)
+            for change in (dict(mac_memory="true"), dict(groups="true"), dict(compare="true"),
+                           dict(retry_package="none"), dict(retry_package="windows-latest")):
+                with self.assertRaises(ValueError):
+                    ci_matrix.package_retry("workflow_dispatch", {"inputs": inputs | change})
+
     def test_memory_needs_a_single_mac_without_reference(self):
         for mac in ("macos-15", "macos-15-intel"):
             event = {"inputs": {"retry_package": mac, "mac_memory": "true"}}

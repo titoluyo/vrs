@@ -1,0 +1,74 @@
+from copy import deepcopy
+import json
+from pathlib import Path
+import unittest
+from unittest.mock import Mock, patch
+
+from growth_report import report
+from memory_growth import open_target, schedule
+from native_input import Mac, shortcut
+from save_receipt import FIELDS, INPUT, verify
+
+ROOT = Path(__file__).parent / "phase76g/save-trial/memory/growth"
+
+
+class GrowthTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.data = json.loads((ROOT / "xcb.json").read_bytes())
+
+    def test_order_and_measurements(self):
+        sequence = list(schedule())
+        self.assertEqual(len(sequence), 24)
+        for kib in (0, 100, 10240):
+            names = [name for name, size in sequence if size == kib]
+            self.assertEqual(names, ["egui", "qt", "qt", "egui", "qt", "egui", "egui", "qt"])
+        for path in ROOT.glob("*.json"):
+            self.assertEqual(len(list(report(json.loads(path.read_bytes())))), 6)
+
+    def test_changes_are_paired_by_process(self):
+        data = deepcopy(self.data)
+        values = iter([(1, 2), (2, 8), (10, 11), (11, 13)])
+        for row in data["rows"]:
+            if row["editor"] == "egui" and row["kib"] == 0:
+                a, b = next(values)
+                row["before"]["rss_kib"] = [1024 * a] * 10
+                row["after"]["rss_kib"] = [1024 * b] * 10
+        self.assertEqual(next(report(data))["growth"], 1.5)
+
+    def test_reject_mixed_protocol(self):
+        for mutate in (
+            lambda data: data["rows"].pop(),
+            lambda data: data["documents"].pop("0"),
+            lambda data: data["rows"][0].update(kib=False),
+            lambda data: data["rows"][2]["before"].update(size=[1040, 720]),
+            lambda data: data["rows"][5]["after"]["rss_kib"].pop(),
+        ):
+            data = deepcopy(self.data)
+            mutate(data)
+            with self.assertRaises(ValueError):
+                list(report(data))
+
+    @patch("memory_growth.sleep")
+    def test_open_target_uses_native_keys(self, sleep):
+        driver, app = Mock(), Mock(pid=37)
+        app.poll.return_value = None
+        driver.title.return_value = "z.txt — VRS"
+        open_target(driver, app, "Darwin")
+        expected = [shortcut("Darwin", key) for key in ("ctrl+p", "z", "Return")]
+        self.assertEqual([c.args for c in driver.press.call_args_list], expected)
+        for _, key in expected:
+            self.assertIn(key, Mac.KEYS)
+
+    def test_mac_notice_must_match_every_reading(self):
+        host = json.loads((ROOT.parent / "macos-15.json").read_bytes())
+        job = {key: host[key] for key in FIELDS}
+        payload = self.data | dict(qpa="cocoa", arch="arm64", index=host["index"])
+        messages = [INPUT, "Dos pares idénticos y arranque de Qt 6.8.2 · SHA-256 de packages.json "
+                    + host["index"], "VRS memory " + json.dumps(payload)]
+        notes = [dict(annotation_level="notice", message=m) for m in messages]
+        data = deepcopy(payload) | job
+        verify(data, job, notes)
+        data["rows"][4]["after"]["rss_kib"][1] += 1
+        with self.assertRaises(ValueError):
+            verify(data, job, notes)

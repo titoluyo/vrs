@@ -178,3 +178,6 @@ ni demuestra una fuga. Sigue abierta la investigación previa a H.
 Para separar el coste fijo del entorno gráfico de la memoria del texto,
 comparar arranques en blanco, con el archivo de control y con 10 MiB
 desde el mismo tamaño inicial, conservando el orden alternado.
+
+El [ensayo de una segunda pestaña](growth/README.md) mantiene el mismo
+marco antes y después de abrir el archivo. Incluye un control vacío.

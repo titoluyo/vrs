@@ -92,7 +92,9 @@ def main():
                         help="Exigir Windows 11 ARM64 y probar el paquete x64 emulado")
     parser.add_argument("--compare", action="store_true", help="Comparar guardados con VS Code en el runner")
     parser.add_argument("--groups", action="store_true", help="Comprobar posiciones y guardado de P05")
-    parser.add_argument("--mac-memory", action="store_true", help="Medir RSS en un Mac desechable")
+    memory = parser.add_mutually_exclusive_group()
+    memory.add_argument("--mac-growth", action="store_true", help="Medir el incremento del RSS en un Mac")
+    memory.add_argument("--mac-memory", action="store_true", help="Medir RSS en un Mac desechable")
     args = parser.parse_args()
     system = platform.system()
     if args.windows_11_arm and system != "Windows":
@@ -140,14 +142,17 @@ def main():
 
             with runner_desktop() if args.windows_11_arm else nullcontext() as startup:
                 group_trial.compare(work, system, args.arch, qt, executable, startup, result["index"])
-        if args.mac_memory:
+        if args.mac_memory or args.mac_growth:
             print("Inicio del control de memoria", flush=True)
             if system != "Darwin":
                 raise ValueError("Se requiere macOS para el control de memoria de CI")
             sys.path.insert(0, str(ROOT / "parity"))
-            import memory_trial
+            if args.mac_growth:
+                from memory_growth import run
+            else:
+                from memory_trial import run
 
-            data = memory_trial.run(work, system, executable, mac.executable(recovered / "vrs-qt"))
+            data = run(work, system, executable, mac.executable(recovered / "vrs-qt"))
             data.update(arch=args.arch, index=result["index"])
             print("::notice::VRS memory " + json.dumps(data, separators=(",", ":")), flush=True)
         if args.compare:
