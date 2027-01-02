@@ -32,7 +32,7 @@ u ocultó. Este control no acredita el historial, las dimensiones ni la
 lista de resultados. Los cambios y el uso del portapapeles se intercalan
 en la secuencia, por lo que se conserva también el [recorrido gráfico](../../README.md#secuencia-p01p06).
 Los códigos de tecla para macOS y Windows cuentan con pruebas de cobertura.
-Falta ejecutar P04 en ambos sistemas.
+Falta ejecutar P04 en macOS. El resultado de Windows figura más abajo.
 
 ## Repetición
 
@@ -64,3 +64,21 @@ ficticia de 64 dígitos, coincidieron los ocho pasos de P04, los siete
 de P05 y las huellas de los ejecutables con los recorridos separados.
 Los mensajes de Qt y egui ocuparon 1538 y 1516 bytes respectivamente.
 Es una comprobación del lanzador local, sin acreditación de paquetes.
+
+## Windows 11 ARM64 con ejecutables MSVC x64
+
+El [trabajo con escritorio aislado](https://github.com/titoluyo/vrs/actions/runs/53301226532)
+en `ae394c2` completó la verificación de paquetes, los cinco recorridos con
+SendInput y los dos casos adicionales en Qt y egui. Cada editor reprodujo
+los ocho pasos de P04 de su control Linux y los siete de P05. Se
+[cotejaron las dos anotaciones](native/windows-11-arm.json) con la huella
+del índice de paquetes. La identidad del cliente ARM64 y el uso de
+emulación se comprueban en el flujo Windows 11. No acredita x64 nativo
+ni el aspecto de los paneles frente a VS Code en Windows.
+
+```sh
+python3 -S parity/group_receipt.py 165067301673 parity/phase76g/quick/native/windows-11-arm.json --quick
+```
+
+El trabajo usó 19 minutos redondeados según scripts/ci_usage.py.
+Se estiman 0 USD de cómputo estándar público, sin almacenar paquetes.

@@ -107,6 +107,9 @@ y el portapapeles permanecen intactos en los seis intentos de cada perfil anidad
 
 - [P04 por teclado](parity/phase76g/quick/README.md) verificó consultas y edición
   tras cancelar, abrir y confirmar en la paleta en los dos perfiles Linux.
+  Windows 11 ARM64 pasó P04 y P05 en ambos editores con `ae394c2`.
+  El trabajo usó 19 minutos de cómputo público estándar. Siguen pendientes
+  P04 en Mac y la comprobación en Windows 11 x64 sin emulación.
 - [P05 por teclado](parity/phase76g/groups/README.md) verificó siete posiciones
   del cursor, cambios y guardado con ambos editores y VS Code en Xvfb y Sway anidado.
 

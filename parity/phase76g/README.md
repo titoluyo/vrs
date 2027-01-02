@@ -15,7 +15,8 @@ paridad, la accesibilidad y la validación de rendimiento.
 | Windows 11 x64 | [MSVC con instalación y arranque en CI](windows/README.md), [selección por UI Automation](LECTORES.md), [compilación cruzada con Qt y CXX usando MinGW](mingw/README.md) [ejecución bajo Wine](wine/README.md) y [entrada del sistema automatizada](sessions/README.md) con recuperación en Windows Server 2025 x64 y Windows 11 ARM64 bajo emulación | Comprobar Windows 11 x64 nativo sin SDK. DPI por monitor, AltGr, IME, Narrador y rendimiento |
 
 El [control de P04](quick/README.md) comprobó las consultas y el retorno
-del foco en Xvfb y Sway con los tres editores. La acción de egui difiere.
+del foco en Xvfb y Sway con los tres editores y en Windows 11 ARM64 con
+Qt y egui x64 emulados. La acción de egui difiere.
 El [control de P05](groups/README.md) añadió siete posiciones y comprobaciones
 de guardado en ambos editores en los cinco destinos, con Xvfb, Sway anidado,
 ambas arquitecturas de macOS y Windows 11 ARM64 con x64 emulado.
