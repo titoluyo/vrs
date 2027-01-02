@@ -5,7 +5,7 @@ import unittest
 from unittest.mock import Mock, patch
 
 from fixture import prepare
-from group_trial import Groups, compare
+from group_trial import Groups, compare, exercise
 from native_input import Mac, Windows, shortcut
 from scenarios import groups
 
@@ -75,6 +75,27 @@ class GroupTests(unittest.TestCase):
         report = json.loads(output.call_args.args[0].removeprefix("::notice::VRS groups "))
         self.assertEqual(report, dict(steps=[], editor="egui", arch="x86_64", index="index",
                                       isolated_desktop=True))
+
+    @patch("group_trial.sleep")
+    @patch("group_trial.send")
+    @patch("group_trial.wait_title", side_effect=TimeoutError("privado"))
+    def test_no_closing_until_the_document_is_dirty(self, title, send, sleep):
+        with TemporaryDirectory() as tmp:
+            ui = Groups(Mock(), "Darwin", Mock(), prepare(Path(tmp) / "case"))
+            with self.assertRaises(TimeoutError):
+                ui.key("y", "ctrl+w")
+            self.assertEqual([c.args[-1] for c in send.call_args_list], ["y"])
+            self.assertEqual(title.call_args.args[-1], True)
+
+    @patch("group_trial.editor")
+    def test_focus_timeout_names_the_stage_without_recording_the_title(self, editor):
+        with TemporaryDirectory() as tmp:
+            driver = Mock()
+            driver.focus.side_effect = TimeoutError("privado")
+            root = prepare(Path(tmp) / "case")
+            with self.assertRaisesRegex(ValueError, "enfocar la ventana · 0/7") as error:
+                exercise(root, ["qt"], "Darwin", driver, {}, None, False, False)
+            self.assertNotIn("privado", str(error.exception))
 
     def test_native_keys(self):
         ui = Mock()

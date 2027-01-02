@@ -21,6 +21,7 @@ y el portapapeles permanecen intactos en los seis intentos.
 
 - [Windows 11 ARM64 con x64 emulado](parity/phase76g/groups/README.md#resultados-de-los-paquetes-recuperados)
   pasó los cinco recorridos y P05 en ambos editores en `6bb1b06`.
+  Apple Silicon completó los mismos controles en `d4c2c11`.
 
 - `a7524bb` conserva el tamaño de un mosaico de 375 puntos al dividir y
   buscar. Pasó la [matriz con paquetes](https://github.com/titoluyo/vrs/actions/runs/53265025129)

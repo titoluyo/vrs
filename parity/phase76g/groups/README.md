@@ -114,7 +114,7 @@ limita al cursor y al documento.
 
 ## Resultados de los paquetes recuperados
 
-Estos trabajos anteriores al control opcional `--views` comprobaron los
+Estos trabajos sin el control opcional `--views` comprobaron los
 siete estados de P05, los dos pares de paquetes y los cinco recorridos de
 entrada y recuperación. Los minutos redondeados incluyen el trabajo de
 planificación cuando procede. El cómputo estándar público se estima en
@@ -123,6 +123,7 @@ planificación cuando procede. El cómputo estándar público se estima en
 | Destino | Revisión | Trabajo | Registro verificado | Minutos |
 |---|---|---|---|---:|
 | Windows 11 ARM64 con x64 emulado | `6bb1b06` | [165013377658](https://github.com/titoluyo/vrs/actions/runs/53284118272) | [Qt y egui](native/windows-11-arm.json) | 17 |
+| macOS Apple Silicon | `d4c2c11` | [165036477667](https://github.com/titoluyo/vrs/actions/runs/53291355123) | [Qt y egui](native/macos-15.json) | 12 |
 
 ## Posición visible en las capturas sin sondas
 
@@ -157,3 +158,15 @@ python3 parity/group_scroll.py code parity/linux/ref1/P05
 python3 parity/group_scroll.py qt "$QT_RUN/P05"
 python3 parity/group_scroll.py egui parity/phase76g/sway/egui/P05
 ```
+
+## Esperas al cambiar de grupo
+
+En [Intel](https://github.com/titoluyo/vrs/actions/runs/53290025791)
+con `0ed073a` pasaron los cinco recorridos y Qt emitió su registro P05.
+En egui venció una espera sin precisar el paso. El trabajo falló y se
+contabilizaron 22 minutos redondeados, 0 USD estimados de cómputo público.
+La siguiente revisión registra la operación y el número de pasos completos
+cuando caduca una espera. También requiere que aparezca el indicador
+de cambios tras escribir y antes de cerrar el primer grupo. No se reenvía
+la tecla ni se reintenta el guardado. La causa del primer fallo no está
+confirmada.

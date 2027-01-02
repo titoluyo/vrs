@@ -26,6 +26,7 @@ class PositionError(ValueError):
 class Groups:
     def __init__(self, driver, system, app, root, *, views=False):
         self.driver, self.system, self.app, self.root = driver, system, app, root
+        self.phase = "enfocar la ventana"
         self.steps = []
         self.views = [] if views else None
         self.original = files(root)
@@ -34,12 +35,18 @@ class Groups:
 
     def key(self, *keys):
         for key in keys:
+            self.phase = f"tecla {key}"
             send(self.driver, self.app, self.system, key)
             sleep(0.35)
+            if key == "y":
+                self.phase = "cambio antes de cerrar el primer grupo"
+                wait_title(self.driver, self.app, "a.txt", True)
 
     def snap(self, step):
+        self.phase = f"{step} · indicador de cambios"
         dirty = step in ("edited", "closed")
         wait_title(self.driver, self.app, "a.txt", dirty)
+        self.phase = f"{step} · archivos"
         expected = self.final if step == "save" else self.original
         wait(lambda: files(self.root) == expected, f"El proyecto difiere en {step}", 5)
         line = "150" if step == "jump" else "001"
@@ -97,15 +104,20 @@ def run(base, binary, system, desktop=None, *, wayland=False, code=False, contai
 
 def exercise(root, command, system, driver, env, desktop, code, views):
     with editor([*command, root / "a.txt"], root.parent / "home", env, desktop) as app:
-        driver.focus(app.pid)
-        wait_title(driver, app, "a.txt", False)
-        sleep(5 if code else 1)
         ui = Groups(driver, system, app, root, views=views)
-        ui.key("ctrl+Home")
-        ui.snap("A")
-        groups(ui)
-        ui.key("ctrl+q" if code else "ctrl+shift+w")
-        wait(lambda: app.poll() is not None, "El editor no se cerró tras guardar")
+        try:
+            driver.focus(app.pid)
+            ui.phase = "apertura de a.txt"
+            wait_title(driver, app, "a.txt", False)
+            sleep(5 if code else 1)
+            ui.key("ctrl+Home")
+            ui.snap("A")
+            groups(ui)
+            ui.key("ctrl+q" if code else "ctrl+shift+w")
+            ui.phase = "salida después de guardar"
+            wait(lambda: app.poll() is not None, "El editor no se cerró tras guardar")
+        except (TimeoutError, subprocess.TimeoutExpired) as error:
+            raise PositionError(f"Espera agotada · {ui.phase} · {len(ui.steps)}/7 pasos completos") from error
         if app.returncode or files(root) != ui.final:
             raise ValueError("Cierre anómalo o contenido alterado al salir")
     data = dict(binary=digest(command[0]), qpa=env["QT_QPA_PLATFORM"], steps=ui.steps)
