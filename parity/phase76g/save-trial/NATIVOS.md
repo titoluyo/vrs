@@ -180,3 +180,6 @@ y los diagnósticos aislados, suman 150 minutos al redondear cada trabajo
 con `scripts/ci_usage.py`. Se usaron runners estándar del repositorio
 público. El cálculo de cómputo es de 0 USD y no incluye almacenamiento.
 No se cambiaron los presupuestos.
+
+El [control posterior de memoria](memory/README.md) alterna ocho
+procesos para comprobar la diferencia de RSS sin editar y a igual marco.

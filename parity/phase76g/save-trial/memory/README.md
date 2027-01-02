@@ -48,3 +48,40 @@ un solo destino de macOS y excluye el piloto de VS Code. La anotación
 gh workflow run ci.yml --ref main -f retry_package=macos-15 -f mac_memory=true
 gh workflow run ci.yml --ref main -f retry_package=macos-15-intel -f mac_memory=true
 ```
+
+### Apple Silicon
+
+En [Actions](https://github.com/titoluyo/vrs/actions/runs/53283170459)
+sobre `d374eed` se verificaron dos pares, la recuperación y los cinco
+casos de entrada. El [registro](macos-15.json) conserva las lecturas y
+el trabajo de origen. El coste estimado por ci_usage.py fue de 11 minutos
+redondeados y 0 USD de cómputo público, sin almacenamiento.
+
+| Editor | Tamaño inicial | RSS inicial en MiB | A 960 × 640 | Intervalo a 960 × 640 |
+|---|---|---:|---:|---:|
+| egui | 1024 × 681 una vez, 1024 × 684 tres veces | 90,42 | 89,62 | 88,55–90,56 |
+| Qt | 1024 × 684 | 111,11 | 110,05 | 108,56–110,56 |
+
+No se observaron hijos en las muestras. A igual marco, Qt retuvo
+20,43 MiB más de RSS según las medianas redondeadas y los intervalos
+no se solapan. La diferencia persiste sin editar y al rotar el orden.
+Hay que investigarla antes de H. El RSS incluye páginas compartidas.
+
+Para comprobar el registro y cotejar el SHA del trabajo, las muestras
+y el índice de los paquetes con las anotaciones públicas, ejecutar
+
+```sh
+python3 -S parity/memory_report.py parity/phase76g/save-trial/memory/macos-15.json
+python3 -S parity/save_receipt.py parity/phase76g/save-trial/memory/macos-15.json
+```
+
+### Control de memoria exclusiva
+
+La siguiente ejecución añade una lectura de USS del árbol por proceso
+después de ambas series de RSS, todavía a 960 × 640. Usa psutil 7.2.2 y
+comprueba que se mantengan el marco, el foco y los procesos. Si el sistema
+deniega la lectura se registra `access_denied` y se omite la mediana.
+En el [ensayo de la sonda en Xvfb](xcb-uss.json) funcionaron las ocho
+lecturas, con medianas de 73,88 MiB para egui y 12,31 MiB para Qt.
+Coincidió con otro ensayo de teclado en una pantalla privada distinta.
+No usar esos valores para estimar el consumo en Mac.

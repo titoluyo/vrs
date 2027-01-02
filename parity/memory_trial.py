@@ -65,6 +65,20 @@ def sample(driver, app, process, *, compact):
     return dict(size=list(size), rss_kib=readings, children=descendants)
 
 
+def private_sample(driver, app, process, ps):
+    """Medir USS después del RSS para no alterar las dos series anteriores."""
+    children = process.children(recursive=True)
+    try:
+        result = sum(item.memory_full_info().uss for item in (process, *children)) // 1024
+    except ps.AccessDenied:
+        result = "access_denied"
+    if app.poll() is not None or not driver.focused(app.pid) or driver.size(app.pid) != SIZE:
+        raise RuntimeError("Cambió la ventana durante la lectura de USS")
+    if children != process.children(recursive=True):
+        raise RuntimeError("Cambió el árbol durante la lectura de USS")
+    return result
+
+
 def run(work, system, egui, qt):
     import psutil
 
@@ -94,6 +108,7 @@ def run(work, system, egui, qt):
                  "No se abrió el documento", 30)
             normal = sample(driver, app, process, compact=False)
             compact = sample(driver, app, process, compact=True)
+            compact["uss_kib"] = private_sample(driver, app, process, psutil)
             send(driver, app, system, "ctrl+shift+w")
             wait(lambda: app.poll() is not None, "No se cerró el editor", 20)
             if app.returncode or path.read_bytes() != data:

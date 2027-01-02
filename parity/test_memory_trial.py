@@ -4,7 +4,8 @@ import unittest
 from unittest.mock import Mock, patch
 
 from memory_report import report
-from memory_trial import Cocoa, sample
+from save_receipt import FIELDS, INPUT, verify
+from memory_trial import Cocoa, private_sample, sample
 
 ROOT = Path(__file__).parent / "phase76g/save-trial/memory"
 
@@ -26,6 +27,46 @@ class MemoryTests(unittest.TestCase):
             mutate(data)
             with self.assertRaises(ValueError):
                 list(report(data))
+
+    def test_memory_notices_match_the_recovered_pair(self):
+        paths = sorted(ROOT.glob("macos-*.json"))
+        self.assertTrue(paths)
+        for path in paths:
+            data = json.loads(path.read_bytes())
+            job = {key: data[key] for key in FIELDS}
+            payload = {k: v for k, v in data.items() if k not in FIELDS}
+            messages = [INPUT, "Dos pares idénticos y arranque de Qt 6.8.2 · SHA-256 de packages.json "
+                        + data["index"], "VRS memory " + json.dumps(payload)]
+            notes = [dict(annotation_level="notice", message=m) for m in messages]
+            verify(data, job, notes)
+            for bad in (notes[:-1], notes + [notes[-1]]):
+                with self.assertRaises(ValueError):
+                    verify(data, job, bad)
+            for change in (dict(arch="unknown"), dict(conclusion="failure"),
+                           dict(index="invalid"), dict(labels=["windows-latest"])):
+                with self.assertRaises(ValueError):
+                    list(report(data | change))
+            data["rows"][1]["compact"]["rss_kib"][0] += 1
+            with self.assertRaises(ValueError):
+                verify(data, job, notes)
+
+    def test_private_reading_requires_all_processes_and_stable_window(self):
+        driver, app, process, ps = Mock(), Mock(pid=27), Mock(), Mock(AccessDenied=PermissionError)
+        app.poll.return_value = None
+        driver.focused.return_value = True
+        driver.size.return_value = (960, 640)
+        process.children.return_value = [process]
+        process.memory_full_info.return_value.uss = 4096
+        self.assertEqual(private_sample(driver, app, process, ps), 8)
+        process.memory_full_info.side_effect = PermissionError
+        self.assertEqual(private_sample(driver, app, process, ps), "access_denied")
+        process.children.side_effect = [[], [process]]
+        with self.assertRaises(RuntimeError):
+            private_sample(driver, app, process, ps)
+        data = json.loads((ROOT / "xcb.json").read_bytes())
+        data["rows"][0]["compact"]["uss_kib"] = 512
+        with self.assertRaises(ValueError):
+            list(report(data))
 
     def test_cocoa_only_resizes_the_target(self):
         driver = Mock()

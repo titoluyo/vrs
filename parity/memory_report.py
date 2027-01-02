@@ -16,12 +16,23 @@ def report(data):
         raise ValueError("No se midió el documento Unicode de control")
     if data["qpa"] not in ("xcb", "cocoa"):
         raise ValueError("Escritorio no reconocido")
+    if data["qpa"] == "cocoa":
+        labels = {"arm64": "macos-15", "x86_64": "macos-15-intel"}
+        if data["arch"] not in labels or data["labels"] != [labels[data["arch"]]]:
+            raise ValueError("El Mac no corresponde a la arquitectura")
+        if (data["conclusion"] != "success" or not re.fullmatch("[a-f0-9]{40}", data["head_sha"])
+                or not re.fullmatch("[a-f0-9]{64}", data["index"])):
+            raise ValueError("Trabajo sin completar o sin identificar")
     binaries = data["binaries"]
     if (set(binaries) != set(ORDER) or len(set(binaries.values())) != 2
             or not all(re.fullmatch("[a-f0-9]{64}", value) for value in binaries.values())):
         raise ValueError("No se identificaron ambos editores")
     if tuple(r["editor"] for r in data["rows"]) != ORDER:
         raise ValueError("Cambió el orden de los procesos")
+    private = [r["compact"].get("uss_kib") for r in data["rows"]]
+    if any("uss_kib" in r["compact"] for r in data["rows"]) and not all(
+            n == "access_denied" or type(n) is int and n > 0 for n in private):
+        raise ValueError("Medición de USS incompleta")
     for geometry in ("normal", "compact"):
         for editor in ("egui", "qt"):
             samples = [r[geometry] for r in data["rows"] if r["editor"] == editor]
@@ -36,7 +47,8 @@ def report(data):
                         or type(sample["children"]) is not int or sample["children"] < 0):
                     raise ValueError("Medición de RSS incompleta")
                 values.append(median(readings) / 1024)
-            yield dict(geometry=geometry, editor=editor, sizes=[s["size"] for s in samples],
+            uss = [s["uss_kib"] for s in samples if "uss_kib" in s and geometry == "compact"]
+            yield dict(uss=uss, geometry=geometry, editor=editor, sizes=[s["size"] for s in samples],
                        children=max(s["children"] for s in samples), mib=values, median=median(values))
 
 
@@ -51,3 +63,7 @@ if __name__ == "__main__":
     for row in rows:
         print(row["geometry"], row["editor"], row["sizes"], row["children"],
               [round(n, 2) for n in row["mib"]], round(row["median"], 2))
+        if row["uss"]:
+            values = row["uss"]
+            print("USS KiB", values, "mediana MiB",
+                  round(median(values) / 1024, 2) if "access_denied" not in values else "sin determinar")
