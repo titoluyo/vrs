@@ -128,3 +128,16 @@ después. Se comprueba además el contenido como en los ensayos anteriores.
 Las filas de Code incluyen el coste extra de consultar el título con
 System Events. No comparar su latencia de guardado con los otros editores
 como si se hubieran usado las mismas sondas.
+
+En [el paquete de Apple Silicon](https://github.com/titoluyo/vrs/actions/runs/53279367554)
+en `b027655` pasaron la recuperación y egui. En el perfil nuevo de Code
+no se vio la señal de edición. La [prueba aislada](https://github.com/titoluyo/vrs/actions/runs/53280330573)
+en `3245743` lo reprodujo tras seleccionar correctamente y pulsar X
+minúscula. El archivo seguía idéntico al original. Fueron 11 y 2 minutos
+redondeados respectivamente.
+
+Para comprobar la estabilidad del foco se repite la selección al cabo de
+un segundo en los tres editores de macOS. En Code se usa Escape y ⌘1 para
+volver al primer grupo antes de esa segunda comprobación. Los recuentos
+se conservan en `selection_attempts` y `repeat_attempts`. No se repite la
+edición ni se envía Guardar en Code sin observar el indicador.

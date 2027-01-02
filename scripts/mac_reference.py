@@ -103,7 +103,7 @@ def main():
             print(f"::error::Arranque {driver.launches} · última acción {driver.last} · "
                   f"archivo {file_state(data, current)}", flush=True)
             raise
-        attempts = [row["selection_attempts"] for row in rows]
+        attempts = [(row["selection_attempts"], row["repeat_attempts"]) for row in rows]
         print(f"::notice::Referencia {sha} · seis guardados · intentos {attempts}")
 
 

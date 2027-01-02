@@ -4,7 +4,7 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import Mock, patch
 
-from save_trial import close_reference, selection_ready, measure, pair, saved, send, wait_title
+from save_trial import close_reference, mac_selection, selection_ready, measure, pair, saved, send, wait_title
 
 
 class SaveTrialTests(unittest.TestCase):
@@ -81,6 +81,20 @@ class SaveTrialTests(unittest.TestCase):
             driver.clipboard.side_effect = ["VRS"] * 3
             with self.assertRaises(TimeoutError):
                 selection_ready(driver, app, False, "Darwin")
+
+    def test_mac_checks_selection_again_after_startup(self):
+        app = Mock(pid=22)
+        app.poll.return_value = None
+        driver = Mock()
+        driver.focused.return_value = True
+        with patch("save_trial.sleep"), patch("save_trial.selection_ready", side_effect=[1, 2]):
+            self.assertEqual(mac_selection(driver, app, True), {"selection_attempts": 1, "repeat_attempts": 2})
+        self.assertEqual([call.args for call in driver.press.call_args_list], [([], "Escape"), (["cmd"], "1")])
+        driver.reset_mock()
+        with patch("save_trial.sleep"), patch("save_trial.selection_ready", side_effect=[1, TimeoutError()]):
+            with self.assertRaises(TimeoutError):
+                mac_selection(driver, app, False)
+        driver.press.assert_not_called()
 
     def test_wait_for_document_state_with_focus(self):
         app = Mock(pid=32)

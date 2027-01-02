@@ -73,6 +73,17 @@ def selection_ready(driver, app, code, system):
     raise TimeoutError("El editor no copió el primer carácter del documento")
 
 
+def mac_selection(driver, app, code):
+    initial = selection_ready(driver, app, code, "Darwin")
+    # Una selección válida al arrancar puede preceder a un cambio de foco interno.
+    sleep(1)
+    if code:
+        send(driver, app, "Darwin", "Escape")
+        send(driver, app, "Darwin", "ctrl+1")
+    repeated = selection_ready(driver, app, code, "Darwin")
+    return dict(selection_attempts=initial, repeat_attempts=repeated)
+
+
 def close_reference(driver, app, window, filename):
     """Cerrar solo la ventana de Code identificada en el escritorio privado de Windows."""
     import win32con
@@ -114,7 +125,9 @@ def measure(driver, system, desktop, command, home, env, path, data, monitor, *,
                         raise RuntimeError("No se identificó la ventana de referencia")
                 sleep(1)
                 probe = {}
-                if system == "Darwin" or confirm:
+                if system == "Darwin":
+                    probe = mac_selection(driver, app, "--new-window" in command)
+                elif confirm:
                     probe["selection_attempts"] = selection_ready(driver, app, "--new-window" in command, system)
                 send(driver, app, system, "ctrl+Home")
                 times = []
