@@ -21,7 +21,7 @@ export ATSPI_DBUS_IMPLEMENTATION=dbus-daemon QT_FORCE_STDERR_LOGGING=1
 export VRS_SAMPLE="$HOME/reader.txt" VRS_QUICK=0
 case "${VRS_FILES:-}" in
     1|button|history) VRS_QUICK=1 ;;
-    conflict|group|overflow|burst|cycle|close|recent|start-file|start-folder|unicode)
+    conflict|group|overflow|overflow-paced|burst|cycle|close|recent|start-file|start-folder|unicode)
         VRS_QUICK=1
         export QT_LOGGING_RULES="qt.accessibility.cache.debug=true"
         ;;
@@ -52,10 +52,14 @@ xvfb-run -a -s '-screen 0 1440x960x24 -dpi 96' dbus-run-session -- sh -eu -c '
             kill "$reader" 2>/dev/null || true
             # Al volver de los atajos pueden quedar consultas de AT-SPI
             # pendientes. Cerrar también el editor antes de esperar al lector.
-            if [ -n "$app" ] && { [ "$VRS_QUICK" = 0 ] || [ "${VRS_FILES:-}" = group ]; }; then
-                kill "$app" 2>/dev/null || true
-                app=
-            fi
+            case "$VRS_QUICK:${VRS_FILES:-}" in
+                0:*|1:group|1:overflow|1:overflow-paced)
+                    if [ -n "$app" ]; then
+                        kill "$app" 2>/dev/null || true
+                        app=
+                    fi
+                    ;;
+            esac
             wait "$reader" || true
         fi
         kill ${app:-} ${weston:-} ${speaker:-} 2>/dev/null || true
@@ -155,7 +159,7 @@ xvfb-run -a -s '-screen 0 1440x960x24 -dpi 96' dbus-run-session -- sh -eu -c '
             close) probe=atspi_close ;;
             conflict) probe=atspi_conflict ;;
             group) probe=atspi_group ;;
-            overflow) probe=atspi_overflow ;;
+            overflow|overflow-paced) probe=atspi_overflow ;;
             burst) probe=atspi_burst ;;
             cycle) probe=atspi_cycle ;;
             unicode) probe=atspi_unicode ;;

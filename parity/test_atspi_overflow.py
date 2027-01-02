@@ -4,8 +4,9 @@ import copy
 import json
 from pathlib import Path
 import unittest
+from unittest.mock import call, patch, mock_open
 
-from atspi_overflow import check, overlap
+from atspi_overflow import check, overlap, sample
 
 
 class OverflowTests(unittest.TestCase):
@@ -38,6 +39,22 @@ class OverflowTests(unittest.TestCase):
             record = copy.deepcopy(sample)
             change(record)
             self.assertFalse(check(record))
+
+    def test_only_the_close_interval_changes(self):
+        with (patch("atspi_overflow.prepare_tabs"), patch("atspi_overflow.send") as send,
+              patch("atspi_overflow.observe"), patch("atspi_overflow.sleep") as sleep,
+              patch("atspi_overflow.summarize", return_value={}),
+              patch.object(Path, "open", mock_open())):
+            fast = sample()
+            self.assertEqual(fast["close_ms"], 250)
+            self.assertEqual(sleep.call_args_list, [call(0.25)] * 28)
+            sequence = send.call_args_list.copy()
+            sleep.reset_mock()
+            send.reset_mock()
+            paced = sample(1500)
+            self.assertEqual(paced["close_ms"], 1500)
+            self.assertEqual(sleep.call_args_list, [call(0.25)] * 14 + [call(1.5)] * 14)
+            self.assertEqual(send.call_args_list, sequence)
 
     def test_clip(self):
         self.assertEqual(overlap([0, 0, 10, 10], [6, 2, 10, 4]), [6, 2, 4, 4])

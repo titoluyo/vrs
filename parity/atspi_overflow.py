@@ -1,6 +1,7 @@
 """Consultar 15 grupos simultáneos, casi todos fuera de la vista, en la sesión privada de orca.sh."""
 
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -79,7 +80,7 @@ def observe():
         ["/usr/bin/python3", __file__, "--groups"], timeout=20))
 
 
-def sample():
+def sample(close_ms=250):
     prepare_tabs(("a",))
     for _ in range(1, COUNT):
         send("key", "ctrl+backslash")
@@ -93,12 +94,12 @@ def sample():
     views["edited"] = observe()
     for _ in range(1, COUNT):
         send("key", "ctrl+w")
-        sleep(0.25)
+        sleep(close_ms / 1000)
     views["closed"] = observe()
     home = Path.home()
     with (home / "qt.log").open(encoding="utf8") as stream:
         missing = summarize(stream)
-    return dict(views=views, missing=missing,
+    return dict(views=views, missing=missing, close_ms=close_ms,
                 saved=(home / "project/a/nota.txt").read_text("utf8"),
                 focus=focus_order((home / "orca.log").read_text("utf8")))
 
@@ -114,7 +115,11 @@ if __name__ == "__main__":
 
         print(json.dumps(groups(Atspi)))
     else:
-        data = sample()
+        data = sample(1500 if os.environ.get("VRS_FILES") == "overflow-paced" else 250)
         print(json.dumps(data, indent=1))
         if not check(data):
-            raise SystemExit("Los grupos fuera de la vista no coinciden con su estado accesible")
+            raise SystemExit(
+                f"Falló la prueba de grupos con cierres cada {data['close_ms']} ms. "
+                f"Cambios de foco {len(data['focus'])}/{2 * COUNT + 1}, "
+                f"consultas perdidas {sum(data['missing'].values())}. Revisar files.json."
+            )

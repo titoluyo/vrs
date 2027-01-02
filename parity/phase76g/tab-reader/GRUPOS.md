@@ -123,3 +123,34 @@ arranque de Bluetooth y del generador de menús. Esta entrega intermedia
 reserva Actions para la próxima validación nativa agrupada. Quedan
 pendientes Windows 11 con MSVC, macOS Intel y Apple Silicon y las pruebas
 físicas con lector en los cinco destinos.
+
+## Cierres consecutivos y ritmo del lector
+
+En Linux con Qt 6.8.2 y Orca 51 se reprodujo un fallo intermitente en
+`overflow`. En Xvfb con el ejecutable de `1884f59`, Orca identificó 24 de
+31 cambios de foco y Qt registró 1028 consultas a rutas inexistentes.
+Con el ajuste de mosaicos de `a7524bb`, una ejecución obtuvo 25 de 31 y
+770 consultas. En ambos casos se guardó `zxuno`. Los recuentos varían con
+la carga. La primera serie con cierres cada 1,5 segundos obtuvo los 31
+cambios sin consultas perdidas en Xvfb y Weston anidado.
+
+El modo `overflow` conserva las pausas de 250 ms. `overflow-paced` solo
+cambia la pausa tras Ctrl+W a 1500 ms. Los dos aplican las mismas
+comprobaciones de identidad, foco, visibilidad, texto y guardado. Una
+pasada lenta correcta no acredita la rápida. En la sesión de prueba
+aislada, ejecutar los recorridos en serie.
+
+```bash
+out=$(mktemp -d)
+for mode in overflow overflow-paced; do
+  VRS_FILES="$mode" sh parity/orca.sh target/qt/vrs-qt "$out/$mode-x11"
+  VRS_FILES="$mode" VRS_WESTON=$(command -v weston) \
+    sh parity/orca.sh target/qt/vrs-qt "$out/$mode-wayland"
+done
+```
+
+Revisar en cada `files.json` la pausa `close_ms`, el orden de los 31 cambios
+de foco en `focus`, el mapa vacío `missing`, las cinco observaciones en
+`views` y los bytes guardados en `saved`. El lanzador cierra la aplicación
+antes de esperar a Orca también en estos dos recorridos para evitar que el
+lector se quede esperando una consulta al terminar.
