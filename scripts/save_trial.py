@@ -54,6 +54,8 @@ def mac_ready(driver, app, code):
     if os.environ.get("RUNNER_ENVIRONMENT") != "github-hosted":
         raise RuntimeError("La sonda de selección requiere un runner desechable")
     for attempt in range(1, 4):
+        if code and attempt == 3:
+            send(driver, app, "Darwin", "Escape")
         if code and attempt > 1:
             send(driver, app, "Darwin", "cmd+1")
         send(driver, app, "Darwin", "ctrl+Home")

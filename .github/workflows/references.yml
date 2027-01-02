@@ -2,13 +2,18 @@ name: Verificar referencias de escritorio
 
 on:
   workflow_dispatch:
+    inputs:
+      mac_input:
+        description: Probar solo la selección y el guardado de la referencia en Apple Silicon
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
 jobs:
   manifests:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && !inputs.mac_input
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -35,3 +40,17 @@ jobs:
             fi
           done
           exit "$status"
+
+  mac-input:
+    if: github.ref == 'refs/heads/main' && inputs.mac_input
+    runs-on: macos-15
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --only-binary=":all:" psutil==7.2.2
+      - run: python -X utf8 scripts/mac_reference.py

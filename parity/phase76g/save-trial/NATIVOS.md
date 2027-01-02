@@ -56,3 +56,25 @@ en este entorno. `focused_at_close` registra si conservaba el primer plano.
 Se espera también la salida de los procesos auxiliares detectados antes del
 cierre. Todas las teclas de edición y guardado y los cierres de VRS siguen
 exigiendo el foco y usan SendInput.
+
+En [Apple Silicon con la sonda de selección](https://github.com/titoluyo/vrs/actions/runs/53276549356)
+en `bc7ab74` pasaron los recorridos de VRS y el guardado de egui.
+VS Code no copió el primer carácter del perfil nuevo en tres intentos.
+No se llegó a escribir ni a guardar en la referencia. El trabajo sumó
+10 minutos redondeados.
+
+Para aislar este caso en el runner sin compilar de nuevo Rust y Qt,
+usar la opción manual de [referencias](../../../.github/workflows/references.yml).
+
+```sh
+gh workflow run references.yml --ref main -f mac_input=true
+```
+
+La prueba usa el mismo ZIP comprobado, los mismos perfiles y las mismas
+teclas que el piloto. En el tercer intento se envía Escape antes de ⌘1
+para salir de un posible control superpuesto. En caso de fallo se registra
+el tipo de control enfocado si está disponible, si el título identifica
+el archivo y una categoría del resultado de copiar. No se incluyen
+títulos, capturas ni texto del portapapeles. El escritorio es desechable
+y la prueba reemplaza el portapapeles. Este trabajo verifica la referencia
+aislada, sin medir el rendimiento relativo de los editores.
