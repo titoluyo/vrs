@@ -1,0 +1,71 @@
+{
+  "binary": "efe1a3eaa9c6c296323bf178e280928eacd93fc14d41708fff1330196155c23f",
+  "qpa": "wayland",
+  "steps": [
+    {
+      "step": "A",
+      "dirty": false,
+      "file": "e3673c35632eec8195fe8511912ce4bd977ca4b671da4ca89d71cedf4ed7780c",
+      "line": 1,
+      "column": 1
+    },
+    {
+      "step": "split",
+      "dirty": false,
+      "file": "e3673c35632eec8195fe8511912ce4bd977ca4b671da4ca89d71cedf4ed7780c",
+      "line": 1,
+      "column": 1
+    },
+    {
+      "step": "jump",
+      "dirty": false,
+      "file": "e3673c35632eec8195fe8511912ce4bd977ca4b671da4ca89d71cedf4ed7780c",
+      "line": 150,
+      "column": 1
+    },
+    {
+      "step": "edited",
+      "dirty": true,
+      "file": "e3673c35632eec8195fe8511912ce4bd977ca4b671da4ca89d71cedf4ed7780c",
+      "line": 1,
+      "column": 2
+    },
+    {
+      "step": "undo",
+      "dirty": false,
+      "file": "e3673c35632eec8195fe8511912ce4bd977ca4b671da4ca89d71cedf4ed7780c",
+      "line": 1,
+      "column": 1
+    },
+    {
+      "step": "closed",
+      "dirty": true,
+      "file": "e3673c35632eec8195fe8511912ce4bd977ca4b671da4ca89d71cedf4ed7780c",
+      "line": 1,
+      "column": 2
+    },
+    {
+      "step": "save",
+      "dirty": false,
+      "file": "c8de9083115cc51a0a1e7c87a9620d907515140743d82dabae463533e6478119",
+      "line": 1,
+      "column": 2
+    }
+  ],
+  "views": [
+    {
+      "step": "jump",
+      "other": 1,
+      "line": 1,
+      "column": 1,
+      "restored": 2
+    },
+    {
+      "step": "edited",
+      "other": 2,
+      "line": 150,
+      "column": 1,
+      "restored": 1
+    }
+  ]
+}

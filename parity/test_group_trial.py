@@ -28,6 +28,31 @@ class GroupTests(unittest.TestCase):
                 self.assertEqual([(r["step"], r["dirty"], r["file"]) for r in data["steps"]],
                                  [(r["step"], "●" in r["title"], r["files"]["a.txt"]) for r in ref])
 
+    def test_inactive_views_keep_both_positions(self):
+        root = HERE / "phase76g/groups"
+        for name in ("code", "qt", "egui"):
+            for qpa in ("xcb", "wayland"):
+                plain = root if qpa == "xcb" else root / qpa
+                baseline = json.loads((plain / f"{name}.json").read_bytes())
+                probed = json.loads((root / f"views/{qpa}-{name}.json").read_bytes())
+                self.assertEqual(probed.pop("views"), [
+                    dict(step="jump", other=1, line=1, column=1, restored=2),
+                    dict(step="edited", other=2, line=150, column=1, restored=1),
+                ])
+                self.assertEqual(probed, baseline)
+
+    @patch("group_trial.wait_title")
+    def test_failed_return_does_not_record_the_step(self, title):
+        with TemporaryDirectory() as tmp:
+            ui = Groups(Mock(), "Linux", Mock(), prepare(Path(tmp) / "case"), views=True)
+            with (patch.object(ui, "key") as keys,
+                  patch.object(ui, "position", side_effect=[None, None, ValueError("cursor")])):
+                with self.assertRaisesRegex(ValueError, "cursor"):
+                    ui.snap("edited")
+                self.assertEqual([call.args for call in keys.call_args_list], [("ctrl+2",), ("ctrl+1",)])
+            self.assertEqual(ui.views, [])
+            self.assertEqual(ui.steps, [])
+
     def test_reject_stale_clipboard_or_lost_focus(self):
         with TemporaryDirectory() as tmp:
             driver = Mock()

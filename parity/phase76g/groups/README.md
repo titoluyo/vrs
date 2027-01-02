@@ -25,7 +25,7 @@ archivos tras cada operación y de nuevo al salir. Al deshacer en el
 segundo grupo la posición activa vuelve a la primera línea.
 
 Estas sondas alteran la selección y el portapapeles. Complementan el
-recorrido gráfico original de 46 pasos. Quedan por validar la identidad
+recorrido gráfico original de 46 pasos. Quedan por validar el desplazamiento visual
 de la vista inactiva, las capturas y la ejecución en otros sistemas.
 Usar los [requisitos de X11](../../README.md#captura-y-medida-en-linux-x11)
 con dbus-run-session, xclip y rutas de salida nuevas.
@@ -93,3 +93,22 @@ recorridos, que se verifique el mismo índice de paquetes y que los dos
 ejecutables correspondan al escritorio y arquitectura del trabajo.
 Compara los siete estados lógicos con Code en Linux. No demuestra
 paridad visual ni sustituye una referencia de cada sistema.
+
+## Alternancia entre las dos vistas
+
+Para repetir esta variante, añadir `--views` a los comandos de Linux
+y usar salidas nuevas. Los [seis resultados](views/) corresponden a
+VS Code, Qt y egui en Xvfb y Sway anidado. Los valores de los siete
+pasos y los hashes coincidieron con el control sin alternancia.
+
+| Momento | Grupo de partida | Tras cambiar | Al volver |
+|---|---|---|---|
+| Salto a 150 | 2 | Grupo 1, línea 1, columna 1 | Grupo 2, línea 150, columna 1 |
+| Escribir z | 1 | Grupo 2, línea 150, columna 1 | Grupo 1, línea 1, columna 2 |
+
+Se comprueba el indicador de cambios de la ventana tras cada cambio de
+grupo y se leen las posiciones por selección y copia. Se vuelve al grupo
+de partida sin repetir el salto. Así se distingue una posición de edición
+compartida por error de dos posiciones independientes. El resultado se
+limita al cursor y al documento. Sigue pendiente cotejar los píxeles del
+desplazamiento de la vista inactiva.
