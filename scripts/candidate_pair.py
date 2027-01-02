@@ -44,7 +44,10 @@ def record(archive, root, binary, rows):
 
 
 def read_index(index, target):
-    data = json.loads(index.read_text("utf8"))
+    return validate_index(json.loads(index.read_text("utf8")), target)
+
+
+def validate_index(data, target):
     if (data["target"] != target or data["internal_only"] is not True
             or set(data["packages"]) != set(PRODUCTS)):
         raise ValueError("Destino o productos incorrectos")

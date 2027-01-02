@@ -8,6 +8,7 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
+from restore_desktop import restore
 import candidate_pair as pair
 import ci_packages
 from check_install import digest
@@ -59,6 +60,21 @@ class MacPackages(unittest.TestCase):
              patch.object(mac, "layout"), patch.object(mac, "check"):
             mac.build(self.qt, self.desktop, self.base, dest, arch, probe)
 
+    def test_restore_desktop_for_both_architectures_ignores_qt_and_rejects_probes(self):
+        self.build(self.out)
+        with self.assertRaisesRegex(ValueError, "tipo de ensayo"):
+            restore(self.index, digest(self.index), self.target, self.copy)
+        for arch, cpu in [("arm64", 0x0100000C), ("x86_64", 0x01000007)]:
+            self.desktop.write_bytes(b"\xcf\xfa\xed\xfe" + cpu.to_bytes(4, "little"))
+            target = mac.TARGETS[arch]
+            folder = self.base / arch
+            self.build(folder, arch, probe=False)
+            (folder / f"vrs-qt-{target}.tar.gz").unlink()
+            index = folder / "packages.json"
+            binary = restore(index, digest(index), target, self.copy / arch)
+            self.assertEqual(binary.read_bytes(), self.desktop.read_bytes())
+            self.assertTrue(binary.stat().st_mode & 0o100)
+
     def test_ci_repeats_native_archives_and_rejects_a_different_runtime(self):
         with patch.object(pair, "run", return_value="a" * 40), \
              patch.object(mac, "metadata_for", return_value={}), \
@@ -68,6 +84,9 @@ class MacPackages(unittest.TestCase):
             runtime = {"qt": ci_packages.QT, "qt_build": ci_packages.QT}
             smoke.return_value = dict(binary=digest(self.binary), runtime=runtime)
             result = ci_packages.verify_pair(self.qt, self.desktop, self.copy, "Darwin", "arm64")
+            rollback = self.copy / "respaldo"
+            self.assertFalse((rollback / "vrs-qt").exists())
+            self.assertEqual(digest(next((rollback / "vrs-desktop/bin").iterdir())), digest(self.desktop))
             smoke.assert_called_once_with(self.copy / "edición 東京/vrs-qt", "Darwin", "cocoa", "arm64", windows_arm=False)
             self.assertFalse(result["inventory"]["static_probe"])
             self.assertEqual(result["inventory"]["target"], self.target)

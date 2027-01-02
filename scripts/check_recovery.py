@@ -16,6 +16,18 @@ from check_install import digest
 from linux_candidate import PRODUCTS, verify, write_json
 
 
+def extract(path, destination, name):
+    with tarfile.open(path) as archive:
+        seen = set()
+        for entry in archive:
+            member = Path(entry.name)
+            if (not entry.isfile() or len(member.parts) < 2 or member.parts[0] != name
+                    or ".." in member.parts or member in seen):
+                raise ValueError(entry.name)
+            seen.add(member)
+        archive.extractall(destination, filter="data")
+
+
 def unpack(packages, destination, index):
     if set(index) != set(PRODUCTS):
         raise ValueError("Se requiere un par de candidatos")
@@ -24,15 +36,7 @@ def unpack(packages, destination, index):
         path = packages / f"{name}.tar.gz"
         if path.stat().st_size != index[name]["bytes"] or digest(path) != index[name]["archive"]:
             raise ValueError(f"Paquete alterado · {name}")
-        with tarfile.open(path) as archive:
-            seen = set()
-            for entry in archive:
-                member = Path(entry.name)
-                if (not entry.isfile() or len(member.parts) < 2 or member.parts[0] != name
-                        or ".." in member.parts or member in seen):
-                    raise ValueError(entry.name)
-                seen.add(member)
-            archive.extractall(destination, filter="data")
+        extract(path, destination, name)
         root = destination / name
         manifests[name] = verify(root, index[name])
     return manifests

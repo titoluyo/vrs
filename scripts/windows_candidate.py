@@ -110,18 +110,22 @@ def executable(root):
     return root / "bin" / (root.name + ".exe")
 
 
+def extract(archive, root, product):
+    seen = set()
+    with ZipFile(archive) as package:
+        for info in package.infolist():
+            check_name(info.orig_filename, product, seen)
+            dest = root / info.orig_filename
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            with package.open(info) as source, dest.open("xb") as stream:
+                shutil.copyfileobj(source, stream)
+
+
 def unpack(index, extracted, target):
     """Usar solo con el índice original de confianza. Verificar ambos ZIP antes de extraer."""
     with pair.restoring(index, extracted, target, "zip") as (root, data, archives):
         for product, archive in archives.items():
-            seen = set()
-            with ZipFile(archive) as package:
-                for info in package.infolist():
-                    check_name(info.orig_filename, product, seen)
-                    dest = root / info.orig_filename
-                    dest.parent.mkdir(parents=True, exist_ok=True)
-                    with package.open(info) as source, dest.open("xb") as stream:
-                        shutil.copyfileobj(source, stream)
+            extract(archive, root, product)
         pair.verify_contents(data, root, contents, executable)
 
 

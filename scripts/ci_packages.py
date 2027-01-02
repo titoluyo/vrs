@@ -16,6 +16,7 @@ from check_install import digest
 import ci_session
 import macos_candidate as mac
 from packaged_recovery import extracted
+from restore_desktop import restore
 import smoke_install
 import windows_candidate as windows
 from windows_desktop import runner_desktop
@@ -71,6 +72,9 @@ def verify_pair(prefix, desktop, work, system, arch, *, windows_arm=False):
         runtime = result["runtime"]
         if runtime["qt"] != QT or runtime["qt_build"] != QT:
             raise ValueError(f"Los textos de Qt {QT} no corresponden al SDK o al runtime")
+    rollback = restore(work / "second/packages.json", control, target, work / "respaldo")
+    if digest(rollback) != binary:
+        raise ValueError("El egui restaurado por separado no coincide con el compilado")
     return dict(index=checksum, inventory=data, smoke=result)
 
 
@@ -116,7 +120,7 @@ def main():
         print(f"::notice::Dos pares idénticos y arranque de Qt {QT} · {target} · "
               f"SHA-256 de packages.json {result['index']}")
         recovered = work / "edición 東京"
-        executable = (windows if system == "Windows" else mac).executable(recovered / "vrs-desktop")
+        executable = (windows if system == "Windows" else mac).executable(work / "respaldo/vrs-desktop")
         qpa = "windows" if system == "Windows" else "cocoa"
         graphics = software_graphics(work / "gráficos") if system == "Windows" else None
         with runner_desktop() if args.windows_11_arm else nullcontext() as startup:

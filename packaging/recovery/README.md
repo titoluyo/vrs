@@ -1,5 +1,7 @@
 # Avisos del ejecutable de recuperación
 
+[Restauración sin el paquete de Qt](RESTAURAR.md)
+
 Quince crates del grafo normal de vrs-desktop en Linux publicaron su
 licencia en Cargo sin incluir el archivo de texto en la descarga. Estos
 avisos proceden del repositorio de cada dependencia. Los nombres de las

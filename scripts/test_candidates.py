@@ -1,11 +1,13 @@
 """Comprobaciones sin SDK para la preparación y verificación de paquetes."""
 
+import os
 from pathlib import Path
 import tarfile
 import tempfile
 import unittest
 from unittest.mock import Mock, patch
 
+from restore_desktop import restore
 import check_install
 import linux_candidate as candidate
 from check_recovery import close_saved, focus, unpack
@@ -32,6 +34,26 @@ class CandidateTests(unittest.TestCase):
         candidate.archive(root, path)
         return dict(archive=candidate.digest(path), manifest=candidate.digest(manifest),
                     binary=candidate.digest(binary), bytes=path.stat().st_size, revision="current")
+
+    @unittest.skipUnless(os.name == "posix", "Permisos POSIX")
+    def test_restore_linux_without_the_qt_archive(self):
+        index = self.base / "packages.json"
+        candidate.write_json(index, {"vrs-desktop": self.package("vrs-desktop"), "vrs-qt": {}})
+        checksum = candidate.digest(index)
+        dest = self.base / "copia 東京"
+        with self.assertRaisesRegex(ValueError, "índice"):
+            restore(index, "0" * 64, candidate.TRIPLE, dest)
+        binary = restore(index, checksum, candidate.TRIPLE, dest)
+        self.assertEqual(binary.read_bytes(), b"test")
+        self.assertEqual(list(dest.iterdir()), [dest / "vrs-desktop"])
+        with self.assertRaises(FileExistsError):
+            restore(index, checksum, candidate.TRIPLE, dest)
+        archive = self.base / "vrs-desktop.tar.gz"
+        archive.write_bytes(b"x" * archive.stat().st_size)
+        bad = self.base / "bad"
+        with self.assertRaisesRegex(ValueError, "huella"):
+            restore(index, checksum, candidate.TRIPLE, bad)
+        self.assertFalse((bad / "vrs-desktop").exists())
 
     def test_roundtrip_reproducible_and_distinct_installations(self):
         packages = {name: self.package(name) for name in candidate.PRODUCTS}

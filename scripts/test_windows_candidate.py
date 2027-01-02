@@ -8,6 +8,7 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
+from restore_desktop import restore
 import candidate_pair as pair
 import ci_packages
 import windows_candidate as candidate
@@ -69,6 +70,9 @@ class WindowsCandidateTests(unittest.TestCase):
             runtime = {"qt": ci_packages.QT, "qt_build": ci_packages.QT}
             smoke.return_value = dict(binary=digest(self.bin / "vrs-qt.exe"), runtime=runtime)
             result = ci_packages.verify_pair(self.qt, self.egui, self.work, "Windows", "x86_64")
+            rollback = self.work / "respaldo"
+            self.assertFalse((rollback / "vrs-qt").exists())
+            self.assertEqual(digest(next((rollback / "vrs-desktop/bin").iterdir())), digest(self.egui))
             smoke.assert_called_once_with(self.work / "edición 東京/vrs-qt", "Windows", "windows", "x86_64", windows_arm=False)
             self.assertEqual(result["inventory"]["target"], candidate.MSVC)
             self.assertEqual(result["index"], digest(self.work / "first/packages.json"))
@@ -178,6 +182,15 @@ class WindowsCandidateTests(unittest.TestCase):
                 ) as (qt, desktop, _):
                     target = {"qt": qt / "bin/Qt6Gui.dll", "egui": desktop, "index": self.index}
                     target[change].write_bytes(b"modified")
+
+    def test_restore_only_msvc_desktop(self):
+        self.build(self.packages)
+        (self.packages / f"vrs-qt-{candidate.MSVC}.zip").unlink()
+        with self.assertRaises(ValueError):
+            restore(self.index, digest(self.index), candidate.MINGW, self.work)
+        binary = restore(self.index, digest(self.index), candidate.MSVC, self.work)
+        self.assertEqual(binary.read_bytes(), PE)
+        self.assertFalse((self.work / "vrs-qt").exists())
 
     def test_reproducible_with_different_timestamps_and_paths(self):
         self.build(self.packages)

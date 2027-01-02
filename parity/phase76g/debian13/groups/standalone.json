@@ -1,0 +1,69 @@
+{
+    "cases": {
+        "recovery": {
+            "binaries": {
+                "vrs-desktop": "82642c54462e5d2bb0504124d1fcfa3c145473f98b23e7751041fcaf167c0a5b",
+                "vrs-qt": "efe1a3eaa9c6c296323bf178e280928eacd93fc14d41708fff1330196155c23f"
+            },
+            "passed": true,
+            "runtime": {
+                "kernel": "6.18.64",
+                "product": "debian",
+                "qpa": "xcb",
+                "qt": "6.8.2",
+                "qt_arch": "x86_64",
+                "qt_build": "6.8.2",
+                "system_arch": "x86_64",
+                "version": "13"
+            },
+            "steps": [
+                {
+                    "after": "16833858976892892291e0bf4df1a5443e421e89534f9928105cba9b3868d5f2",
+                    "before": "1c6db160dc55de11f1976c85ddc1c7df7e72c84c6cfdec127978def9f9f97988",
+                    "bytes": 6786,
+                    "exit_code": 0,
+                    "instructions": [
+                        "Ctrl+Inicio",
+                        "Mayús+Derecha",
+                        "x",
+                        "Ctrl+S",
+                        "Ctrl+Mayús+W"
+                    ],
+                    "product": "vrs-qt"
+                },
+                {
+                    "after": "7598cd74248bd9311ff2c2fc341d9cec1a5914c40c6dcf8768e2958e4881f8ac",
+                    "before": "16833858976892892291e0bf4df1a5443e421e89534f9928105cba9b3868d5f2",
+                    "bytes": 6787,
+                    "exit_code": 0,
+                    "instructions": [
+                        "Ctrl+Inicio",
+                        "r",
+                        "Ctrl+S",
+                        "Ctrl+Mayús+W"
+                    ],
+                    "product": "vrs-desktop"
+                },
+                {
+                    "after": "16833858976892892291e0bf4df1a5443e421e89534f9928105cba9b3868d5f2",
+                    "before": "7598cd74248bd9311ff2c2fc341d9cec1a5914c40c6dcf8768e2958e4881f8ac",
+                    "bytes": 6786,
+                    "exit_code": 0,
+                    "instructions": [
+                        "Ctrl+Inicio",
+                        "Supr",
+                        "Ctrl+S",
+                        "Ctrl+Mayús+W"
+                    ],
+                    "product": "vrs-qt"
+                }
+            ]
+        }
+    },
+    "host": "x86_64",
+    "input": "system",
+    "mode": "automated",
+    "qpa": "xcb",
+    "software_graphics": false,
+    "system": "Linux"
+}
