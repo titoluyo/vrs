@@ -91,8 +91,10 @@ y el portapapeles permanecen intactos en los seis intentos.
   pasaron en Intel y Apple Silicon en `7126c88`. Qt llegó antes al primer
   guardado, con un pico de RSS superior al de egui en ambos perfiles.
   El [control rotado sin editar](parity/phase76g/save-trial/memory/README.md)
-  confirmó 20,43 MiB más en Apple Silicon y 12,09 MiB más en Intel a
-  igual marco. Sigue abierta la investigación. Las pruebas nuevas de
+  confirmó 20,43 MiB más en Apple Silicon y 12,09 MiB más en Intel a igual marco.
+  El [control con dos pestañas](parity/phase76g/save-trial/memory/growth/README.md)
+  ya detecta la diferencia con la primera vacía en Apple Silicon.
+  Sigue abierta la investigación. Las pruebas nuevas de
   los 46 pasos en Linux y la incidencia de egui están en
   [la secuencia de paridad](parity/README.md#secuencia-p01p06).
 

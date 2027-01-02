@@ -1,6 +1,7 @@
 """Medir el cambio de RSS al abrir otro archivo desde un editor vacío ya dimensionado."""
 
 from hashlib import sha256
+import subprocess
 from time import sleep
 
 from memory_trial import ORDER, SIZE, cli, profile, sample, screen
@@ -22,10 +23,24 @@ def schedule():
 
 
 def open_target(driver, app, system):
-    for key in ("ctrl+p", "z", "Return"):
+    for key in ("ctrl+p", "z"):
         send(driver, app, system, key)
-        # Esperar la apertura del selector y el filtrado del listado asíncrono.
-        sleep(1 if key != "Return" else 0.35)
+        sleep(1)
+    if not driver.focused(app.pid):
+        raise RuntimeError("Se perdió el foco del selector")
+    seed = ["pbcopy"] if system == "Darwin" else ["xclip", "-selection", "clipboard"]
+    subprocess.run(seed, input=b"VRS", check=True, timeout=5)
+    for key in ("shift+Left", "ctrl+c"):
+        send(driver, app, system, key)
+        sleep(0.35)
+    if not driver.focused(app.pid) or driver.clipboard() != "z":
+        raise RuntimeError("El selector no confirmó el filtro")
+    title = driver.title(app.pid)
+    if "a.txt" not in title or "●" in title or title.startswith("*"):
+        raise RuntimeError("Se alteró el archivo inicial al filtrar")
+    for key in ("Right", "Return"):
+        send(driver, app, system, key)
+        sleep(0.35)
     wait(lambda: driver.focused(app.pid) and "z.txt" in driver.title(app.pid),
          "No se abrió z.txt por acceso rápido", 30)
 
@@ -51,12 +66,13 @@ def run(work, system, egui, qt):
             driver.focus(app.pid)
             wait(lambda: driver.focused(app.pid) and blank.name in driver.title(app.pid),
                  "No se abrió el archivo inicial", 30)
+            send(driver, app, system, "ctrl+Home")
             before = sample(driver, app, process, compact=True)
             try:
                 open_target(driver, app, system)
-            except TimeoutError:
+            except (RuntimeError, TimeoutError) as error:
                 if system == "Darwin":
-                    print(f"::error::Acceso rápido · proceso {i + 1} · {name} · {kib} KiB", flush=True)
+                    print(f"::error::{type(error).__name__} · Acceso rápido · proceso {i + 1} · {name} · {kib} KiB", flush=True)
                 raise
             after = sample(driver, app, process, compact=False)
             if after["size"] != list(SIZE) or target.name not in driver.title(app.pid):
@@ -67,7 +83,7 @@ def run(work, system, egui, qt):
                     or set(project.iterdir()) != {blank, target}):
                 raise RuntimeError("Cambió el proyecto o falló el cierre")
         rows.append(dict(editor=name, kib=kib, before=before, after=after))
-    return dict(qpa=qpa, rows=rows, documents={str(k): sha256(v).hexdigest() for k, v in texts.items()},
+    return dict(qpa=qpa, rows=rows, query_verified=True, documents={str(k): sha256(v).hexdigest() for k, v in texts.items()},
                 binaries={name: digest(binary) for name, binary in binaries.items()})
 
 

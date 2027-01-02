@@ -90,3 +90,50 @@ python3 -S parity/save_receipt.py --memory-job "$JOB_ID" target/growth-mac.json
 python3 -S parity/save_receipt.py target/growth-mac.json
 python3 -S parity/growth_report.py target/growth-mac.json
 ```
+
+## Apple Silicon
+
+[Trabajo de Apple Silicon](https://github.com/titoluyo/vrs/actions/runs/53297125776)
+con `3e674f5`. Pasaron la recuperación y la entrada del sistema y se
+cotejaron las [480 lecturas](macos-15.json) con las cuatro anotaciones
+y el índice de paquetes. Fueron 16 minutos redondeados, 0 USD estimados
+de cómputo público. Las mediciones de la tabla están en MiB.
+
+| KiB abiertos | Editor | Inicial | Final | Incremento por proceso |
+|---:|---|---:|---:|---:|
+| 0 | egui | 80,21 | 88,52 | 8,30 |
+| 0 | Qt | 104,28 | 108,08 | 3,81 |
+| 100 | egui | 81,12 | 96,30 | 16,11 |
+| 100 | Qt | 104,26 | 119,84 | 15,66 |
+| 10240 | egui | 81,82 | 106,54 | 25,41 |
+| 10240 | Qt | 104,18 | 127,99 | 23,75 |
+
+En el grupo de 10 MiB, la diferencia inicial de 22,36 MiB a favor de
+egui ya existía antes de abrir z.txt. El incremento de Qt al abrirlo
+quedó entre 23,52 y 23,93 MiB, frente a 24,55–26,23 MiB de egui. Por
+tanto, cargar el documento grande no explica el exceso inicial. El
+ensayo incluye una carpeta, un documento vacío y la ventana ya mostrada.
+No permite atribuir ese coste a un componente concreto.
+
+```sh
+python3 -S parity/save_receipt.py parity/phase76g/save-trial/memory/growth/macos-15.json
+```
+
+## Verificación del filtro
+
+El [segundo intento en Intel](https://github.com/titoluyo/vrs/actions/runs/53297128370)
+con `3e674f5` falló en el primer proceso de egui con el segundo archivo
+vacío. El título no confirmó la apertura dentro del plazo. Se consumieron
+20 minutos redondeados, 0 USD estimados de cómputo público.
+
+La variante con `query_verified` envía Inicio de documento antes de
+la primera serie y comprueba el filtro en el portapapeles desechable
+antes de aceptar. Sustituye el contenido del portapapeles por una marca
+y exige que la copia de la selección devuelva z, con a.txt aún activo y
+sin editar. Requiere xclip en Xvfb. No se vuelve a escribir la consulta
+si falla. La segunda serie puede incluir el coste de esa copia. Mantener
+separados los resultados de cada variante.
+
+La [variante verificada de Xvfb](xcb-checked.json) completó los 24
+procesos. Con 10 MiB se midieron incrementos de 13,67 MiB en Qt y
+19,22 MiB en egui.

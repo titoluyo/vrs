@@ -51,15 +51,29 @@ class GrowthTests(unittest.TestCase):
                 list(report(data))
 
     @patch("memory_growth.sleep")
-    def test_open_target_uses_native_keys(self, sleep):
+    @patch("memory_growth.subprocess.run")
+    def test_open_target_uses_native_keys(self, seed, sleep):
         driver, app = Mock(), Mock(pid=37)
         app.poll.return_value = None
-        driver.title.return_value = "z.txt — VRS"
+        driver.title.side_effect = ["a.txt — VRS", "z.txt — VRS"]
+        driver.clipboard.return_value = "z"
         open_target(driver, app, "Darwin")
-        expected = [shortcut("Darwin", key) for key in ("ctrl+p", "z", "Return")]
+        expected = [shortcut("Darwin", key) for key in ("ctrl+p", "z", "shift+Left", "ctrl+c", "Right", "Return")]
         self.assertEqual([c.args for c in driver.press.call_args_list], expected)
         for _, key in expected:
             self.assertIn(key, Mac.KEYS)
+
+    @patch("memory_growth.sleep")
+    @patch("memory_growth.subprocess.run")
+    def test_do_not_confirm_a_stale_or_misdirected_query(self, seed, sleep):
+        for copied, title in (("VRS", "a.txt"), ("z", "● a.txt"), ("z", "b.txt")):
+            driver, app = Mock(), Mock(pid=37)
+            driver.clipboard.return_value = copied
+            driver.title.return_value = title
+            app.poll.return_value = None
+            with self.assertRaises(RuntimeError):
+                open_target(driver, app, "Darwin")
+            self.assertNotIn("Return", [c.args[1] for c in driver.press.call_args_list])
 
     def test_segments_fit_actions_and_cannot_be_mixed(self):
         parts = notices(self.data)
