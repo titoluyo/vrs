@@ -11,8 +11,7 @@ import sys
 from time import monotonic, sleep
 from PIL import ImageGrab
 from fixture import prepare, files, verify, digest
-
-CASES = [f"P{i:02}" for i in range(1, 7)]
+from scenarios import CASES, play
 
 
 def run(*args):
@@ -82,153 +81,83 @@ class X11:
         ).decode()
 
 
-def scenario(case, code, screen, root, out, *, qt=False):
-    events = []
-    trace = []
+class LinuxScenario:
+    def __init__(self, case, app, screen, root, out):
+        self.case, self.app, self.screen = case, app, screen
+        self.root, self.out = root, out
+        self.events = []
+        self.trace = []
 
-    def act(*args):
-        events.append(list(args))
+    def act(self, *args):
+        self.events.append(list(args))
         if args[0] == "windowsize":
-            screen.resize(*args[2:])
+            self.screen.resize(*args[2:])
         else:
             xd(*args)
         sleep(0.16)
 
-    def key(*keys):
-        act("key", "--delay", 85, *keys)
+    def key(self, *keys):
+        self.act("key", "--delay", 85, *keys)
 
-    def click(x, y, count=1):
-        act("mousemove", x, y, "click", "--repeat", count, "--delay", 85, 1)
+    def click(self, target, count=1):
+        x, y = {
+            "a": (94, 129), "b": (94, 151), "folder": (92, 107), "c": (120, 129),
+            "a-expanded": (94, 151), "b-expanded": (94, 173), "editor": (510, 145),
+            "preview": (382 if self.app == "vrs" else 403, 53),
+        }[target]
+        self.act("mousemove", x, y, "click", "--repeat", count, "--delay", 85, 1)
 
-    def snap(step):
-        if code and step in ("A", "B", "C"):
+    def resize(self, width, height):
+        self.act("windowsize", self.screen.window, width, height)
+
+    def switch(self, mode):
+        self.act(*{
+            "hold": ("keydown", "ctrl", "key", "Tab"),
+            "release": ("keyup", "ctrl"),
+            "cancel": ("keydown", "ctrl", "key", "Tab", "key", "Escape", "keyup", "ctrl"),
+        }[mode])
+
+    def type_text(self, text):
+        self.act("type", "--delay", 45, text)
+
+    def compose(self):
+        self.key("Multi_key", "apostrophe", "e")
+
+    def seed(self):
+        self.screen.seed()
+
+    def pause(self, seconds):
+        sleep(seconds)
+
+    def snap(self, step):
+        if self.app == "code" and step in ("A", "B", "C"):
             deadline = monotonic() + 5
-            while not screen.title().startswith(step.lower() + ".txt"):
+            while not self.screen.title().startswith(step.lower() + ".txt"):
                 if monotonic() > deadline:
-                    raise RuntimeError(f"{case}: no se abrió {step}. Revisar el foco")
+                    raise RuntimeError(f"{self.case}: no se abrió {step}. Revisar el foco")
                 sleep(0.1)
         sleep(0.65)
-        screen.capture(out / (step + ".png"))
-        clip = screen.clipboard() if case == "P06" and step != "A" else None
-        trace.append(
+        self.screen.capture(self.out / (step + ".png"))
+        clip = self.screen.clipboard() if self.case == "P06" and step != "A" else None
+        self.trace.append(
             dict(
                 step=step,
-                inputs=events.copy(),
-                title=screen.title(),
-                focus=screen.focused(),
-                files=files(root),
+                inputs=self.events.copy(),
+                title=self.screen.title(),
+                focus=self.screen.focused(),
+                files=files(self.root),
                 clipboard=clip,
             )
         )
-        events.clear()
-        (out / "trace.json").write_text(
-            json.dumps(trace, ensure_ascii=False, indent=2), "utf8"
+        self.events.clear()
+        (self.out / "trace.json").write_text(
+            json.dumps(self.trace, ensure_ascii=False, indent=2), "utf8"
         )
 
-    x = 94
-    a, b = 129, 151
-    if case == "P01":
-        snap("start")
-    if case in ("P02", "P03"):
-        n = 1 if case == "P02" else 2
-        click(x, a, n)
-        snap("A")
-        click(x, b, n)
-        snap("B")
-        click(92, 107)
-        snap("folder")
-        click(120, a, n)
-        snap("C")
-        if n == 1:
-            click(403 if code or qt else 382, 53, 2)
-            snap("pinned")
-            click(x, b)
-            sleep(1)
-            click(510, 145)
-            key("ctrl+Home")
-            key("z")
-            snap("edited")
-        else:
-            click(x, b)
-            click(510, 145)
-            key("ctrl+Home")
-            click(x, b + b - a)
-            snap("before")
-            act("keydown", "ctrl", "key", "Tab")
-            snap("held")
-            act("keyup", "ctrl")
-            snap("released")
-            act("keydown", "ctrl", "key", "Tab", "key", "Escape", "keyup", "ctrl")
-            snap("cancel")
-        return
-    click(x, a)
-    sleep(2 if case == "P06" else 0.4)
-    click(510, 145)
-    key("ctrl+Home")
-    snap("A")
-    if case == "P01":
-        for step, shortcut in [
-            ("hidden", "ctrl+b"),
-            ("visible", "ctrl+b"),
-            ("panel", "ctrl+j"),
-            ("restore", "ctrl+j"),
-        ]:
-            key(shortcut)
-            snap(step)
-        for width, height in [(820, 600), (1440, 960), (1280, 800)]:
-            act("windowsize", screen.window, width, height)
-            snap(str(width))
-    elif case == "P04":
-        for name, action in [("cancel", "Escape"), ("open", "Return")]:
-            key("ctrl+p")
-            key("c", "period", "t", "x", "t")
-            snap("query-" + name)
-            key(action)
-            snap(name)
-        key("F1")
-        snap("palette")
-        act(
-            "type",
-            "--delay",
-            45,
-            "Toggle Primary Side Bar Visibility" if code or qt else "explorador",
-        )
-        snap("filtered")
-        key("Return")
-        snap("action")
-    elif case == "P05":
-        key("ctrl+backslash")
-        snap("split")
-        key("ctrl+g", "1", "5", "0", "Return")
-        snap("jump")
-        key("ctrl+1", "ctrl+Home", "z")
-        snap("edited")
-        key("ctrl+2", "ctrl+z")
-        snap("undo")
-        key("ctrl+1", "ctrl+Home", "y", "ctrl+w")
-        snap("closed")
-        key("ctrl+s")
-        snap("save")
-    elif case == "P06":
-        screen.seed()
-        key("ctrl+shift+Right")
-        snap("selection")
-        key("ctrl+shift+x")
-        snap("extensions")
-        key("ctrl+1")
-        snap("return")
-        key("ctrl+x")
-        snap("cut")
-        key("ctrl+z")
-        snap("undo")
-        key("ctrl+k", "ctrl+s")
-        snap("chord")
-        if code or qt:
-            key("ctrl+w")
-        else:
-            key("Escape")
-        key("Multi_key", "apostrophe", "e")
-        snap("compose")
+
+def scenario(case, code, screen, root, out, *, qt=False):
+    app = "code" if code else "qt" if qt else "vrs"
+    play(case, app, LinuxScenario(case, app, screen, root, out))
 
 
 def qt_window(title):

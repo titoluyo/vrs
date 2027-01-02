@@ -59,6 +59,29 @@ portapapeles del compositor. El comparador comprueba también los campos
 `compositor` y `config` para separar los perfiles de Linux. Los controles
 históricos de X11 carecen de esos campos.
 
+## Secuencia P01–P06
+
+[scenarios.py](scenarios.py) define los 46 pasos, sus pausas, las acciones
+y las diferencias deliberadas de egui. No importa Pillow ni herramientas
+del sistema. [LinuxScenario](x11.py) resuelve las coordenadas, la inyección
+y el registro mediante el escritorio X11 o [Sway anidado](sway_flow.py).
+El nombre de una tecla sigue la notación del guion de Linux. Cada
+adaptador debe resolver los atajos, la composición y la geometría nativos.
+El [control sin escritorio](test_scenarios.py) verifica el orden de las
+acciones contra tres referencias y dos aplicaciones por escritorio.
+
+Con los ejecutables de [4c826fd](phase76g/debian13/groups/packages.json)
+se repitieron los dos perfiles el 2 de enero de 2027. Qt pasó los 46 pasos
+de estado frente a cada referencia y coincidió en las 92 capturas RGB
+con el control del mismo binario anterior a la extracción del guion.
+En egui se produjo un [corte inesperado en P06](phase76g/release-order/README.md)
+en Xvfb. En la repetición pasaron los 46 pasos por perfil. Frente al
+lanzador previo con el mismo ejecutable, las diferencias de captura se
+concentraron en P01/panel y P06/extensions en ambos escritorios y
+P04/palette en Sway. Las ventanas de diferencia en los dos últimos casos
+midieron 2 × 16 píxeles. Estas comprobaciones de regresión no acreditan
+la paridad visual con VS Code ni la ejecución en Windows o macOS.
+
 ## Formato común
 
 En Wayland, Windows 11 y macOS (Intel y Apple Silicon), generar el proyecto

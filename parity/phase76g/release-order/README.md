@@ -1,0 +1,45 @@
+# P06 · Soltar Mayús antes que X en Xvfb
+
+El 2 de enero de 2027, en una ejecución de egui en Xvfb, Ctrl+Mayús+X
+cortó el texto seleccionado `001`. Se vio el indicador de cambios y el
+portapapeles pasó de `BASE` a `001` en los pasos extensions y return.
+El control y una repetición con el mismo binario pasaron los 46 controles
+de estado. El archivo de prueba no cambió en disco.
+
+Para reproducir, [la prueba](../../release_order.py) abre un proyecto
+sintético en una pantalla privada, comprueba la selección y escribe una
+marca en el portapapeles. Suspende solo el proceso hijo con SIGSTOP,
+encola el atajo completo y lo reanuda con SIGCONT incluso si falla xdotool.
+Se varía el orden de liberación y se repite en orden inverso. Tras el atajo
+se verifica el título y el portapapeles. Se vuelve al editor y se copia la
+selección si el texto sigue limpio. Si hubo un corte, se deshace antes del
+siguiente intento. El lanzador devuelve error si un caso modifica el
+documento, cambia la marca o pierde la selección.
+
+Con los [requisitos de X11](../../README.md#captura-y-medida-en-linux-x11)
+y las compilaciones Release, usar destinos nuevos. Solo Linux X11.
+
+```sh
+python3 parity/release_order.py qt target/qt/vrs-qt target/orden-qt --cases P06
+python3 parity/release_order.py vrs target/release/vrs-desktop target/orden-egui --cases P06
+```
+
+## Resultado
+
+Linux x64, Qt 6.8.2 xcb, egui con Glow y renderizado por software.
+Se usaron los [binarios de recuperación](../debian13/groups/packages.json).
+
+| Orden de liberación | [Qt](qt.json) | [egui](vrs.json) |
+|---|---|---|
+| X, Mayús, Ctrl | Conservó la selección 2/2 | Conservó la selección 2/2 |
+| Ctrl, Mayús, X | Conservó la selección 2/2 | Cortó 2/2 |
+| Mayús, X, Ctrl | Conservó la selección 2/2 | Cortó 2/2 |
+
+egui-winit 0.31.1 entrega `Event::Cut` sin los modificadores de pulsación.
+La [normalización de egui](../../../crates/desktop/src/input.rs) consulta
+los de liberación de X o los del fotograma. Si ya se soltó Mayús, esa
+información no permite distinguir el atajo de un corte deliberado.
+Ignorar todos los cortes de ese lote rompería Ctrl+X. La prueba se
+conserva como regresión de Qt y como fallo conocido del respaldo egui.
+El [ensayo de Qt](../../../qt/input_test.cpp) comprueba además que se
+enfoque el filtro de Extensiones. Falta repetir la ráfaga fuera de Xvfb.
