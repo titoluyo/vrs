@@ -11,6 +11,7 @@ from tempfile import TemporaryDirectory
 from time import sleep
 
 from process_metrics import document
+from private_memory import bounded
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from check_install import digest
@@ -65,13 +66,10 @@ def sample(driver, app, process, *, compact):
     return dict(size=list(size), rss_kib=readings, children=descendants)
 
 
-def private_sample(driver, app, process, ps):
+def private_sample(driver, app, process):
     """Medir USS después del RSS para no alterar las dos series anteriores."""
     children = process.children(recursive=True)
-    try:
-        result = sum(item.memory_full_info().uss for item in (process, *children)) // 1024
-    except ps.AccessDenied:
-        result = "access_denied"
+    result = bounded((process, *children))
     if app.poll() is not None or not driver.focused(app.pid) or driver.size(app.pid) != SIZE:
         raise RuntimeError("Cambió la ventana durante la lectura de USS")
     if children != process.children(recursive=True):
@@ -93,6 +91,8 @@ def run(work, system, egui, qt):
     data = document(128, 100)
     rows = []
     for n, name in enumerate(ORDER):
+        if system == "Darwin":
+            print(f"::notice::Inicio de memoria {n + 1}/{len(ORDER)} · {name}", flush=True)
         home = work / f"memory-{n}"
         home.mkdir()
         env = environment(home, system, qpa)
@@ -108,7 +108,7 @@ def run(work, system, egui, qt):
                  "No se abrió el documento", 30)
             normal = sample(driver, app, process, compact=False)
             compact = sample(driver, app, process, compact=True)
-            compact["uss_kib"] = private_sample(driver, app, process, psutil)
+            compact["uss_kib"] = private_sample(driver, app, process)
             send(driver, app, system, "ctrl+shift+w")
             wait(lambda: app.poll() is not None, "No se cerró el editor", 20)
             if app.returncode or path.read_bytes() != data:

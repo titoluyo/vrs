@@ -199,6 +199,7 @@ jobs:
       - if: (inputs.compare || inputs.mac_memory) && runner.os != 'Linux'
         run: python -m pip install --only-binary=":all:" psutil==7.2.2
       - name: Verificar los paquetes de Qt y egui sin distribuirlos
+        timeout-minutes: 35
         if: runner.os != 'Linux' && (inputs.packages || inputs.compare || needs.plan.outputs.package_only == 'true')
         run: python -X utf8 scripts/ci_packages.py target/install --arch ${{ steps.host.outputs.arch }} ${{ inputs.compare && '--compare' || '' }} ${{ inputs.mac_memory && '--mac-memory' || '' }} ${{ inputs.groups && '--groups' || '' }}
 

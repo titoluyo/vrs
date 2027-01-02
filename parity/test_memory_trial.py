@@ -1,9 +1,11 @@
 import json
+import subprocess
 from pathlib import Path
 import unittest
 from unittest.mock import Mock, patch
 
 from memory_report import report
+from private_memory import bounded, measure
 from save_receipt import FIELDS, INPUT, verify
 from memory_trial import Cocoa, private_sample, sample
 
@@ -50,19 +52,34 @@ class MemoryTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 verify(data, job, notes)
 
-    def test_private_reading_requires_all_processes_and_stable_window(self):
-        driver, app, process, ps = Mock(), Mock(pid=27), Mock(), Mock(AccessDenied=PermissionError)
+    @patch("private_memory.subprocess.check_output")
+    def test_separate_reader_enforces_a_timeout(self, invoke):
+        process = Mock(pid=41)
+        process.memory_full_info.return_value.uss = 4096
+        self.assertEqual(measure([process, process], PermissionError), 8)
+        process.memory_full_info.side_effect = PermissionError
+        self.assertEqual(measure([process], PermissionError), "access_denied")
+        invoke.side_effect = ["512", "access_denied", subprocess.TimeoutExpired("uss", 8), "0"]
+        self.assertEqual(bounded([process]), 512)
+        self.assertEqual(invoke.call_args.kwargs["timeout"], 8)
+        self.assertEqual(bounded([process]), "access_denied")
+        self.assertEqual(bounded([process]), "timeout")
+        with self.assertRaises(ValueError):
+            bounded([process])
+
+    @patch("memory_trial.bounded")
+    def test_private_reading_requires_all_processes_and_stable_window(self, reader):
+        driver, app, process = Mock(), Mock(pid=27), Mock()
         app.poll.return_value = None
         driver.focused.return_value = True
         driver.size.return_value = (960, 640)
         process.children.return_value = [process]
-        process.memory_full_info.return_value.uss = 4096
-        self.assertEqual(private_sample(driver, app, process, ps), 8)
-        process.memory_full_info.side_effect = PermissionError
-        self.assertEqual(private_sample(driver, app, process, ps), "access_denied")
+        reader.return_value = 8
+        self.assertEqual(private_sample(driver, app, process), 8)
+        reader.assert_called_once_with((process, process))
         process.children.side_effect = [[], [process]]
         with self.assertRaises(RuntimeError):
-            private_sample(driver, app, process, ps)
+            private_sample(driver, app, process)
         data = json.loads((ROOT / "xcb.json").read_bytes())
         data["rows"][0]["compact"]["uss_kib"] = 512
         with self.assertRaises(ValueError):

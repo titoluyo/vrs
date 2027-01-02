@@ -134,12 +134,14 @@ def main():
             executable = prepare_egui(work, executable, graphics)
             qt = (windows if system == "Windows" else mac).executable(recovered / "vrs-qt")
         if args.groups:
+            print("::notice::Inicio de P05", flush=True)
             sys.path.insert(0, str(ROOT / "parity"))
             import group_trial
 
             with runner_desktop() if args.windows_11_arm else nullcontext() as startup:
                 group_trial.compare(work, system, args.arch, qt, executable, startup, result["index"])
         if args.mac_memory:
+            print("::notice::Inicio del control de memoria", flush=True)
             if system != "Darwin":
                 raise ValueError("Se requiere macOS para el control de memoria de CI")
             sys.path.insert(0, str(ROOT / "parity"))

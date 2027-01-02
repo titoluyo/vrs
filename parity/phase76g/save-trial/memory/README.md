@@ -85,3 +85,36 @@ En el [ensayo de la sonda en Xvfb](xcb-uss.json) funcionaron las ocho
 lecturas, con medianas de 73,88 MiB para egui y 12,31 MiB para Qt.
 Coincidió con otro ensayo de teclado en una pantalla privada distinta.
 No usar esos valores para estimar el consumo en Mac.
+
+### Lectura acotada y páginas compartidas
+
+Para aislar una consulta lenta, la lectura de USS se ejecuta en un
+proceso auxiliar con un límite de ocho segundos. Un `timeout`, al igual
+que `access_denied`, queda marcado sin convertirlo en cero ni calcular
+una mediana parcial. Se conservan las lecturas de RSS ya obtenidas. La
+etapa de empaquetado de ci.yml tiene un máximo de 35 minutos y anota
+el inicio de P05 y de cada proceso del ensayo de memoria.
+
+En [Xvfb sin otros editores activos](xcb-alone.json) las medianas a
+960 × 640 fueron 96,32 MiB de RSS y 74,25 MiB de USS en egui, y
+36,76 MiB de RSS y 29,48 MiB de USS en Qt. En una comprobación aparte
+se mantuvo un mismo proceso de Qt con el documento de 100 KiB y el
+marco compacto. Se abrió y cerró otra instancia tres veces con el mismo
+ejecutable y un perfil propio. Tras devolver el foco al primer proceso
+se esperó un segundo y se leyó su memoria. Ambos editores cerraron con
+normalidad, sin cambios en disco. Las muestras del primer proceso en KiB
+fueron las siguientes.
+
+| Instancias abiertas | RSS | USS |
+|---|---:|---:|
+| 1 | 37624 | 30164 |
+| 2 | 37632 | 10564 |
+| 1 | 37692 | 30232 |
+| 2 | 37692 | 10772 |
+| 1 | 37692 | 30232 |
+| 2 | 37692 | 10536 |
+| 1 | 37692 | 30232 |
+
+Una segunda instancia altera qué páginas se cuentan como exclusivas
+del primer proceso. Comparar USS solo con la misma carga de fondo.
+La prueba no identifica qué páginas se comparten en macOS.

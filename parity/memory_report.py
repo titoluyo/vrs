@@ -9,6 +9,7 @@ from statistics import median
 
 from memory_trial import ORDER, SIZE
 from process_metrics import document
+from private_memory import MISSING
 
 
 def report(data):
@@ -31,7 +32,7 @@ def report(data):
         raise ValueError("Cambió el orden de los procesos")
     private = [r["compact"].get("uss_kib") for r in data["rows"]]
     if any("uss_kib" in r["compact"] for r in data["rows"]) and not all(
-            n == "access_denied" or type(n) is int and n > 0 for n in private):
+            n in MISSING or type(n) is int and n > 0 for n in private):
         raise ValueError("Medición de USS incompleta")
     for geometry in ("normal", "compact"):
         for editor in ("egui", "qt"):
@@ -66,4 +67,4 @@ if __name__ == "__main__":
         if row["uss"]:
             values = row["uss"]
             print("USS KiB", values, "mediana MiB",
-                  round(median(values) / 1024, 2) if "access_denied" not in values else "sin determinar")
+                  round(median(values) / 1024, 2) if not any(n in MISSING for n in values) else "sin determinar")
