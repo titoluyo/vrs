@@ -18,7 +18,7 @@ on:
         type: boolean
         default: false
       groups:
-        description: Comprobar P05 con Qt y egui en un solo destino de empaquetado
+        description: Comprobar P04 y P05 con Qt y egui en un solo destino de empaquetado
         type: boolean
         default: false
       compare:

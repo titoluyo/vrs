@@ -56,3 +56,23 @@ class Receipts(unittest.TestCase):
         self.records[0]["steps"][2]["line"] = 1
         with self.assertRaises(ValueError):
             collect(self.job, self.notices())
+
+    def test_combined_requires_both_filters_and_focus(self):
+        with self.assertRaisesRegex(ValueError, "P04"):
+            collect(self.job, self.notices(), require_quick=True)
+        for row in self.records:
+            row["quick"] = json.loads((ROOT / "quick/xcb" / (row["editor"] + ".json")).read_bytes())["steps"]
+        data = collect(self.job, self.notices(), require_quick=True)
+        for row in data["records"]:
+            self.assertEqual(len(row["quick"]), 8)
+        for change in ("missing", "filter", "focus"):
+            changed = deepcopy(data)
+            qt = changed["records"][1]
+            if change == "missing":
+                del qt["quick"]
+            elif change == "filter":
+                qt["quick"][-2]["filter"] = "explorador"
+            else:
+                qt["quick"][-1]["edit_undo"] = False
+            with self.assertRaisesRegex(ValueError, "P04"):
+                validate(changed)

@@ -5,7 +5,8 @@ import unittest
 from unittest.mock import Mock, patch
 
 from fixture import prepare
-from group_trial import Groups, compare, exercise
+from group_trial import Groups, exercise
+from trial_session import compare
 from native_input import Mac, Windows, shortcut
 from scenarios import groups
 
@@ -66,15 +67,18 @@ class GroupTests(unittest.TestCase):
 
     @patch("builtins.print")
     @patch("group_trial.run")
-    def test_report_both_even_after_failure(self, run, output):
-        run.side_effect = [ValueError("privado"), dict(steps=[])]
+    @patch("quick_trial.run")
+    def test_report_both_even_after_failure(self, quick, run, output):
+        quick.return_value = dict(steps=["P04"], qpa="windows", binary="sample")
+        run.side_effect = [ValueError("privado"), dict(steps=[], qpa="windows", binary="sample")]
         with self.assertRaisesRegex(RuntimeError, "qt"):
             compare(HERE, "Windows", "x86_64", "qt", "egui", "isolated", "index")
         self.assertEqual(run.call_count, 2)
+        self.assertEqual([c.kwargs["egui"] for c in quick.call_args_list], [False, True])
         self.assertNotIn("privado", str(output.call_args_list))
         report = json.loads(output.call_args.args[0].removeprefix("::notice::VRS groups "))
         self.assertEqual(report, dict(steps=[], editor="egui", arch="x86_64", index="index",
-                                      isolated_desktop=True))
+                                      isolated_desktop=True, quick=["P04"], binary="sample", qpa="windows"))
 
     @patch("group_trial.sleep")
     @patch("group_trial.send")
@@ -107,3 +111,14 @@ class GroupTests(unittest.TestCase):
                 self.assertIn(shortcut("Darwin", key)[1], Mac.KEYS)
                 name = shortcut("Windows", key)[1]
                 self.assertTrue(len(name) == 1 or name in Windows.KEYS)
+
+    @patch("group_trial.run")
+    @patch("quick_trial.run")
+    def test_pair_requires_same_application_and_fits_notice(self, quick, run):
+        quick.return_value = dict(steps=[], binary="one", qpa="windows")
+        run.return_value = dict(steps=[], binary="two", qpa="windows")
+        with self.assertRaisesRegex(ValueError, "binario"):
+            compare(HERE, "Windows", "x86_64", "qt", "egui", None, "index")
+        quick.return_value.update(binary="two", steps=["x" * 4096])
+        with self.assertRaisesRegex(ValueError, "límite"):
+            compare(HERE, "Windows", "x86_64", "qt", "egui", None, "index")

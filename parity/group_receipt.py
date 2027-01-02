@@ -1,4 +1,4 @@
-"""Recuperar los controles P05 de un trabajo de empaquetado público y cotejar sus siete estados."""
+"""Recuperar los controles P05 y el control adicional de P04 de un trabajo de empaquetado público."""
 
 import argparse
 import json
@@ -10,7 +10,7 @@ from save_receipt import FIELDS, api, package_notices
 from save_report import package_target
 
 
-def validate(data):
+def validate(data, *, require_quick=False):
     package_target(data)
     records = data["records"]
     if [r["editor"] for r in records] != ["egui", "qt"]:
@@ -21,12 +21,17 @@ def validate(data):
     # La referencia Linux solo aporta las posiciones y cambios lógicos.
     reference = Path(__file__).parent / "phase76g/groups/code.json"
     expected = json.loads(reference.read_bytes())["steps"]
+    check_quick = require_quick or any("quick" in r for r in records)
     for row in records:
         if row["steps"] != expected:
             raise ValueError("Cambió el cursor, el indicador o el archivo del proyecto")
+        if check_quick:
+            path = reference.parents[1] / "quick/xcb" / (row["editor"] + ".json")
+            if row.get("quick") != json.loads(path.read_bytes())["steps"]:
+                raise ValueError("Falta P04 o cambió la consulta, el documento o el foco")
 
 
-def collect(job, annotations):
+def collect(job, annotations, *, require_quick=False):
     data = {key: job[key] for key in FIELDS}
     data["records"] = sorted(
         (json.loads(a["message"].removeprefix("VRS groups ")) for a in annotations
@@ -37,7 +42,7 @@ def collect(job, annotations):
         raise ValueError("No hay constancia de P05")
     data["index"] = data["records"][0]["index"]
     package_notices(data, job, annotations)
-    validate(data)
+    validate(data, require_quick=require_quick)
     return data
 
 
@@ -45,6 +50,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("job", type=int)
     parser.add_argument("receipt", type=Path)
+    parser.add_argument("--quick", action="store_true", help="Exigir también las dos secuencias de P04")
     args = parser.parse_args()
     if args.job <= 0:
         parser.error("Identificador del trabajo inválido")
@@ -52,7 +58,7 @@ if __name__ == "__main__":
         job = api(f"actions/jobs/{args.job}")
         if job["id"] != args.job:
             raise ValueError("No corresponde al trabajo solicitado")
-        data = collect(job, api(f"check-runs/{args.job}/annotations?per_page=100"))
+        data = collect(job, api(f"check-runs/{args.job}/annotations?per_page=100"), require_quick=args.quick)
         if args.receipt.exists():
             if json.loads(args.receipt.read_bytes()) != data:
                 raise ValueError("Los datos no coinciden con las anotaciones")
@@ -62,4 +68,5 @@ if __name__ == "__main__":
                 stream.write("\n")
     except (KeyError, TypeError, ValueError, OSError, subprocess.CalledProcessError) as error:
         parser.error(str(error))
-    print(f"P05 verificado en el trabajo {args.job}")
+    cases = "P04 y P05" if "quick" in data["records"][0] else "P05"
+    print(f"Verificación correcta de {cases} en el trabajo {args.job}")

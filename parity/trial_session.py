@@ -39,6 +39,36 @@ def session(exercise, base, binary, system, desktop=None, *, wayland=False, code
     return exercise(root, [binary], system, DRIVERS[system](), env, desktop, False, **options)
 
 
+def compare(work, system, arch, qt, egui, desktop, index):
+    """Probar los dos recorridos incluso cuando falle uno, sin publicar títulos ni rutas."""
+    import group_trial
+    import quick_trial
+
+    failures = []
+    for name, binary in (("qt", qt), ("egui", egui)):
+        results = {}
+        for case, trial, options in (("P05", group_trial, {}), ("P04", quick_trial, {"egui": name == "egui"})):
+            try:
+                results[case] = trial.run(work / f"{case}-{name}", binary, system, desktop, **options)
+            except Exception as error:
+                detail = str(error) if type(error) is group_trial.PositionError else type(error).__name__
+                print(f"::error::{case} {name} · {detail}", flush=True)
+                failures.append(f"{case} {name}")
+        if len(results) != 2:
+            continue
+        data, quick = results["P05"], results["P04"]
+        if any(data[k] != quick[k] for k in ("binary", "qpa")):
+            raise ValueError("P04 y P05 requieren el mismo binario y plataforma")
+        data.update(editor=name, arch=arch, index=index, isolated_desktop=desktop is not None,
+                    quick=quick["steps"])
+        notice = "VRS groups " + json.dumps(data, separators=(",", ":"))
+        if len(notice.encode()) > 4096:
+            raise ValueError("La anotación excede el límite de Actions")
+        print("::notice::" + notice, flush=True)
+    if failures:
+        raise RuntimeError("Recorridos incompletos · " + ", ".join(failures))
+
+
 def linux_cli(run, description, *, groups):
     parser = argparse.ArgumentParser(description=description)
     parser.add_argument("binary", type=Path)

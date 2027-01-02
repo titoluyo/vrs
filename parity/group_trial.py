@@ -1,7 +1,6 @@
 """P05 con entrada del sistema en una copia privada del proyecto sintético."""
 
 from hashlib import sha256
-import json
 import subprocess
 from time import sleep
 
@@ -99,22 +98,6 @@ def exercise(root, command, system, driver, env, desktop, code, views):
     if views:
         data["views"] = ui.views
     return data
-
-
-def compare(work, system, arch, qt, egui, desktop, index):
-    failures = []
-    for name, binary in (("qt", qt), ("egui", egui)):
-        try:
-            data = run(work / ("groups-" + name), binary, system, desktop)
-        except Exception as error:
-            detail = str(error) if type(error) is PositionError else type(error).__name__
-            print(f"::error::P05 {name} · {detail}", flush=True)
-            failures.append(name)
-            continue
-        data.update(editor=name, arch=arch, index=index, isolated_desktop=desktop is not None)
-        print("::notice::VRS groups " + json.dumps(data, separators=(",", ":")), flush=True)
-    if failures:
-        raise RuntimeError("P05 incompleto en " + ", ".join(failures))
 
 
 if __name__ == "__main__":

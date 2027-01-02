@@ -38,9 +38,10 @@ python3 parity/group_trial.py target/release/vrs-desktop target/grupos-egui.json
 ## Ensayo de paquetes en CI
 
 Tras verificar los dos pares y el recorrido de entrada y recuperación,
-la opción manual `groups` ejecuta el mismo control con ambos editores.
+la opción manual `groups` ejecuta P05 y [P04](../quick/README.md) con
+ambos editores, usando la misma compilación y proyectos independientes.
 Si uno falla, se intenta el otro y el trabajo queda fallido. Cada éxito
-produce una anotación `VRS groups` con las posiciones, huellas y el
+produce una anotación `VRS groups` con las posiciones, filtros, huellas y el
 índice del par. Windows usa una copia de egui con OpenGL por software.
 En Windows 11 los binarios x64 se ejecutan en ARM64 con escritorio
 aislado. En Mac se utiliza ⌘ para dividir y cambiar de grupo, y Control
@@ -52,6 +53,17 @@ gh workflow run windows11.yml --ref main -f groups=true
 gh workflow run ci.yml --ref main -f retry_package=macos-15 -f groups=true
 gh workflow run ci.yml --ref main -f retry_package=macos-15-intel -f groups=true
 ```
+
+Para verificar un trabajo nuevo se exigen ambas secuencias con
+
+```sh
+python3 -S parity/group_receipt.py "$JOB_ID" target/p04-p05.json --quick
+```
+
+El lector admite los informes históricos de P05 sin esa opción. Si
+alguna anotación incluye P04, se comprueban los dos editores incluso
+sin `--quick`. El trabajo rechaza anotaciones de más de 4096 bytes.
+Los resultados nativos anteriores corresponden solo a P05.
 
 ## Referencia directa y Wayland anidado
 

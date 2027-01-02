@@ -54,3 +54,13 @@ su sandbox. La prueba escribe en el portapapeles de la sesión temporal.
 El [lanzador de sesiones](../../trial_session.py) se comparte con P05.
 Tras extraerlo se repitió P05 con Qt en Xvfb y el resultado coincidió
 byte a byte con el [informe anterior](../groups/qt.json).
+
+## Control conjunto con P05
+
+La [opción manual de paquetes](../groups/README.md#ensayo-de-paquetes-en-ci)
+ejecuta ambos recorridos sin recompilar por caso. En Xvfb, al ejecutar
+`trial_session.compare` con Qt y egui locales y una huella de índice
+ficticia de 64 dígitos, coincidieron los ocho pasos de P04, los siete
+de P05 y las huellas de los ejecutables con los recorridos separados.
+Los mensajes de Qt y egui ocuparon 1538 y 1516 bytes respectivamente.
+Es una comprobación del lanzador local, sin acreditación de paquetes.
