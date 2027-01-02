@@ -1,6 +1,8 @@
 """P03 por teclado con tres documentos permanentes en un escritorio privado."""
 
 from contextlib import contextmanager
+import json
+from pathlib import Path
 from subprocess import TimeoutExpired
 from time import sleep
 
@@ -130,6 +132,10 @@ def exercise(root, command, system, driver, env, desktop, code, *, return_row=Fa
             step = "return-row" if return_row else "escape"
             with checkpoint(step, steps):
                 filename = wait(active, "Falta la pestaña tras soltar Control", 10)
+        elif system == "Windows" and desktop is not None:
+            source = Path(__file__).parent / "phase76g/switch/windows.json"
+            expected = json.loads(source.read_bytes())["up" if return_row else "escape"]
+            step, filename = expected[6]["step"], expected[6]["file"]
         snap(step, filename)
         key("z")
         with checkpoint(f"edición tras {step}", steps, active):

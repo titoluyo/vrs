@@ -11,24 +11,33 @@ from save_report import package_target
 
 
 def validate(data, *, require_quick=False, require_switch=False):
-    package_target(data)
+    runner, _, _ = package_target(data)
     records = data["records"]
     if [r["editor"] for r in records] != ["egui", "qt"]:
         raise ValueError("Se requieren dos informes de grupos distintos, egui y Qt")
     binaries = {r["binary"] for r in records}
     if len(binaries) != 2 or not all(re.fullmatch("[0-9a-f]{64}", b) for b in binaries):
         raise ValueError("Huellas incorrectas o repetidas")
-    # La referencia Linux solo aporta las posiciones y cambios lógicos.
+    # En el escritorio aislado, Ctrl+Esc se contrasta con Code de Windows.
     reference = Path(__file__).parent / "phase76g/groups/code.json"
     expected = json.loads(reference.read_bytes())["steps"]
-    check_switch = require_switch or any("switch" in r for r in records)
+    check_switch = require_switch or any("switch" in r or "up" in r for r in records)
     check_quick = check_switch or require_quick or any("quick" in r for r in records)
     for row in records:
         if row["steps"] != expected:
             raise ValueError("Cambió el cursor, el indicador o el archivo del proyecto")
         if check_switch:
-            path = reference.parents[1] / "switch/xcb/code.json"
-            if row.get("switch") != json.loads(path.read_bytes())["steps"]:
+            folder = reference.parents[1] / "switch"
+            if runner == "windows-11-arm":
+                native = json.loads((folder / "windows.json").read_bytes())
+                switch = native["escape"]
+                if row.get("up") != native["up"]:
+                    raise ValueError("Falta P03 con flecha arriba o cambió el documento")
+            else:
+                switch = json.loads((folder / "xcb/code.json").read_bytes())["steps"]
+                if "up" in row:
+                    raise ValueError("P03 de Windows en otro perfil")
+            if row.get("switch") != switch:
                 raise ValueError("Falta P03 o cambió el orden de los documentos")
         if check_quick:
             path = reference.parents[1] / "quick/xcb" / (row["editor"] + ".json")

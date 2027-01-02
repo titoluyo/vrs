@@ -9,13 +9,9 @@ from switch_reference import collect, FIELDS, FOLDER, PREFIX
 
 class SwitchReferenceTests(unittest.TestCase):
     def setUp(self):
-        from reference_archive import ARCHIVES
-        base = json.loads((FOLDER / "xcb/code.json").read_bytes())["steps"][:6]
-        self.saved = dict(run_id=1, id=2, head_sha="0" * 40, labels=["windows-11-arm"],
-                          started_at="start", completed_at="end", conclusion="success",
-                          archive=ARCHIVES["win32-x64-archive"]["sha256"], binary="1" * 64,
-                          escape=base + [dict(step=s, file="b.txt") for s in ("escape", "undo")],
-                          up=base + [dict(step=s, file="a.txt") for s in ("return-row", "undo")])
+        self.saved = json.loads((FOLDER / "windows.json").read_bytes())
+        self.assertEqual(self.saved["escape"][-1]["file"], "b.txt")
+        self.assertEqual(self.saved["up"][-1]["file"], "a.txt")
         self.job = {key: self.saved[key] for key in FIELDS}
         self.rows = [
             dict(trial=kind + str(n), qpa="windows", steps=deepcopy(self.saved[kind]),

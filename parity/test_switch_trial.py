@@ -47,7 +47,7 @@ class SwitchTests(unittest.TestCase):
         title.side_effect = [None] * 6 + [TimeoutError("privado")]
         with TemporaryDirectory() as tmp:
             root = prepare(Path(tmp) / "case")
-            with self.assertRaisesRegex(SwitchTimeout, "cancel · se esperaba a.txt · 6/8 pasos completos · activo c.txt") as error:
+            with self.assertRaisesRegex(SwitchTimeout, "escape · se esperaba b.txt · 6/8 pasos completos · activo c.txt") as error:
                 exercise(root, ["vrs"], "Windows", self.driver, {}, "desktop", False)
             self.assertNotIn("privado", str(error.exception))
             self.driver.control.assert_called_with(False)

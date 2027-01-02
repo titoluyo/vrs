@@ -97,13 +97,19 @@ class Receipts(unittest.TestCase):
 
     def test_switch_must_cover_both_editors_and_preserve_the_other_trials(self):
         for row in self.records:
-            row["switch"] = json.loads((ROOT / "switch/xcb/code.json").read_bytes())["steps"]
+            native = json.loads((ROOT / "switch/windows.json").read_bytes())
+            row.update(switch=native["escape"], up=native["up"])
         with self.assertRaisesRegex(ValueError, "P04"):
             collect(self.job, self.notices())
         for row in self.records:
             row["quick"] = json.loads((ROOT / "quick/xcb" / (row["editor"] + ".json")).read_bytes())["steps"]
         data = collect(self.job, self.notices(), require_switch=True)
-        data["records"][1]["switch"][4]["file"] = "c.txt"
+        for key in ("switch", "up"):
+            changed = deepcopy(data)
+            del changed["records"][0][key]
+            with self.assertRaisesRegex(ValueError, "P03"):
+                validate(changed)
+        data["records"][1]["switch"][6]["file"] = "a.txt"
         with self.assertRaisesRegex(ValueError, "P03"):
             validate(data)
         for row in data["records"]:

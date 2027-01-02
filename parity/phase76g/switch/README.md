@@ -208,3 +208,33 @@ cinco minutos redondeados. Se amplió el diagnóstico al cierre del
 escritorio y a la eliminación del directorio temporal. Ante un bloqueo
 de archivos de Windows se vuelve a intentar solo la limpieza durante
 un máximo de diez segundos. Un error persistente sigue siendo fatal.
+
+### Referencia de Windows 11 ARM64 con x64 emulado
+
+En [e3712fb](https://github.com/titoluyo/vrs/actions/runs/53322245557)
+pasaron las seis ejecuciones de VS Code 1.151.1 y el cierre del trabajo.
+La [referencia verificada](windows.json) conserva la huella del ZIP,
+el binario y los pasos comunes de cada terna. Se midieron seis minutos
+redondeados de cómputo estándar público. Los cinco trabajos de referencia
+sumaron 26 minutos con coste estimado de 0 USD sin almacenamiento.
+
+```sh
+python3 -S parity/switch_reference.py 165133466684 parity/phase76g/switch/windows.json
+```
+
+| Desde a.txt tras el primer cambio | Antes de soltar Control | Después de soltar y tras deshacer |
+|---|---|---|
+| Ctrl+Tab y Escape | a.txt antes de Escape | b.txt en 3 de 3 |
+| Ctrl+Tab y ↑ | a.txt antes de ↑ | a.txt en 3 de 3 |
+
+El resultado con Escape reproduce lo observado en VRS en el paso
+que agotó el tiempo. En el escritorio aislado de Windows 11, para
+**seguir en el mismo documento**, mantener Ctrl, pulsar Tab una vez,
+pulsar ↑ y soltar Ctrl. El ensayo solo observa documentos y foco.
+No se ha comprobado si el sistema intercepta Escape o abre Inicio.
+
+Se mantienen las expectativas anteriores de Escape para Linux y macOS.
+En Windows 11 con escritorio aislado se exige el resultado de ambos
+gestos en cada editor, con perfiles separados, edición y deshacer sobre
+el documento correspondiente. Son 31 pasos por editor incluidos P04 y
+P05. No se extiende esta medición a Windows Server ni a equipos físicos.

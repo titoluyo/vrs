@@ -50,6 +50,8 @@ def compare(work, system, arch, qt, egui, desktop, index):
         results = {}
         trials = (("P05", group_trial, {}), ("P04", quick_trial, {"egui": name == "egui"}),
                   ("P03", switch_trial, {}))
+        if system == "Windows" and desktop is not None:
+            trials += (("P03-up", switch_trial, {"return_row": True}),)
         for case, trial, options in trials:
             try:
                 results[case] = trial.run(work / f"{case}-{name}", binary, system, desktop, **options)
@@ -67,6 +69,8 @@ def compare(work, system, arch, qt, egui, desktop, index):
                     quick=results["P04"]["steps"])
         if "P03" in results:
             data["switch"] = results["P03"]["steps"]
+        if "P03-up" in results:
+            data["up"] = results["P03-up"]["steps"]
         notice = "VRS groups " + json.dumps(data, separators=(",", ":"))
         if len(notice.encode()) > 4096:
             raise ValueError("La anotación excede el límite de Actions")

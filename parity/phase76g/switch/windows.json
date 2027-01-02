@@ -1,0 +1,81 @@
+{
+  "run_id": 53322245557,
+  "id": 165133466684,
+  "head_sha": "e3712fb6ca58756b4c2926a240d1301d561b1dc4",
+  "labels": [
+    "windows-11-arm"
+  ],
+  "started_at": "2027-01-02T16:07:53Z",
+  "completed_at": "2027-01-02T16:12:55Z",
+  "conclusion": "success",
+  "binary": "687df4b5cb1ba3858099dbeabe15e1b2b564ceae2b9533c59fcc709aa5b6806f",
+  "archive": "4e6ab3d7468ea9c0aeb743c81a38af44031605be9e410f62d6f830ed5e46d75a",
+  "up": [
+    {
+      "step": "C",
+      "file": "c.txt"
+    },
+    {
+      "step": "A",
+      "file": "a.txt"
+    },
+    {
+      "step": "before",
+      "file": "b.txt"
+    },
+    {
+      "step": "held",
+      "file": "b.txt"
+    },
+    {
+      "step": "released",
+      "file": "a.txt"
+    },
+    {
+      "step": "held-again",
+      "file": "a.txt"
+    },
+    {
+      "step": "return-row",
+      "file": "a.txt"
+    },
+    {
+      "step": "undo",
+      "file": "a.txt"
+    }
+  ],
+  "escape": [
+    {
+      "step": "C",
+      "file": "c.txt"
+    },
+    {
+      "step": "A",
+      "file": "a.txt"
+    },
+    {
+      "step": "before",
+      "file": "b.txt"
+    },
+    {
+      "step": "held",
+      "file": "b.txt"
+    },
+    {
+      "step": "released",
+      "file": "a.txt"
+    },
+    {
+      "step": "held-again",
+      "file": "a.txt"
+    },
+    {
+      "step": "escape",
+      "file": "b.txt"
+    },
+    {
+      "step": "undo",
+      "file": "b.txt"
+    }
+  ]
+}

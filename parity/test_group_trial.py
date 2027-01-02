@@ -80,7 +80,7 @@ class GroupTests(unittest.TestCase):
         self.assertNotIn("privado", str(output.call_args_list))
         report = json.loads(output.call_args.args[0].removeprefix("::notice::VRS groups "))
         self.assertEqual(report, dict(steps=[], editor="egui", arch="x86_64", index="index",
-                                      isolated_desktop=True, switch=["P03"], quick=["P04"], binary="sample", qpa="windows"))
+                                      isolated_desktop=True, switch=["P03"], up=["P03"], quick=["P04"], binary="sample", qpa="windows"))
 
     @patch("builtins.print")
     @patch("group_trial.run")
@@ -89,18 +89,20 @@ class GroupTests(unittest.TestCase):
     def test_switch_timeout_preserves_prior_evidence_but_fails_job(self, switch, quick, run, output):
         from switch_trial import SwitchTimeout
 
-        switch.side_effect = [SwitchTimeout("cancel · 6/8"), TimeoutError("privado")]
+        up = dict(steps=["up"], qpa="windows", binary="sample")
+        switch.side_effect = [SwitchTimeout("escape · 6/8"), up, TimeoutError("privado"), up]
         quick.return_value = dict(steps=["P04"], qpa="windows", binary="sample")
         run.side_effect = [dict(steps=["P05"], qpa="windows", binary="sample") for _ in range(2)]
         with self.assertRaisesRegex(RuntimeError, "P03 qt, P03 egui"):
             compare(HERE, "Windows", "x86_64", "qt", "egui", "isolated", "index")
         messages = [c.args[0] for c in output.call_args_list]
-        self.assertIn("::error::P03 qt · cancel · 6/8", messages)
+        self.assertIn("::error::P03 qt · escape · 6/8", messages)
         self.assertNotIn("privado", str(messages))
         reports = [json.loads(m.removeprefix("::notice::VRS groups ")) for m in messages if m.startswith("::notice::")]
         self.assertEqual([r["editor"] for r in reports], ["qt", "egui"])
         for report in reports:
             self.assertNotIn("switch", report)
+            self.assertEqual(report["up"], ["up"])
             self.assertEqual(report["quick"], ["P04"])
             self.assertEqual(report["steps"], ["P05"])
 
