@@ -264,6 +264,7 @@ QToolButton *Shell::activeButton() const {
 }
 
 void Shell::syncActivity() {
+    filesButton->parentWidget()->update();
     const auto *active = activeButton();
     for (auto *button : {filesButton, searchButton, extensionsButton})
         button->setChecked(button == active);
@@ -334,6 +335,7 @@ void Shell::positionSide(bool toRight) {
     readInOrder(columns);
     mainRow->setDirection(toRight ? QBoxLayout::RightToLeft : QBoxLayout::LeftToRight);
     title->swapSides(toRight);
+    filesButton->parentWidget()->update();
     sideMargins();
 }
 

@@ -5,6 +5,37 @@
 #include <QPainterPath>
 
 namespace {
+// El contorno se pinta dentro de la barra para no mover los botones ni
+// alterar el ancho del editor al mostrar, ocultar o cambiar de lado la vista.
+class ActivityBar final : public QWidget {
+public:
+    explicit ActivityBar(Shell &owner) : QWidget(&owner), shell(owner) {
+        setFixedWidth(44);
+    }
+
+protected:
+    void paintEvent(QPaintEvent *) override {
+        QPainter painter(this);
+        painter.setRenderHint(QPainter::Antialiasing);
+        painter.setPen(QPen(QColor("#252526"), 1));
+        const QRectF bounds = QRectF(rect()).adjusted(0.5, 0.5, -0.5, -0.5);
+        if (!shell.primaryVisible()) {
+            painter.drawRoundedRect(bounds, 7.5, 7.5);
+            return;
+        }
+        if (geometry().center().x() > shell.width() / 2) {
+            painter.translate(width(), 0);
+            painter.scale(-1, 1);
+        }
+        // El lado contiguo al explorador termina en dos esquinas rectas.
+        painter.drawRoundedRect(bounds.adjusted(0, 0, 8, 0), 7.5, 7.5);
+        painter.drawLine(bounds.topRight(), bounds.bottomRight());
+    }
+
+private:
+    Shell &shell;
+};
+
 // Trazos propios en una cuadrícula lógica de 24 px.
 enum class Symbol { Files, Search, Branch, Run, Extensions, Profile, Settings };
 
@@ -69,8 +100,7 @@ QIcon icon(Symbol symbol) {
 }
 
 QWidget *Shell::activityBar(Window &window) {
-    auto *bar = new QWidget(this);
-    bar->setFixedWidth(44);
+    auto *bar = new ActivityBar(*this);
     auto *column = arrange<QVBoxLayout>(bar);
     auto add = [bar, column](Symbol symbol, const QString &name) {
         auto *button = tool(bar, {}, name);

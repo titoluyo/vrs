@@ -1,5 +1,7 @@
 # 7.6G · Alternar las vistas de la barra lateral
 
+El [ensayo del contorno](outline/README.md) mide el borde de la barra con la vista lateral abierta y oculta.
+
 El [recorrido](../../activity.py) amplía P01 y P02 en el perfil Linux de
 [VS Code 1.151.1](../../reference.json). Abre `a.txt`, alterna el Explorador,
 busca `tex`, alterna Búsqueda y Extensiones y vuelve al árbol. Usa tanto

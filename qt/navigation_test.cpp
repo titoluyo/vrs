@@ -864,6 +864,24 @@ int restoredSide(const QTemporaryDir &dir) {
         const bool right = start == 1;
         CHECK((x(tree) > x(window.editorAt(0))) == right);
         CHECK((x(activity) > x(tree)) == right);
+        auto *bar = activity->parentWidget();
+        const auto border = QColor("#252526");
+        const auto checkFrame = [bar, right, border](bool attached) {
+            QImage image(bar->size(), QImage::Format_RGB32);
+            image.fill(Qt::transparent);
+            bar->render(&image);
+            const int edge = image.width() - 1;
+            const auto outer = right ? edge : 0;
+            return image.pixelColor(outer, 20) == border
+                && image.pixelColor(outer, 1) != border
+                && (image.pixelColor(edge - outer, 1) == border) == attached;
+        };
+        CHECK(bar->width() == 44 && checkFrame(true));
+        const auto buttonPosition = activity->pos();
+        window.command("workbench.action.toggleSidebarVisibility");
+        CHECK(checkFrame(false) && activity->pos() == buttonPosition);
+        window.command("workbench.action.toggleSidebarVisibility");
+        CHECK(checkFrame(true) && activity->pos() == buttonPosition);
         CHECK((x(primary) > x(secondary)) == right);
         if (start == 0) {
             CHECK(!QFile::exists(file));
