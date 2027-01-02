@@ -1,0 +1,137 @@
+{
+  "run_id": 53274075756,
+  "id": 164981417725,
+  "head_sha": "03fe6cea22ef34efc195389e6df6564c324ae742",
+  "labels": [
+    "windows-latest"
+  ],
+  "started_at": "2027-01-02T08:46:20Z",
+  "completed_at": "2027-01-02T08:57:24Z",
+  "conclusion": "success",
+  "index": "acd922ce66b9635c4fc6bafe511191f98ab777420838f8ed04ad64f051f32fb9",
+  "records": [
+    {
+      "editor": "egui",
+      "binary": "7e7364d2ea0f40d84dd8e6c18df39eb8aaa06902e98747b1f7195e8a97fb18e4",
+      "index": "acd922ce66b9635c4fc6bafe511191f98ab777420838f8ed04ad64f051f32fb9",
+      "reference": "4e6ab3d7468ea9c0aeb743c81a38af44031605be9e410f62d6f830ed5e46d75a",
+      "arch": "x86_64",
+      "qpa": "windows",
+      "isolated_desktop": false,
+      "rows": [
+        {
+          "ready_ms": 475.797,
+          "first_save_ms": 1502.869,
+          "saves_ms": [
+            24.727,
+            45.665,
+            18.951
+          ],
+          "idle_pct": 310.69,
+          "peak_kib": 65620,
+          "samples": 50,
+          "gap_ms": 85.948,
+          "final": "e3f656c7e427e75f28c784bf41680d9fad27af65468f31d30782865f1f7c422e",
+          "profile": "new"
+        },
+        {
+          "ready_ms": 325.185,
+          "first_save_ms": 1365.802,
+          "saves_ms": [
+            39.515,
+            27.562,
+            16.18
+          ],
+          "idle_pct": 290.34,
+          "peak_kib": 64820,
+          "samples": 44,
+          "gap_ms": 115.653,
+          "final": "e3f656c7e427e75f28c784bf41680d9fad27af65468f31d30782865f1f7c422e",
+          "profile": "reuse"
+        }
+      ]
+    },
+    {
+      "editor": "code",
+      "binary": "687df4b5cb1ba3858099dbeabe15e1b2b564ceae2b9533c59fcc709aa5b6806f",
+      "index": "acd922ce66b9635c4fc6bafe511191f98ab777420838f8ed04ad64f051f32fb9",
+      "reference": "4e6ab3d7468ea9c0aeb743c81a38af44031605be9e410f62d6f830ed5e46d75a",
+      "arch": "x86_64",
+      "qpa": "windows",
+      "isolated_desktop": false,
+      "rows": [
+        {
+          "ready_ms": 4395.21,
+          "first_save_ms": 5701.998,
+          "saves_ms": [
+            285.177,
+            252.693,
+            57.334
+          ],
+          "idle_pct": 269.68,
+          "peak_kib": 1699712,
+          "samples": 99,
+          "gap_ms": 169.572,
+          "final": "e3f656c7e427e75f28c784bf41680d9fad27af65468f31d30782865f1f7c422e",
+          "profile": "new"
+        },
+        {
+          "ready_ms": 1259.653,
+          "first_save_ms": 2394.367,
+          "saves_ms": [
+            127.929,
+            228.447,
+            118.314
+          ],
+          "idle_pct": 134.65,
+          "peak_kib": 1727620,
+          "samples": 71,
+          "gap_ms": 129.661,
+          "final": "e3f656c7e427e75f28c784bf41680d9fad27af65468f31d30782865f1f7c422e",
+          "profile": "reuse"
+        }
+      ]
+    },
+    {
+      "editor": "qt",
+      "binary": "617f3a138d1b5cf0729de8bc8baaf1cbe41af203a1916e50541d6007472a574f",
+      "index": "acd922ce66b9635c4fc6bafe511191f98ab777420838f8ed04ad64f051f32fb9",
+      "reference": "4e6ab3d7468ea9c0aeb743c81a38af44031605be9e410f62d6f830ed5e46d75a",
+      "arch": "x86_64",
+      "qpa": "windows",
+      "isolated_desktop": false,
+      "rows": [
+        {
+          "ready_ms": 161.849,
+          "first_save_ms": 1224.722,
+          "saves_ms": [
+            62.141,
+            11.101,
+            17.866
+          ],
+          "idle_pct": 0.0,
+          "peak_kib": 53760,
+          "samples": 55,
+          "gap_ms": 65.399,
+          "final": "e3f656c7e427e75f28c784bf41680d9fad27af65468f31d30782865f1f7c422e",
+          "profile": "new"
+        },
+        {
+          "ready_ms": 158.526,
+          "first_save_ms": 1170.081,
+          "saves_ms": [
+            11.129,
+            15.334,
+            17.944
+          ],
+          "idle_pct": 0.0,
+          "peak_kib": 52772,
+          "samples": 50,
+          "gap_ms": 66.849,
+          "final": "e3f656c7e427e75f28c784bf41680d9fad27af65468f31d30782865f1f7c422e",
+          "profile": "reuse"
+        }
+      ]
+    }
+  ]
+}

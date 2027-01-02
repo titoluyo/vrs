@@ -68,6 +68,19 @@ def mac_ready(driver, app, code):
     raise TimeoutError("El editor no copió el primer carácter del documento")
 
 
+def close_reference(driver, app, window, filename):
+    """Cerrar solo la ventana de Code identificada en el escritorio privado de Windows."""
+    import win32con
+    import win32gui
+
+    if (app.poll() is not None or not window or driver.owner(window) != app.pid
+            or filename not in win32gui.GetWindowText(window)):
+        raise RuntimeError("Cambió la ventana de referencia antes del cierre")
+    focused = driver.user.GetForegroundWindow() == window
+    win32gui.PostMessage(window, win32con.WM_CLOSE, 0, 0)
+    return focused
+
+
 def measure(driver, system, desktop, command, home, env, path, data, monitor):
     path.write_bytes(data)
     with ThreadPoolExecutor(max_workers=1) as executor:
@@ -79,6 +92,11 @@ def measure(driver, system, desktop, command, home, env, path, data, monitor):
                 wait(lambda: driver.focused(app.pid) and path.name in driver.title(app.pid),
                      "La ventana no identificó el documento", 40)
                 ready = monotonic()
+                private_code = desktop and system == "Windows" and "--new-window" in command
+                if private_code:
+                    window = driver.user.GetForegroundWindow()
+                    if not window or driver.owner(window) != app.pid:
+                        raise RuntimeError("No se identificó la ventana de referencia")
                 sleep(1)
                 probe = {}
                 if system == "Darwin":
@@ -104,9 +122,17 @@ def measure(driver, system, desktop, command, home, env, path, data, monitor):
                 idle = tree.idle()
             finally:
                 tree.stop()
-            close = "ctrl+q" if system != "Windows" and "--new-window" in command else "ctrl+shift+w"
-            send(driver, app, system, close)
+            if private_code:
+                children = tree.parent.children(recursive=True)
+                probe["focused_at_close"] = close_reference(driver, app, window, path.name)
+            else:
+                close = "ctrl+q" if system != "Windows" and "--new-window" in command else "ctrl+shift+w"
+                send(driver, app, system, close)
             wait(lambda: app.poll() is not None, "El editor no se cerró", 25)
+            if private_code:
+                _, pending = tree.ps.wait_procs(children, timeout=10)
+                if pending:
+                    raise TimeoutError("Quedaron procesos de la referencia al cerrar")
             if app.returncode or path.read_bytes() != b"z" + data:
                 raise RuntimeError("Cierre incorrecto o archivo alterado al cerrar")
     return dict(**probe, ready_ms=round(1000 * (ready - start), 3), first_save_ms=round(1000 * (first - start), 3),

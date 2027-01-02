@@ -120,3 +120,7 @@ Al reintentar en Code usa ⌘1 para enfocar el primer grupo. Se registra
 `selection_attempts`. El primer guardado incluye esta comprobación,
 por lo que solo se compara dentro del mismo protocolo. Un fallo al guardar
 identifica el perfil, la tecla y el tamaño sin publicar texto del archivo.
+
+Los [resultados de Actions](NATIVOS.md) distinguen los trabajos completos
+de los ensayos interrumpidos y permiten verificar las muestras publicadas
+contra las anotaciones de cada trabajo.

@@ -1,0 +1,58 @@
+# Piloto de guardado en los escritorios de Actions
+
+El [protocolo de guardado](README.md) incluye un segundo de margen
+antes de editar. Se midió en los runners estándar de GitHub con un
+documento Unicode de 100 KiB, líneas de 128 bytes, tema base y una
+sola pareja de procesos por editor. El orden fue egui, Code, Qt.
+En cada trabajo se ejecutaron también los cinco recorridos de entrada
+del sistema de la [ADR 0002](../../../docs/adr/0002-acreditacion-automatizada.md).
+
+El JSON de cada destino conserva las tres anotaciones `VRS save` ordenadas
+según la secuencia del piloto, el índice de los pares de paquetes de la
+anotación independiente y los datos del trabajo. Verificar con
+`python3 -S parity/save_report.py parity/phase76g/save-trial/windows-latest.json`
+o sustituir el nombre del archivo por el de la fila correspondiente.
+El informe comprueba plataforma, arquitectura, huella del ZIP oficial,
+índice compartido, perfiles, tiempos y hash del contenido tras cerrar.
+No incluye binarios ni perfiles.
+
+## Resultados
+
+| Trabajo | Editor | Primer guardado nuevo (ms) | Reutilizado (ms) | RSS nuevo (MiB) | Reutilizado (MiB) |
+|---|---|---:|---:|---:|---:|
+| [Windows Server](windows-latest.json) | egui | 1502,87 | 1365,80 | 64,08 | 63,30 |
+| Windows Server | VS Code | 5702,00 | 2394,37 | 1659,88 | 1687,13 |
+| Windows Server | Qt | 1224,72 | 1170,08 | 52,50 | 51,54 |
+
+## Comprobación independiente en GitHub
+
+Con GitHub CLI autenticada para lectura, cotejar la revisión, los tiempos
+del trabajo, el índice del paquete, los cinco recorridos de entrada y las
+tres anotaciones completas. El comando no descarga los ZIP ni lanza CI.
+
+```sh
+python3 -S parity/save_receipt.py parity/phase76g/save-trial/windows-latest.json
+```
+
+La [matriz de 03fe6ce](https://github.com/titoluyo/vrs/actions/runs/53274075756)
+consumió 43 minutos redondeados por trabajo en total. Pasó Windows Server
+con MSVC x64. Los dos Mac fallaron al buscar el ejecutable de referencia.
+La [repetición en Apple Silicon](https://github.com/titoluyo/vrs/actions/runs/53275103702)
+sumó 12 minutos y alcanzó la prueba de guardado de Code. Véanse los
+[dos fallos](README.md#localización-de-la-aplicación-en-macos).
+
+En [Windows 11 ARM64 con x64 emulado](https://github.com/titoluyo/vrs/actions/runs/53275228016)
+en `e70e126` pasaron la instalación, los cinco recorridos y el piloto de
+egui. Después del guardado de VS Code se perdió el foco antes de
+Ctrl+Mayús+W. No se envió el atajo. La limpieza del temporal dio
+WinError 32. El trabajo consumió 15 minutos redondeados y no se cuenta
+como comparación completa.
+
+Solo para VS Code en el escritorio temporal de Windows 11 se guarda
+el identificador de ventana al detectar el archivo. Tras la medición se
+comprueban proceso vivo, propietario y título antes de solicitar el
+cierre normal con WM_CLOSE. No se inyectan teclas para cerrar la referencia
+en este entorno. `focused_at_close` registra si conservaba el primer plano.
+Se espera también la salida de los procesos auxiliares detectados antes del
+cierre. Todas las teclas de edición y guardado y los cierres de VRS siguen
+exigiendo el foco y usan SendInput.

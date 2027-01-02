@@ -4,7 +4,7 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import Mock, patch
 
-from save_trial import mac_ready, measure, pair, saved, send
+from save_trial import close_reference, mac_ready, measure, pair, saved, send
 
 
 class SaveTrialTests(unittest.TestCase):
@@ -41,6 +41,27 @@ class SaveTrialTests(unittest.TestCase):
         self.assertEqual(first, second)
         self.assertIn("--user-data-dir=" + str(base / "profile"), first.args[3])
         self.assertNotIn("--no-sandbox", first.args[3])
+
+    def test_private_reference_closes_the_original_window_without_typing(self):
+        driver = Mock()
+        app = Mock(pid=12)
+        app.poll.return_value = None
+        driver.owner.return_value = 12
+        driver.user.GetForegroundWindow.return_value = 999
+        gui = Mock()
+        gui.GetWindowText.return_value = "a.txt - Visual Studio Code"
+        with patch.dict("sys.modules", win32gui=gui, win32con=Mock(WM_CLOSE=16)):
+            self.assertFalse(close_reference(driver, app, 20, "a.txt"))
+            gui.PostMessage.assert_called_once_with(20, 16, 0, 0)
+            gui.PostMessage.reset_mock()
+            for status, owner, title in [(0, 12, "a.txt"), (None, 13, "a.txt"), (None, 12, "b.txt")]:
+                app.poll.return_value = status
+                driver.owner.return_value = owner
+                gui.GetWindowText.return_value = title
+                with self.assertRaises(RuntimeError):
+                    close_reference(driver, app, 20, "a.txt")
+            gui.PostMessage.assert_not_called()
+            driver.press.assert_not_called()
 
     def test_mac_requires_a_fresh_selection_in_a_disposable_session(self):
         app = Mock(pid=11)
