@@ -92,6 +92,8 @@ def pair(driver, system, desktop, name, binary, base, data, env, monitor, *, con
         command.extend(["--new-window", "--disable-gpu", "--skip-welcome", "--skip-release-notes",
                         "--locale=en", "--user-data-dir=" + str(base / "profile"),
                         "--extensions-dir=" + str(base / "addons")])
+        if system == "Linux" and env.get("QT_QPA_PLATFORM") == "wayland":
+            command.append("--ozone-platform=wayland")
         if container and system == "Linux":
             command.append("--no-sandbox")
     path = base / "project" / "a.txt"

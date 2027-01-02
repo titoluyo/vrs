@@ -1,0 +1,80 @@
+"""Validar los guardados de los tres editores y mostrar las muestras, sin promediarlas."""
+
+import argparse
+import hashlib
+import json
+from math import isfinite
+from pathlib import Path
+import re
+
+from process_metrics import document
+from reference_archive import ARCHIVES
+
+
+def check_records(records):
+    if [r["editor"] for r in records] != ["egui", "code", "qt"]:
+        raise ValueError("Falta un editor o se alteró el orden")
+    if len({r["binary"] for r in records}) != 3 or not all(
+        re.fullmatch("[0-9a-f]{64}", r["binary"]) for r in records
+    ):
+        raise ValueError("Binarios duplicados o sin identificar")
+    if len({r["qpa"] for r in records}) != 1:
+        raise ValueError("Se mezclaron escritorios")
+    expected = hashlib.sha256(b"z" + document(128, 100)).hexdigest()
+    for record in records:
+        if [r["profile"] for r in record["rows"]] != ["new", "reuse"]:
+            raise ValueError("Falta el control de perfil")
+        for row in record["rows"]:
+            if row["final"] != expected:
+                raise ValueError("El contenido final no corresponde al piloto")
+            times = [row[key] for key in ("ready_ms", "first_save_ms", "gap_ms")]
+            if len(row["saves_ms"]) != 3 or not all(
+                type(t) in (int, float) and isfinite(t) and t > 0 for t in times + row["saves_ms"]
+            ):
+                raise ValueError("Duración incorrecta o serie incompleta")
+            if row["first_save_ms"] < row["ready_ms"] + row["saves_ms"][0] + 999:
+                raise ValueError("Falta la estabilización antes del primer guardado")
+            cpu = row["idle_pct"]
+            if (type(cpu) not in (int, float) or not isfinite(cpu) or cpu < 0
+                    or type(row["peak_kib"]) is not int or row["peak_kib"] <= 0
+                    or type(row["samples"]) is not int or row["samples"] < 2):
+                raise ValueError("Medición incompleta del árbol de procesos")
+
+
+def verify_job(job):
+    runner, = job["labels"]
+    qpa, arch, target = {
+        "windows-11-arm": ("windows", "x86_64", "win32-x64-archive"),
+        "windows-latest": ("windows", "x86_64", "win32-x64-archive"),
+        "macos-15": ("cocoa", "arm64", "darwin-arm64"),
+        "macos-15-intel": ("cocoa", "x86_64", "darwin"),
+    }[runner]
+    if job["conclusion"] != "success" or not re.fullmatch("[0-9a-f]{64}", job["index"]):
+        raise ValueError("Falta la verificación del paquete")
+    for r in job["records"]:
+        if (r["reference"] != ARCHIVES[target]["sha256"] or r["qpa"] != qpa or r["arch"] != arch
+                or r["index"] != job["index"] or r["isolated_desktop"] is not (runner == "windows-11-arm")):
+            raise ValueError("El trabajo no corresponde al destino o al par verificado")
+
+
+def report(data):
+    if isinstance(data, dict):
+        verify_job(data)
+        data = data["records"]
+    check_records(data)
+    yield "editor perfil ventana_ms primer_guardado_ms insertar_ms borrar_ms reinsertar_ms CPU_% RSS_MiB intervalo_ms"
+    for item in data:
+        for row in item["rows"]:
+            yield " ".join(map(str, (item["editor"], row["profile"], row["ready_ms"], row["first_save_ms"],
+                                     *row["saves_ms"], row["idle_pct"], round(row["peak_kib"] / 1024, 2),
+                                     row["gap_ms"])))
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("data", type=Path)
+    args = parser.parse_args()
+    try:
+        print(*report(json.loads(args.data.read_bytes())), sep="\n")
+    except (KeyError, OSError, TypeError, ValueError) as error:
+        parser.error(str(error))

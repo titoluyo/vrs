@@ -49,3 +49,45 @@ del índice de paquetes y de la referencia.
 Este piloto no cubre aún el presupuesto de rendimiento de G. Hacen
 falta rondas alternadas, los demás tamaños y temas y una medición
 común de tecla a repintado y de desplazamiento.
+
+## Linux con pantalla privada
+
+El [lanzador](../../save_linux.py) crea un servidor Xvfb privado y un bus
+temporal por serie. En Wayland añade Sway con XWayland desactivado y
+comprueba además el PID de la superficie enfocada y la ventana del
+compositor. Se usaron los dos ejecutables de [4c826fd](../debian13/groups/packages.json),
+Qt 6.8.2, VS Code 1.151.1 y renderizado por software. Los doce procesos
+completaron 36 guardados y conservaron el contenido al cerrar.
+
+| Escritorio | Editor | Primer guardado nuevo (ms) | Reutilizado (ms) | RSS nuevo (MiB) | Reutilizado (MiB) |
+|---|---|---:|---:|---:|---:|
+| [Xvfb](xcb.json) | egui | 2087,90 | 1559,68 | 98,33 | 89,32 |
+| Xvfb | VS Code | 11284,91 | 6439,18 | 1520,75 | 1567,89 |
+| Xvfb | Qt | 1485,86 | 1448,54 | 37,20 | 37,20 |
+| [Sway](wayland.json) | egui | 2131,17 | 1592,60 | 109,21 | 100,83 |
+| Sway | VS Code | 12226,42 | 5428,55 | 1563,41 | 1627,58 |
+| Sway | Qt | 1648,25 | 1703,59 | 45,02 | 44,69 |
+
+En Sway, egui llegó antes al primer guardado con perfil reutilizado.
+Qt tardó menos con perfil nuevo y en los dos arranques de Xvfb. En este
+equipo los intervalos de muestreo del RSS llegaron a superar los 280 ms
+y la suma de procesos puede contar memoria compartida varias veces.
+No inferir el consumo de una sesión física a partir de este piloto.
+
+Con los [requisitos de X11](../../README.md#captura-y-medida-en-linux-x11),
+psutil y dbus-run-session, ejecutar desde la raíz con las compilaciones
+Release y el ejecutable de referencia verificado. Para la segunda prueba
+se necesitan también Sway y swaymsg. En este laboratorio desechable se
+añadió `--container` para Code. No usar esa opción en un escritorio normal.
+
+```sh
+python3 parity/save_linux.py target/release/vrs-desktop "$CODE" target/qt/vrs-qt target/piloto-x11.json
+python3 parity/save_linux.py target/release/vrs-desktop "$CODE" target/qt/vrs-qt target/piloto-sway.json --wayland
+```
+
+Para revisar las muestras archivadas sin instalar Qt ni dependencias de Python
+
+```sh
+python3 -S parity/save_report.py parity/phase76g/save-trial/xcb.json
+python3 -S parity/save_report.py parity/phase76g/save-trial/wayland.json
+```

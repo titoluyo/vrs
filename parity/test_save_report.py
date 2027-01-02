@@ -1,0 +1,47 @@
+import json
+from pathlib import Path
+import unittest
+
+from reference_archive import ARCHIVES
+from save_report import report
+
+ROOT = Path(__file__).parent / "phase76g/save-trial"
+
+
+class SaveReportTests(unittest.TestCase):
+    def test_both_linux_sessions_use_the_same_packages(self):
+        packages = json.loads((ROOT.parent / "debian13/groups/packages.json").read_bytes())
+        for qpa in ("xcb", "wayland"):
+            data = json.loads((ROOT / f"{qpa}.json").read_bytes())
+            self.assertEqual(len(list(report(data))), 7)
+            self.assertEqual(data[0]["qpa"], qpa)
+            self.assertEqual(data[0]["binary"], packages["vrs-desktop"]["binary"])
+            self.assertEqual(data[2]["binary"], packages["vrs-qt"]["binary"])
+
+    def test_bad_save_or_missing_samples_are_rejected(self):
+        for mutate in (
+            lambda data: data.pop(),
+            lambda data: data[2].update(binary=data[0]["binary"]),
+            lambda data: data[1].update(qpa="windows"),
+            lambda data: data[1]["rows"][1].update(final="a" * 64),
+            lambda data: data[1]["rows"][1].update(profile="new"),
+            lambda data: data[2]["rows"][0].update(peak_kib=0),
+            lambda data: data[2]["rows"][1].update(idle_pct=float("nan")),
+            lambda data: data[0]["rows"][0].update(first_save_ms=500),
+            lambda data: data[0]["rows"][0]["saves_ms"].pop(),
+        ):
+            data = json.loads((ROOT / "wayland.json").read_bytes())
+            mutate(data)
+            with self.assertRaises(ValueError):
+                list(report(data))
+
+    def test_windows_server_is_not_windows_client(self):
+        records = json.loads((ROOT / "xcb.json").read_bytes())
+        for item in records:
+            item.update(reference=ARCHIVES["win32-x64-archive"]["sha256"], index="a" * 64,
+                        qpa="windows", arch="x86_64", isolated_desktop=False)
+        job = dict(records=records, index="a" * 64, labels=["windows-latest"], conclusion="success")
+        self.assertEqual(len(list(report(job))), 7)
+        for change in (dict(labels=["windows-11-arm"]), dict(index="b" * 64), dict(conclusion="failure")):
+            with self.assertRaises(ValueError):
+                list(report(job | change))
