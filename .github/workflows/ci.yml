@@ -9,6 +9,10 @@ on:
     paths-ignore: ['**/*.md']
   workflow_dispatch:
     inputs:
+      timing:
+        description: Medir los seis documentos Unicode con Qt y guardar solo el JSON durante un día
+        type: boolean
+        default: false
       packages:
         description: Repetir empaquetado interno y arranque desde ZIP y tar.gz
         type: boolean
@@ -177,6 +181,14 @@ jobs:
       - name: Verificar los paquetes de Qt y egui sin distribuirlos
         if: runner.os != 'Linux' && (inputs.packages || needs.plan.outputs.package_only == 'true')
         run: python -X utf8 scripts/ci_packages.py target/install --arch ${{ steps.host.outputs.arch }}
+
+      - name: Medir el árbol de procesos de Qt en el escritorio del runner
+        if: inputs.timing && runner.os != 'Linux' && needs.plan.outputs.package_only != 'true'
+        uses: ./.github/actions/steady
+        with:
+          arch: ${{ steps.host.outputs.arch }}
+          qpa: ${{ runner.os == 'Windows' && 'windows' || 'cocoa' }}
+          host: ${{ matrix.os }}
 
   usage:
     needs: [plan, check, qt]

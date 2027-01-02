@@ -1364,6 +1364,9 @@ registra primera edición, repintados al editar y pasar páginas, CPU y
 RSS del árbol con los seis documentos Unicode. Se repiten los perfiles
 base y Aurora. La salida conserva los intervalos de muestreo y verifica
 el texto en memoria y en disco después de cada proceso.
+Los [ensayos manuales de CI](parity/phase76g/steady/README.md#medición-opcional-en-actions)
+pueden registrar la serie de Qt en ambos Mac y Windows. Se distingue
+el cliente Windows 11 ARM64 con emulación de Windows Server x64.
 El [control de memoria del proceso](parity/phase76g/steady/isolated/README.md)
 permite repetir la serie sin enumerar procesos al editar. La comparación
 con egui y VS Code sigue requiriendo el mismo equipo y método de medida.

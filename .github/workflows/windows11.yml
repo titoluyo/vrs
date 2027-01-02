@@ -2,6 +2,11 @@ name: Windows 11 ARM64 con VRS x64
 
 on:
   workflow_dispatch:
+    inputs:
+      timing:
+        description: Medir los seis documentos Unicode con Qt y guardar solo el JSON durante un día
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -52,3 +57,16 @@ jobs:
       - run: cmake --install target/qt --config Release --prefix target/install
       - name: Verificar los ZIP y los cinco casos con SendInput
         run: python -X utf8 scripts/ci_packages.py target/install --arch x86_64 --windows-11-arm
+      - name: Preparar la sonda para Windows 11 x64 emulado
+        if: inputs.timing
+        run: |
+          "$env:RUNNER_TEMP/Qt/6.8.2/msvc2022_64/bin" >> $env:GITHUB_PATH
+          cmake -S qt -B target/qt -DBUILD_TESTING=ON
+      - if: inputs.timing
+        run: cmake --build target/qt --target steady-bench --config Release --parallel 2
+      - if: inputs.timing
+        uses: ./.github/actions/steady
+        with:
+          arch: x86_64
+          qpa: windows
+          host: windows-11-arm

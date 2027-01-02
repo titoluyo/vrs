@@ -213,3 +213,42 @@ documentos. Wine informó de incidencias con el menú de inicio y Bluetooth.
 Esos tiempos se descartaron. Siguen pendientes las pruebas nativas de
 esta sonda en ambos Mac y Windows 11, la validación en equipos físicos
 y la comparación de los tres productos en condiciones equivalentes.
+
+## Medición opcional en Actions
+
+La opción manual `timing` agrega esta serie al [flujo Rust](../../../.github/workflows/ci.yml)
+para macOS Intel, Apple Silicon y Windows Server x64. También está disponible
+en el [flujo de Windows 11](../../../.github/workflows/windows11.yml) para el
+cliente ARM64 con el binario MSVC x64 emulado. Los pushes, PR, etiquetas y
+ensayos exclusivos de empaquetado conservan su coste habitual. Linux se
+mide localmente para distinguir X11 y Wayland.
+
+Después de verificar la revisión y el presupuesto según [FASE76.md](../../../FASE76.md#integración-continua),
+se puede solicitar cada flujo por separado. No combinar con `retry_package`.
+
+```sh
+gh workflow run ci.yml --ref main -f packages=false -f timing=true
+gh workflow run windows11.yml --ref main -f timing=true
+```
+
+La [acción compartida](../../../.github/actions/steady/action.yml) usa
+psutil 7.2.2 para el árbol de procesos y la sonda Release de Qt 6.8.2.
+Se prueban tres rondas de seis archivos, con y sin Aurora. La [verificación](../../steady_ci.py)
+exige la arquitectura del ejecutable, el complemento gráfico, los
+36 arranques, cada repintado y la integridad del texto. El trabajo anota
+las doce filas del resumen y las huellas del JSON y del ejecutable.
+Solo se sube `target/steady.json`, con un día de retención. Para
+descargar y validar cada muestra desde la raíz, sustituir los valores
+de las dos variables por el número del flujo y el nombre del artefacto.
+
+```sh
+gh run download "$RUN" -n "$ARTEFACTO" -D "target/$ARTEFACTO"
+python3 -S parity/steady_report.py "target/$ARTEFACTO/steady.json"
+```
+
+Se mide hasta la entrega de Paint. La sonda genera las teclas dentro de Qt.
+La máquina virtual puede variar entre ejecuciones y la geometría depende
+del escritorio. Estas cifras permiten detectar casos para investigar.
+Siguen pendientes las comparaciones de los tres editores en el mismo
+equipo y con el mismo punto de observación. La entrada del sistema se
+comprueba por separado según la [ADR 0002](../../../docs/adr/0002-acreditacion-automatizada.md).
