@@ -102,7 +102,7 @@ class SessionTests(unittest.TestCase):
             self.assertIsNotNone(session.GESTURE.fullmatch(gesture), gesture)
 
     def test_search_confirms_the_copied_word_and_drag_releases_at_the_target(self):
-        events, words = [], iter(["dos café.foo", "uno", "café", "foo"])
+        events, words = [], iter(["dos café.foo", "uno", "café", "foo", "café.foo"])
 
         class Mouse(Driver):
             x = None
@@ -151,6 +151,22 @@ class SessionTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "fila 1"):
             pointer.perform("Fila 1 · doble clic en foo")
         self.assertTrue(all(call.args[1] == 1 for call in driver.button.call_args_list))
+
+    @patch.object(session.time, "sleep")
+    def test_verified_double_click_is_not_replaced_by_another_gesture(self, sleep):
+        for final in ("foo", "uno foo"):
+            driver, path = Mock(), Mock()
+            driver.origin.return_value = (0, 0, 1)
+            path.read_bytes.return_value = b"uno foo"
+            driver.clipboard.side_effect = ["uno foo", "foo", final]
+            pointer = session.Pointer(driver, "Linux", 7, path)
+            gesture = "Fila 1 · doble clic en foo"
+            if final == "foo":
+                pointer.perform(gesture)
+            else:
+                with self.assertRaisesRegex(RuntimeError, "antes de editar la fila 1"):
+                    pointer.perform(gesture)
+            self.assertEqual([call.args[1] for call in driver.button.call_args_list if call.args[0]], [1, 1, 2])
 
     def test_interrupt_before_copy_never_reads_the_clipboard(self):
         driver = Mock()

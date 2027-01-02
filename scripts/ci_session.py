@@ -37,8 +37,13 @@ class Pointer:
         self.driver.move(round(self.x + x * self.scale), round(self.y + (TOP + ROW * (row - 1)) * self.scale))
 
     def click(self, count, release=True):
+        self.intervals = []
         for i in range(1, count + 1):
             self.require_focus()
+            now = time.monotonic()
+            if i > 1:
+                self.intervals.append(round((now - previous) * 1000))
+            previous = now
             self.driver.button(True, i)
             time.sleep(0.03)
             if release or i < count:
@@ -98,6 +103,11 @@ class Pointer:
         row, count, word, target = int(match[1]), 2 if match[2] == "doble" else 3, match[3], match[4]
         self.locate_row(row)
         start = self.center(row, word)
+        if count == 2 and not target:
+            # El último doble clic de center ya seleccionó exactamente la palabra.
+            # Comprobar que sigue seleccionada sin iniciar otro gesto.
+            self.confirm(row, word)
+            return
         end = self.center(row, target) if target else None
         self.move(start, row)
         self.click(count, release=target is None)
@@ -109,6 +119,15 @@ class Pointer:
             finally:
                 # Soltar el botón aunque otra ventana interrumpa el arrastre.
                 self.driver.button(False, count)
+            line = self.path.read_bytes().decode().split("\r\n")[row - 1]
+            first, last = sorted((word, target), key=line.index)
+            self.confirm(row, line[line.index(first):line.index(last) + len(last)])
+
+    def confirm(self, row, expected):
+        time.sleep(0.1)
+        if self.copied() != expected:
+            raise RuntimeError(f"Selección incorrecta antes de editar la fila {row} · "
+                               f"intervalos de clic en ms {self.intervals}")
 
 
 def operator(driver, system, pause=PAUSE, graphics=None, input_desktop=None):

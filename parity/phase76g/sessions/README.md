@@ -142,3 +142,22 @@ xvfb-run -a -s '-screen 0 1440x960x24 -dpi 96 -noreset' dbus-run-session -- \
   python3 scripts/ci_session.py "$PREFIX" target/release/vrs-desktop \
   target/raton-fila --only mouse --linux xcb
 ```
+
+### Comprobar el gesto que se utilizará para editar
+
+En [Apple Silicon](https://github.com/titoluyo/vrs/actions/runs/53290023282)
+con `0ed073a` el cuarto paso de ratón modificó la fila 4, como se esperaba,
+pero se guardaron 69 bytes en lugar de 54. El archivo anterior contenía
+68 bytes. Esto es compatible con insertar la letra sin sustituir los 15
+bytes del emoji. No se conserva el contenido del fallo para confirmarlo.
+El trabajo se detuvo antes de P05. Consumió 10 minutos redondeados de
+cómputo estándar público, estimados en 0 USD sin almacenamiento.
+
+Al localizar la palabra ya se había realizado un doble clic y comprobado
+por copia. Repetirlo en las mismas coordenadas podía cambiar esa selección.
+El recorrido conserva el gesto verificado y comprueba que la selección
+siga presente antes de escribir. También compara el texto seleccionado
+al soltar cada arrastre. Un fallo detiene la operación antes de editar
+e informa del intervalo entre pulsaciones sin exponer el portapapeles.
+Se mantienen los cinco guardados y sus expectativas byte a byte.
+En Xvfb el informe completo coincidió con el [control previo](xcb/mouse-row.json).
