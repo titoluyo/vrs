@@ -48,6 +48,20 @@ def switch(driver, app, observe, *, cancel, return_row=False):
         driver.control(False)
 
 
+def child_processes(pid):
+    import psutil
+
+    return psutil.Process(pid).children(recursive=True)
+
+
+def check_exit(children):
+    import psutil
+
+    _, running = psutil.wait_procs(children, timeout=10)
+    if running:
+        raise SwitchTimeout("Quedaron procesos de la referencia al cerrar")
+
+
 def exercise(root, command, system, driver, env, desktop, code, *, return_row=False):
     original = files(root)
     steps = []
@@ -110,12 +124,15 @@ def exercise(root, command, system, driver, env, desktop, code, *, return_row=Fa
         key("ctrl+z")
         snap("undo", filename)
         if reference:
+            children = child_processes(app.pid)
             if not close_reference(driver, app, window, filename):
                 raise RuntimeError("La referencia perdió el foco antes de cerrar")
         else:
             key("ctrl+q" if code else "ctrl+shift+w")
         with checkpoint("cierre", steps):
             wait(lambda: app.poll() is not None, "El editor no se cerró", 25)
+        if reference:
+            check_exit(children)
         if app.returncode or files(root) != original:
             raise ValueError("Cierre anómalo o contenido alterado")
     return dict(binary=digest(command[0]), qpa=env["QT_QPA_PLATFORM"], steps=steps)

@@ -7,6 +7,7 @@ import sys
 from tempfile import TemporaryDirectory
 
 from cargo_notices import ROOT
+from ci_packages import diagnostic
 from ci_save import reference
 from native_input import Windows
 from save_trial import launch_command
@@ -37,14 +38,12 @@ def main():
     with TemporaryDirectory() as tmp:
         work = Path(tmp)
         binary, archive = reference(work, "Windows", "x86_64")
-        for n in range(3):
-            for return_row in (False, True):
-                name = ("up" if return_row else "escape") + str(n + 1)
+        with runner_desktop() as desktop:
+            for name in ("escape1", "up1", "escape2", "up2", "escape3", "up3"):
                 try:
-                    with runner_desktop() as desktop:
-                        data = measure(work / name, binary, desktop, return_row)
+                    data = measure(work / name, binary, desktop, name.startswith("up"))
                 except Exception as error:
-                    detail = str(error) if type(error) is SwitchTimeout else type(error).__name__
+                    detail = str(error) if type(error) is SwitchTimeout else diagnostic(error)
                     print(f"::error::P03 referencia {name} · {detail}", flush=True)
                     failed.append(name)
                     continue

@@ -57,9 +57,11 @@ class SwitchTests(unittest.TestCase):
     @patch("switch_trial.sleep")
     @patch("switch_trial.send")
     @patch("switch_trial.wait_title")
+    @patch("switch_trial.child_processes", return_value=["child"])
+    @patch("switch_trial.check_exit")
     @patch("switch_trial.close_reference")
     def test_windows_reference_observes_actual_file_without_assuming_cancellation(
-            self, close, title, send, sleep, editor):
+            self, close, check, children, title, send, sleep, editor):
         editor.return_value.__enter__.return_value = self.app
         self.driver.user.GetForegroundWindow.return_value = 19
         self.driver.owner.return_value = self.app.pid
@@ -81,6 +83,8 @@ class SwitchTests(unittest.TestCase):
             self.assertNotIn("privado", str(result))
             self.driver.under_control.assert_called_with("Up" if up else "Escape")
             close.assert_called_with(self.driver, self.app, 19, name)
+            children.assert_called_with(self.app.pid)
+            check.assert_called_with(["child"])
 
     def test_control_is_not_command_on_mac(self):
         driver = Mock(KEYS=Mac.KEYS, MODS=Mac.MODS)

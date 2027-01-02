@@ -167,3 +167,23 @@ de cancelar con Escape.
 En Xvfb y Sway anidado esta variante mantuvo a.txt en los tres editores.
 Los seis registros coincidieron con los de Escape al cambiar únicamente
 la etiqueta del paso de cancel a return-row.
+
+### Aislamiento de la referencia
+
+El [primer trabajo](https://github.com/titoluyo/vrs/actions/runs/53319258337)
+y [su repetición](https://github.com/titoluyo/vrs/actions/runs/53319881091)
+en `51a9100` terminaron con error en up2, el cuarto lanzamiento, con
+un escritorio distinto por proceso. Los seis recorridos de Escape
+dejaron b.txt activo. Las cuatro observaciones completas de ↑ dejaron
+a.txt activo. Cada trabajo consumió cinco minutos redondeados de
+cómputo público estándar. Las anotaciones no indican dónde se produjo
+el RuntimeError y no se combinan resultados parciales para aceptar la
+referencia.
+
+El siguiente control comparte un escritorio privado de Windows entre
+los seis lanzamientos, mantiene separados los proyectos y perfiles,
+comprueba el cierre de los procesos secundarios y registra las ubicaciones
+del error sin títulos ni rutas locales. [El verificador](../../switch_reference.py)
+exige un trabajo correcto, tres observaciones idénticas por gesto,
+el ZIP de referencia, el mismo ejecutable y deshacer sobre el documento
+observado.

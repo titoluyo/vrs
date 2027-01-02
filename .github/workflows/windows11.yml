@@ -62,6 +62,8 @@ jobs:
           if ("${{ inputs.compare || inputs.groups || inputs.timing }}" -eq "true") {
             throw "La referencia de P03 se mide por separado"
           }
+          python -m pip install --only-binary=":all:" psutil==7.2.2
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
           python -X utf8 scripts/ci_switch_reference.py
       - name: Preparar herramientas x64 y Qt Widgets
         if: ${{ !inputs.switch_reference }}
