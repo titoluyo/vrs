@@ -1,6 +1,7 @@
 """Repetir el empaquetado interno y probar Qt desde los archivos recuperados."""
 
 import argparse
+from contextlib import nullcontext
 import json
 from pathlib import Path
 import platform
@@ -16,6 +17,7 @@ import macos_candidate as mac
 from packaged_recovery import extracted
 import smoke_install
 import windows_candidate as windows
+from windows_desktop import runner_desktop
 
 
 QT = "6.8.2"
@@ -100,10 +102,11 @@ def main():
         executable = (windows if system == "Windows" else mac).executable(recovered / "vrs-desktop")
         qpa = "windows" if system == "Windows" else "cocoa"
         graphics = software_graphics(work / "gráficos") if system == "Windows" else None
-        session = ci_session.run(recovered / "vrs-qt", executable, work / "sesión", system, qpa,
-                                 graphics=graphics, windows_arm=args.windows_11_arm)
+        with runner_desktop() if args.windows_11_arm else nullcontext() as startup:
+            session = ci_session.run(recovered / "vrs-qt", executable, work / "sesión", system, qpa,
+                                     graphics=graphics, windows_arm=args.windows_11_arm, startupinfo=startup)
         if args.windows_11_arm:
-            session.update(host="arm64", emulation="x86_64", index=result["index"],
+            session.update(isolated_desktop=True, host="arm64", emulation="x86_64", index=result["index"],
                            revision=result["inventory"]["inventory_revision"])
         print("INFORME", json.dumps(session, ensure_ascii=False, sort_keys=True), flush=True)
         failed = [name for name, case in session["cases"].items() if not case["passed"]]

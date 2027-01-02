@@ -10,7 +10,7 @@ persona ni un equipo físico. El informe declara `mode: automated`.
 | [Windows Server 2025 x64](windows-server.json) | `e599f62` | [Cinco casos correctos](https://github.com/titoluyo/vrs/actions/runs/53043003358) |
 | [macOS 15 Apple Silicon](macos-arm64.json) | `4d03451` | [Cinco casos correctos](https://github.com/titoluyo/vrs/actions/runs/53045672491), sin Rosetta |
 | [macOS 15 Intel](macos-intel.json) | `4d03451` | [Cinco casos correctos](https://github.com/titoluyo/vrs/actions/runs/53045676481) |
-| Windows 11 | — | Sin ejecutar. Windows Server no lo acredita |
+| Windows 11 ARM64 | `1884f59` | ZIP y arranque correctos. Entrada bloqueada por otra ventana |
 
 La [matriz completa de `b81a7f7`](https://github.com/titoluyo/vrs/actions/runs/53047455514)
 repitió los cinco casos en los tres sistemas ejecutados y pasó sus diez trabajos.
@@ -61,5 +61,17 @@ distintas. El informe incluye la revisión del inventario y la suma del índice.
 La aceptación requiere cinco casos correctos con SendInput, cierre normal
 y bytes comprobados. La validación local de los controles de plataforma
 cubre Windows Server, Windows 10, CPU x64, ABI incorrecta, Qt ARM y
-complemento sin pantalla como casos negativos. Falta ejecutar el recorrido
+complemento sin pantalla como casos negativos. Falta completar el recorrido
 en el cliente. Los paquetes temporales son de uso interno.
+
+
+En el [primer ensayo](https://github.com/titoluyo/vrs/actions/runs/53263339453)
+pasaron la comprobación del cliente, la construcción, la reproducción de los
+dos ZIP y el arranque de Qt. Una ventana de cuenta de Microsoft retuvo el
+primer plano en los cinco casos. Ninguno acredita la entrada.
+
+Para repetir, ejecutar `gh workflow run windows11.yml --ref main` desde
+este repositorio. El recorrido usa ahora un escritorio temporal del runner
+hospedado por GitHub. Solo los editores heredan el escritorio de prueba.
+Se mantiene la comprobación del foco por proceso y al salir se restaura el
+escritorio original. Los paquetes siguen siendo internos.

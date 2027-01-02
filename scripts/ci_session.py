@@ -72,14 +72,14 @@ class Pointer:
             self.driver.button(False, count)
 
 
-def operator(driver, system, pause=PAUSE, graphics=None):
+def operator(driver, system, pause=PAUSE, graphics=None, startupinfo=None):
     """Abrir la ventana real, comprobar su foco antes de cada tecla y esperar su cierre."""
     def operate(command, home, env, keys):
         if graphics and command[0].name == "vrs-desktop.exe":
             # Solo para máquinas sin GPU. No forma parte del paquete verificado.
             shutil.copyfile(graphics, command[0].parent / "opengl32.dll")
         trace = []
-        with subprocess.Popen(command, cwd=home, env=env) as app:
+        with subprocess.Popen(command, cwd=home, env=env, startupinfo=startupinfo) as app:
             try:
                 driver.focus(app.pid)
                 time.sleep(1)
@@ -117,7 +117,7 @@ def session_cases():
     return recovery_cases(True, clipboard=True, full_input=True)
 
 
-def run(prefix, desktop, output, system, qpa, only=None, graphics=None, *, windows_arm=False):
+def run(prefix, desktop, output, system, qpa, only=None, graphics=None, *, windows_arm=False, startupinfo=None):
     """Ejecutar cada caso por separado para conservar los demás resultados si uno falla."""
     output.mkdir(parents=True, exist_ok=False)
     driver = DRIVERS[system]()
@@ -127,7 +127,8 @@ def run(prefix, desktop, output, system, qpa, only=None, graphics=None, *, windo
             continue
         try:
             report = _guided(prefix, output / name, system, qpa, {name: case}, desktop, False,
-                             operator(driver, system, graphics=graphics), windows_arm=windows_arm)
+                             operator(driver, system, graphics=graphics, startupinfo=startupinfo),
+                             windows_arm=windows_arm)
             results[name] = dict(passed=True, steps=report[name], runtime=report["diagnostic"]["runtime"],
                                  binaries=report["binaries"])
         except (OSError, RuntimeError, TimeoutError, ValueError, subprocess.SubprocessError) as error:
