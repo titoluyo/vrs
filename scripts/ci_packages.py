@@ -79,6 +79,7 @@ def main():
     parser.add_argument("--windows-11-arm", action="store_true",
                         help="Exigir Windows 11 ARM64 y probar el paquete x64 emulado")
     parser.add_argument("--compare", action="store_true", help="Comparar guardados con VS Code en el runner")
+    parser.add_argument("--mac-memory", action="store_true", help="Medir RSS en un Mac desechable")
     args = parser.parse_args()
     system = platform.system()
     if args.windows_11_arm and system != "Windows":
@@ -116,6 +117,15 @@ def main():
         if failed:
             raise RuntimeError("Recorridos con entrada del sistema sin completar")
         print(f"::notice::Entrada del sistema correcta · {', '.join(session['cases'])}")
+        if args.mac_memory:
+            if system != "Darwin":
+                raise ValueError("Se requiere macOS para el control de memoria de CI")
+            sys.path.insert(0, str(ROOT / "parity"))
+            import memory_trial
+
+            data = memory_trial.run(work, system, executable, mac.executable(recovered / "vrs-qt"))
+            data.update(arch=args.arch, index=result["index"])
+            print("::notice::VRS memory " + json.dumps(data, separators=(",", ":")), flush=True)
         if args.compare:
             import ci_save
 

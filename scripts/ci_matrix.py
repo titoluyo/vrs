@@ -53,7 +53,11 @@ def reason(event, payload, ref):
 def package_retry(event, payload):
     if event != "workflow_dispatch":
         return None
-    runner = payload.get("inputs", {}).get("retry_package", "none")
+    inputs = payload.get("inputs", {})
+    runner = inputs.get("retry_package", "none")
+    if inputs.get("mac_memory") == "true" and (runner not in ("macos-15", INTEL)
+                                               or inputs.get("compare") == "true"):
+        raise ValueError("Indicar un Mac con retry_package y separar el piloto de guardado")
     if runner == "none":
         return None
     if runner not in ("windows-latest", "macos-15", INTEL):
