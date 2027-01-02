@@ -1,0 +1,43 @@
+{
+  "run_id": 53271931949,
+  "id": 164974360422,
+  "head_sha": "ffb713f3a410ea289b3fc79977c5289563c0a60b",
+  "labels": [
+    "ubuntu-latest"
+  ],
+  "started_at": "2027-01-02T08:24:52Z",
+  "completed_at": "2027-01-02T08:25:03Z",
+  "conclusion": "success",
+  "archives": [
+    {
+      "commit": "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d",
+      "count": 96,
+      "delta": {},
+      "manifest_sha256": "dde1f4c3c26ab595d66cce9935b2c7873414b4d887d0b59b3a5bf9dbe441deb8",
+      "resources": "Visual Studio Code.app/Contents/Resources/app",
+      "sha256": "fefeda8bc56185c816290a444ec71713c9e3f4d1c32c609ba05a5dd73f57d1af",
+      "target": "darwin",
+      "version": "1.151.1"
+    },
+    {
+      "commit": "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d",
+      "count": 96,
+      "delta": {},
+      "manifest_sha256": "dde1f4c3c26ab595d66cce9935b2c7873414b4d887d0b59b3a5bf9dbe441deb8",
+      "resources": "Visual Studio Code.app/Contents/Resources/app",
+      "sha256": "c802ae7f615d363eb5c1b7e69618b8abf5d7423be6cf513966054431a018e643",
+      "target": "darwin-arm64",
+      "version": "1.151.1"
+    },
+    {
+      "commit": "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d",
+      "count": 96,
+      "delta": {},
+      "manifest_sha256": "dde1f4c3c26ab595d66cce9935b2c7873414b4d887d0b59b3a5bf9dbe441deb8",
+      "resources": "5333c1dd67/resources/app",
+      "sha256": "4e6ab3d7468ea9c0aeb743c81a38af44031605be9e410f62d6f830ed5e46d75a",
+      "target": "win32-x64-archive",
+      "version": "1.151.1"
+    }
+  ]
+}

@@ -119,3 +119,22 @@ La anotación contiene los cambios respecto de [builtin-linux.json](builtin-linu
 con `null` para las bajas, y la huella del inventario completo serializado
 con `json.dumps(manifests, sort_keys=True).encode()`. Esta validación de
 los medios de instalación no acredita una sesión gráfica.
+
+### Resultado de las referencias 1.151.1
+
+El [trabajo de verificación](https://github.com/titoluyo/vrs/actions/runs/53271931949)
+sobre `ffb713f` cotejó los tres ZIP oficiales. El laboratorio local recibió
+HTTP 403 al consultar el servidor de actualizaciones. El runner de Ubuntu
+completó las descargas y el análisis en un trabajo de 11 segundos.
+Las [anotaciones de los ZIP](phase76g/reference-job.json) coinciden en
+versión, revisión y los 96 manifiestos de [Linux](builtin-linux.json).
+La [prueba de integridad](test_reference_archive.py) recalcula la huella
+del inventario Linux y la contrasta con cada destino.
+
+| Destino | Directorio de recursos dentro del ZIP |
+|---|---|
+| macOS x64 y ARM64 | `Visual Studio Code.app/Contents/Resources/app` |
+| Windows x64 | `5333c1dd67/resources/app` |
+
+La ruta de Windows incluye un prefijo de la revisión. Consultar el campo
+`resources` antes de buscar los manifiestos en una versión posterior.

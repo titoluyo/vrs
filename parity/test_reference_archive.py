@@ -40,6 +40,22 @@ class ReferenceArchiveTests(unittest.TestCase):
             self.assertIn(f"/{LOCK['version']}/{target}/stable", url(target))
         self.assertEqual(list(self.path.parent.iterdir()), [self.path])
 
+    def test_official_archives_match_the_linux_manifest_inventory(self):
+        root = Path(__file__).parent
+        job = json.loads((root / "phase76g/reference-job.json").read_bytes())
+        self.assertEqual(job["conclusion"], "success")
+        self.assertEqual([a["target"] for a in job["archives"]], sorted(ARCHIVES))
+        linux = json.loads((root / "builtin-linux.json").read_bytes())
+        for entry in job["archives"]:
+            target = entry["target"]
+            with self.subTest(target=target):
+                self.assertEqual(entry["version"], LOCK["version"])
+                self.assertEqual(entry["commit"], LOCK["commit"])
+                self.assertEqual(entry["sha256"], ARCHIVES[target]["sha256"])
+                self.assertEqual(entry["count"], len(linux))
+                self.assertEqual(entry["delta"], {})
+                self.assertEqual(entry["manifest_sha256"], hashlib.sha256(json.dumps(linux, sort_keys=True).encode()).hexdigest())
+
     def test_notice_recovers_changed_added_and_removed_hashes(self):
         baseline = json.loads(Path(__file__).with_name("builtin-linux.json").read_bytes())
         changed, removed = list(baseline)[:2]
