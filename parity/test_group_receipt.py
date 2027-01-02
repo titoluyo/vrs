@@ -26,7 +26,8 @@ class Receipts(unittest.TestCase):
 
     def test_published_reports(self):
         folder = ROOT / "groups/native"
-        self.assertTrue((folder / "windows-11-arm.json").is_file())
+        self.assertEqual({p.stem for p in folder.glob("*.json")},
+                         {"windows-11-arm", "macos-15", "macos-15-intel"})
         for path in folder.glob("*.json"):
             data = json.loads(path.read_bytes())
             self.assertEqual(data["labels"], [path.stem])

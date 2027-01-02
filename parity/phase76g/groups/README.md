@@ -124,6 +124,7 @@ planificación cuando procede. El cómputo estándar público se estima en
 |---|---|---|---|---:|
 | Windows 11 ARM64 con x64 emulado | `6bb1b06` | [165013377658](https://github.com/titoluyo/vrs/actions/runs/53284118272) | [Qt y egui](native/windows-11-arm.json) | 17 |
 | macOS Apple Silicon | `d4c2c11` | [165036477667](https://github.com/titoluyo/vrs/actions/runs/53291355123) | [Qt y egui](native/macos-15.json) | 12 |
+| macOS Intel | `006f63c` | [165040413277](https://github.com/titoluyo/vrs/actions/runs/53292619320) | [Qt y egui](native/macos-15-intel.json) | 19 |
 
 ## Posición visible en las capturas sin sondas
 
@@ -170,3 +171,16 @@ cuando caduca una espera. También requiere que aparezca el indicador
 de cambios tras escribir y antes de cerrar el primer grupo. No se reenvía
 la tecla ni se reintenta el guardado. La causa del primer fallo no está
 confirmada.
+
+La repetición de Intel terminó con los 14 estados esperados. No se
+reprodujo la espera agotada. Los tres trabajos verifican la entrada
+del sistema y la recuperación en los paquetes de cada revisión. En
+los tres se usó la referencia de Linux solo para las posiciones y
+cambios lógicos. Falta capturar y contrastar la referencia nativa de
+cada Mac y del cliente Windows.
+
+```sh
+python3 -S parity/group_receipt.py 165013377658 parity/phase76g/groups/native/windows-11-arm.json
+python3 -S parity/group_receipt.py 165036477667 parity/phase76g/groups/native/macos-15.json
+python3 -S parity/group_receipt.py 165040413277 parity/phase76g/groups/native/macos-15-intel.json
+```

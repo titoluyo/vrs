@@ -14,6 +14,13 @@ paridad, la accesibilidad y la validación de rendimiento.
 | macOS Apple Silicon | Rust, CTest y [arranque reubicado nativo sin Rosetta](macos/README.md#ejecución-nativa-en-actions), [menú](macos/README.md#menú-global) [selección en AppKit](LECTORES.md) y [entrada del sistema automatizada](sessions/README.md) con recuperación | Retina, menú con teclado, IME, VoiceOver, firma, rendimiento y prueba con dos pantallas |
 | Windows 11 x64 | [MSVC con instalación y arranque en CI](windows/README.md), [selección por UI Automation](LECTORES.md), [compilación cruzada con Qt y CXX usando MinGW](mingw/README.md) [ejecución bajo Wine](wine/README.md) y [entrada del sistema automatizada](sessions/README.md) con recuperación en Windows Server 2025 x64 y Windows 11 ARM64 bajo emulación | Comprobar Windows 11 x64 nativo sin SDK. DPI por monitor, AltGr, IME, Narrador y rendimiento |
 
+El [control de P05](groups/README.md) añadió siete posiciones y comprobaciones
+de guardado en ambos editores en los cinco destinos, con Xvfb, Sway anidado,
+ambas arquitecturas de macOS y Windows 11 ARM64 con x64 emulado.
+El control adicional de alternancia y posición visible solo se ejecutó
+en Linux. Sigue abierta la [diferencia de RSS en Mac](save-trial/memory/README.md)
+y se mantiene la [precaución sobre Cortar en egui](release-order/README.md).
+
 El [ensayo de rendimiento de Qt](steady/README.md) incluye comandos para
 cada destino. Se puede enviar el JSON sin el proyecto ni capturas personales.
 El lanzador verifica 36 procesos por perfil gráfico y distingue la

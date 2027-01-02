@@ -21,7 +21,17 @@ y el portapapeles permanecen intactos en los seis intentos.
 
 - [Windows 11 ARM64 con x64 emulado](parity/phase76g/groups/README.md#resultados-de-los-paquetes-recuperados)
   pasó los cinco recorridos y P05 en ambos editores en `6bb1b06`.
-  Apple Silicon completó los mismos controles en `d4c2c11`.
+  Apple Silicon completó los mismos controles en `d4c2c11` e Intel en
+  `006f63c`. La repetición de Intel ya comprueba el indicador de cambios
+  antes de cerrar el primer grupo. Los tres registros están cotejados
+  con las anotaciones públicas y los índices de sus paquetes.
+- Las doce ejecuciones de P05 y memoria de enero, desde `d374eed` hasta
+  `006f63c`, sumaron 238 minutos redondeados según `scripts/ci_usage.py`,
+  incluidos fallos y cancelaciones. Se estiman 0 USD de cómputo público
+  estándar, sin almacenamiento. No se modificaron presupuestos.
+  Consultar las [limitaciones de las sondas en Mac](parity/phase76g/save-trial/memory/README.md#límites-del-control-de-macos)
+  y los [controles de ratón](parity/phase76g/sessions/README.md#comprobación-de-la-fila-antes-de-seleccionar)
+  antes de repetir un trabajo.
 
 - `a7524bb` conserva el tamaño de un mosaico de 375 puntos al dividir y
   buscar. Pasó la [matriz con paquetes](https://github.com/titoluyo/vrs/actions/runs/53265025129)

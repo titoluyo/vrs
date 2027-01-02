@@ -1,0 +1,132 @@
+{
+  "run_id": 53292619320,
+  "id": 165040413277,
+  "head_sha": "006f63c2c7a3445b4d3eb3d1b22a8c89af78ebfc",
+  "labels": [
+    "macos-15-intel"
+  ],
+  "started_at": "2027-01-02T11:44:31Z",
+  "completed_at": "2027-01-02T12:01:02Z",
+  "conclusion": "success",
+  "records": [
+    {
+      "binary": "678e49c8ccd8fc4dfa114797dac5986540d18d9cccdb06f8c10c90d7ce0bdc55",
+      "qpa": "cocoa",
+      "steps": [
+        {
+          "step": "A",
+          "dirty": false,
+          "file": "e3673c35632eec8195fe8511912ce4bd977ca4b671da4ca89d71cedf4ed7780c",
+          "line": 1,
+          "column": 1
+        },
+        {
+          "step": "split",
+          "dirty": false,
+          "file": "e3673c35632eec8195fe8511912ce4bd977ca4b671da4ca89d71cedf4ed7780c",
+          "line": 1,
+          "column": 1
+        },
+        {
+          "step": "jump",
+          "dirty": false,
+          "file": "e3673c35632eec8195fe8511912ce4bd977ca4b671da4ca89d71cedf4ed7780c",
+          "line": 150,
+          "column": 1
+        },
+        {
+          "step": "edited",
+          "dirty": true,
+          "file": "e3673c35632eec8195fe8511912ce4bd977ca4b671da4ca89d71cedf4ed7780c",
+          "line": 1,
+          "column": 2
+        },
+        {
+          "step": "undo",
+          "dirty": false,
+          "file": "e3673c35632eec8195fe8511912ce4bd977ca4b671da4ca89d71cedf4ed7780c",
+          "line": 1,
+          "column": 1
+        },
+        {
+          "step": "closed",
+          "dirty": true,
+          "file": "e3673c35632eec8195fe8511912ce4bd977ca4b671da4ca89d71cedf4ed7780c",
+          "line": 1,
+          "column": 2
+        },
+        {
+          "step": "save",
+          "dirty": false,
+          "file": "c8de9083115cc51a0a1e7c87a9620d907515140743d82dabae463533e6478119",
+          "line": 1,
+          "column": 2
+        }
+      ],
+      "editor": "egui",
+      "arch": "x86_64",
+      "index": "a8f7602a92b4f43a35ed9029d51e6f08e580de549c7e5c50967aa570ccaec19c",
+      "isolated_desktop": false
+    },
+    {
+      "binary": "e88c6ecabb8355643ac6d2446b061212d9519f1917f7114343a28970f5ba3c32",
+      "qpa": "cocoa",
+      "steps": [
+        {
+          "step": "A",
+          "dirty": false,
+          "file": "e3673c35632eec8195fe8511912ce4bd977ca4b671da4ca89d71cedf4ed7780c",
+          "line": 1,
+          "column": 1
+        },
+        {
+          "step": "split",
+          "dirty": false,
+          "file": "e3673c35632eec8195fe8511912ce4bd977ca4b671da4ca89d71cedf4ed7780c",
+          "line": 1,
+          "column": 1
+        },
+        {
+          "step": "jump",
+          "dirty": false,
+          "file": "e3673c35632eec8195fe8511912ce4bd977ca4b671da4ca89d71cedf4ed7780c",
+          "line": 150,
+          "column": 1
+        },
+        {
+          "step": "edited",
+          "dirty": true,
+          "file": "e3673c35632eec8195fe8511912ce4bd977ca4b671da4ca89d71cedf4ed7780c",
+          "line": 1,
+          "column": 2
+        },
+        {
+          "step": "undo",
+          "dirty": false,
+          "file": "e3673c35632eec8195fe8511912ce4bd977ca4b671da4ca89d71cedf4ed7780c",
+          "line": 1,
+          "column": 1
+        },
+        {
+          "step": "closed",
+          "dirty": true,
+          "file": "e3673c35632eec8195fe8511912ce4bd977ca4b671da4ca89d71cedf4ed7780c",
+          "line": 1,
+          "column": 2
+        },
+        {
+          "step": "save",
+          "dirty": false,
+          "file": "c8de9083115cc51a0a1e7c87a9620d907515140743d82dabae463533e6478119",
+          "line": 1,
+          "column": 2
+        }
+      ],
+      "editor": "qt",
+      "arch": "x86_64",
+      "index": "a8f7602a92b4f43a35ed9029d51e6f08e580de549c7e5c50967aa570ccaec19c",
+      "isolated_desktop": false
+    }
+  ],
+  "index": "a8f7602a92b4f43a35ed9029d51e6f08e580de549c7e5c50967aa570ccaec19c"
+}
