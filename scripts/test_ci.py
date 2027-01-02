@@ -292,3 +292,15 @@ class UsageTests(unittest.TestCase):
         self.assertIn("gratuito (0 USD)", summary)
         self.assertIn("En privado el equivalente bruto sería 0.154 USD", summary)
         self.assertIn("Excluidos · 3", lines[-1])
+
+    def test_windows_client_counts_time_without_assuming_a_private_rate(self):
+        job = dict(name="client", labels=["windows-11-arm"], runner_id=7, steps=[{}],
+                   conclusion="failure", run_attempt=1, started_at="2027-01-02T07:15:10Z",
+                   completed_at="2027-01-02T07:26:58Z")
+        lines = list(report([job, dict(job, run_attempt=2)]))
+        self.assertIn("| 1 | client | failure | 708 | 12 | Sin estimación |", lines)
+        summary = "\n".join(lines)
+        self.assertIn("Minutos redondeados de los trabajos medidos · 12", summary)
+        self.assertIn("12 minutos sin tarifa verificada", summary)
+        self.assertNotIn("equivalente bruto", summary)
+        self.assertIn("Excluidos · 0", lines[-1])

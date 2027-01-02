@@ -90,3 +90,10 @@ copiado. Con el ejecutable Qt de `7e3c3ec` en Xvfb pasaron los cinco gestos,
 incluidos los arrastres en ambas direcciones y la selección de un emoji
 compuesto. Los bytes guardados tras cada gesto coincidieron. Este control
 local ejercita el controlador de entrada con el ejecutable compilado.
+
+Para comprobar la duración, ejecutar `python3 scripts/ci_usage.py ID`
+con el número de la ejecución. Los dos primeros intentos de Windows 11
+sumaron 712 y 708 segundos, 12 minutos redondeados cada uno. El informe
+cuenta el tiempo de `windows-11-arm` incluso si falla. Separa la gratuidad
+del cómputo estándar público del precio hipotético en privado, que queda
+sin estimar para este runner.
