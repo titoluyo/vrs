@@ -101,7 +101,7 @@ def run(work, system, egui, qt):
     rows = []
     for n, name in enumerate(ORDER):
         if system == "Darwin":
-            print(f"::notice::Inicio de memoria {n + 1}/{len(ORDER)} · {name}", flush=True)
+            print(f"Inicio de memoria {n + 1}/{len(ORDER)} · {name}", flush=True)
         home = work / f"memory-{n}"
         home.mkdir()
         env = environment(home, system, qpa)

@@ -140,3 +140,12 @@ Las anotaciones no localizan la llamada que originó la demora. No se
 atribuye al editor ni a la consulta de USS. Los minutos incluyen los
 trabajos de planificación. Cómputo estándar público estimado en 0 USD,
 sin almacenamiento.
+
+El [primer trabajo independiente de Intel](https://github.com/titoluyo/vrs/actions/runs/53290028098)
+terminó con éxito en `0ed073a` (18 minutos redondeados, 0 USD de cómputo
+público). GitHub solo conservó diez anotaciones.
+Los avisos de progreso ocuparon las posiciones del informe final. No había
+artefactos y la API de registros devolvió `Forbidden`. No se infieren
+medidas de ese trabajo. Desde la siguiente revisión los mensajes de
+inicio solo se escriben en el registro. Las anotaciones se reservan
+para los controles y el resultado.
