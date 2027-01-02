@@ -26,7 +26,7 @@ G está abierta. No retirar egui en H hasta validar los cinco destinos.
   Con tres grupos aún se pedían 729 puntos y con quince, 2421.
 - El commit que introduce este archivo contiene el paso siguiente.
   [GroupScroll](qt/group_scroll.h) limita el desplazamiento al centro y
-  reserva ancho para dos grupos. [Shell](qt/shell.cpp) muestra el grupo
+  reserva ancho para un grupo y muestra dos cuando caben. [Shell](qt/shell.cpp) muestra el grupo
   enfocado. La primera versión desplazaba al grupo anterior porque Qt aún
   estaba actualizando la barra. La conexión en cola consulta el grupo
   vigente mediante QPointer y comprueba su padre al procesar el evento.
@@ -95,7 +95,7 @@ registros bajo target/g76/overflow no estarán en otro clon.
 
 0. Completar en Omarchy lo que requiere a una persona, según la
    [lista de pendientes](parity/phase76g/omarchy/README.md#pendiente-en-este-equipo).
-   Decidir también si VRS debe caber en un mosaico de 375 puntos.
+   Confirmar el ajuste a 375 puntos en el medio mosaico de Hyprland.
 1. Probar el desplazamiento manual y por teclado con varios grupos en
    Omarchy. En un proyecto temporal abrir un archivo largo, dividir con
    Ctrl+\\, abrir Buscar en archivos y repetir las divisiones hasta ver
@@ -123,8 +123,7 @@ registros bajo target/g76/overflow no estarán en otro clon.
    commit y push por etapa y cotejar el SHA de main.
 3. Completar la matriz de G. Los 46 pasos de Linux no certifican paridad
    visual de P01–P06. Siguen pendientes las sesiones físicas de Linux X11 y
-   Wayland y el recorrido automatizado en Windows 11, que necesita publicar un
-   flujo nuevo con permiso `workflow`. Registrar por destino
+   Wayland. Para Windows 11 consultar los [resultados del recorrido](parity/phase76g/sessions/README.md). Registrar por destino
    referencias, foco, IME, accesibilidad con lector, rendimiento frente a
    egui y VS Code, instalación limpia sin SDK y recuperación con el paquete
    anterior. Separar compilación cruzada, ejecución nativa y sesión física.

@@ -31,6 +31,8 @@ SearchPanel::SearchPanel(Window &window, vrs::Session &session, Shell *parent)
     layout->setSpacing(5);
     layout->addWidget(heading);
     auto *input = new QHBoxLayout;
+    // Conservar espacio para el campo y los cuatro botones en mosaicos estrechos.
+    query->setMinimumWidth(24);
     query->setObjectName("searchText");
     query->setPlaceholderText(tr("Search"));
     input->addWidget(query, 1);

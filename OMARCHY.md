@@ -122,6 +122,16 @@ done
 Cada salida debe ser 0. Si falla, incluye el archivo nav correspondiente y
 el tamaño de pantalla. No cambies la configuración global para que pase.
 
+Para reproducir el fallo de medio mosaico en Hyprland, deja la terminal
+ocupando media pantalla y repite con el factor 2. Anota la escala del
+monitor, el ancho que asigna Hyprland y si la ventana invade el otro
+mosaico al dividir o buscar. Una pasada a pantalla completa sirve de control.
+
+```bash
+QT_SCALE_FACTOR=2 "$b/navigation-test" -platform wayland >"$out/nav-mosaico.log" 2>&1
+printf 'mosaico factor=2 salida=%s\n' "$?" | tee -a "$out/navegacion.txt"
+```
+
 ## 4. Empaquetado y recuperación con egui
 
 Con la terminal visible junto al editor, inicia el [recorrido de Arch](packaging/arch/README.md#probar-qt-y-la-recuperación-en-un-solo-comando).

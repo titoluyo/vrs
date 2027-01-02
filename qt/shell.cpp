@@ -26,6 +26,7 @@ QWidget *section(QWidget *parent, const QString &title, QVBoxLayout *&body, QHBo
     bar->setStyleSheet("background:#2b2b2b;");
     row = arrange<QHBoxLayout>(bar);
     auto *caption = new QLabel(title, bar);
+    decorative(caption);
     caption->setStyleSheet("background:#181818; padding:0 16px;");
     row->addWidget(caption);
     row->addStretch();
@@ -101,6 +102,7 @@ Shell::Shell(Window &window, vrs::Session &session, QSettings *settings)
     close->setObjectName("closePanel");
     connect(close, &QToolButton::clicked, this, &Shell::togglePanel);
     info = new QLabel(tr("No diagnostics available."), panel);
+    decorative(info);
     info->setMargin(14);
     body->addWidget(info, 1, Qt::AlignTop);
     center->addWidget(panel);
@@ -170,7 +172,8 @@ void Shell::fitColumns() {
                           - columns->handleWidth() * (int(primary) + int(auxiliary));
     // Al estrechar, cede primero el editor, después el explorador y por
     // último la barra secundaria. Al ampliar, solo crece el centro.
-    const int reserve = std::max(216, center->minimumSizeHint().width());
+    const int preferredGroups = strip->preferredWidth();
+    const int reserve = std::max({216, center->minimumSizeHint().width(), preferredGroups});
     int remaining = available;
     const auto fit = [&](QWidget *view, int &width, int minimum, int other) {
         if (view->isHidden())
@@ -183,7 +186,23 @@ void Shell::fitColumns() {
     };
     fit(sideViews, primaryWidth, 170, auxiliary ? secondaryWidth : 0);
     fit(secondary, secondaryWidth, 162, 0);
-    QList<int> sizes{primaryWidth, std::max(1, remaining), secondaryWidth};
+    // Por debajo de los anchos preferidos, ceder solo el espacio necesario
+    // para mostrar dos grupos completos cuando quepan. Conservar las preferencias.
+    int side = primaryWidth;
+    int extra = secondaryWidth;
+    if (remaining < preferredGroups) {
+        const auto shrink = [&](QWidget *view, int &width) {
+            if (!view->isHidden()) {
+                const int amount = std::min(preferredGroups - remaining,
+                                            width - view->minimumSizeHint().width());
+                width -= amount;
+                remaining += amount;
+            }
+        };
+        shrink(secondary, extra);
+        shrink(sideViews, side);
+    }
+    QList<int> sizes{side, std::max(1, remaining), extra};
     if (columns->indexOf(sideViews) != 0)
         std::swap(sizes.first(), sizes.last());
     columns->setSizes(sizes);
@@ -338,7 +357,8 @@ void Shell::focusActive(QWidget &editor) {
         panel->setFocus();
     else {
         editor.setFocus();
-        strip->reveal(editor);
+        if (strip->reveal(editor) && strip->width() < strip->preferredWidth())
+            fitColumns();
     }
 }
 

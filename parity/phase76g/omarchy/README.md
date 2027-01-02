@@ -31,7 +31,7 @@ No acredita el paquete de Arch ni el recorrido guiado.
   tamaño unos 25 ms después de mostrar la ventana y la prueba había anotado
   el primero. Ahora espera a que se estabilice. La ventana mantuvo su tamaño
   con los 15 grupos.
-- **Pendiente.** En medio mosaico con factor 2, 2,5 de escala efectiva,
+- **Pendiente de repetir en Hyprland.** En medio mosaico con factor 2, 2,5 de escala efectiva,
   Hyprland asigna 375 puntos y VRS pide 513 con dos grupos. La ventana
   sobresale 138 puntos del mosaico. No se cierra ni sigue creciendo. En esas
   condiciones `primarySide` falla porque presupone más ancho. Las tres
@@ -66,10 +66,40 @@ Al avanzar por páginas nuevas de 10 MiB, el p95 fue de 4,4 ms con líneas de
 base. Falta medir egui y VS Code en este equipo con el mismo método, por lo
 que no se evalúa el presupuesto de rendimiento.
 
+## Ajuste a 375 puntos
+
+El mínimo de la ventana depende de un grupo. Cuando hay espacio para dos,
+el editor puede reducir temporalmente los laterales para mostrarlos. Si
+solo cabe uno, el desplazamiento sigue al grupo enfocado. Los rótulos
+pueden recortarse y el campo de búsqueda conserva al menos 24 puntos.
+
+En Linux con Qt 6.8.2 y el complemento offscreen, en una ventana de
+375 × 430, el ancho mínimo al dividir bajó de 507 a 299 y con Buscar en
+archivos de 588 a 363. Los mínimos dependen de la fuente y del estilo.
+La prueba de navegación comprueba que dividir, buscar, cambiar de grupo y
+guardar «東京abc» conserva el tamaño asignado. Con quince grupos verifica
+también la primera división y cada cierre. La prueba de tabuladores libera
+espacio para la línea y el cierre de pestañas admite varios clics en la
+flecha de desplazamiento.
+
+En Weston anidado a 375 × 455 pasó navegación. También pasó en Xvfb y
+Weston con factores 1, 1.25 y 2 y en Wine con MinGW y FreeType. Pasaron
+19 CTest con Qt 6.8.2 y 19 con el runtime 6.10.3. Los 46 pasos de cada
+perfil en Xvfb y Sway pasaron los controles de estado contra sus tres
+referencias. Las 92 imágenes y las 12 trazas coincidieron con la serie de
+VRS de [desplazamiento de grupos](../../../RELEVO.md#evidencia-del-paso-de-grupos).
+Esto mide regresiones respecto a VRS. La paridad visual continúa abierta.
+
+En Xvfb con Orca y 15 grupos, el ensayo de cierres cada 250 ms perdió
+avisos de foco y hubo consultas a objetos ya retirados. Se reprodujo
+también con el ejecutable de control de `1884f59`. El archivo guardado
+fue correcto en ambos. El caso de accesibilidad sigue abierto.
+
 ## Pendiente en este equipo
 
 Requiere a una persona ante el teclado.
 
+- [Navegación en medio mosaico](../../../OMARCHY.md) con factor 2.
 - Recorrido guiado de recuperación, conflicto y entrada completa.
 - Composición real de 日 con Mozc, que ya está instalado.
 - Orca con voz en el escritorio y grupos a mano según OMARCHY.md.

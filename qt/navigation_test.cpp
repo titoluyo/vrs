@@ -520,7 +520,9 @@ int statusPosition() {
 
     Window window;
     CHECK(showConfigured(window));
-    // Dejar sitio para toda la línea, incluso en 640 puntos con tabuladores de ocho.
+    // Dejar sitio para toda la línea con tabuladores de ocho.
+    if (window.width() < 640)
+        window.command("workbench.action.toggleSidebarVisibility");
     window.command("workbench.action.toggleAuxiliaryBar");
     auto *button = window.findChild<QToolButton *>("cursorStatus");
     auto *query = window.findChild<QLineEdit *>("query");
@@ -895,7 +897,24 @@ int restoredSide(const QTemporaryDir &dir) {
     return 0;
 }
 
-int narrowSplit() {
+bool groupVisible(Window &window, Editor *editor, bool requireFocus = true) {
+    // El reparto del espacio y el ajuste de la barra generan eventos sucesivos.
+    QElapsedTimer timer;
+    timer.start();
+    auto *text = editor->viewport();
+    do {
+        QApplication::processEvents();
+        const int y = text->height() / 2;
+        if ((!requireFocus || window.focusWidget() == editor)
+            && text->visibleRegion().contains(QPoint(3, y))
+            && text->visibleRegion().contains(QPoint(text->width() - 4, y)))
+            return true;
+        QThread::msleep(5);
+    } while (timer.elapsed() < 1000);
+    return false;
+}
+
+int narrowSplit(int width = 640) {
     QTemporaryDir dir;
     CHECK(dir.isValid());
     const auto path = dir.filePath("test.txt");
@@ -905,8 +924,9 @@ int narrowSplit() {
     }
     Window window;
     CHECK(window.openProject(dir.path()) && window.openFile(path));
-    window.resize(640, 400);
+    window.resize(width, 400);
     CHECK(showConfigured(window));
+    const auto assigned = window.size();
     window.command("workbench.action.splitEditor");
     QApplication::processEvents();
     CHECK(window.groupCount() == 2);
@@ -914,16 +934,22 @@ int narrowSplit() {
     QApplication::processEvents();
     auto *query = window.findChild<QLineEdit *>("searchText");
     CHECK(query && query->isVisible() && window.focusWidget() == query);
-    CHECK(window.minimumSizeHint().width() <= 640);
+    CHECK(window.minimumSizeHint().width() <= width);
+    CHECK(window.size() == assigned);
+    CHECK(query->width() >= 24);
     CHECK(window.editorAt(0)->viewport()->width() > 70);
     CHECK(window.editorAt(1)->viewport()->width() > 70);
     window.command("workbench.view.explorer");
     window.command("workbench.action.focusSecondEditorGroup");
     CHECK(window.focusWidget() == window.editorAt(1));
+    CHECK(groupVisible(window, window.editorAt(1)));
+    if (window.width() >= 640)
+        CHECK(groupVisible(window, window.editorAt(0), false));
     QKeyEvent insert(QEvent::KeyPress, Qt::Key_unknown, {}, QStringLiteral("東京"));
     QApplication::sendEvent(window.editorAt(1), &insert);
     window.command("workbench.action.focusFirstEditorGroup");
     CHECK(window.focusWidget() == window.editorAt(0));
+    CHECK(groupVisible(window, window.editorAt(0)) && window.size() == assigned);
     window.command("workbench.action.files.save");
     CHECK(window.close());
     QFile saved(path);
@@ -975,43 +1001,23 @@ int manyGroups(const QTemporaryDir &dir) {
     auto *first = window.editorAt(0);
     first->restoreScroll({0, 50, 0});
     const auto assigned = window.size();
-    auto size = assigned;
-    const auto visible = [&window](Editor *editor) {
-        // El reparto del espacio y el ajuste de la barra generan eventos sucesivos.
-        QElapsedTimer timer;
-        timer.start();
-        auto *text = editor->viewport();
-        do {
-            QApplication::processEvents();
-            const int y = text->height() / 2;
-            if (window.focusWidget() == editor && text->visibleRegion().contains(QPoint(3, y))
-                && text->visibleRegion().contains(QPoint(text->width() - 4, y)))
-                return true;
-            QThread::msleep(5);
-        } while (timer.elapsed() < 1000);
-        return false;
-    };
     for (int i = 1; i < 15; ++i) {
         window.command("workbench.action.splitEditor");
         CHECK(window.groupCount() == i + 1);
-        CHECK(visible(window.editorAt(i)));
-        // Un mosaico puede ser menor que el mínimo de dos grupos. Solo la
-        // primera división puede ampliar la ventana, y hasta ese mínimo.
-        if (i == 1)
-            size = assigned.expandedTo(window.minimumSizeHint());
-        CHECK(window.size() == size);
+        CHECK(groupVisible(window, window.editorAt(i)));
+        CHECK(window.size() == assigned);
     }
     CHECK(groupOrder(window, 14) == 0);
     window.command("workbench.action.focusFirstEditorGroup");
-    CHECK(visible(first) && first->scrollPosition().row == 50);
+    CHECK(groupVisible(window, first) && first->scrollPosition().row == 50);
     CHECK(groupOrder(window, 0) == 0);
     window.command("workbench.action.focusSecondEditorGroup");
-    CHECK(visible(window.editorAt(1)));
+    CHECK(groupVisible(window, window.editorAt(1)));
     window.command("workbench.action.focusFirstEditorGroup");
     for (int i = 14; i >= 1; --i) {
         window.command("workbench.action.closeActiveEditor");
-        CHECK(window.groupCount() == i && (window.size() == size || (i == 1 && window.size() == assigned)));
-        CHECK(visible(window.editorAt(0)));
+        CHECK(window.groupCount() == i && window.size() == assigned);
+        CHECK(groupVisible(window, window.editorAt(0)));
     }
     CHECK(window.close());
     return 0;
@@ -1302,6 +1308,7 @@ int main(int argc, char **argv) {
     }
     CHECK(panelButtons(dir) == 0);
     CHECK(narrowSplit() == 0);
+    CHECK(narrowSplit(375) == 0);
     CHECK(wideFont() == 0);
     CHECK(manyGroups(dir) == 0);
     CHECK(activityViews(dir) == 0);
@@ -1531,7 +1538,8 @@ int main(int argc, char **argv) {
     // La tercera pestaña está inactiva. Desplazar la barra antes de pulsar su cierre.
     const auto visible = [=] { return tabs->childAt(close->geometry().center()) == close; };
     for (auto *arrow : tabs->findChildren<QToolButton *>(Qt::FindDirectChildrenOnly)) {
-        if (!visible() && arrow->isVisible() && arrow->arrowType() == Qt::RightArrow)
+        for (int i = 0; i < tabs->count() && !visible() && arrow->isVisible()
+                        && arrow->arrowType() == Qt::RightArrow; ++i)
             arrow->click();
     }
     CHECK(visible() && tabs->currentIndex() == 1);

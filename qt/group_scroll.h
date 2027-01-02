@@ -19,15 +19,18 @@ public:
                 [this] { follow(); }, Qt::QueuedConnection);
     }
 
-    void reveal(QWidget &editor) {
+    // Una división no debe aumentar el mínimo de la ventana. Si hay sitio
+    // para dos grupos, el reparto de columnas les da preferencia.
+    int preferredWidth() const {
+        return std::min(groups->count(), 2) * minimumWidth();
+    }
+
+    bool reveal(QWidget &editor) {
+        const bool changed = active != editor.parentWidget();
         active = editor.parentWidget();
-        // Al cerrar una vista inactiva cambia el número de grupos sin mover el foco.
-        const int count = std::min(groups->count(), 2);
-        if (count != reserved) {
-            reserved = count;
-            setMinimumWidth(count * active->minimumSizeHint().width());
-        }
+        setMinimumWidth(active->minimumSizeHint().width());
         follow();
+        return changed;
     }
 
 private:
@@ -38,5 +41,4 @@ private:
 
     QSplitter *const groups;
     QPointer<QWidget> active;
-    int reserved = 0;
 };
