@@ -8,6 +8,7 @@ import sys
 from tempfile import TemporaryDirectory
 
 from cargo_notices import ROOT
+from ci_packages import diagnostic
 from ci_save import reference
 from native_input import Mac
 from save_trial import pair
@@ -25,13 +26,25 @@ def category(text):
 
 
 class Probe(Mac):
+    launches = 0
+    last = "arranque"
+
     def focus(self, pid):
-        super().focus(pid)
+        self.launches += 1
+        self.last = "foco"
         self.pid = pid
+        super().focus(pid)
+        self.last = "título"
+
+    def press(self, mods, name):
+        self.last = "+".join([*mods, name])
+        super().press(mods, name)
 
     def clipboard(self):
         text = super().clipboard()
-        if text != "0":
+        if text == "0":
+            print(f"::notice::Selección correcta en arranque {self.launches}", flush=True)
+        else:
             self.describe(category(text))
         return text
 
@@ -62,10 +75,22 @@ def main():
         home.mkdir()
         env = environment(home, "Darwin", "cocoa")
         env.pop("VRS_INSTALL_REPORT")
-        rows = pair(Probe(), "Darwin", None, "code", binary, base, document(128, 100), env, Tree)
+        driver = Probe()
+        try:
+            rows = pair(driver, "Darwin", None, "code", binary, base, document(128, 100), env, Tree)
+        except Exception:
+            print(f"::error::Arranque {driver.launches} · última acción {driver.last}", flush=True)
+            raise
         attempts = [row["selection_attempts"] for row in rows]
         print(f"::notice::Referencia {sha} · seis guardados · intentos {attempts}")
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except Exception as error:
+        cause = error
+        while cause.__cause__ is not None:
+            cause = cause.__cause__
+        print(f"::error::{diagnostic(cause)}", flush=True)
+        raise

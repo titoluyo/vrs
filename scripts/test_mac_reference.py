@@ -23,3 +23,13 @@ class MacReferenceTests(unittest.TestCase):
         with redirect_stdout(output):
             Probe.describe(driver, category("privado"))
         self.assertEqual(output.getvalue(), "::notice::Selección otra · foco desconocido · documento en título True\n")
+
+    def test_tracks_the_last_key_and_launch_without_a_desktop(self):
+        with (patch("mac_reference.Mac.__init__", return_value=None),
+              patch("mac_reference.Mac.focus"), patch("mac_reference.Mac.press")):
+            probe = Probe()
+            probe.focus(123)
+            probe.press(["cmd"], "s")
+            self.assertEqual((probe.launches, probe.last), (1, "cmd+s"))
+            probe.focus(456)
+            self.assertEqual((probe.launches, probe.last), (2, "título"))

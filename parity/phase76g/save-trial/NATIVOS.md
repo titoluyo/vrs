@@ -78,3 +78,11 @@ el archivo y una categoría del resultado de copiar. No se incluyen
 títulos, capturas ni texto del portapapeles. El escritorio es desechable
 y la prueba reemplaza el portapapeles. Este trabajo verifica la referencia
 aislada, sin medir el rendimiento relativo de los editores.
+
+El [primer diagnóstico aislado](https://github.com/titoluyo/vrs/actions/runs/53277785135)
+en `d6a8789` consumió dos minutos redondeados. El paso de Python falló sin
+anotaciones de selección y la descarga del registro devolvió Forbidden.
+El diagnóstico ahora anota también el número de arranque, la última acción
+y los puntos de llamada de la causa original. Una selección correcta se
+anota por separado. No se publican el mensaje de la excepción ni los
+argumentos del proceso en estas anotaciones.
