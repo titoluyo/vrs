@@ -12,6 +12,22 @@ mediante CXX. Las entregas E y F y los avances de G están en main.
 egui sigue siendo la interfaz predeterminada y la vía de recuperación.
 G está abierta. No retirar egui en H hasta validar los cinco destinos.
 
+## Comprobaciones de enero de 2027
+
+- `a7524bb` conserva el tamaño de un mosaico de 375 puntos al dividir y
+  buscar. Pasó la [matriz con paquetes](https://github.com/titoluyo/vrs/actions/runs/53265025129)
+  con diez trabajos y 44 minutos redondeados. Se repitió la entrada del
+  sistema en Windows Server y en las dos arquitecturas de macOS.
+- `7e3c3ec` conserva el foco y las [identidades consultadas por Orca](parity/phase76g/tab-reader/GRUPOS.md#identidad-durante-una-ráfaga).
+  Pasó la [matriz sin paquetes](https://github.com/titoluyo/vrs/actions/runs/53266411207)
+  con diez trabajos y 29 minutos redondeados. Las dos matrices usaron
+  runners estándar del repositorio público, con 0 USD de cómputo según
+  `scripts/ci_usage.py`. El cálculo excluye almacenamiento.
+- `0a45673` detiene las acciones del ratón al perder el foco durante el
+  recorrido de entrada. Pasaron los cinco gestos en Xvfb. Consultar las
+  [sesiones automatizadas](parity/phase76g/sessions/README.md) para
+  distinguir la ejecución en Windows 11 de la de Windows Server.
+
 ## Últimos cambios y fallos reproducidos
 
 - `ee03a32` conserva la selección de Problemas al recibir de nuevo los
@@ -104,23 +120,11 @@ registros bajo target/g76/overflow no estarán en otro clon.
    Comprobar foco, visibilidad, posición de lectura y bytes. Repetir con
    Orca y una transición entre monitores con escalas distintas. Comprobar
    también el árbol accesible cuando una vista queda fuera de pantalla.
-2. Agrupar la próxima validación nativa importante de pestañas, menús y
-   grupos en la matriz completa de Actions. Revisar antes el presupuesto
-   y el SHA. No cambiar facturación. La última matriz completa es
-   [53047455514](https://github.com/titoluyo/vrs/actions/runs/53047455514)
-   en `b81a7f7`, diez trabajos correctos con paquetes y entrada del sistema en
-   Windows Server y ambos macOS, 43 minutos redondeados y 0 USD de cómputo. La anterior fue
-   [53038620848](https://github.com/titoluyo/vrs/actions/runs/53038620848)
-   en `3e61822`, diez trabajos correctos, 29 minutos redondeados y 0 USD de
-   cómputo. Incluye la activación del método de entrada, que solo actúa en
-   Wayland y se probó aparte en Linux. Incluye también el orden de lectura de los grupos en Windows MSVC y en
-   ambos macOS, sin acreditar sesiones físicas. La anterior al paso de grupos
-   fue [52989653701](https://github.com/titoluyo/vrs/actions/runs/52989653701)
-   en `a3521a9`, diez trabajos correctos, 29 minutos redondeados y 0 USD
-   de cómputo estándar público según `python3 scripts/ci_usage.py 52989653701`.
-   No incluye almacenamiento. Las entregas locales posteriores usan
-   `[skip ci]`. Verificar siempre autor y confirmador noreply, hacer
-   commit y push por etapa y cotejar el SHA de main.
+2. Para la siguiente comprobación nativa, agrupar las entregas locales
+   posteriores a `7e3c3ec`. Revisar antes el presupuesto y el SHA.
+   No cambiar facturación. Las entregas locales usan `[skip ci]` según
+   [FASE76.md](FASE76.md#integración-continua). Verificar siempre autor y
+   confirmador noreply, hacer commit y push por etapa y cotejar el SHA de main.
 3. Completar la matriz de G. Los 46 pasos de Linux no certifican paridad
    visual de P01–P06. Siguen pendientes las sesiones físicas de Linux X11 y
    Wayland. Para Windows 11 consultar los [resultados del recorrido](parity/phase76g/sessions/README.md). Registrar por destino
@@ -129,6 +133,17 @@ registros bajo target/g76/overflow no estarán en otro clon.
    anterior. Separar compilación cruzada, ejecución nativa y sesión física.
    Solo después aplicar los [criterios de H](FASE76.md#paso-a-la-fase-8),
    actualizar grafo y CI, y comprobar que el producto solo distribuya Qt.
+
+## Matrices anteriores
+
+- [`b81a7f7`](https://github.com/titoluyo/vrs/actions/runs/53047455514)
+  probó paquetes y entrada del sistema en Windows Server y ambos macOS.
+  Diez trabajos correctos y 43 minutos redondeados.
+- [`3e61822`](https://github.com/titoluyo/vrs/actions/runs/53038620848)
+  incluyó el orden de lectura de los grupos. La activación del método de
+  entrada se probó aparte en Wayland. Diez trabajos y 29 minutos.
+- [`a3521a9`](https://github.com/titoluyo/vrs/actions/runs/52989653701)
+  es la referencia anterior al paso de grupos. Diez trabajos y 29 minutos.
 
 ## Evidencia del paso de grupos
 
