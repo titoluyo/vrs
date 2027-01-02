@@ -7,7 +7,7 @@ from time import sleep
 from fixture import digest, files
 from trial_session import linux_cli, session
 from native_input import wait
-from save_trial import editor, send, wait_title
+from save_trial import close_reference, editor, send, wait_title
 
 
 class SwitchTimeout(TimeoutError):
@@ -28,7 +28,7 @@ def checkpoint(step, steps, active=None):
         raise SwitchTimeout(f"Espera agotada · {step} · {len(steps)}/8 pasos completos{detail}") from error
 
 
-def switch(driver, app, observe, *, cancel):
+def switch(driver, app, observe, *, cancel, return_row=False):
     def guard():
         if app.poll() is not None or not driver.focused(app.pid):
             raise RuntimeError("Se perdió el foco durante Ctrl+Tab")
@@ -40,15 +40,15 @@ def switch(driver, app, observe, *, cancel):
         driver.under_control("Tab")
         sleep(0.6)
         observe()
-        if cancel:
+        if cancel or return_row:
             guard()
-            driver.under_control("Escape")
+            driver.under_control("Up" if return_row else "Escape")
             sleep(0.35)
     finally:
         driver.control(False)
 
 
-def exercise(root, command, system, driver, env, desktop, code):
+def exercise(root, command, system, driver, env, desktop, code, *, return_row=False):
     original = files(root)
     steps = []
     paths = [root / name for name in ("a.txt", "b.txt", "src/c.txt")]
@@ -74,6 +74,11 @@ def exercise(root, command, system, driver, env, desktop, code):
             driver.focus(app.pid)
         with checkpoint("título inicial", steps):
             wait(active, "Falta el título inicial", 30)
+        reference = code and system == "Windows"
+        if reference:
+            window = driver.user.GetForegroundWindow()
+            if not desktop or not window or driver.owner(window) != app.pid:
+                raise RuntimeError("No se identificó la ventana de referencia")
         sleep(5 if code else 1)
         for _ in range(2):
             current = active()
@@ -89,17 +94,28 @@ def exercise(root, command, system, driver, env, desktop, code):
         snap("before", "b.txt")
         switch(driver, app, lambda: snap("held", "b.txt"), cancel=False)
         snap("released", "a.txt")
-        switch(driver, app, lambda: snap("held-again", "a.txt"), cancel=True)
+        switch(driver, app, lambda: snap("held-again", "a.txt"), cancel=not return_row, return_row=return_row)
         sleep(0.4)
-        snap("cancel", "a.txt")
+        step = "return-row" if return_row else "cancel"
+        filename = "a.txt"
+        if reference:
+            # Registrar lo que hace Windows sin imponer el resultado de Linux.
+            step = "return-row" if return_row else "escape"
+            with checkpoint(step, steps):
+                filename = wait(active, "Falta la pestaña tras soltar Control", 10)
+        snap(step, filename)
         key("z")
-        with checkpoint("edición tras Escape", steps, active):
-            wait_title(driver, app, "a.txt", True)
+        with checkpoint(f"edición tras {step}", steps, active):
+            wait_title(driver, app, filename, True)
         key("ctrl+z")
-        snap("undo", "a.txt")
-        key("ctrl+q" if code else "ctrl+shift+w")
+        snap("undo", filename)
+        if reference:
+            if not close_reference(driver, app, window, filename):
+                raise RuntimeError("La referencia perdió el foco antes de cerrar")
+        else:
+            key("ctrl+q" if code else "ctrl+shift+w")
         with checkpoint("cierre", steps):
-            wait(lambda: app.poll() is not None, "El editor no se cerró")
+            wait(lambda: app.poll() is not None, "El editor no se cerró", 25)
         if app.returncode or files(root) != original:
             raise ValueError("Cierre anómalo o contenido alterado")
     return dict(binary=digest(command[0]), qpa=env["QT_QPA_PLATFORM"], steps=steps)
@@ -110,4 +126,4 @@ def run(base, binary, system, desktop=None, **options):
 
 
 if __name__ == "__main__":
-    linux_cli(run, __doc__)
+    linux_cli(run, __doc__, option="return_row")

@@ -79,6 +79,8 @@ def linux_cli(run, description, *, option=None):
     parser = argparse.ArgumentParser(description=description)
     parser.add_argument("binary", type=Path)
     parser.add_argument("output", type=Path)
+    if option == "return_row":
+        parser.add_argument("--return-row", action="store_true", help="Volver a la primera fila con ↑ en vez de Escape")
     if option == "views":
         parser.add_argument("--views", action="store_true", help="Intercalar dos cambios de ida y vuelta entre grupos")
     parser.add_argument("--wayland", action="store_true")

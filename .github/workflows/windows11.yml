@@ -3,6 +3,10 @@ name: Windows 11 ARM64 con VRS x64
 on:
   workflow_dispatch:
     inputs:
+      switch_reference:
+        description: Medir solo Ctrl+Tab en VS Code sin compilar VRS
+        type: boolean
+        default: false
       groups:
         description: Comprobar P03, P04 y P05 con Qt y egui en un solo destino de empaquetado
         type: boolean
@@ -52,7 +56,15 @@ jobs:
           python -m pip install pywin32==311
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           python -X utf8 scripts/windows_desktop.py
+      - name: Medir P03 en la referencia verificada
+        if: inputs.switch_reference
+        run: |
+          if ("${{ inputs.compare || inputs.groups || inputs.timing }}" -eq "true") {
+            throw "La referencia de P03 se mide por separado"
+          }
+          python -X utf8 scripts/ci_switch_reference.py
       - name: Preparar herramientas x64 y Qt Widgets
+        if: ${{ !inputs.switch_reference }}
         run: |
           rustup toolchain install stable-x86_64-pc-windows-msvc --profile minimal --force-non-host
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
@@ -60,12 +72,16 @@ jobs:
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           python -m aqt install-qt windows desktop 6.8.2 win64_msvc2022_64 --archives qtbase -O "$env:RUNNER_TEMP/Qt"
       - name: Compilar e instalar Qt con el puente MSVC x64
+        if: ${{ !inputs.switch_reference }}
         run: cmake -S qt -B target/qt -A x64 -DBUILD_TESTING=OFF "-DCMAKE_PREFIX_PATH=$env:RUNNER_TEMP/Qt/6.8.2/msvc2022_64"
-      - run: cmake --build target/qt --config Release --parallel 2
-      - run: cmake --install target/qt --config Release --prefix target/install
+      - if: ${{ !inputs.switch_reference }}
+        run: cmake --build target/qt --config Release --parallel 2
+      - if: ${{ !inputs.switch_reference }}
+        run: cmake --install target/qt --config Release --prefix target/install
       - if: inputs.compare
         run: python -m pip install --only-binary=":all:" psutil==7.2.2
       - name: Verificar los ZIP y los cinco casos con SendInput
+        if: ${{ !inputs.switch_reference }}
         run: python -X utf8 scripts/ci_packages.py target/install --arch x86_64 --windows-11-arm ${{ inputs.compare && '--compare' || '' }} ${{ inputs.groups && '--groups' || '' }}
       - name: Preparar la sonda para Windows 11 x64 emulado
         if: inputs.timing

@@ -53,6 +53,35 @@ class SwitchTests(unittest.TestCase):
             self.driver.control.assert_called_with(False)
             self.assertEqual(send.call_count, 2)
 
+    @patch("switch_trial.editor")
+    @patch("switch_trial.sleep")
+    @patch("switch_trial.send")
+    @patch("switch_trial.wait_title")
+    @patch("switch_trial.close_reference")
+    def test_windows_reference_observes_actual_file_without_assuming_cancellation(
+            self, close, title, send, sleep, editor):
+        editor.return_value.__enter__.return_value = self.app
+        self.driver.user.GetForegroundWindow.return_value = 19
+        self.driver.owner.return_value = self.app.pid
+        self.app.returncode = 0
+
+        def finish(*args):
+            self.app.poll.return_value = 0
+            return True
+
+        close.side_effect = finish
+        for up, step, name in [(False, "escape", "b.txt"), (True, "return-row", "a.txt")]:
+            self.app.poll.return_value = None
+            self.driver.title.side_effect = ["c.txt", "c.txt", name + " — privado"]
+            with TemporaryDirectory() as tmp:
+                root = prepare(Path(tmp) / "case")
+                result = exercise(root, [Path(__file__)], "Windows", self.driver,
+                                  {"QT_QPA_PLATFORM": "windows"}, "desktop", True, return_row=up)
+            self.assertEqual(result["steps"][-2:], [dict(step=step, file=name), dict(step="undo", file=name)])
+            self.assertNotIn("privado", str(result))
+            self.driver.under_control.assert_called_with("Up" if up else "Escape")
+            close.assert_called_with(self.driver, self.app, 19, name)
+
     def test_control_is_not_command_on_mac(self):
         driver = Mock(KEYS=Mac.KEYS, MODS=Mac.MODS)
         Mac.control(driver, True)

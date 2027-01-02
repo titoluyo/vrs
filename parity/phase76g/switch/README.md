@@ -135,3 +135,35 @@ Se midieron 15 minutos redondeados en Apple Silicon y 23 en Intel.
 El cómputo público estándar de ambas ejecuciones y del primer intento
 de Windows se estima en 0 USD, sin contar almacenamiento. Las pruebas
 no comparan los píxeles de Cocoa con VS Code ni acreditan VoiceOver.
+
+### Repetición con diagnóstico
+
+En [Windows 11 ARM64](https://github.com/titoluyo/vrs/actions/runs/53316438719)
+con `ef8dacc` el control de Qt y el de egui alcanzaron el sexto paso.
+Al pulsar Escape con Control mantenido y soltar Control, ambos dejaron
+activo b.txt en vez de a.txt. Agotaron la espera de 30 segundos. En las
+anotaciones del trabajo 165114986442 coincidieron los ocho pasos de P04
+y los siete de P05 con los registros de cada editor. El trabajo terminó
+con error, por lo que no se acepta como un recorrido combinado correcto.
+Se midieron otros 20 minutos redondeados de cómputo estándar público,
+0 USD estimados sin almacenamiento.
+
+Windows asigna Ctrl+Esc al menú Inicio. El resultado por sí solo no
+identifica qué aplicación recibió Escape en el escritorio aislado.
+Para comprobar qué documento conserva VS Code en este entorno, ejecutar
+la referencia de forma independiente. El trabajo usa el ZIP fijado de
+Windows x64 y verifica la huella y el inventario antes de abrir Code.
+Se prueban tres perfiles limpios para Escape y otros tres para ↑ con
+Control mantenido. El ensayo comprueba la edición y el deshacer en el
+documento observado y publica solo datos sintéticos. No compila VRS.
+
+```sh
+gh workflow run windows11.yml --ref main -f switch_reference=true
+```
+
+En Linux añadir `--return-row` a los comandos de repetición para volver
+con ↑ a la primera fila antes de soltar Control. Es una acción distinta
+de cancelar con Escape.
+En Xvfb y Sway anidado esta variante mantuvo a.txt en los tres editores.
+Los seis registros coincidieron con los de Escape al cambiar únicamente
+la etiqueta del paso de cancel a return-row.
