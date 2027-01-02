@@ -48,10 +48,30 @@ class SaveReportTests(unittest.TestCase):
                 records = json.loads((ROOT / "xcb.json").read_bytes())
                 rounds.append(records[i:] + records[:i])
             data = dict(kib=100, width=128, rounds=rounds)
-            self.assertEqual(len(list(report(data))), 31)
+            self.assertEqual(len([line for line in report(data) if not line.startswith("Revisar")]), 31)
             mutate(data)
             with self.assertRaises(ValueError):
                 list(report(data))
+
+    def test_document_sizes_use_the_same_linux_executables(self):
+        for qpa in ("xcb", "wayland"):
+            baseline = json.loads((ROOT / f"{qpa}.json").read_bytes())
+            for label, kib, width in (("rotated", 100, 128), ("medium", 1024, 128), ("long", 10240, 65536)):
+                data = json.loads((ROOT / f"{qpa}-{label}.json").read_bytes())
+                self.assertEqual((data["kib"], data["width"]), (kib, width))
+                self.assertGreaterEqual(len(list(report(data))), 31)
+                for pilot, first in zip(baseline, data["rounds"][0], strict=True):
+                    self.assertEqual(first["binary"], pilot["binary"])
+                    self.assertEqual(first["qpa"], qpa)
+
+    def test_alert_only_when_all_qt_samples_exceed_the_control(self):
+        data = json.loads((ROOT / "xcb-rotated.json").read_bytes())
+        for turn in data["rounds"]:
+            for item in turn:
+                item["rows"][0]["idle_pct"] = 20 if item["editor"] == "qt" else 10
+        self.assertTrue(any(line.startswith("Revisar new CPU") for line in report(data)))
+        data["rounds"][0][2]["rows"][0]["idle_pct"] = 10
+        self.assertFalse(any(line.startswith("Revisar new CPU") for line in report(data)))
 
     def test_windows_server_is_not_windows_client(self):
         records = json.loads((ROOT / "xcb.json").read_bytes())

@@ -41,3 +41,6 @@ solapamiento con perfil nuevo en Sway. Las medianas de RSS de Qt fueron
 menores en las cuatro condiciones. Con tres procesos por condición no
 se puede atribuir la variación al orden por sí solo. Mantener separadas
 estas medidas de los tiempos de tecla a repintado.
+
+La [repetición con archivos de 1 y 10 MiB](SERIES.md) incluye el criterio
+de aviso por métrica y el intento interrumpido durante el guardado en Xvfb.

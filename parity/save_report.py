@@ -72,17 +72,35 @@ def check_rounds(data):
             raise ValueError("Se cambiaron los ejecutables o el escritorio entre rondas")
 
 
+def samples_for(rounds, editor, profile):
+    return [row for records in rounds for r in records if r["editor"] == editor
+            for row in r["rows"] if row["profile"] == profile]
+
+
 def ranges(rounds):
     yield "editor perfil primer_guardado_ms(min mediana máx) RSS_MiB(min mediana máx)"
     for item in rounds[0]:
         editor = item["editor"]
         for profile in ("new", "reuse"):
-            rows = [row for records in rounds for r in records if r["editor"] == editor
-                    for row in r["rows"] if row["profile"] == profile]
+            rows = samples_for(rounds, editor, profile)
             values = []
             for samples in ([r["first_save_ms"] for r in rows], [r["peak_kib"] / 1024 for r in rows]):
                 values.extend(f"{value:.2f}" for value in (min(samples), median(samples), max(samples)))
             yield " ".join((editor, profile, *values))
+
+
+def regressions(rounds):
+    """Avisar solo si las tres muestras de Qt superan el máximo de egui."""
+    for profile in ("new", "reuse"):
+        observations = {}
+        for editor in ("egui", "qt"):
+            rows = samples_for(rounds, editor, profile)
+            observations[editor] = [(r["first_save_ms"], r["peak_kib"], r["idle_pct"], *r["saves_ms"])
+                                    for r in rows]
+        labels = ("primer_guardado_ms", "RSS_KiB", "CPU_%", "insertar_ms", "borrar_ms", "reinsertar_ms")
+        for label, control, qt in zip(labels, zip(*observations["egui"]), zip(*observations["qt"]), strict=True):
+            if min(qt) > max(control):
+                yield f"Revisar {profile} {label} · mínimo Qt {min(qt)} > máximo egui {max(control)}"
 
 
 def report(data):
@@ -92,6 +110,7 @@ def report(data):
             yield f'Ronda {i} · {data["kib"]} KiB · líneas de {data["width"]} bytes'
             yield from table(records)
         yield from ranges(data["rounds"])
+        yield from regressions(data["rounds"])
         return
     if isinstance(data, dict):
         verify_job(data)
