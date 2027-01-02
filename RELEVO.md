@@ -22,8 +22,13 @@ y el portapapeles permanecen intactos en los seis intentos de cada perfil anidad
 - La [restauración independiente de egui](packaging/recovery/RESTAURAR.md)
   pasó en Xvfb con el índice de `4c826fd`. La [prueba sin SDK](parity/phase76g/debian13/groups/README.md#respaldo-anterior-sin-qt)
   también pasó en Xvfb y Weston con el respaldo de `9dcced9` sin su Qt.
-  Se probó el formato de ambos Mac
-  y MSVC con datos sintéticos. Aún falta la descarga del respaldo final.
+  Se probó la restauración con paquetes de ambos Mac y Windows 11 ARM64.
+  Aún falta la descarga del respaldo final.
+- [P03, P04 y P05](parity/phase76g/switch/README.md#dos-arquitecturas-de-macos-15)
+  pasaron en `cb67633` en ambos Mac con 23 pasos por editor. Windows 11
+  completó los cinco controles de entrada pero P03 agotó el tiempo en
+  Qt y egui. `ef8dacc` identifica el paso y conserva las observaciones
+  de P04 y P05 si falla P03.
 
 - [Windows 11 ARM64 con x64 emulado](parity/phase76g/groups/README.md#resultados-de-los-paquetes-recuperados)
   pasó los cinco recorridos y P05 en ambos editores en `6bb1b06`.

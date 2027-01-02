@@ -53,10 +53,13 @@ final coincidió con la del primer guardado. En [Debian 13 sin SDK](../../parity
 se probó también egui de una revisión anterior, tanto en Xvfb como en
 Weston anidado, sin acceso al Qt de aquella revisión.
 
-Las pruebas de los formatos
-MSVC y Mach-O usan archivos sintéticos. En los siguientes trabajos de
-paquetes, la CI usará el egui restaurado de forma independiente con la
-huella del índice del primer empaquetado y el archivo del segundo.
+Los [trabajos de paquetes de cb67633](../../parity/phase76g/switch/README.md#dos-arquitecturas-de-macos-15)
+en macOS 15 Intel y Apple Silicon y Windows 11 ARM64 con x64 emulado
+usaron el archivo de egui del segundo empaquetado y la huella del índice
+del primero. Pasaron los cinco recorridos de entrada del sistema, incluida
+la recuperación. El [fallo posterior de P03 en Windows](../../parity/phase76g/switch/README.md#diagnóstico-de-windows-11)
+impidió aprobar ese trabajo completo. En estos tres destinos Qt y egui
+procedían de la misma revisión y el paquete de Qt seguía en el equipo.
 
 La prueba no publica binarios ni acredita una descarga. Antes de H
 falta conservar una copia descargable de la última versión, verificarla

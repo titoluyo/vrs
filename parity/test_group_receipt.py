@@ -42,6 +42,15 @@ class Receipts(unittest.TestCase):
             self.assertEqual(data["labels"], [path.stem])
             validate(data, require_quick=True)
 
+    def test_three_keyboard_trials_on_both_macs(self):
+        folder = ROOT / "switch/native"
+        for label in ("macos-15", "macos-15-intel"):
+            with self.subTest(label=label):
+                data = json.loads((folder / f"{label}.json").read_bytes())
+                self.assertEqual(data["labels"], [label])
+                self.assertEqual(data["head_sha"], "cb67633bc5c14a047e4912198e5f32ace9560051")
+                validate(data, require_switch=True)
+
     def test_independent_evidence(self):
         notes = self.notices()
         data = collect(self.job, notes)

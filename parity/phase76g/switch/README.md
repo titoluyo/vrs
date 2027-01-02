@@ -64,7 +64,7 @@ comparte compilación y exige que coincidan las huellas de los binarios
 y la plataforma gráfica entre P03, P04 y P05. En el control de Xvfb
 con un índice simulado de 64 dígitos, coincidieron los 23 pasos por
 editor con los ensayos separados. Las anotaciones midieron 1805 bytes
-en Qt y 1783 en egui. Falta probar el conjunto en Windows 11 y macOS.
+en Qt y 1783 en egui. La primera prueba nativa se hizo en `cb67633`.
 
 ## Selector en el recorrido gráfico de Linux
 
@@ -111,3 +111,27 @@ completados y, al observar una pestaña, el nombre sintético reconocido.
 Nunca se publica el título completo. Si termina P04 y P05 pero falla
 P03 se conservan sus pasos en la anotación de diagnóstico. El trabajo
 sigue fallando y su resultado no se acepta como evidencia de paridad.
+
+
+## Dos arquitecturas de macOS 15
+
+La [ejecución de Apple Silicon](https://github.com/titoluyo/vrs/actions/runs/53313940827)
+y la [ejecución de Intel](https://github.com/titoluyo/vrs/actions/runs/53314145592)
+usaron la revisión `cb67633` y Qt 6.8.2. Los dos empaquetados de cada
+arquitectura produjeron índices idénticos. Los cinco recorridos de entrada
+del sistema pasaron usando egui restaurado por separado con el segundo
+archivo y la huella del primer índice. Los registros de [Apple Silicon](native/macos-15.json)
+e [Intel](native/macos-15-intel.json) contienen 23 pasos por editor.
+Incluyen las dos esperas con Control pulsado y el deshacer tras Escape.
+
+Se cotejaron los trabajos, las huellas y las anotaciones mediante estos comandos.
+
+```sh
+python3 -S parity/group_receipt.py 165107405971 parity/phase76g/switch/native/macos-15.json --switch
+python3 -S parity/group_receipt.py 165107944869 parity/phase76g/switch/native/macos-15-intel.json --switch
+```
+
+Se midieron 15 minutos redondeados en Apple Silicon y 23 en Intel.
+El cómputo público estándar de ambas ejecuciones y del primer intento
+de Windows se estima en 0 USD, sin contar almacenamiento. Las pruebas
+no comparan los píxeles de Cocoa con VS Code ni acreditan VoiceOver.

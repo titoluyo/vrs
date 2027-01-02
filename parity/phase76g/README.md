@@ -16,6 +16,8 @@ paridad, la accesibilidad y la validación de rendimiento.
 
 El [control de P03](switch/README.md) cotejó en Xvfb y Sway la vuelta
 al documento anterior, la cancelación y la edición en los tres editores.
+En macOS 15 Intel y Apple Silicon pasaron los 23 pasos de P03–P05 en
+Qt y egui. En Windows 11 ARM64 se agotó el tiempo en P03 en ambos.
 El [control de P04](quick/README.md) comprobó las consultas y el retorno
 del foco en Xvfb y Sway con los tres editores y en Windows 11 ARM64 con
 Qt y egui x64 emulados. También pasó en Apple Silicon y, al repetir con
