@@ -82,3 +82,11 @@ manejador heredado. La siguiente versión especifica el escritorio por
 nombre en `STARTUPINFO.lpDesktop`. Usa pywin32 311 solo en el runner de
 Windows 11 y comprueba antes de compilar que puede abrir y enfocar una
 ventana de prueba. El sondeo no sustituye los cinco casos con VRS.
+
+El recorrido de ratón comprueba el proceso en primer plano antes de cada
+movimiento, pulsación, copia y lectura del portapapeles. Si se interrumpe
+un arrastre, libera el botón. Los diagnósticos de búsqueda omiten el texto
+copiado. Con el ejecutable Qt de `7e3c3ec` en Xvfb pasaron los cinco gestos,
+incluidos los arrastres en ambas direcciones y la selección de un emoji
+compuesto. Los bytes guardados tras cada gesto coincidieron. Este control
+local ejercita el controlador de entrada con el ejecutable compilado.

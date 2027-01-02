@@ -5,7 +5,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import ci_session as session
 from native_input import Mac, Windows, shortcut
@@ -124,6 +124,27 @@ class SessionTests(unittest.TestCase):
         start, end = 10 + 2 * (123 + 8.4 * 6 + 5), 10 + 2 * (123 + 8.4 * 10.5)
         self.assertEqual(events[-4:], [(True, 1, round(start)), (False, 1, round(start)),
                                        (True, 2, round(start)), (False, 2, round(end))])
+
+    def test_interrupt_before_copy_never_reads_the_clipboard(self):
+        driver = Mock()
+        driver.origin.return_value = (0, 0, 1)
+        driver.focused.side_effect = [True, True, True, False]
+        with patch.object(session.time, "sleep"), patch.object(Path, "read_bytes", return_value=b"uno"):
+            with self.assertRaisesRegex(RuntimeError, "primer plano"):
+                session.Pointer(driver, "Windows", 7, Path()).center(1, "uno")
+        driver.press.assert_not_called()
+        driver.clipboard.assert_not_called()
+
+    def test_interrupted_drag_releases_the_button(self):
+        driver = Mock()
+        driver.origin.return_value = (0, 0, 1)
+        driver.focused.side_effect = [True, True, True, False]
+        pointer = session.Pointer(driver, "Windows", 7, Path())
+        with patch.object(session.time, "sleep"), patch.object(pointer, "center", side_effect=[10, 30]):
+            with self.assertRaisesRegex(RuntimeError, "primer plano"):
+                pointer.perform("Fila 1 · doble clic en uno y arrastra hasta el centro de dos")
+        driver.button.assert_called_with(False, 2)
+        driver.move.assert_called_once()
 
     def test_reports_a_failed_exit(self):
         events = []

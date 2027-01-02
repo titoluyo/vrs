@@ -25,14 +25,20 @@ class Pointer:
     """Localizar palabras por lo que copia un doble clic, sin suponer la fuente del sistema."""
 
     def __init__(self, driver, system, pid, path):
-        self.driver, self.system, self.path = driver, system, path
+        self.driver, self.system, self.path, self.pid = driver, system, path, pid
         self.x, self.y, self.scale = driver.origin(pid)
 
+    def require_focus(self):
+        if not self.driver.focused(self.pid):
+            raise RuntimeError("El editor perdió el primer plano durante el gesto")
+
     def move(self, x, row):
+        self.require_focus()
         self.driver.move(round(self.x + x * self.scale), round(self.y + (TOP + ROW * (row - 1)) * self.scale))
 
     def click(self, count, release=True):
         for i in range(1, count + 1):
+            self.require_focus()
             self.driver.button(True, i)
             time.sleep(0.03)
             if release or i < count:
@@ -49,14 +55,16 @@ class Pointer:
             self.move(x, row)
             self.click(2)
             time.sleep(0.1)
+            self.require_focus()
             self.driver.press(*shortcut(self.system, "ctrl+c"))
             time.sleep(0.15)
+            self.require_focus()
             copied = self.driver.clipboard()
             # Un tercer clic cercano seleccionaría la línea completa.
             time.sleep(0.6)
             if copied == word:
                 return x
-        raise RuntimeError(f"No se encontró {word} en la fila {row}. Se copió {copied!r}")
+        raise RuntimeError(f"No se encontró {word} en la fila {row}")
 
     def perform(self, text):
         match = GESTURE.fullmatch(text)
@@ -68,10 +76,13 @@ class Pointer:
         self.move(start, row)
         self.click(count, release=target is None)
         if target:
-            for i in range(1, 11):
-                self.move(start + (end - start) * i / 10, row)
-                time.sleep(0.03)
-            self.driver.button(False, count)
+            try:
+                for i in range(1, 11):
+                    self.move(start + (end - start) * i / 10, row)
+                    time.sleep(0.03)
+            finally:
+                # Soltar el botón aunque otra ventana interrumpa el arrastre.
+                self.driver.button(False, count)
 
 
 def operator(driver, system, pause=PAUSE, graphics=None, input_desktop=None):
