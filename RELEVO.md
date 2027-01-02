@@ -41,7 +41,8 @@ G está abierta. No retirar egui en H hasta validar los cinco destinos.
   de Weston no se reprodujo. Vigilar la escritura en líneas de 64 KiB.
 - El [piloto con los tres editores](parity/phase76g/compare-groups/README.md)
   detectó una pausa de 340,36 ms en Qt en Xvfb que queda fuera del p95.
-  Investigar esa pausa antes de repetir la matriz completa.
+  La [repetición con Qt](parity/phase76g/compare-groups/pauses/README.md)
+  no reprodujo el pico. Conservar la traza externa si reaparece.
 
 ## Últimos cambios y fallos reproducidos
 

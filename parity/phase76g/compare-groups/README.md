@@ -1,5 +1,8 @@
 # Piloto de escritura tras los cambios de grupos
 
+La [repetición con contadores del hilo principal](pauses/README.md)
+registra 240 teclas más con el mismo ejecutable de Qt.
+
 [Resultados por arranque](TABLA.md) con los ejecutables Release disponibles
 al verificar `b1e03a2`. Las huellas de los tres binarios, la referencia
 1.151.1 de Code y las sondas coinciden entre [Xvfb](xcb/metadata.json) y

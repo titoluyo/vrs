@@ -111,7 +111,7 @@ def changed(before, after):
     return sum(delta.histogram()[32:]) >= 100
 
 
-def measure(server, cmd, env, path, data, theme, scroll, screen=None):
+def measure(server, cmd, env, path, data, theme, scroll, screen=None, *, observer=None):
     from Xlib import X, XK
     from Xlib.ext import xtest
 
@@ -135,12 +135,23 @@ def measure(server, cmd, env, path, data, theme, scroll, screen=None):
         previous = text()
         events = (X.KeyPress, X.KeyRelease)
         key = server.keysym_to_keycode(XK.string_to_keysym(name))
+        if observer is not None:
+            observer.begin(proc.pid)
         start = monotonic()
         for event in events:
             xtest.fake_input(server, event, key)
         server.flush()
-        wait(proc, lambda: changed(previous, text()), name)
-        return elapsed(start)
+        def visible():
+            result = changed(previous, text())
+            if observer is not None:
+                observer.poll()
+            return result
+
+        wait(proc, visible, name)
+        duration = elapsed(start)
+        if observer is not None:
+            observer.finish()
+        return duration
 
     path.write_bytes(data)
     expected = b"z" + data
