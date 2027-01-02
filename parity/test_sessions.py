@@ -29,6 +29,18 @@ class SessionTests(unittest.TestCase):
                     self.assertEqual([s["product"] for s in steps], ["vrs-qt", "vrs-desktop", "vrs-qt"])
                     self.assertTrue(all(a["after"] == b["before"] for a, b in zip(steps, steps[1:])))
 
+    def test_pointer_control(self):
+        data = json.loads((ROOT / "xcb/mouse-row.json").read_bytes())
+        self.assertEqual((data["system"], data["qpa"]), ("Linux", "xcb"))
+        self.assertEqual(set(data["cases"]), {"mouse"})
+        case = data["cases"]["mouse"]
+        self.assertTrue(case["passed"])
+        self.assertEqual(len(case["steps"]), 5)
+        for reference in HOSTS:
+            other = json.loads((ROOT / f"{reference}.json").read_bytes())["cases"]["mouse"]
+            for key in ("before", "after", "bytes", "exit_code"):
+                self.assertEqual([step[key] for step in case["steps"]], [step[key] for step in other["steps"]])
+
     def test_windows_client_job_notices(self):
         # El extracto del trabajo acredita el conjunto de pruebas, sin trazas por paso.
         job = json.loads((ROOT.parent / "windows/windows11-job.json").read_bytes())

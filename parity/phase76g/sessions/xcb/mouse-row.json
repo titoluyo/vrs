@@ -1,0 +1,99 @@
+{
+  "cases": {
+    "mouse": {
+      "binaries": {
+        "vrs-desktop": "82642c54462e5d2bb0504124d1fcfa3c145473f98b23e7751041fcaf167c0a5b",
+        "vrs-qt": "efe1a3eaa9c6c296323bf178e280928eacd93fc14d41708fff1330196155c23f"
+      },
+      "passed": true,
+      "runtime": {
+        "kernel": "6.18.64",
+        "product": "debian",
+        "qpa": "xcb",
+        "qt": "6.8.2",
+        "qt_arch": "x86_64",
+        "qt_build": "6.8.2",
+        "system_arch": "x86_64",
+        "version": "13"
+      },
+      "steps": [
+        {
+          "after": "74ea31ca76f63336e252e9dc9dcc6e1d1453d12658e655b9fd3d2128b4ed42c1",
+          "before": "267a72b393f439decacc2aad79fe70f5b2e9f226f1a55e69a4efc7c7d9d8bdf3",
+          "bytes": 92,
+          "exit_code": 0,
+          "instructions": [
+            "Ctrl+Inicio",
+            "Fila 1 · doble clic en foo_bar",
+            "x",
+            "Ctrl+S",
+            "Ctrl+Mayús+W"
+          ],
+          "product": "vrs-qt"
+        },
+        {
+          "after": "1856ea88e1a5e9c063ea457e67feba52d6f5226f7390103dc8609ebaa96e5ff6",
+          "before": "74ea31ca76f63336e252e9dc9dcc6e1d1453d12658e655b9fd3d2128b4ed42c1",
+          "bytes": 80,
+          "exit_code": 0,
+          "instructions": [
+            "Ctrl+Inicio",
+            "Fila 2 · doble clic en café y arrastra hasta el centro de foo_bar",
+            "y",
+            "Ctrl+S",
+            "Ctrl+Mayús+W"
+          ],
+          "product": "vrs-qt"
+        },
+        {
+          "after": "1df9e292aef9606661ecce3dbdabfd03b86184a759f26a59b56ff63113b96e40",
+          "before": "1856ea88e1a5e9c063ea457e67feba52d6f5226f7390103dc8609ebaa96e5ff6",
+          "bytes": 68,
+          "exit_code": 0,
+          "instructions": [
+            "Ctrl+Inicio",
+            "Fila 3 · doble clic en foo_bar y arrastra hasta el centro de café",
+            "z",
+            "Ctrl+S",
+            "Ctrl+Mayús+W"
+          ],
+          "product": "vrs-qt"
+        },
+        {
+          "after": "00500b80c324123255a582efdcfd474b131acaabd0259fb57b141a19e90c904b",
+          "before": "1df9e292aef9606661ecce3dbdabfd03b86184a759f26a59b56ff63113b96e40",
+          "bytes": 54,
+          "exit_code": 0,
+          "instructions": [
+            "Ctrl+Inicio",
+            "Fila 4 · doble clic en 👩🏽‍💻",
+            "w",
+            "Ctrl+S",
+            "Ctrl+Mayús+W"
+          ],
+          "product": "vrs-qt"
+        },
+        {
+          "after": "4e18e14262568d0a9f1f0054771734fc9436fc731bb5d1465c9b7e1dd6c60210",
+          "before": "00500b80c324123255a582efdcfd474b131acaabd0259fb57b141a19e90c904b",
+          "bytes": 46,
+          "exit_code": 0,
+          "instructions": [
+            "Ctrl+Inicio",
+            "Fila 2 · triple clic en dos",
+            "Supr",
+            "Ctrl+S",
+            "Ctrl+Mayús+W"
+          ],
+          "product": "vrs-qt"
+        }
+      ]
+    }
+  },
+  "host": "x86_64",
+  "input": "system",
+  "mode": "automated",
+  "qpa": "xcb",
+  "software_graphics": false,
+  "system": "Linux"
+}

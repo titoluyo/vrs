@@ -45,6 +45,35 @@ class Pointer:
                 self.driver.button(False, i)
                 time.sleep(0.03)
 
+    def copied(self):
+        self.require_focus()
+        if self.system == "Darwin":
+            subprocess.run(["pbcopy"], input=b"VRS", check=True, timeout=5)
+            self.require_focus()
+        self.driver.press(*shortcut(self.system, "ctrl+c"))
+        time.sleep(0.25)
+        self.require_focus()
+        return self.driver.clipboard()
+
+    def locate_row(self, row):
+        """La misma palabra puede aparecer en varias filas del caso de ratón."""
+        expected = self.path.read_bytes().decode().split("\r\n")[row - 1]
+        keys = ("cmd+Left", "cmd+shift+Right") if self.system == "Darwin" else ("Home", "shift+End")
+        origin = self.y
+        for shift in (0, -7, 7, -14, 14):
+            self.y = origin + shift * self.scale
+            self.move(LEFT + 80, row)
+            self.click(1)
+            for key in keys:
+                self.require_focus()
+                self.driver.press(*shortcut(self.system, key))
+                time.sleep(0.15)
+            copied = self.copied()
+            time.sleep(0.6)
+            if copied == expected:
+                return
+        raise RuntimeError(f"No se pudo identificar la fila {row} antes del gesto")
+
     def center(self, row, word):
         """Partir de la columna esperada y alejarse hasta que se copie la palabra."""
         line = self.path.read_bytes().decode().split("\r\n")[row - 1]
@@ -55,11 +84,7 @@ class Pointer:
             self.move(x, row)
             self.click(2)
             time.sleep(0.1)
-            self.require_focus()
-            self.driver.press(*shortcut(self.system, "ctrl+c"))
-            time.sleep(0.15)
-            self.require_focus()
-            copied = self.driver.clipboard()
+            copied = self.copied()
             # Un tercer clic cercano seleccionaría la línea completa.
             time.sleep(0.6)
             if copied == word:
@@ -71,6 +96,7 @@ class Pointer:
         if not match:
             raise ValueError(f"Gesto desconocido · {text}")
         row, count, word, target = int(match[1]), 2 if match[2] == "doble" else 3, match[3], match[4]
+        self.locate_row(row)
         start = self.center(row, word)
         end = self.center(row, target) if target else None
         self.move(start, row)

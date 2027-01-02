@@ -154,8 +154,14 @@ def play_case(output, system, qpa, case, apps, verify_installation, *, conflict=
                 break
             repeats += 1
             verify_installation()
-        if path.read_bytes() != expected.encode():
-            raise ValueError(f"El paso {i} no conservó los bytes esperados")
+        actual = path.read_bytes()
+        if actual != expected.encode():
+            old = previous.encode()
+            first = next((n for n, (a, b) in enumerate(zip(old, actual)) if a != b), min(len(old), len(actual)))
+            line = old.count(b"\n", 0, first) + 1
+            detail = "sin cambios" if actual == old else f"primer cambio en fila {line}"
+            raise ValueError(f"El paso {i} no conservó los bytes esperados · {detail} · "
+                             f"{len(actual)} bytes frente a {len(expected.encode())}")
         records.append(dict(product=name, before=before, after=digest(path), exit_code=0,
                             bytes=path.stat().st_size, instructions=sequence))
         if ime and name == "vrs-qt":

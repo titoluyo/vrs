@@ -102,7 +102,7 @@ class SessionTests(unittest.TestCase):
             self.assertIsNotNone(session.GESTURE.fullmatch(gesture), gesture)
 
     def test_search_confirms_the_copied_word_and_drag_releases_at_the_target(self):
-        events, words = [], iter(["uno", "café", "foo"])
+        events, words = [], iter(["dos café.foo", "uno", "café", "foo"])
 
         class Mouse(Driver):
             x = None
@@ -125,6 +125,33 @@ class SessionTests(unittest.TestCase):
         self.assertEqual(events[-4:], [(True, 1, round(start)), (False, 1, round(start)),
                                        (True, 2, round(start)), (False, 2, round(end))])
 
+    @patch.object(session.time, "sleep")
+    @patch.object(session.subprocess, "run")
+    def test_mac_calibration_checks_the_line_before_repeated_words(self, run, sleep):
+        driver = Mock()
+        driver.origin.return_value = (0, 20, 2)
+        driver.clipboard.side_effect = ["dos foo", "uno foo"]
+        path = Mock()
+        path.read_bytes.return_value = b"uno foo\r\ndos foo"
+        pointer = session.Pointer(driver, "Darwin", 7, path)
+        pointer.locate_row(1)
+        self.assertEqual(pointer.y, 6)
+        self.assertEqual(run.call_count, 2)
+        self.assertEqual([call.args for call in driver.press.call_args_list],
+                         [(["cmd"], "Left"), (["cmd", "shift"], "Right"), (["cmd"], "c")] * 2)
+
+    @patch.object(session.time, "sleep")
+    def test_wrong_row_stops_before_the_double_click(self, sleep):
+        driver = Mock()
+        driver.origin.return_value = (0, 0, 1)
+        driver.clipboard.return_value = "dos foo"
+        path = Mock()
+        path.read_bytes.return_value = b"uno foo\r\ndos foo"
+        pointer = session.Pointer(driver, "Windows", 7, path)
+        with self.assertRaisesRegex(RuntimeError, "fila 1"):
+            pointer.perform("Fila 1 · doble clic en foo")
+        self.assertTrue(all(call.args[1] == 1 for call in driver.button.call_args_list))
+
     def test_interrupt_before_copy_never_reads_the_clipboard(self):
         driver = Mock()
         driver.origin.return_value = (0, 0, 1)
@@ -140,7 +167,8 @@ class SessionTests(unittest.TestCase):
         driver.origin.return_value = (0, 0, 1)
         driver.focused.side_effect = [True, True, True, False]
         pointer = session.Pointer(driver, "Windows", 7, Path())
-        with patch.object(session.time, "sleep"), patch.object(pointer, "center", side_effect=[10, 30]):
+        with (patch.object(session.time, "sleep"), patch.object(pointer, "locate_row"),
+              patch.object(pointer, "center", side_effect=[10, 30])):
             with self.assertRaisesRegex(RuntimeError, "primer plano"):
                 pointer.perform("Fila 1 · doble clic en uno y arrastra hasta el centro de dos")
         driver.button.assert_called_with(False, 2)

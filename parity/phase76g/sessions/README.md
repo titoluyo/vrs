@@ -114,3 +114,31 @@ procesador x64 nativo, una instalación en un equipo sin SDK, Narrador,
 AltGr, IME, DPI por monitor, rendimiento o la paridad de P01–P06.
 El refuerzo del control de foco del ratón de `0a45673` y el contorno de
 `f0f07bc` son posteriores a este ensayo.
+
+## Comprobación de la fila antes de seleccionar
+
+El [trabajo de Intel](https://github.com/titoluyo/vrs/actions/runs/53283175362)
+de `d374eed` verificó los paquetes, pero los bytes tras el primer gesto
+no coincidieron. No llegó al control de RSS. Se contabilizaron 16 minutos
+redondeados y 0 USD de cómputo estándar público, sin almacenamiento.
+Las anotaciones no permiten distinguir un problema de coordenadas,
+selección, escritura o guardado. Se conserva el fallo.
+
+El documento contiene foo_bar en tres filas. La búsqueda por palabra
+admitía coincidencias en otra fila. Ahora se comprueba primero la línea
+completa con un clic, inicio de línea y selección hasta el final. Se prueban
+hasta cinco alturas cercanas antes de localizar la palabra. En Mac se
+escribe una marca en el portapapeles antes de copiar. Una vez enviado
+el gesto solo se edita una vez. Se conserva la comparación byte a byte
+sin reintentar cambios. Si falla se indica si hubo modificación y, en
+su caso, la fila del primer cambio y las longitudes observada y prevista.
+
+En el [control local con Xvfb](xcb/mouse-row.json) pasaron los cinco gestos
+de Qt 6.8.2, incluidos el emoji, ambos arrastres y el triple clic. Para
+repetir con una instalación de Qt y el ejecutable de recuperación en Linux
+
+```sh
+xvfb-run -a -s '-screen 0 1440x960x24 -dpi 96 -noreset' dbus-run-session -- \
+  python3 scripts/ci_session.py "$PREFIX" target/release/vrs-desktop \
+  target/raton-fila --only mouse --linux xcb
+```
