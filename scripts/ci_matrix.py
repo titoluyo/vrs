@@ -55,6 +55,8 @@ def package_retry(event, payload):
         return None
     inputs = payload.get("inputs", {})
     runner = inputs.get("retry_package", "none")
+    if inputs.get("groups") == "true" and runner == "none":
+        raise ValueError("Indicar un destino de grupos con retry_package")
     if inputs.get("mac_memory") == "true" and (runner not in ("macos-15", INTEL)
                                                or inputs.get("compare") == "true"):
         raise ValueError("Indicar un Mac con retry_package y separar el piloto de guardado")

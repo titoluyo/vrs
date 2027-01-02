@@ -5,6 +5,7 @@ from contextlib import nullcontext
 import json
 from pathlib import Path
 import platform
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -23,6 +24,17 @@ from windows_desktop import runner_desktop
 QT = "6.8.2"
 SOFTWARE_GL = "b04de4541863bc7d8879040a78889c4849c1b1da2784c4630f734c146c2998ce"
 LICENSES = ROOT / "packaging/qtbase" / QT
+
+
+def prepare_egui(work, egui, graphics):
+    if graphics:
+        # No colocar bibliotecas auxiliares en la instalación verificada.
+        copy = work / "software" / egui.name
+        copy.parent.mkdir()
+        shutil.copyfile(egui, copy)
+        shutil.copyfile(graphics, copy.parent / "opengl32.dll")
+        egui = copy
+    return egui
 
 
 def native_target(system, arch):
@@ -79,6 +91,7 @@ def main():
     parser.add_argument("--windows-11-arm", action="store_true",
                         help="Exigir Windows 11 ARM64 y probar el paquete x64 emulado")
     parser.add_argument("--compare", action="store_true", help="Comparar guardados con VS Code en el runner")
+    parser.add_argument("--groups", action="store_true", help="Comprobar posiciones y guardado de P05")
     parser.add_argument("--mac-memory", action="store_true", help="Medir RSS en un Mac desechable")
     args = parser.parse_args()
     system = platform.system()
@@ -117,6 +130,15 @@ def main():
         if failed:
             raise RuntimeError("Recorridos con entrada del sistema sin completar")
         print(f"::notice::Entrada del sistema correcta · {', '.join(session['cases'])}")
+        if args.groups or args.compare:
+            executable = prepare_egui(work, executable, graphics)
+            qt = (windows if system == "Windows" else mac).executable(recovered / "vrs-qt")
+        if args.groups:
+            sys.path.insert(0, str(ROOT / "parity"))
+            import group_trial
+
+            with runner_desktop() if args.windows_11_arm else nullcontext() as startup:
+                group_trial.compare(work, system, args.arch, qt, executable, startup, result["index"])
         if args.mac_memory:
             if system != "Darwin":
                 raise ValueError("Se requiere macOS para el control de memoria de CI")
@@ -129,9 +151,8 @@ def main():
         if args.compare:
             import ci_save
 
-            qt = (windows if system == "Windows" else mac).executable(recovered / "vrs-qt")
             with runner_desktop() if args.windows_11_arm else nullcontext() as startup:
-                ci_save.run(work, system, args.arch, qt, executable, graphics, startup, result["index"])
+                ci_save.run(work, system, args.arch, qt, executable, startup, result["index"])
 
 
 def diagnostic(error):

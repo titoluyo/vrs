@@ -3,6 +3,10 @@ name: Windows 11 ARM64 con VRS x64
 on:
   workflow_dispatch:
     inputs:
+      groups:
+        description: Comprobar P05 con Qt y egui en un solo destino de empaquetado
+        type: boolean
+        default: false
       compare:
         description: Comparar guardados de Qt, egui y VS Code con los paquetes verificados
         type: boolean
@@ -62,7 +66,7 @@ jobs:
       - if: inputs.compare
         run: python -m pip install --only-binary=":all:" psutil==7.2.2
       - name: Verificar los ZIP y los cinco casos con SendInput
-        run: python -X utf8 scripts/ci_packages.py target/install --arch x86_64 --windows-11-arm ${{ inputs.compare && '--compare' || '' }}
+        run: python -X utf8 scripts/ci_packages.py target/install --arch x86_64 --windows-11-arm ${{ inputs.compare && '--compare' || '' }} ${{ inputs.groups && '--groups' || '' }}
       - name: Preparar la sonda para Windows 11 x64 emulado
         if: inputs.timing
         run: |

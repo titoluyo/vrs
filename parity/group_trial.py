@@ -19,6 +19,10 @@ from save_trial import editor, send, wait_title
 from smoke_install import environment
 
 
+class PositionError(ValueError):
+    """Solo contiene identificadores de pasos y texto sintético esperado."""
+
+
 class Groups:
     def __init__(self, driver, system, app, root):
         self.driver, self.system, self.app, self.root = driver, system, app, root
@@ -49,7 +53,7 @@ class Groups:
     def selection(self, direction, expected):
         self.key(*([f"shift+{direction}"] * len(expected)), "ctrl+c")
         if not self.driver.focused(self.app.pid) or self.driver.clipboard() != expected:
-            raise ValueError(f"Selección inesperada en el paso {len(self.steps) + 1} ({direction}, {expected})")
+            raise PositionError(f"Selección inesperada en el paso {len(self.steps) + 1} ({direction}, {expected})")
         self.key("Left" if direction == "Right" else "Right")
 
 
@@ -81,6 +85,22 @@ def run(base, binary, system, desktop=None):
         if app.returncode or files(root) != ui.final:
             raise ValueError("Cierre anómalo o contenido alterado al salir")
     return dict(binary=digest(binary), qpa=qpa, steps=ui.steps)
+
+
+def compare(work, system, arch, qt, egui, desktop, index):
+    failures = []
+    for name, binary in (("qt", qt), ("egui", egui)):
+        try:
+            data = run(work / ("groups-" + name), binary, system, desktop)
+        except Exception as error:
+            detail = str(error) if type(error) is PositionError else type(error).__name__
+            print(f"::error::P05 {name} · {detail}", flush=True)
+            failures.append(name)
+            continue
+        data.update(editor=name, arch=arch, index=index, isolated_desktop=desktop is not None)
+        print("::notice::VRS groups " + json.dumps(data, separators=(",", ":")), flush=True)
+    if failures:
+        raise RuntimeError("P05 incompleto en " + ", ".join(failures))
 
 
 if __name__ == "__main__":

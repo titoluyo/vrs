@@ -34,3 +34,21 @@ con dbus-run-session, xclip y rutas de salida nuevas.
 python3 parity/group_trial.py target/qt/vrs-qt target/grupos-qt.json
 python3 parity/group_trial.py target/release/vrs-desktop target/grupos-egui.json
 ```
+
+## Ensayo de paquetes en CI
+
+Tras verificar los dos pares y el recorrido de entrada y recuperación,
+la opción manual `groups` ejecuta el mismo control con ambos editores.
+Si uno falla, se intenta el otro y el trabajo queda fallido. Cada éxito
+produce una anotación `VRS groups` con las posiciones, huellas y el
+índice del par. Windows usa una copia de egui con OpenGL por software.
+En Windows 11 los binarios x64 se ejecutan en ARM64 con escritorio
+aislado. En Mac se utiliza ⌘ para dividir y cambiar de grupo, y Control
+para saltar a una línea. Cada comando inicia un trabajo de distribución
+en un único destino. Reservarlos para hitos de validación.
+
+```sh
+gh workflow run windows11.yml --ref main -f groups=true
+gh workflow run ci.yml --ref main -f retry_package=macos-15 -f groups=true
+gh workflow run ci.yml --ref main -f retry_package=macos-15-intel -f groups=true
+```

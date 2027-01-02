@@ -205,6 +205,13 @@ class MatrixTests(unittest.TestCase):
         ):
             self.assertRegex(path, ci_matrix.PLATFORM)
 
+    def test_groups_needs_one_package_runner(self):
+        with self.assertRaises(ValueError):
+            ci_matrix.package_retry("workflow_dispatch", {"inputs": {"groups": "true"}})
+        for runner in ("windows-latest", "macos-15", "macos-15-intel"):
+            inputs = dict(groups="true", retry_package=runner)
+            self.assertEqual(ci_matrix.package_retry("workflow_dispatch", {"inputs": inputs}), runner)
+
     def test_memory_needs_a_single_mac_without_reference(self):
         for mac in ("macos-15", "macos-15-intel"):
             event = {"inputs": {"retry_package": mac, "mac_memory": "true"}}

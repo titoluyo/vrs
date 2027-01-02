@@ -26,6 +26,17 @@ def inventory(product, target, metadata, directory):
 
 
 class WindowsCandidateTests(unittest.TestCase):
+    def test_software_rendering_is_outside_the_package(self):
+        binary = self.base / "egui.exe"
+        dll = self.base / "opengl.dll"
+        binary.write_bytes(PE)
+        dll.write_bytes(b"software")
+        self.assertEqual(ci_packages.prepare_egui(self.base, binary, None), binary)
+        copy = ci_packages.prepare_egui(self.base, binary, dll)
+        self.assertEqual(copy.read_bytes(), PE)
+        self.assertEqual((copy.parent / "opengl32.dll").read_bytes(), b"software")
+        self.assertFalse((binary.parent / "opengl32.dll").exists())
+
     def setUp(self):
         temp = TemporaryDirectory()
         self.addCleanup(temp.cleanup)

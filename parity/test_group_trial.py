@@ -5,7 +5,7 @@ import unittest
 from unittest.mock import Mock, patch
 
 from fixture import prepare
-from group_trial import Groups
+from group_trial import Groups, compare
 from native_input import Mac, Windows, shortcut
 from scenarios import groups
 
@@ -34,6 +34,18 @@ class GroupTests(unittest.TestCase):
                     driver.clipboard.return_value = text
                     with self.assertRaises(ValueError):
                         ui.selection("Right", "150")
+
+    @patch("builtins.print")
+    @patch("group_trial.run")
+    def test_report_both_even_after_failure(self, run, output):
+        run.side_effect = [ValueError("privado"), dict(steps=[])]
+        with self.assertRaisesRegex(RuntimeError, "qt"):
+            compare(HERE, "Windows", "x86_64", "qt", "egui", "isolated", "index")
+        self.assertEqual(run.call_count, 2)
+        self.assertNotIn("privado", str(output.call_args_list))
+        report = json.loads(output.call_args.args[0].removeprefix("::notice::VRS groups "))
+        self.assertEqual(report, dict(steps=[], editor="egui", arch="x86_64", index="index",
+                                      isolated_desktop=True))
 
     def test_native_keys(self):
         ui = Mock()

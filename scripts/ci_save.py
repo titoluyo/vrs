@@ -4,7 +4,6 @@ import json
 import os
 from pathlib import Path
 import plistlib
-import shutil
 import subprocess
 import sys
 import zipfile
@@ -61,7 +60,7 @@ def reference(work, system, arch):
     return binary.resolve(strict=True), info["sha256"]
 
 
-def run(work, system, arch, qt, egui, graphics, desktop, index):
+def run(work, system, arch, qt, egui, desktop, index):
     if os.environ.get("RUNNER_ENVIRONMENT") != "github-hosted":
         raise RuntimeError("Usar solo un escritorio desechable de GitHub")
     sys.path.insert(0, str(ROOT / "parity"))
@@ -69,13 +68,6 @@ def run(work, system, arch, qt, egui, graphics, desktop, index):
     from process_metrics import Tree, document
 
     code, archive = reference(work, system, arch)
-    if graphics:
-        # No colocar bibliotecas auxiliares en la instalación verificada.
-        copy = work / "software" / egui.name
-        copy.parent.mkdir()
-        shutil.copyfile(egui, copy)
-        shutil.copyfile(graphics, copy.parent / "opengl32.dll")
-        egui = copy
     driver = DRIVERS[system]()
     data = document(128, 100)
     qpa = "windows" if system == "Windows" else "cocoa"
