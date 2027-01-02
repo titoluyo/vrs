@@ -49,7 +49,11 @@ El [ensayo de Linux](../../parity/phase76g/debian13/groups/standalone.json)
 verificó los tres guardados Qt → egui → Qt en Xvfb. Solo el archivo
 egui y el índice estaban en el directorio del respaldo. Se utilizó una
 instalación independiente de Qt para abrir y cerrar el ciclo. La huella
-final coincidió con la del primer guardado. Las pruebas de los formatos
+final coincidió con la del primer guardado. En [Debian 13 sin SDK](../../parity/phase76g/debian13/groups/README.md#respaldo-anterior-sin-qt)
+se probó también egui de una revisión anterior, tanto en Xvfb como en
+Weston anidado, sin acceso al Qt de aquella revisión.
+
+Las pruebas de los formatos
 MSVC y Mach-O usan archivos sintéticos. En los siguientes trabajos de
 paquetes, la CI usará el egui restaurado de forma independiente con la
 huella del índice del primer empaquetado y el archivo del segundo.

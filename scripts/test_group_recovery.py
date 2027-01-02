@@ -17,6 +17,12 @@ def index(path):
 
 
 class GroupRecoveryTests(unittest.TestCase):
+    def test_isolated_egui_matches_all_saves_with_previous_pair(self):
+        expected = json.loads((SAMPLES / "previous.json").read_bytes())
+        isolated = json.loads((SAMPLES / "isolated.json").read_bytes())
+        self.assertIs(isolated["rollback"].pop("standalone"), True)
+        self.assertEqual(isolated, expected)
+
     def test_installed_and_previous_packages(self):
         current, checksum = index(SAMPLES / "packages.json")
         old, previous = index(ROOT / "scroll/track/split-packages.json")

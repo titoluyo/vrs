@@ -7,6 +7,7 @@ import tempfile
 import unittest
 from unittest.mock import Mock, patch
 
+from debian_runtime import standalone
 from restore_desktop import restore
 import check_install
 import linux_candidate as candidate
@@ -54,6 +55,30 @@ class CandidateTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "huella"):
             restore(index, checksum, candidate.TRIPLE, bad)
         self.assertFalse((bad / "vrs-desktop").exists())
+
+    @unittest.skipUnless(os.name == "posix", "Permisos POSIX")
+    def test_standalone_requires_index_and_egui_only_and_rechecks_each_copy(self):
+        packages = {name: self.package(name) for name in candidate.PRODUCTS}
+        previous = self.base / "previous"
+        previous.mkdir()
+        index = previous / "packages.json"
+        candidate.write_json(index, packages)
+        checksum = candidate.digest(index)
+        for name in candidate.PRODUCTS:
+            archive = self.base / f"{name}.tar.gz"
+            archive.rename(previous / archive.name)
+        output = self.base / "restored"
+        with self.assertRaisesRegex(ValueError, "únicamente"):
+            standalone(previous, output, checksum)
+        (previous / "vrs-qt.tar.gz").rename(self.base / "vrs-qt.tar.gz")
+        with self.assertRaisesRegex(ValueError, "huella"):
+            standalone(previous, output, "0" * 64)
+        data, root = standalone(previous, output, checksum)
+        self.assertEqual(data, packages)
+        unpack(self.base, self.base / "xcb", packages, restored=root)
+        (root / "bin/vrs-desktop").write_bytes(b"changed")
+        with self.assertRaisesRegex(ValueError, "contenido"):
+            unpack(self.base, self.base / "wayland", packages, restored=root)
 
     def test_roundtrip_reproducible_and_distinct_installations(self):
         packages = {name: self.package(name) for name in candidate.PRODUCTS}

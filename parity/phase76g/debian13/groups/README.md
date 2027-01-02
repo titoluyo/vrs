@@ -57,3 +57,29 @@ diff -qr target/grupos-1 target/grupos-2
 bash packaging/debian13/check.sh target/grupos-1 --clipboard >target/actual.json
 bash packaging/debian13/check.sh target/grupos-2 --clipboard --fallback "$ANTERIOR" >target/anterior.json
 ```
+
+## Respaldo anterior sin Qt
+
+El [informe de recuperación independiente](isolated.json) corresponde
+al Qt de `4c826fd` y al egui de `9dcced9`. El lanzador envía al contenedor
+el par actual y **solo** packages.json y vrs-desktop.tar.gz del respaldo.
+Se comprueba la huella del [índice anterior](../../scroll/track/split-packages.json)
+antes de restaurar egui. Cada perfil recibe una copia de esa instalación.
+Se verifica de nuevo su manifiesto y contenido. Si la copia está dañada
+el ensayo falla aunque el paquete de egui actual sea válido.
+
+Conservar ambos directorios fuera del contenedor e indicar en ACTUAL
+el par de candidatos y en RESPALDO el directorio del respaldo anterior.
+Esta huella solo vale para el índice de `9dcced9` usado aquí.
+
+```sh
+bash packaging/debian13/check.sh "$ACTUAL" --clipboard --standalone "$RESPALDO" \
+  47aa3faa8e5888ffae3705110113c7fe9e4ca1c7318df008dcd1c6c0f7b27a41
+```
+
+Se reutilizó la imagen local indicada arriba con la descarga desactivada.
+La comprobación de edición y la de portapapeles pasaron tanto en Xvfb
+como en Weston anidado. Los doce cierres fueron normales. La repetición produjo un informe idéntico byte por byte. El informe
+coincide con el del par anterior completo salvo por el indicador
+`rollback.standalone`. Se conserva `--fallback` para verificar también
+el archivo de Qt anterior cuando esté disponible.

@@ -20,7 +20,9 @@ y el portapapeles permanecen intactos en los seis intentos de cada perfil anidad
 ## Comprobaciones de enero de 2027
 
 - La [restauración independiente de egui](packaging/recovery/RESTAURAR.md)
-  pasó en Xvfb con el índice de `4c826fd`. Se probó el formato de ambos Mac
+  pasó en Xvfb con el índice de `4c826fd`. La [prueba sin SDK](parity/phase76g/debian13/groups/README.md#respaldo-anterior-sin-qt)
+  también pasó en Xvfb y Weston con el respaldo de `9dcced9` sin su Qt.
+  Se probó el formato de ambos Mac
   y MSVC con datos sintéticos. Aún falta la descarga del respaldo final.
 
 - [Windows 11 ARM64 con x64 emulado](parity/phase76g/groups/README.md#resultados-de-los-paquetes-recuperados)

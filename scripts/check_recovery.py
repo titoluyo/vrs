@@ -5,6 +5,7 @@ from contextlib import contextmanager
 import json
 import os
 from pathlib import Path
+import shutil
 import subprocess as sp
 import sys
 import tarfile
@@ -28,16 +29,19 @@ def extract(path, destination, name):
         archive.extractall(destination, filter="data")
 
 
-def unpack(packages, destination, index):
+def unpack(packages, destination, index, *, restored=None):
     if set(index) != set(PRODUCTS):
         raise ValueError("Se requiere un par de candidatos")
     manifests = {}
     for name in PRODUCTS:
-        path = packages / f"{name}.tar.gz"
-        if path.stat().st_size != index[name]["bytes"] or digest(path) != index[name]["archive"]:
-            raise ValueError(f"Paquete alterado · {name}")
-        extract(path, destination, name)
         root = destination / name
+        if restored is not None and name == "vrs-desktop":
+            shutil.copytree(restored, root, symlinks=True)
+        else:
+            path = packages / f"{name}.tar.gz"
+            if path.stat().st_size != index[name]["bytes"] or digest(path) != index[name]["archive"]:
+                raise ValueError(f"Paquete alterado · {name}")
+            extract(path, destination, name)
         manifests[name] = verify(root, index[name])
     return manifests
 
@@ -255,6 +259,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("packages", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--restored", type=Path, help="Directorio de egui ya restaurado contra el índice")
     parser.add_argument("--weston", type=Path)
     parser.add_argument(
         "--relocate", action="store_true", help="Probar una copia con Qt del sistema"
@@ -282,7 +287,7 @@ def main():
         return
     args.output.mkdir(parents=True, exist_ok=False)
     index = json.loads((args.packages / "packages.json").read_text("utf8"))
-    unpack(args.packages, args.output, index)
+    unpack(args.packages, args.output, index, restored=args.restored)
     sp.run(
         [
             "xvfb-run",

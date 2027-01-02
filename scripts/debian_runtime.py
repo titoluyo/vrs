@@ -1,6 +1,7 @@
 """Comprobaciones dentro de la imagen de ejecución desechable de Debian 13."""
 
 import argparse
+from hashlib import sha256
 import json
 import os
 from pathlib import Path
@@ -13,8 +14,9 @@ import tempfile
 
 from check_recovery import unpack
 from check_install import digest
-from linux_candidate import PRODUCTS, verify, write_json
+from linux_candidate import PRODUCTS, TRIPLE, verify, write_json
 from native_recovery import rollback_info
+from restore_desktop import restore
 from smoke_install import run as relocate
 
 
@@ -71,7 +73,19 @@ def load_pair(source, root):
     return packages, digest(index)
 
 
-def rollback(current, previous, dest, old_hash):
+def standalone(source, root, checksum):
+    """Probar el respaldo separado sin poder recurrir al antiguo Qt."""
+    if {p.name for p in source.iterdir()} != {"packages.json", "vrs-desktop.tar.gz"}:
+        raise ValueError("El respaldo debe incluir únicamente egui y su índice")
+    index = source / "packages.json"
+    binary = restore(index, checksum, TRIPLE, root)
+    data = index.read_bytes()
+    if sha256(data).hexdigest() != checksum:
+        raise ValueError("Cambió el índice tras la restauración")
+    return json.loads(data), binary.parent.parent
+
+
+def rollback(current, previous, dest, old_hash, *, restored=None):
     """Seleccionar el Qt actual y el egui conservado sin modificar los dos índices."""
     qt = current["vrs-qt"]
     desktop = previous["vrs-desktop"]
@@ -79,16 +93,22 @@ def rollback(current, previous, dest, old_hash):
                          desktop["binary"], old_hash)
     selected = {"vrs-qt": qt, "vrs-desktop": desktop}
     dest.mkdir()
-    for product, source in (("vrs-qt", Path.cwd()), ("vrs-desktop", Path("previous"))):
-        shutil.copyfile(source / f"{product}.tar.gz", dest / f"{product}.tar.gz")
+    shutil.copyfile("vrs-qt.tar.gz", dest / "vrs-qt.tar.gz")
+    if restored is None:
+        shutil.copyfile(Path("previous/vrs-desktop.tar.gz"), dest / "vrs-desktop.tar.gz")
+    else:
+        verify(restored, desktop)
+        info["standalone"] = True
     write_json(dest / "packages.json", selected)
     info["selected_index_sha256"] = digest(dest / "packages.json")
     return selected, info
 
 
-def profile(qpa, source, index, *, clipboard=False):
+def profile(qpa, source, index, *, clipboard=False, restored=None):
     output = Path(qpa).resolve()
     cmd = [sys.executable, "scripts/check_recovery.py", source, qpa, "--relocate"]
+    if restored is not None:
+        cmd.extend(["--restored", restored])
     if clipboard:
         cmd.append("--clipboard")
     if qpa == "wayland":
@@ -115,7 +135,9 @@ def profile(qpa, source, index, *, clipboard=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--fallback", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--fallback", action="store_true")
+    mode.add_argument("--standalone", metavar="SHA256")
     parser.add_argument("--clipboard", action="store_true")
     args = parser.parse_args()
     report = inspect()
@@ -123,13 +145,18 @@ def main():
         root = Path(work)
         source = Path.cwd()
         packages, report["index_sha256"] = load_pair(source, root / "current")
-        if args.fallback:
-            previous, old_hash = load_pair(Path("previous"), root / "previous")
+        restored = None
+        if args.fallback or args.standalone is not None:
+            if args.fallback:
+                previous, old_hash = load_pair(Path("previous"), root / "previous")
+            else:
+                old_hash = args.standalone
+                previous, restored = standalone(Path("previous"), root / "previous", old_hash)
             source = root / "selected"
-            packages, report["rollback"] = rollback(packages, previous, source, old_hash)
+            packages, report["rollback"] = rollback(packages, previous, source, old_hash, restored=restored)
         report["offscreen"] = relocate(root / "current/vrs-qt", "Linux", "offscreen")
         for qpa in ("xcb", "wayland"):
-            report[qpa] = profile(qpa, source, packages, clipboard=args.clipboard)
+            report[qpa] = profile(qpa, source, packages, clipboard=args.clipboard, restored=restored)
     print(json.dumps(report, indent=2, sort_keys=True))
 
 
