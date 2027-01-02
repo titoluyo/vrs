@@ -1,0 +1,38 @@
+{
+  "binary": "1211cf04b2b83bd76856e971817272d6a2da79458b8eb6702261762e656b2bae",
+  "qpa": "xcb",
+  "steps": [
+    {
+      "step": "C",
+      "file": "c.txt"
+    },
+    {
+      "step": "A",
+      "file": "a.txt"
+    },
+    {
+      "step": "before",
+      "file": "b.txt"
+    },
+    {
+      "step": "held",
+      "file": "b.txt"
+    },
+    {
+      "step": "released",
+      "file": "a.txt"
+    },
+    {
+      "step": "held-again",
+      "file": "a.txt"
+    },
+    {
+      "step": "cancel",
+      "file": "a.txt"
+    },
+    {
+      "step": "undo",
+      "file": "a.txt"
+    }
+  ]
+}

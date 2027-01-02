@@ -115,6 +115,10 @@ y el portapapeles permanecen intactos en los seis intentos de cada perfil anidad
   los 46 pasos en Linux y la incidencia de egui están en
   [la secuencia de paridad](parity/README.md#secuencia-p01p06).
 
+- [P03 por teclado](parity/phase76g/switch/README.md) completó tres rondas
+  por editor en Xvfb y Sway anidado. La opción manual `groups` ahora
+  combina P03, P04 y P05. Usar `parity/group_receipt.py` con `--switch`
+  para exigir los tres recorridos en un trabajo nuevo.
 - [P04 por teclado](parity/phase76g/quick/README.md) verificó consultas y edición
   tras cancelar, abrir y confirmar en la paleta en los dos perfiles Linux.
   Windows 11 ARM64 pasó P04 y P05 en ambos editores con `ae394c2`.

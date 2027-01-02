@@ -101,4 +101,4 @@ def exercise(root, command, system, driver, env, desktop, code, views):
 
 
 if __name__ == "__main__":
-    linux_cli(run, __doc__, groups=True)
+    linux_cli(run, __doc__, option="views")

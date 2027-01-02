@@ -56,6 +56,12 @@ class X11:
         return subprocess.run(["xdotool", "getwindowfocus", "getwindowname"],
                               capture_output=True, text=True).stdout.strip()
 
+    def control(self, down):
+        subprocess.run(["xdotool", "keydown" if down else "keyup", "ctrl"], check=True, timeout=5)
+
+    def under_control(self, name):
+        self.press([], name)
+
     def press(self, mods, name):
         subprocess.run(["xdotool", "key", "+".join([*mods, name])], check=True)
 
@@ -175,6 +181,12 @@ class Windows:
         if self.user.SendInput(len(batch), batch, ctypes.sizeof(self.Input)) != len(batch):
             raise OSError(ctypes.get_last_error(), "SendInput no aceptó las teclas")
 
+    def control(self, down):
+        self.send([(self.MODS["ctrl"], 0 if down else 2)])
+
+    def under_control(self, name):
+        self.press([], name)
+
     def press(self, mods, name):
         code = self.KEYS.get(name) or ord(name.upper())
         extended = 1 if name in self.EXTENDED else 0
@@ -274,6 +286,15 @@ class Mac:
         self.graphics.CGEventPost(0, event)
         self.foundation.CFRelease(event)
         time.sleep(0.02)
+
+    def control(self, down):
+        code, flags = self.MODS["ctrl"]
+        self.send(code, down, flags if down else 0)
+
+    def under_control(self, name):
+        flags = self.MODS["ctrl"][1]
+        self.send(self.KEYS[name], True, flags)
+        self.send(self.KEYS[name], False, flags)
 
     def press(self, mods, name):
         flags = 0

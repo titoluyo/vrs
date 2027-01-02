@@ -38,7 +38,7 @@ python3 parity/group_trial.py target/release/vrs-desktop target/grupos-egui.json
 ## Ensayo de paquetes en CI
 
 Tras verificar los dos pares y el recorrido de entrada y recuperación,
-la opción manual `groups` ejecuta P05 y [P04](../quick/README.md) con
+la opción manual `groups` ejecuta P05, [P04](../quick/README.md) y [P03](../switch/README.md) con
 ambos editores, usando la misma compilación y proyectos independientes.
 Si uno falla, se intenta el otro y el trabajo queda fallido. Cada éxito
 produce una anotación `VRS groups` con las posiciones, filtros, huellas y el
@@ -54,16 +54,18 @@ gh workflow run ci.yml --ref main -f retry_package=macos-15 -f groups=true
 gh workflow run ci.yml --ref main -f retry_package=macos-15-intel -f groups=true
 ```
 
-Para verificar un trabajo nuevo se exigen ambas secuencias con
+Para verificar un trabajo nuevo se exigen los tres recorridos con
 
 ```sh
-python3 -S parity/group_receipt.py "$JOB_ID" target/p04-p05.json --quick
+python3 -S parity/group_receipt.py "$JOB_ID" target/p03-p05.json --switch
 ```
 
-El lector admite los informes históricos de P05 sin esa opción. Si
+El lector admite los informes históricos de P05 sin esa opción.
+Para exigir P04 y P05 en los trabajos anteriores a P03 usar `--quick`.
+Si un editor incluye P03, se exigen los tres recorridos en los dos. Si
 alguna anotación incluye P04, se comprueban los dos editores incluso
 sin `--quick`. El trabajo rechaza anotaciones de más de 4096 bytes.
-Los resultados nativos anteriores corresponden solo a P05.
+Los resultados nativos de esta sección corresponden solo a P05.
 
 ## Referencia directa y Wayland anidado
 

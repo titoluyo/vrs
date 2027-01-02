@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       groups:
-        description: Comprobar P04 y P05 con Qt y egui en un solo destino de empaquetado
+        description: Comprobar P03, P04 y P05 con Qt y egui en un solo destino de empaquetado
         type: boolean
         default: false
       compare:

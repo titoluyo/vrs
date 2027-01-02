@@ -14,6 +14,8 @@ paridad, la accesibilidad y la validación de rendimiento.
 | macOS Apple Silicon | Rust, CTest y [arranque reubicado nativo sin Rosetta](macos/README.md#ejecución-nativa-en-actions), [menú](macos/README.md#menú-global) [selección en AppKit](LECTORES.md) y [entrada del sistema automatizada](sessions/README.md) con recuperación | Retina, menú con teclado, IME, VoiceOver, firma, rendimiento y prueba con dos pantallas |
 | Windows 11 x64 | [MSVC con instalación y arranque en CI](windows/README.md), [selección por UI Automation](LECTORES.md), [compilación cruzada con Qt y CXX usando MinGW](mingw/README.md) [ejecución bajo Wine](wine/README.md) y [entrada del sistema automatizada](sessions/README.md) con recuperación en Windows Server 2025 x64 y Windows 11 ARM64 bajo emulación | Comprobar Windows 11 x64 nativo sin SDK. DPI por monitor, AltGr, IME, Narrador y rendimiento |
 
+El [control de P03](switch/README.md) cotejó en Xvfb y Sway la vuelta
+al documento anterior, la cancelación y la edición en los tres editores.
 El [control de P04](quick/README.md) comprobó las consultas y el retorno
 del foco en Xvfb y Sway con los tres editores y en Windows 11 ARM64 con
 Qt y egui x64 emulados. También pasó en Apple Silicon y, al repetir con

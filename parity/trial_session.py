@@ -40,27 +40,30 @@ def session(exercise, base, binary, system, desktop=None, *, wayland=False, code
 
 
 def compare(work, system, arch, qt, egui, desktop, index):
-    """Probar los dos recorridos incluso cuando falle uno, sin publicar títulos ni rutas."""
+    """Probar los tres recorridos incluso cuando falle uno, sin publicar títulos ni rutas."""
     import group_trial
     import quick_trial
+    import switch_trial
 
     failures = []
     for name, binary in (("qt", qt), ("egui", egui)):
         results = {}
-        for case, trial, options in (("P05", group_trial, {}), ("P04", quick_trial, {"egui": name == "egui"})):
+        trials = (("P05", group_trial, {}), ("P04", quick_trial, {"egui": name == "egui"}),
+                  ("P03", switch_trial, {}))
+        for case, trial, options in trials:
             try:
                 results[case] = trial.run(work / f"{case}-{name}", binary, system, desktop, **options)
             except Exception as error:
                 detail = str(error) if type(error) is group_trial.PositionError else type(error).__name__
                 print(f"::error::{case} {name} · {detail}", flush=True)
                 failures.append(f"{case} {name}")
-        if len(results) != 2:
+        if len(results) != len(trials):
             continue
-        data, quick = results["P05"], results["P04"]
-        if any(data[k] != quick[k] for k in ("binary", "qpa")):
-            raise ValueError("P04 y P05 requieren el mismo binario y plataforma")
+        data = results["P05"]
+        if any(data[k] != r[k] for r in results.values() for k in ("binary", "qpa")):
+            raise ValueError("P03, P04 y P05 requieren el mismo binario y plataforma")
         data.update(editor=name, arch=arch, index=index, isolated_desktop=desktop is not None,
-                    quick=quick["steps"])
+                    quick=results["P04"]["steps"], switch=results["P03"]["steps"])
         notice = "VRS groups " + json.dumps(data, separators=(",", ":"))
         if len(notice.encode()) > 4096:
             raise ValueError("La anotación excede el límite de Actions")
@@ -69,19 +72,19 @@ def compare(work, system, arch, qt, egui, desktop, index):
         raise RuntimeError("Recorridos incompletos · " + ", ".join(failures))
 
 
-def linux_cli(run, description, *, groups):
+def linux_cli(run, description, *, option=None):
     parser = argparse.ArgumentParser(description=description)
     parser.add_argument("binary", type=Path)
     parser.add_argument("output", type=Path)
-    if groups:
+    if option == "views":
         parser.add_argument("--views", action="store_true", help="Intercalar dos cambios de ida y vuelta entre grupos")
     parser.add_argument("--wayland", action="store_true")
     parser.add_argument("--code", action="store_true")
     parser.add_argument("--container", action="store_true", help="Solo en un contenedor desechable aislado")
-    if not groups:
+    if option == "egui":
         parser.add_argument("--egui", action="store_true")
     args = parser.parse_args()
-    if not groups and args.code and args.egui:
+    if option == "egui" and args.code and args.egui:
         parser.error("Elegir solo un editor")
     if args.container and not args.code:
         parser.error("--container solo corresponde a la referencia")
@@ -92,7 +95,7 @@ def linux_cli(run, description, *, groups):
                         "dbus-run-session", "--", sys.executable, *sys.argv], check=True,
                        env=dict(os.environ, VRS_PRIVATE_XVFB="1"))
     else:
-        options = {"views": args.views} if groups else {"egui": args.egui}
+        options = {option: getattr(args, option)} if option else {}
         with TemporaryDirectory() as tmp:
             data = run(Path(tmp) / "case", args.binary.resolve(strict=True), "Linux",
                        wayland=args.wayland, code=args.code, container=args.container, **options)

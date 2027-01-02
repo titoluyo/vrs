@@ -77,4 +77,4 @@ def run(base, binary, system, desktop=None, *, egui=False, **options):
 
 
 if __name__ == "__main__":
-    linux_cli(run, __doc__, groups=False)
+    linux_cli(run, __doc__, option="egui")

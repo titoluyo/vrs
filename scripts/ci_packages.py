@@ -95,7 +95,7 @@ def main():
     parser.add_argument("--windows-11-arm", action="store_true",
                         help="Exigir Windows 11 ARM64 y probar el paquete x64 emulado")
     parser.add_argument("--compare", action="store_true", help="Comparar guardados con VS Code en el runner")
-    parser.add_argument("--groups", action="store_true", help="Comprobar filtros de P04 y posiciones y guardado de P05")
+    parser.add_argument("--groups", action="store_true", help="Comprobar pestañas, filtros y grupos de P03 a P05")
     memory = parser.add_mutually_exclusive_group()
     memory.add_argument("--mac-growth", action="store_true", help="Medir el incremento del RSS en un Mac")
     memory.add_argument("--mac-memory", action="store_true", help="Medir RSS en un Mac desechable")
@@ -140,7 +140,7 @@ def main():
             executable = prepare_egui(work, executable, graphics)
             qt = (windows if system == "Windows" else mac).executable(recovered / "vrs-qt")
         if args.groups:
-            print("Inicio de P04 y P05", flush=True)
+            print("Inicio de P03, P04 y P05", flush=True)
             sys.path.insert(0, str(ROOT / "parity"))
             import trial_session
 

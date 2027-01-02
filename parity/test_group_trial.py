@@ -68,7 +68,9 @@ class GroupTests(unittest.TestCase):
     @patch("builtins.print")
     @patch("group_trial.run")
     @patch("quick_trial.run")
-    def test_report_both_even_after_failure(self, quick, run, output):
+    @patch("switch_trial.run")
+    def test_report_both_even_after_failure(self, switch, quick, run, output):
+        switch.return_value = dict(steps=["P03"], qpa="windows", binary="sample")
         quick.return_value = dict(steps=["P04"], qpa="windows", binary="sample")
         run.side_effect = [ValueError("privado"), dict(steps=[], qpa="windows", binary="sample")]
         with self.assertRaisesRegex(RuntimeError, "qt"):
@@ -78,7 +80,7 @@ class GroupTests(unittest.TestCase):
         self.assertNotIn("privado", str(output.call_args_list))
         report = json.loads(output.call_args.args[0].removeprefix("::notice::VRS groups "))
         self.assertEqual(report, dict(steps=[], editor="egui", arch="x86_64", index="index",
-                                      isolated_desktop=True, quick=["P04"], binary="sample", qpa="windows"))
+                                      isolated_desktop=True, switch=["P03"], quick=["P04"], binary="sample", qpa="windows"))
 
     @patch("group_trial.sleep")
     @patch("group_trial.send")
@@ -114,7 +116,9 @@ class GroupTests(unittest.TestCase):
 
     @patch("group_trial.run")
     @patch("quick_trial.run")
-    def test_pair_requires_same_application_and_fits_notice(self, quick, run):
+    @patch("switch_trial.run")
+    def test_pair_requires_same_application_and_fits_notice(self, switch, quick, run):
+        switch.return_value = dict(steps=[], binary="two", qpa="windows")
         quick.return_value = dict(steps=[], binary="one", qpa="windows")
         run.return_value = dict(steps=[], binary="two", qpa="windows")
         with self.assertRaisesRegex(ValueError, "binario"):
