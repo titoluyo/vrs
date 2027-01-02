@@ -52,3 +52,31 @@ gh workflow run windows11.yml --ref main -f groups=true
 gh workflow run ci.yml --ref main -f retry_package=macos-15 -f groups=true
 gh workflow run ci.yml --ref main -f retry_package=macos-15-intel -f groups=true
 ```
+
+## Referencia directa y Wayland anidado
+
+El 2 de enero de 2027 se ejecutó el mismo control con VS Code 1.151.1,
+tras comprobar su revisión y el inventario de extensiones incorporadas.
+En los seis procesos los siete estados coincidieron, incluida la posición
+tras deshacer. Las tres huellas de ejecutables se conservan entre sesiones.
+
+| Aplicación | Xvfb | Sway anidado con XWayland desactivado |
+|---|---|---|
+| VS Code | [X11](code.json) | [Wayland](wayland/code.json) |
+| Qt | [xcb](qt.json) | [Wayland](wayland/qt.json) |
+| egui | [X11](egui.json) | [Wayland](wayland/egui.json) |
+
+Se usó renderizado por software. La prueba de Wayland comprueba que
+el compositor tenga una sola superficie de aplicación xdg_shell y
+lee el portapapeles con wl-paste. Sigue pendiente la sesión física.
+Usar un binario de referencia verificado en `CODE` con los requisitos
+de [captura en Linux](../../README.md). Aquí se añadió `--container`
+solo a la referencia dentro del contenedor desechable aislado. Omitir
+esa opción al ejecutar en el equipo habitual.
+
+```sh
+python3 parity/group_trial.py "$CODE" target/grupos-code.json --code
+python3 parity/group_trial.py "$CODE" target/grupos-code-wayland.json --code --wayland
+python3 parity/group_trial.py target/qt/vrs-qt target/grupos-qt-wayland.json --wayland
+python3 parity/group_trial.py target/release/vrs-desktop target/grupos-egui-wayland.json --wayland
+```

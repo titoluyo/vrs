@@ -82,7 +82,7 @@ y el portapapeles permanecen intactos en los seis intentos.
   [la secuencia de paridad](parity/README.md#secuencia-p01p06).
 
 - [P05 por teclado](parity/phase76g/groups/README.md) verificó siete posiciones
-  del cursor, cambios y guardado con ambos editores en Xvfb.
+  del cursor, cambios y guardado con ambos editores y VS Code en Xvfb y Sway anidado.
 
 ## Últimos cambios y fallos reproducidos
 

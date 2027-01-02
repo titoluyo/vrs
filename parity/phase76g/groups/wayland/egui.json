@@ -1,0 +1,55 @@
+{
+  "binary": "82642c54462e5d2bb0504124d1fcfa3c145473f98b23e7751041fcaf167c0a5b",
+  "qpa": "wayland",
+  "steps": [
+    {
+      "step": "A",
+      "dirty": false,
+      "file": "e3673c35632eec8195fe8511912ce4bd977ca4b671da4ca89d71cedf4ed7780c",
+      "line": 1,
+      "column": 1
+    },
+    {
+      "step": "split",
+      "dirty": false,
+      "file": "e3673c35632eec8195fe8511912ce4bd977ca4b671da4ca89d71cedf4ed7780c",
+      "line": 1,
+      "column": 1
+    },
+    {
+      "step": "jump",
+      "dirty": false,
+      "file": "e3673c35632eec8195fe8511912ce4bd977ca4b671da4ca89d71cedf4ed7780c",
+      "line": 150,
+      "column": 1
+    },
+    {
+      "step": "edited",
+      "dirty": true,
+      "file": "e3673c35632eec8195fe8511912ce4bd977ca4b671da4ca89d71cedf4ed7780c",
+      "line": 1,
+      "column": 2
+    },
+    {
+      "step": "undo",
+      "dirty": false,
+      "file": "e3673c35632eec8195fe8511912ce4bd977ca4b671da4ca89d71cedf4ed7780c",
+      "line": 1,
+      "column": 1
+    },
+    {
+      "step": "closed",
+      "dirty": true,
+      "file": "e3673c35632eec8195fe8511912ce4bd977ca4b671da4ca89d71cedf4ed7780c",
+      "line": 1,
+      "column": 2
+    },
+    {
+      "step": "save",
+      "dirty": false,
+      "file": "c8de9083115cc51a0a1e7c87a9620d907515140743d82dabae463533e6478119",
+      "line": 1,
+      "column": 2
+    }
+  ]
+}

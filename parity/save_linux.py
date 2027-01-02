@@ -1,7 +1,7 @@
 """Repetir el piloto de guardado de los tres editores en Xvfb o Sway anidado."""
 
 import argparse
-from contextlib import nullcontext
+from contextlib import contextmanager, nullcontext
 import json
 import os
 from pathlib import Path
@@ -64,6 +64,21 @@ def run(args):
         stream.write("\n")
 
 
+@contextmanager
+def linux_session(base, wayland):
+    home = base / "home"
+    tmp = str(base.parent)
+    env = dict(os.environ, HOME=str(home), XDG_CONFIG_HOME=str(home / ".config"),
+               XDG_CACHE_HOME=str(home / ".cache"), XDG_RUNTIME_DIR=tmp,
+               QT_QPA_PLATFORM="xcb", WINIT_UNIX_BACKEND="x11",
+               LIBGL_ALWAYS_SOFTWARE="true", LP_NUM_THREADS="2")
+    for var in ("WAYLAND_DISPLAY", "SWAYSOCK", "I3SOCK"):
+        env.pop(var, None)
+    with nested(base, Path(tmp), env) if wayland else nullcontext() as screen:
+        driver = Wayland(screen) if screen else PrivateX11()
+        yield driver, env
+
+
 def session(args, binaries, data, names):
     records = []
     for name in names:
@@ -73,14 +88,7 @@ def session(args, binaries, data, names):
             prepare(base)
             home = base / "home"
             home.mkdir()
-            env = dict(os.environ, HOME=str(home), XDG_CONFIG_HOME=str(home / ".config"),
-                       XDG_CACHE_HOME=str(home / ".cache"), XDG_RUNTIME_DIR=tmp,
-                       QT_QPA_PLATFORM="xcb", WINIT_UNIX_BACKEND="x11",
-                       LIBGL_ALWAYS_SOFTWARE="true", LP_NUM_THREADS="2")
-            for var in ("WAYLAND_DISPLAY", "SWAYSOCK", "I3SOCK"):
-                env.pop(var, None)
-            with nested(base, Path(tmp), env) if args.wayland else nullcontext() as screen:
-                driver = Wayland(screen) if screen else PrivateX11()
+            with linux_session(base, args.wayland) as (driver, env):
                 print(name, flush=True)
                 rows = pair(driver, "Linux", None, name, binary, base, data, env, Tree,
                             container=args.container, confirm=args.confirm)

@@ -14,9 +14,13 @@ HERE = Path(__file__).parent
 
 class GroupTests(unittest.TestCase):
     def test_positions_and_project_against_reference(self):
-        for name in ("qt", "egui"):
+        for name in ("code", "qt", "egui"):
             data = json.loads((HERE / f"phase76g/groups/{name}.json").read_bytes())
+            nested = json.loads((HERE / f"phase76g/groups/wayland/{name}.json").read_bytes())
             self.assertEqual(data["qpa"], "xcb")
+            self.assertEqual(nested, data | {"qpa": "wayland"})
+            expected = json.loads((HERE / "phase76g/groups/code.json").read_bytes())
+            self.assertEqual(data["steps"], expected["steps"])
             self.assertEqual([(r["line"], r["column"]) for r in data["steps"]],
                              [(1, 1), (1, 1), (150, 1), (1, 2), (1, 1), (1, 2), (1, 2)])
             for n in range(1, 4):

@@ -15,7 +15,7 @@ from scenarios import groups
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from native_input import DRIVERS, wait
-from save_trial import editor, send, wait_title
+from save_trial import editor, launch_command, send, wait_title
 from smoke_install import environment
 
 
@@ -57,34 +57,44 @@ class Groups:
         self.key("Left" if direction == "Right" else "Right")
 
 
-def run(base, binary, system, desktop=None):
-    if system == "Linux":
-        if os.environ.get("VRS_PRIVATE_XVFB") != "1" or not os.environ.get("XAUTHORITY"):
-            raise RuntimeError("Falta la pantalla privada de Xvfb")
-    elif os.environ.get("RUNNER_ENVIRONMENT") != "github-hosted":
-        raise RuntimeError("Usar un runner desechable")
-    driver = DRIVERS[system]()
+def run(base, binary, system, desktop=None, *, wayland=False, code=False, container=False):
     root = prepare(base)
     home = base / "home"
     home.mkdir()
-    qpa = {"Windows": "windows", "Darwin": "cocoa", "Linux": "xcb"}[system]
-    env = environment(home, system, qpa)
-    env.pop("VRS_INSTALL_REPORT")
     if system == "Linux":
-        env.update(LIBGL_ALWAYS_SOFTWARE="true", LP_NUM_THREADS="2", WINIT_UNIX_BACKEND="x11")
-    with editor([binary, root / "a.txt"], home, env, desktop) as app:
+        if os.environ.get("VRS_PRIVATE_XVFB") != "1" or not os.environ.get("XAUTHORITY"):
+            raise RuntimeError("Falta la pantalla privada de Xvfb")
+        from save_linux import linux_session
+        from fixture import verify
+
+        if code:
+            inventory = verify(binary.parent / "resources/app")
+            if inventory != json.loads(Path(__file__).with_name("builtin-linux.json").read_bytes()):
+                raise ValueError("Extensiones de referencia distintas")
+        with linux_session(base, wayland) as (driver, env):
+            command = launch_command(system, "code" if code else "vrs", binary, base, env, container)
+            return exercise(root, command, system, driver, env, desktop, code)
+    if os.environ.get("RUNNER_ENVIRONMENT") != "github-hosted":
+        raise RuntimeError("Usar un runner desechable")
+    env = environment(home, system, {"Windows": "windows", "Darwin": "cocoa"}[system])
+    env.pop("VRS_INSTALL_REPORT")
+    return exercise(root, [binary], system, DRIVERS[system](), env, desktop, False)
+
+
+def exercise(root, command, system, driver, env, desktop, code):
+    with editor([*command, root / "a.txt"], root.parent / "home", env, desktop) as app:
         driver.focus(app.pid)
         wait_title(driver, app, "a.txt", False)
-        sleep(1)
+        sleep(5 if code else 1)
         ui = Groups(driver, system, app, root)
         ui.key("ctrl+Home")
         ui.snap("A")
         groups(ui)
-        ui.key("ctrl+shift+w")
+        ui.key("ctrl+q" if code else "ctrl+shift+w")
         wait(lambda: app.poll() is not None, "El editor no se cerró tras guardar")
         if app.returncode or files(root) != ui.final:
             raise ValueError("Cierre anómalo o contenido alterado al salir")
-    return dict(binary=digest(binary), qpa=qpa, steps=ui.steps)
+    return dict(binary=digest(command[0]), qpa=env["QT_QPA_PLATFORM"], steps=ui.steps)
 
 
 def compare(work, system, arch, qt, egui, desktop, index):
@@ -107,14 +117,22 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("binary", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--wayland", action="store_true")
+    parser.add_argument("--code", action="store_true")
+    parser.add_argument("--container", action="store_true", help="Solo en un contenedor desechable aislado")
     args = parser.parse_args()
+    if args.container and not args.code:
+        parser.error("--container solo corresponde a la referencia")
+    if args.output.exists():
+        parser.error("Indicar una salida nueva")
     if not os.environ.get("VRS_PRIVATE_XVFB"):
         subprocess.run(["xvfb-run", "-a", "-s", "-screen 0 1440x960x24 -dpi 96 -noreset",
                         "dbus-run-session", "--", sys.executable, *sys.argv], check=True,
                        env=dict(os.environ, VRS_PRIVATE_XVFB="1"))
     else:
         with TemporaryDirectory() as tmp:
-            data = run(Path(tmp) / "case", args.binary.resolve(strict=True), "Linux")
+            data = run(Path(tmp) / "case", args.binary.resolve(strict=True), "Linux",
+                       wayland=args.wayland, code=args.code, container=args.container)
         with args.output.open("x", encoding="utf8") as stream:
             json.dump(data, stream, indent=2)
             stream.write("\n")

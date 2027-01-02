@@ -173,8 +173,7 @@ def measure(driver, system, desktop, command, home, env, path, data, monitor, *,
                 gap_ms=round(tree.max_gap * 1000, 3), final=hashlib.sha256(path.read_bytes()).hexdigest())
 
 
-def pair(driver, system, desktop, name, binary, base, data, env, monitor, *, container=False, confirm=False):
-    home = base / "home"
+def launch_command(system, name, binary, base, env, container=False):
     command = [binary]
     if name == "code":
         command.extend(["--new-window", "--disable-gpu", "--skip-welcome", "--skip-release-notes",
@@ -184,6 +183,12 @@ def pair(driver, system, desktop, name, binary, base, data, env, monitor, *, con
             command.append("--ozone-platform=wayland")
         if container and system == "Linux":
             command.append("--no-sandbox")
+    return command
+
+
+def pair(driver, system, desktop, name, binary, base, data, env, monitor, *, container=False, confirm=False):
+    home = base / "home"
+    command = launch_command(system, name, binary, base, env, container)
     path = base / "project" / "a.txt"
     rows = []
     for profile in ("new", "reuse"):
