@@ -19,6 +19,11 @@ y el portapapeles permanecen intactos en los seis intentos de cada perfil anidad
 
 ## Comprobaciones de enero de 2027
 
+- En [Sway anidado](parity/phase76g/save-trial/memory/growth/README.md#linux-x64-con-sway-anidado)
+  abrir la segunda pestaña de 10 MiB incrementó la mediana de RSS por
+  proceso en 14,24 MiB en Qt y 19,36 MiB en egui. Al abrir un archivo
+  vacío el incremento fue mayor en Qt. Se conservaron las 480 lecturas.
+
 - La [restauración independiente de egui](packaging/recovery/RESTAURAR.md)
   pasó en Xvfb con el índice de `4c826fd`. La [prueba sin SDK](parity/phase76g/debian13/groups/README.md#respaldo-anterior-sin-qt)
   también pasó en Xvfb y Weston con el respaldo de `9dcced9` sin su Qt.

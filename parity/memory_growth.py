@@ -22,14 +22,17 @@ def schedule():
                 yield name, kib
 
 
-def open_target(driver, app, system):
+def open_target(driver, app, system, *, wayland=False):
     for key in ("ctrl+p", "z"):
         send(driver, app, system, key)
         sleep(1)
     if not driver.focused(app.pid):
         raise RuntimeError("Se perdió el foco del selector")
-    seed = ["pbcopy"] if system == "Darwin" else ["xclip", "-selection", "clipboard"]
-    subprocess.run(seed, input=b"VRS", check=True, timeout=5)
+    if wayland:
+        driver.seed(b"VRS")
+    else:
+        seed = ["pbcopy"] if system == "Darwin" else ["xclip", "-selection", "clipboard"]
+        subprocess.run(seed, input=b"VRS", check=True, timeout=5)
     for key in ("shift+Left", "ctrl+c"):
         send(driver, app, system, key)
         sleep(0.35)
@@ -46,16 +49,20 @@ def open_target(driver, app, system):
 
 
 def run(work, system, egui, qt):
+    driver, qpa = screen(system)
+    return measure(work, system, egui, qt, driver, qpa, lambda home: profile(home, system, qpa))
+
+
+def measure(work, system, egui, qt, driver, qpa, prepare):
     import psutil
 
-    driver, qpa = screen(system)
     binaries = dict(egui=egui, qt=qt)
     texts = {k: document(128, k) for k in SIZES}
     rows = []
     for i, (name, kib) in enumerate(schedule()):
         print(f"{i + 1} · {name} · {kib} KiB", flush=True)
         home = work / f"growth-{i}"
-        env = profile(home, system, qpa)
+        env = prepare(home)
         project = home / "project"
         project.mkdir()
         blank, target = project / "a.txt", project / "z.txt"
@@ -71,7 +78,7 @@ def run(work, system, egui, qt):
             try:
                 before = sample(driver, app, process, compact=True)
                 stage = "Acceso rápido"
-                open_target(driver, app, system)
+                open_target(driver, app, system, wayland=qpa == "wayland")
                 stage = "Segunda pestaña"
                 after = sample(driver, app, process, compact=False)
             except (RuntimeError, TimeoutError, subprocess.SubprocessError) as error:

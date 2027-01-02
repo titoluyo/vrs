@@ -27,6 +27,43 @@ class GrowthTests(unittest.TestCase):
         for path in ROOT.glob("*.json"):
             self.assertEqual(len(list(report(json.loads(path.read_bytes())))), 6)
 
+    def test_sway_requires_private_native_clients_and_verified_filter(self):
+        data = json.loads((ROOT / "wayland.json").read_bytes())
+        baseline = json.loads((ROOT / "xcb-checked.json").read_bytes())
+        self.assertEqual(data["qpa"], "wayland")
+        self.assertEqual(data["binaries"], baseline["binaries"])
+        self.assertEqual(data["documents"], baseline["documents"])
+        self.assertEqual(len(list(report(data))), 6)
+        for change in (dict(qpa="xcb"), dict(initial_size=[960, 640]), dict(compositor="other"),
+                       dict(xwayland=True), dict(query_verified=False)):
+            with self.assertRaises(ValueError):
+                list(report(data | change))
+
+    def test_sway_size_only_for_original_focused_process(self):
+        from growth_wayland import Tiled
+
+        screen = Mock()
+        driver = Tiled(screen)
+        node = dict(focused=True, pid=42, rect=dict(width=1280, height=800))
+        screen.current.return_value = node
+        driver.resize(42)
+        screen.resize.assert_called_once_with(960, 640)
+        for other in (None, node | dict(pid=43), node | dict(focused=False)):
+            screen.current.return_value = other
+            with self.assertRaisesRegex(RuntimeError, "cliente Wayland"):
+                driver.size(42)
+
+    @patch("memory_growth.sleep")
+    @patch("memory_growth.subprocess.run")
+    def test_wayland_clipboard_uses_nested_display(self, external, sleep):
+        driver, app = Mock(), Mock(pid=37)
+        app.poll.return_value = None
+        driver.title.side_effect = ["a.txt", "z.txt"]
+        driver.clipboard.return_value = "z"
+        open_target(driver, app, "Linux", wayland=True)
+        driver.seed.assert_called_once_with(b"VRS")
+        external.assert_not_called()
+
     def test_changes_are_paired_by_process(self):
         data = deepcopy(self.data)
         values = iter([(1, 2), (2, 8), (10, 11), (11, 13)])

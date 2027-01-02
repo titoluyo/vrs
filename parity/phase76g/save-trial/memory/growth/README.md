@@ -159,3 +159,37 @@ agotados. Sigue exigiendo el tamaño correcto antes y después de las
 lecturas. Se comprobaron estas ramas con dobles de prueba en Linux.
 Falta probar el ajuste en Intel. No sustituir los resultados de la
 [prueba de un solo documento](../README.md#intel) por esta serie incompleta.
+
+## Linux x64 con Sway anidado
+
+La [serie Wayland](wayland.json) usa los mismos binarios y documentos
+que [Xvfb con filtro comprobado](xcb-checked.json). Se usó Sway 1.10.1
+anidado sobre Xvfb, sin XWayland, con renderizado por software. El único
+cliente ocupa la salida inicial de 1280 × 800. Se redimensiona la salida
+a 960 × 640 y se comprueba el rectángulo del cliente antes de medir.
+Se restablece la salida entre procesos. El portapapeles de la sesión
+anidada se controla con wl-copy y wl-paste.
+
+| KiB abiertos | Editor | RSS inicial MiB | RSS final MiB | Incremento MiB |
+|---:|---|---:|---:|---:|
+| 0 | egui | 95,03 | 95,13 | 0,10 |
+| 0 | Qt | 36,95 | 38,08 | 1,19 |
+| 100 | egui | 95,29 | 104,65 | 9,40 |
+| 100 | Qt | 36,87 | 40,89 | 4,00 |
+| 10240 | egui | 95,03 | 114,37 | 19,36 |
+| 10240 | Qt | 36,89 | 51,08 | 14,24 |
+
+Se completaron 24 procesos y 480 lecturas de RSS. Para 10 MiB las
+cuatro diferencias por proceso estuvieron entre 14,06 y 14,30 MiB en
+Qt y entre 19,31 y 19,37 MiB en egui. Con el archivo vacío el incremento
+de Qt fue mayor en las cuatro rondas. La mayor parte de la diferencia
+de memoria final ya estaba presente antes de abrir la segunda pestaña.
+Las lecturas no incluyen el compositor y no acreditan Hyprland físico.
+
+Usar las [dependencias de Sway](../../../sway/README.md) además de las
+de Xvfb y psutil 7.2.2. Indicar una salida nueva.
+
+```sh
+python3 parity/growth_wayland.py target/release/vrs-desktop target/qt/vrs-qt target/growth-wayland.json
+python3 -S parity/growth_report.py target/growth-wayland.json
+```

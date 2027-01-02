@@ -24,8 +24,14 @@ def rss_mib(sample, compact):
     return median(readings) / 1024
 
 
-def check_host(data):
-    if data["qpa"] not in ("xcb", "cocoa"):
+def check_host(data, *, allow_sway=False):
+    if data["qpa"] == "wayland" and allow_sway:
+        if (data.get("compositor") != "sway" or data.get("xwayland") is not False
+                or data.get("initial_size") != [1280, 800] or data.get("query_verified") is not True):
+            raise ValueError("Perfil de Sway incompleto")
+    elif any(k in data for k in ("compositor", "xwayland", "initial_size")):
+        raise ValueError("Perfil gráfico mezclado")
+    elif data["qpa"] not in ("xcb", "cocoa"):
         raise ValueError("Escritorio no reconocido")
     if data["qpa"] == "cocoa":
         labels = {"arm64": "macos-15", "x86_64": "macos-15-intel"}
