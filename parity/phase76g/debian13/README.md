@@ -1,5 +1,8 @@
 # 7.6G · Instalación en Debian sin SDK
 
+La [prueba tras los cambios de grupos](groups/README.md) compara el egui
+actual con el paquete conservado de una revisión anterior.
+
 Se probaron los dos [candidatos internos](packages.json) de
 `16e84ae8689e895f5b8f06d2dc5cabc7bd529c4a`. El anfitrión de compilación
 usa Debian 13.7 x64. El destino fue un sistema de archivos nuevo de

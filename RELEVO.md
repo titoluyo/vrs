@@ -43,6 +43,10 @@ G está abierta. No retirar egui en H hasta validar los cinco destinos.
   detectó una pausa de 340,36 ms en Qt en Xvfb que queda fuera del p95.
   La [repetición con Qt](parity/phase76g/compare-groups/pauses/README.md)
   no reprodujo el pico. Conservar la traza externa si reaparece.
+- El [ensayo de recuperación sin SDK](parity/phase76g/debian13/groups/README.md)
+  de `4c826fd` pasó con egui actual y con el de `9dcced9`. Se conservan
+  los pares internos en `target/g76/current-recovery/one` y
+  `target/g76/split-source/packages`. No se han publicado binarios.
 
 ## Últimos cambios y fallos reproducidos
 
