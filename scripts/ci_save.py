@@ -2,6 +2,8 @@
 
 import json
 import os
+from pathlib import Path
+import plistlib
 import shutil
 import subprocess
 import sys
@@ -12,6 +14,19 @@ from check_install import digest
 from native_input import DRIVERS
 from save_trial import pair
 from smoke_install import environment
+
+
+def mac_binary(resources):
+    contents = resources.parent.parent
+    metadata = plistlib.loads((contents / "Info.plist").read_bytes())
+    name = metadata["CFBundleExecutable"]
+    if not isinstance(name, str) or not name or Path(name).name != name or name == "..":
+        raise ValueError("Nombre de ejecutable de macOS inválido")
+    directory = contents / "MacOS"
+    binary = (directory / name).resolve(strict=True)
+    if binary.parent != directory or not binary.is_file():
+        raise ValueError("Ejecutable ajeno al paquete de macOS")
+    return binary
 
 
 def reference(work, system, arch):
@@ -33,7 +48,7 @@ def reference(work, system, arch):
         binary = dest / "Code.exe"
     else:
         subprocess.run(["ditto", "-x", "-k", archive, dest], check=True)
-        binary = dest / "Visual Studio Code.app/Contents/MacOS/Electron"
+        binary = mac_binary(dest / info["resources"])
     if verify(dest / info["resources"]) != info["manifests"]:
         raise ValueError("La copia extraída difiere del ZIP de referencia")
     return binary.resolve(strict=True), info["sha256"]

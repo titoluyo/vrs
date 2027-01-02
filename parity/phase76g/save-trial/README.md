@@ -91,3 +91,13 @@ Para revisar las muestras archivadas sin instalar Qt ni dependencias de Python
 python3 -S parity/save_report.py parity/phase76g/save-trial/xcb.json
 python3 -S parity/save_report.py parity/phase76g/save-trial/wayland.json
 ```
+
+## Localización de la aplicación en macOS
+
+En [la primera matriz](https://github.com/titoluyo/vrs/actions/runs/53274075756)
+de `03fe6ce`, el runner Apple Silicon completó los cinco recorridos de
+entrada, pero el piloto de guardado terminó antes de arrancar egui.
+Tras verificar y extraer el ZIP de VS Code se buscó un archivo llamado
+`Electron` que no existía. El lanzador ahora localiza el paquete a partir
+del único `product.json` de la referencia y consulta `CFBundleExecutable`
+en su `Info.plist`. Solo admite un archivo dentro de `Contents/MacOS`.
