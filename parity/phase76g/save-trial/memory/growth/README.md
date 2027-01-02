@@ -137,3 +137,6 @@ separados los resultados de cada variante.
 La [variante verificada de Xvfb](xcb-checked.json) completó los 24
 procesos. Con 10 MiB se midieron incrementos de 13,67 MiB en Qt y
 19,22 MiB en egui.
+
+El [prototipo de Acceso rápido diferido](picker/README.md) se descartó
+en Linux por el coste de primera apertura y el escaso ahorro posterior.
