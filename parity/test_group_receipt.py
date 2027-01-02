@@ -33,6 +33,15 @@ class Receipts(unittest.TestCase):
             self.assertEqual(data["labels"], [path.stem])
             validate(data)
 
+    def test_combined_keyboard_reports_on_each_runner(self):
+        folder = ROOT / "quick/native"
+        self.assertEqual({p.stem for p in folder.glob("*.json")},
+                         {"windows-11-arm", "macos-15", "macos-15-intel"})
+        for path in folder.glob("*.json"):
+            data = json.loads(path.read_bytes())
+            self.assertEqual(data["labels"], [path.stem])
+            validate(data, require_quick=True)
+
     def test_independent_evidence(self):
         notes = self.notices()
         data = collect(self.job, notes)

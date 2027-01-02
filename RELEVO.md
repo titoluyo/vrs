@@ -119,9 +119,10 @@ y el portapapeles permanecen intactos en los seis intentos de cada perfil anidad
   tras cancelar, abrir y confirmar en la paleta en los dos perfiles Linux.
   Windows 11 ARM64 pasó P04 y P05 en ambos editores con `ae394c2`.
   Apple Silicon pasó ambos casos en `57960cf`. Intel falló en el triple clic
-  antes de P04. Los tres trabajos usaron 51 minutos redondeados de
-  cómputo público estándar. Siguen pendientes P04 en Intel y Windows 11
-  x64 sin emulación.
+  y completó los dos casos en `16e8469` al comprobar la selección de línea.
+  Los cuatro trabajos usaron 71 minutos redondeados de cómputo público
+  estándar. Sigue pendiente Windows 11 x64 sin emulación. Estas pruebas
+  son anteriores a la restauración independiente de `8880418`.
 - [P05 por teclado](parity/phase76g/groups/README.md) verificó siete posiciones
   del cursor, cambios y guardado con ambos editores y VS Code en Xvfb y Sway anidado.
 

@@ -103,3 +103,16 @@ se detuvo antes de P04 y P05 y consumió 19 minutos redondeados. En ambos
 trabajos se estiman 0 USD de cómputo público estándar. El resultado
 [histórico de P05](../groups/README.md#resultados-de-los-paquetes-recuperados)
 en Intel corresponde a otra revisión.
+
+La [repetición de Intel](https://github.com/titoluyo/vrs/actions/runs/53310676045)
+en `16e8469` con [comprobación de la selección de línea](../sessions/README.md#confirmación-del-triple-clic-antes-de-suprimir)
+completó los cinco controles y P04 y P05 con ambos editores.
+Se cotejaron los [dos informes](native/macos-15-intel.json) con el
+índice y las anotaciones del trabajo. Son 20 minutos redondeados de
+cómputo estándar público, 0 USD estimados sin almacenamiento. Este
+resultado no explica el fallo del gesto anterior ni valida el cambio
+posterior de restauración independiente de egui.
+
+```sh
+python3 -S parity/group_receipt.py 165097071483 parity/phase76g/quick/native/macos-15-intel.json --quick
+```
