@@ -3,6 +3,7 @@
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 import hashlib
+import os
 import subprocess
 from time import monotonic, sleep
 
@@ -48,6 +49,25 @@ def saved(app, path, expected):
     raise TimeoutError("No se observaron los bytes esperados")
 
 
+def mac_ready(driver, app, code):
+    # Solo en el escritorio desechable del piloto. No copiar datos del usuario.
+    if os.environ.get("RUNNER_ENVIRONMENT") != "github-hosted":
+        raise RuntimeError("La sonda de selección requiere un runner desechable")
+    for attempt in range(1, 4):
+        if code and attempt > 1:
+            send(driver, app, "Darwin", "cmd+1")
+        send(driver, app, "Darwin", "ctrl+Home")
+        send(driver, app, "Darwin", "shift+Right")
+        subprocess.run(["pbcopy"], input=b"VRS", check=True, timeout=5)
+        send(driver, app, "Darwin", "ctrl+c")
+        sleep(0.35)
+        if driver.focused(app.pid) and driver.clipboard() == "0":
+            send(driver, app, "Darwin", "Left")
+            return attempt
+        sleep(1)
+    raise TimeoutError("El editor no copió el primer carácter del documento")
+
+
 def measure(driver, system, desktop, command, home, env, path, data, monitor):
     path.write_bytes(data)
     with ThreadPoolExecutor(max_workers=1) as executor:
@@ -60,13 +80,22 @@ def measure(driver, system, desktop, command, home, env, path, data, monitor):
                      "La ventana no identificó el documento", 40)
                 ready = monotonic()
                 sleep(1)
+                probe = {}
+                if system == "Darwin":
+                    probe["selection_attempts"] = mac_ready(driver, app, "--new-window" in command)
                 send(driver, app, system, "ctrl+Home")
                 times = []
                 for key, expected in (("x", b"x" + data), ("BackSpace", data), ("z", b"z" + data)):
                     before = monotonic()
                     send(driver, app, system, key)
                     send(driver, app, system, "ctrl+s")
-                    saved(app, path, expected)
+                    try:
+                        saved(app, path, expected)
+                    except TimeoutError as error:
+                        actual = path.read_bytes()
+                        state = ("original" if actual == data else "inserción previa"
+                                 if actual == b"x" + data else "otro contenido")
+                        raise TimeoutError(f"Guardado de {key} · {state} · {len(actual)} bytes") from error
                     times.append(round(1000 * (monotonic() - before), 3))
                     if len(times) == 1:
                         first = monotonic()
@@ -80,7 +109,7 @@ def measure(driver, system, desktop, command, home, env, path, data, monitor):
             wait(lambda: app.poll() is not None, "El editor no se cerró", 25)
             if app.returncode or path.read_bytes() != b"z" + data:
                 raise RuntimeError("Cierre incorrecto o archivo alterado al cerrar")
-    return dict(ready_ms=round(1000 * (ready - start), 3), first_save_ms=round(1000 * (first - start), 3),
+    return dict(**probe, ready_ms=round(1000 * (ready - start), 3), first_save_ms=round(1000 * (first - start), 3),
                 saves_ms=times, idle_pct=idle, peak_kib=tree.peak, samples=tree.count,
                 gap_ms=round(tree.max_gap * 1000, 3), final=hashlib.sha256(path.read_bytes()).hexdigest())
 
@@ -99,6 +128,9 @@ def pair(driver, system, desktop, name, binary, base, data, env, monitor, *, con
     path = base / "project" / "a.txt"
     rows = []
     for profile in ("new", "reuse"):
-        row = measure(driver, system, desktop, command, home, env, path, data, monitor)
+        try:
+            row = measure(driver, system, desktop, command, home, env, path, data, monitor)
+        except TimeoutError as error:
+            raise TimeoutError(f"{name} · {profile} · {error}") from error
         rows.append(dict(row, profile=profile))
     return rows

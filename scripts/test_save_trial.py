@@ -4,7 +4,7 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import Mock, patch
 
-from save_trial import measure, pair, saved, send
+from save_trial import mac_ready, measure, pair, saved, send
 
 
 class SaveTrialTests(unittest.TestCase):
@@ -41,6 +41,42 @@ class SaveTrialTests(unittest.TestCase):
         self.assertEqual(first, second)
         self.assertIn("--user-data-dir=" + str(base / "profile"), first.args[3])
         self.assertNotIn("--no-sandbox", first.args[3])
+
+    def test_mac_requires_a_fresh_selection_in_a_disposable_session(self):
+        app = Mock(pid=11)
+        app.poll.return_value = None
+        driver = Mock()
+        driver.focused.return_value = True
+        driver.clipboard.side_effect = ["VRS", "0"]
+        with patch.dict("os.environ", RUNNER_ENVIRONMENT="self-hosted"):
+            with self.assertRaises(RuntimeError):
+                mac_ready(driver, app, True)
+            driver.press.assert_not_called()
+        with (patch.dict("os.environ", RUNNER_ENVIRONMENT="github-hosted"),
+              patch("save_trial.sleep"), patch("save_trial.subprocess.run") as clear):
+            self.assertEqual(mac_ready(driver, app, True), 2)
+            self.assertEqual(clear.call_count, 2)
+            driver.press.assert_called_with([], "Left")
+            driver.clipboard.side_effect = ["VRS"] * 3
+            with self.assertRaises(TimeoutError):
+                mac_ready(driver, app, False)
+
+    def test_timeout_reports_the_step_without_file_contents(self):
+        with TemporaryDirectory() as folder:
+            base = Path(folder)
+            (base / "project").mkdir()
+            app = Mock(pid=11)
+            app.poll.return_value = None
+            driver = Mock()
+            driver.title.return_value = "a.txt"
+            driver.focused.return_value = True
+            tree = Mock()
+            with (patch("save_trial.sleep"), patch("save_trial.editor", return_value=nullcontext(app)),
+                  patch("save_trial.saved", side_effect=TimeoutError("sin guardar"))):
+                with self.assertRaises(TimeoutError) as raised:
+                    pair(driver, "Linux", None, "code", Path("code"), base, b"contenido", {}, Mock(return_value=tree))
+            self.assertEqual(str(raised.exception), "code · new · Guardado de x · original · 9 bytes")
+            tree.stop.assert_called_once()
 
     def test_close_must_preserve_final_bytes(self):
         with TemporaryDirectory() as folder:

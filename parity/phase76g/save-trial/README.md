@@ -104,3 +104,19 @@ Tras verificar y extraer el ZIP de VS Code se buscó un archivo llamado
 `Electron` que no existía. El lanzador ahora localiza el paquete a partir
 del único `product.json` de la referencia y consulta `CFBundleExecutable`
 en su `Info.plist`. Solo admite un archivo dentro de `Contents/MacOS`.
+
+En [la repetición arm64](https://github.com/titoluyo/vrs/actions/runs/53275103702)
+de `2ae2f03` se resolvió la ruta y egui terminó las dos sesiones. El
+guardado de VS Code agotó los 30 segundos sin observar los bytes previstos.
+El título indica qué documento se abrió, pero no permite comprobar que la
+entrada llegue al texto. Se desconoce la causa exacta del fallo.
+
+En los siguientes pilotos de macOS los tres editores deben copiar el
+primer carácter del documento sintético (`0`) antes de editar.
+El lanzador escribe una marca distinta en el portapapeles del runner
+antes de cada copia, comprueba el foco y cancela la selección con
+la flecha izquierda. Permite tres intentos sin repetir ninguna edición.
+Al reintentar en Code usa ⌘1 para enfocar el primer grupo. Se registra
+`selection_attempts`. El primer guardado incluye esta comprobación,
+por lo que solo se compara dentro del mismo protocolo. Un fallo al guardar
+identifica el perfil, la tecla y el tamaño sin publicar texto del archivo.
