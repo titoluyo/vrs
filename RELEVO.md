@@ -47,6 +47,18 @@ G está abierta. No retirar egui en H hasta validar los cinco destinos.
   de `4c826fd` pasó con egui actual y con el de `9dcced9`. Se conservan
   los pares internos en `target/g76/current-recovery/one` y
   `target/g76/split-source/packages`. No se han publicado binarios.
+- La [serie nativa de Qt](parity/phase76g/steady/native/README.md)
+  tiene resultados para los cinco destinos y Windows Server. Se conservan
+  las muestras locales y los resúmenes de Actions con sus huellas. El
+  almacenamiento de Actions devolvió 403 al descargar los ZIP. Si llegan
+  los archivos, cotejarlos con `parity/steady_receipt.py`. Las mediciones
+  externas con los tres editores siguen pendientes en los destinos nativos.
+- Se verificaron los [ZIP de VS Code](parity/README.md#resultado-de-las-referencias-11511)
+  en `ffb713f`. Las cuatro ejecuciones de CI de esta etapa sumaron 80
+  minutos redondeados según `scripts/ci_usage.py` (40 de la primera matriz,
+  19 de Windows 11, 1 de referencias y 20 de la repetición de macOS).
+  El cómputo en runners estándar públicos es gratuito. El cálculo no
+  incluye almacenamiento. No se cambiaron los presupuestos.
 
 ## Últimos cambios y fallos reproducidos
 

@@ -253,6 +253,9 @@ Siguen pendientes las comparaciones de los tres editores en el mismo
 equipo y con el mismo punto de observación. La entrada del sistema se
 comprueba por separado según la [ADR 0002](../../../docs/adr/0002-acreditacion-automatizada.md).
 
+Consultar los [resultados por plataforma](native/README.md) y el alcance
+de las mediciones disponibles.
+
 ### Reintento en un escritorio de CI
 
 En la [primera matriz](https://github.com/titoluyo/vrs/actions/runs/53271284284)

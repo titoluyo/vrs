@@ -1,0 +1,31 @@
+{
+  "run_id": 53271286725,
+  "id": 164972284638,
+  "head_sha": "e91ee9979bd6bb099b7bf46bfa4f523062efe271",
+  "labels": [
+    "windows-11-arm"
+  ],
+  "started_at": "2027-01-02T08:18:39Z",
+  "completed_at": "2027-01-02T08:36:50Z",
+  "conclusion": "success",
+  "notices": [
+    "Entrada del sistema correcta · words, tabs, mouse, clipboard, recovery",
+    "Dos pares idénticos y arranque de Qt 6.8.2 · x86_64-pc-windows-msvc · SHA-256 de packages.json a7abae33d4c35154aa0129bc07a8346f684d4449ac381720f76628a5c3690990"
+  ],
+  "summary": [
+    "VRS steady windows x86_64 Qt 6.8.2 1028x749 escala 1 binario bc1b53ea361f545c78c6f1971d3e57077f46ce1907d2a7c2f55ca052d6af02f5 JSON 6352a11db4f4ff0a2963e04e279c9c4d655c93c1844b495b5efcd4289d7d478a",
+    "KiB bytes tema primera_ms tecla50_ms tecla95_ms página50_ms página95_ms CPU_árbol_% RSS_árbol_MiB intervalo_max_ms",
+    "100 128 base 297.0 4.363 4.739 3.933 4.378 0.0 63.5 78.0",
+    "100 128 Aurora 297.0 4.314 5.825 3.939 5.544 0.0 63.64 79.0",
+    "100 65536 base 297.0 5.383 6.584 — — 0.0 64.87 78.0",
+    "100 65536 Aurora 297.0 5.406 5.721 — — 0.0 65.03 78.0",
+    "1024 128 base 282.0 4.335 4.618 3.864 4.02 0.0 64.38 79.0",
+    "1024 128 Aurora 282.0 4.37 4.842 3.902 4.175 0.0 64.66 78.0",
+    "1024 65536 base 297.0 4.309 4.436 — — 0.0 65.94 79.0",
+    "1024 65536 Aurora 282.0 4.336 4.539 — — 0.0 66.23 78.0",
+    "10240 128 base 313.0 4.814 4.953 3.879 4.097 0.0 73.91 79.0",
+    "10240 128 Aurora 313.0 4.843 4.974 3.912 4.192 0.0 74.09 79.0",
+    "10240 65536 base 328.0 6.455 6.58 23.938 24.194 0.0 78.31 79.0",
+    "10240 65536 Aurora 328.0 6.462 6.571 23.936 24.286 0.0 78.01 79.0"
+  ]
+}
