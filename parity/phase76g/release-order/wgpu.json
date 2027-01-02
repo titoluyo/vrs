@@ -1,0 +1,62 @@
+[
+  {
+    "order": [
+      "x",
+      "shift",
+      "ctrl"
+    ],
+    "title": "a.txt — vrs",
+    "clipboard": "BASE",
+    "selected": "001"
+  },
+  {
+    "order": [
+      "ctrl",
+      "shift",
+      "x"
+    ],
+    "title": "a.txt — vrs",
+    "clipboard": "BASE",
+    "selected": "001"
+  },
+  {
+    "order": [
+      "shift",
+      "x",
+      "ctrl"
+    ],
+    "title": "a.txt — vrs",
+    "clipboard": "BASE",
+    "selected": "001"
+  },
+  {
+    "order": [
+      "shift",
+      "x",
+      "ctrl"
+    ],
+    "title": "a.txt — vrs",
+    "clipboard": "BASE",
+    "selected": "001"
+  },
+  {
+    "order": [
+      "ctrl",
+      "shift",
+      "x"
+    ],
+    "title": "a.txt — vrs",
+    "clipboard": "BASE",
+    "selected": "001"
+  },
+  {
+    "order": [
+      "x",
+      "shift",
+      "ctrl"
+    ],
+    "title": "a.txt — vrs",
+    "clipboard": "BASE",
+    "selected": "001"
+  }
+]

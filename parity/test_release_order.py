@@ -21,6 +21,7 @@ class ReleaseOrderTests(unittest.TestCase):
         folder = Path(__file__).parent / "phase76g/release-order"
         qt = json.loads((folder / "qt.json").read_bytes())
         validate(qt)
+        validate(json.loads((folder / "wgpu.json").read_bytes()))
         for rows in (qt[:-1], json.loads((folder / "vrs.json").read_bytes()),
                      [qt[0] | {"selected": None}, *qt[1:]], [qt[0] | {"clipboard": "001"}, *qt[1:]]):
             with self.assertRaises(ValueError):

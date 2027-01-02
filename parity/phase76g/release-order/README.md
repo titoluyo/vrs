@@ -43,3 +43,28 @@ Ignorar todos los cortes de ese lote rompería Ctrl+X. La prueba se
 conserva como regresión de Qt y como fallo conocido del respaldo egui.
 El [ensayo de Qt](../../../qt/input_test.cpp) comprueba además que se
 enfoque el filtro de Extensiones. Falta repetir la ráfaga fuera de Xvfb.
+
+## Contraprueba con un solo ejecutable
+
+En `deb1437` se compiló también el prototipo de [fase 7](../../../FASE7.md)
+en modo de desarrollo sin información de depuración. El mismo binario
+(`e4753859ebaae161f7bd6e1c7d5b68d16c9f408f53e7229e2af2727ac7166a7b`)
+ejecutó las dos rutas. Con eframe y Glow se reprodujo el fallo en los
+mismos cuatro intentos. El archivo del ensayo coincidió byte a byte con
+[vrs.json](vrs.json). Con [winit y wgpu](wgpu.json) sobre Vulkan y
+llvmpipe LLVM 19.1.7, las seis selecciones y el portapapeles se conservaron.
+[El prototipo](../../../crates/desktop/src/native.rs) registra los
+modificadores al pulsar antes de delegar el evento a egui-winit.
+El cambio de ruta incluye también el renderizador y el bucle de eventos.
+
+```sh
+CARGO_PROFILE_DEV_DEBUG=0 CARGO_INCREMENTAL=0 cargo build --locked -p vrs-desktop --features native-probe
+env -u VRS_NATIVE_PROBE python3 parity/release_order.py vrs target/debug/vrs-desktop target/orden-glow --cases P06
+VRS_NATIVE_PROBE=1 python3 parity/release_order.py vrs target/debug/vrs-desktop target/orden-wgpu --cases P06
+```
+
+El segundo comando debe señalar el corte en esta revisión. El tercero
+ejercita el prototipo, que no se incluye en el paquete de recuperación.
+Si se necesita el respaldo, abrir Extensiones mediante la paleta en vez
+de usar Ctrl+Mayús+X con texto seleccionado. Verificar que el texto y el
+portapapeles no hayan cambiado antes de guardar.
