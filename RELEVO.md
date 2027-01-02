@@ -80,6 +80,9 @@ y el portapapeles permanecen intactos en los seis intentos.
   los 46 pasos en Linux y la incidencia de egui están en
   [la secuencia de paridad](parity/README.md#secuencia-p01p06).
 
+- [P05 por teclado](parity/phase76g/groups/README.md) verificó siete posiciones
+  del cursor, cambios y guardado con ambos editores en Xvfb.
+
 ## Últimos cambios y fallos reproducidos
 
 - `ee03a32` conserva la selección de Problemas al recibir de nuevo los

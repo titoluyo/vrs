@@ -1,0 +1,100 @@
+"""P05 con entrada del sistema en una copia privada del proyecto sintético."""
+
+import argparse
+from hashlib import sha256
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+from time import sleep
+
+from fixture import digest, files, prepare
+from scenarios import groups
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from native_input import DRIVERS, wait
+from save_trial import editor, send, wait_title
+from smoke_install import environment
+
+
+class Groups:
+    def __init__(self, driver, system, app, root):
+        self.driver, self.system, self.app, self.root = driver, system, app, root
+        self.steps = []
+        self.original = files(root)
+        self.final = dict(self.original)
+        self.final["a.txt"] = sha256(b"y" + (root / "a.txt").read_bytes()).hexdigest()
+
+    def key(self, *keys):
+        for key in keys:
+            send(self.driver, self.app, self.system, key)
+            sleep(0.35)
+
+    def snap(self, step):
+        dirty = step in ("edited", "closed")
+        wait_title(self.driver, self.app, "a.txt", dirty)
+        expected = self.final if step == "save" else self.original
+        wait(lambda: files(self.root) == expected, f"El proyecto difiere en {step}", 5)
+        line = "150" if step == "jump" else "001"
+        prefix = {"edited": "z", "closed": "y", "save": "y"}.get(step, "")
+        if prefix:
+            self.selection("Left", prefix)
+        self.selection("Right", line[0])
+        self.selection("Right", line)
+        self.steps.append(dict(step=step, dirty=dirty, file=expected["a.txt"],
+                               line=int(line), column=1 + len(prefix)))
+
+    def selection(self, direction, expected):
+        self.key(*([f"shift+{direction}"] * len(expected)), "ctrl+c")
+        if not self.driver.focused(self.app.pid) or self.driver.clipboard() != expected:
+            raise ValueError(f"Selección inesperada en el paso {len(self.steps) + 1} ({direction}, {expected})")
+        self.key("Left" if direction == "Right" else "Right")
+
+
+def run(base, binary, system, desktop=None):
+    if system == "Linux":
+        if os.environ.get("VRS_PRIVATE_XVFB") != "1" or not os.environ.get("XAUTHORITY"):
+            raise RuntimeError("Falta la pantalla privada de Xvfb")
+    elif os.environ.get("RUNNER_ENVIRONMENT") != "github-hosted":
+        raise RuntimeError("Usar un runner desechable")
+    driver = DRIVERS[system]()
+    root = prepare(base)
+    home = base / "home"
+    home.mkdir()
+    qpa = {"Windows": "windows", "Darwin": "cocoa", "Linux": "xcb"}[system]
+    env = environment(home, system, qpa)
+    env.pop("VRS_INSTALL_REPORT")
+    if system == "Linux":
+        env.update(LIBGL_ALWAYS_SOFTWARE="true", LP_NUM_THREADS="2", WINIT_UNIX_BACKEND="x11")
+    with editor([binary, root / "a.txt"], home, env, desktop) as app:
+        driver.focus(app.pid)
+        wait_title(driver, app, "a.txt", False)
+        sleep(1)
+        ui = Groups(driver, system, app, root)
+        ui.key("ctrl+Home")
+        ui.snap("A")
+        groups(ui)
+        ui.key("ctrl+shift+w")
+        wait(lambda: app.poll() is not None, "El editor no se cerró tras guardar")
+        if app.returncode or files(root) != ui.final:
+            raise ValueError("Cierre anómalo o contenido alterado al salir")
+    return dict(binary=digest(binary), qpa=qpa, steps=ui.steps)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("binary", type=Path)
+    parser.add_argument("output", type=Path)
+    args = parser.parse_args()
+    if not os.environ.get("VRS_PRIVATE_XVFB"):
+        subprocess.run(["xvfb-run", "-a", "-s", "-screen 0 1440x960x24 -dpi 96 -noreset",
+                        "dbus-run-session", "--", sys.executable, *sys.argv], check=True,
+                       env=dict(os.environ, VRS_PRIVATE_XVFB="1"))
+    else:
+        with TemporaryDirectory() as tmp:
+            data = run(Path(tmp) / "case", args.binary.resolve(strict=True), "Linux")
+        with args.output.open("x", encoding="utf8") as stream:
+            json.dump(data, stream, indent=2)
+            stream.write("\n")
