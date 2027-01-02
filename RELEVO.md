@@ -51,8 +51,16 @@ G está abierta. No retirar egui en H hasta validar los cinco destinos.
   tiene resultados para los cinco destinos y Windows Server. Se conservan
   las muestras locales y los resúmenes de Actions con sus huellas. El
   almacenamiento de Actions devolvió 403 al descargar los ZIP. Si llegan
-  los archivos, cotejarlos con `parity/steady_receipt.py`. Las mediciones
-  externas con los tres editores siguen pendientes en los destinos nativos.
+  los archivos, cotejarlos con `parity/steady_receipt.py`. La comparación de
+  tecla a repintado con los otros dos editores sigue pendiente en los
+  destinos nativos.
+- En [Linux](parity/phase76g/save-trial/LINEAS.md) pasaron las doce series
+  de guardado con tema base. Para repetir 10 MiB con líneas cortas usar
+  `--confirm`. Antes falló el primer cambio de Code incluso al reintentar.
+  Las [muestras de Windows](parity/phase76g/save-trial/NATIVOS.md) se
+  verifican con `parity/save_receipt.py`. En el cliente ARM64, dos tiempos
+  sin resolución se conservan como tales. La comparación de guardado no
+  sustituye la de repintado ni permite aún retirar egui.
 - Se verificaron los [ZIP de VS Code](parity/README.md#resultado-de-las-referencias-11511)
   en `ffb713f`. Las cuatro ejecuciones de CI de esta etapa sumaron 80
   minutos redondeados según `scripts/ci_usage.py` (40 de la primera matriz,

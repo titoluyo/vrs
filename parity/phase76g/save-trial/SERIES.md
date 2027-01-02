@@ -68,3 +68,6 @@ de egui con ambos perfiles.
 | [Xvfb](xcb-medium.json) | egui | 1748,23 | 1531,39 | 100,43 | 90,14 |
 | Xvfb | VS Code | 10533,89 | 5925,24 | 1583,54 | 1633,20 |
 | Xvfb | Qt | 1432,99 | 1416,95 | 38,06 | 38,05 |
+
+La [comparación de líneas cortas y largas](LINEAS.md) mantiene el tamaño
+de archivo y documenta el fallo de la primera edición en 10 MiB.

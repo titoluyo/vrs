@@ -58,10 +58,19 @@ class SaveReportTests(unittest.TestCase):
     def test_document_sizes_use_the_same_linux_executables(self):
         for qpa in ("xcb", "wayland"):
             baseline = json.loads((ROOT / f"{qpa}.json").read_bytes())
-            for label, kib, width in (("rotated", 100, 128), ("medium", 1024, 128), ("long", 10240, 65536)):
+            for label, kib, width in (
+                ("rotated", 100, 128), ("medium", 1024, 128), ("long", 10240, 65536),
+                ("100-65536", 100, 65536), ("1024-65536", 1024, 65536),
+                ("10240-128-selected", 10240, 128),
+            ):
                 data = json.loads((ROOT / f"{qpa}-{label}.json").read_bytes())
                 self.assertEqual((data["kib"], data["width"]), (kib, width))
                 self.assertGreaterEqual(len(list(report(data))), 31)
+                for turn in data["rounds"]:
+                    for item in turn:
+                        for row in item["rows"]:
+                            self.assertEqual("dirty_ms" in row, label.endswith("selected"))
+                            self.assertEqual("selection_attempts" in row, label.endswith("selected"))
                 for pilot, first in zip(baseline, data["rounds"][0], strict=True):
                     self.assertEqual(first["binary"], pilot["binary"])
                     self.assertEqual(first["qpa"], qpa)

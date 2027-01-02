@@ -1361,6 +1361,13 @@ gráfica del equipo. Hace falta identificar por separado el hardware físico.
 
 El [piloto de guardado con entrada del sistema](parity/phase76g/save-trial/README.md)
 contrasta el resultado de cada edición en disco para Qt, egui y VS Code.
+En [Xvfb y Sway](parity/phase76g/save-trial/LINEAS.md) se verificaron
+648 guardados en 216 procesos con perfil nuevo o reutilizado y tema base.
+El caso de 10 MiB con líneas de 128 bytes exige comprobar selección y título
+y se compara por separado. Los [trabajos de Actions](parity/phase76g/save-trial/NATIVOS.md)
+usan una pareja de procesos por editor y documentan los intentos fallidos.
+Estos tiempos incluyen el acceso al disco. Queda medir la respuesta visible
+en cada destino y acreditar los restantes criterios de salida.
 
 La [prueba de rendimiento para los cinco destinos](parity/phase76g/steady/README.md)
 registra primera edición, repintados al editar y pasar páginas, CPU y
