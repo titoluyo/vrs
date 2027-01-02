@@ -1,6 +1,6 @@
 # Piloto de escritura tras los cambios de grupos
 
-La [matriz posterior](MATRIZ.md) incluye los seis archivos y ambos temas en Xvfb.
+La [matriz posterior](MATRIZ.md) incluye los seis archivos y ambos temas en Xvfb y Sway anidado.
 
 La [repetición con contadores del hilo principal](pauses/README.md)
 registra 240 teclas más con el mismo ejecutable de Qt.

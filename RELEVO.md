@@ -75,6 +75,9 @@ y el portapapeles permanecen intactos en los seis intentos de cada perfil anidad
 - La [matriz de Xvfb con los ejecutables de P04](parity/phase76g/compare-groups/MATRIZ.md)
   completó 216 arranques. Qt registró 43 de 1440 teclas por encima de
   100 ms. Hubo siete intentos incompletos de Code con el perfil reutilizado.
+  Sway anidado completó otros 216 arranques. Se descartaron cinco parejas
+  de Code. Revisar los dos casos en que Qt tardó más que egui y los
+  máximos de tecla en líneas de 64 KiB antes de extrapolar a Hyprland.
 - La [serie nativa de Qt](parity/phase76g/steady/native/README.md)
   tiene resultados para los cinco destinos y Windows Server. Se conservan
   las muestras locales y los resúmenes de Actions con sus huellas. El

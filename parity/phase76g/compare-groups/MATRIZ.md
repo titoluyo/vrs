@@ -58,3 +58,52 @@ con un directorio nuevo. Para recalcular la tabla publicada desde la raíz
 ```sh
 python3 parity/transition_report.py parity/phase76g/compare-groups/serie-xcb.json
 ```
+
+## Wayland con Sway anidado
+
+Se repitió la matriz con Sway 1.10.1, sin XWayland, sobre Xvfb.
+Las [muestras](serie-wayland.json) conservan los binarios, temas y
+sondas del control X11. El [desglose por escenario](../GRUPOS-WAYLAND.md)
+incluye 216 arranques válidos y otras 4320 teclas. Se usa el mismo
+resumen por condición.
+
+| Medida | egui | VS Code 1.151.1 | Qt |
+|---|---:|---:|---:|
+| Primera edición en ms | 500,59 | 6178,48 | 328,75 |
+| Tecla p50 en ms | 73,84 | 90,77 | 23,11 |
+| Tecla p95 en ms | 157,67 | 216,97 | 57,95 |
+| AvPág en ms | 93,22 | 88,41 | 40,22 |
+| CPU del árbol en % de un núcleo | 143,86 | 237,19 | 0,00 |
+| Pico de RSS del árbol en MiB | 122,67 | 1890,80 | 50,29 |
+
+Qt superó el tiempo de egui en dos resultados agregados. En ninguno
+quedaron las tres rondas de Qt por encima del máximo del control.
+
+- Con 1 MiB, líneas de 128 bytes, tema base y perfil nuevo, el p95
+  de Qt fue 82,61 ms frente a 76,01 ms de egui. Los p95 por ronda
+  de Qt fueron 35,77, 82,61 y 28,63 ms. Conviene repetir esta carga
+  en Hyprland antes de extrapolar la diferencia a Wayland físico.
+- Con 100 KiB, líneas de 64 KiB, Aurora y perfil reutilizado, la mediana
+  hasta editar fue 367,65 ms en Qt frente a 365,25 ms en egui. Los
+  intervalos se solapan (293,74–575,50 y 346,54–585,06 ms).
+
+De 1440 teclas por editor, superaron 100 ms un total de 51 en Qt,
+582 en egui y 729 en Code. Los máximos fueron 352,62, 909,64 y
+1126,50 ms respectivamente, los tres con perfil nuevo, 10 MiB,
+líneas de 64 KiB y tema base. El de Qt ocurrió en la tercera ronda.
+
+Se descartaron cinco parejas incompletas de Code al agotarse el plazo
+del guardado exacto en el segundo proceso. El perfil reutilizado también
+fue común a los siete fallos de Xvfb. Se desconoce la causa. Cada
+repetición partió de un perfil nuevo y verificó los dos guardados.
+
+| Ronda | KiB | Bytes por línea | Tema | Intentos descartados |
+|---:|---:|---:|---|---:|
+| 1 | 10240 | 128 | Base | 2 |
+| 1 | 10240 | 65536 | Base | 1 |
+| 2 | 1024 | 128 | Aurora | 1 |
+| 3 | 1024 | 65536 | Base | 1 |
+
+Para repetir, añadir `--wayland` al comando de la matriz y usar otro
+directorio. Para regenerar la tabla, pasar `serie-wayland.json` en el
+mismo directorio de muestras a `parity/transition_report.py`.
