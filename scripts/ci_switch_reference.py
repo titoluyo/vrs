@@ -1,10 +1,12 @@
 """Observar P03 en la referencia de Windows 11 sin compilar los dos productos."""
 
+from contextlib import contextmanager
 import json
 import os
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
+from time import sleep
 
 from cargo_notices import ROOT
 from ci_packages import diagnostic
@@ -28,6 +30,23 @@ def measure(work, binary, desktop, return_row):
     return exercise(root, command, "Windows", Windows(), env, desktop, True, return_row=return_row)
 
 
+@contextmanager
+def workspace():
+    """Dar tiempo a Windows para liberar los archivos después de cerrar Code."""
+    temp = TemporaryDirectory()
+    try:
+        yield Path(temp.name)
+    finally:
+        for attempt in range(6):
+            try:
+                temp.cleanup()
+                break
+            except OSError as error:
+                if attempt == 5 or getattr(error, "winerror", None) not in (5, 32, 145):
+                    raise
+                sleep(2)
+
+
 def main():
     if os.environ.get("RUNNER_ENVIRONMENT") != "github-hosted" or os.environ.get("RUNNER_OS") != "Windows":
         raise RuntimeError("Se requiere el escritorio desechable de Windows")
@@ -35,8 +54,7 @@ def main():
     from switch_trial import SwitchTimeout
 
     failed = []
-    with TemporaryDirectory() as tmp:
-        work = Path(tmp)
+    with workspace() as work:
         binary, archive = reference(work, "Windows", "x86_64")
         with runner_desktop() as desktop:
             for name in ("escape1", "up1", "escape2", "up2", "escape3", "up3"):
@@ -54,4 +72,8 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except Exception as error:
+        print(f"::error::P03 referencia · {diagnostic(error)}", flush=True)
+        raise

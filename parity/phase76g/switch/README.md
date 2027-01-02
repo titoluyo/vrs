@@ -198,3 +198,13 @@ y conserve la misma ventana que mostró el título inicial. Si hace falta,
 se pide el foco durante la preparación y se verifica el identificador de
 ventana. Una vez iniciado el recorrido, la pérdida de foco sigue siendo
 un error sin reintento.
+
+En [3454060](https://github.com/titoluyo/vrs/actions/runs/53321412785)
+el cuarto lanzamiento completó la secuencia y se emitieron los seis
+informes. Tres veces se observó b.txt tras Escape y tres veces a.txt
+tras ↑. El paso terminó con código 1 después de las anotaciones y sin
+identificar la causa. No se acepta el trabajo fallido. Fueron otros
+cinco minutos redondeados. Se amplió el diagnóstico al cierre del
+escritorio y a la eliminación del directorio temporal. Ante un bloqueo
+de archivos de Windows se vuelve a intentar solo la limpieza durante
+un máximo de diez segundos. Un error persistente sigue siendo fatal.
