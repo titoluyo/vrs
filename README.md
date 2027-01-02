@@ -60,6 +60,12 @@ Omite la ruta para empezar en blanco. Abre archivos con Ctrl+O o arrastrándolos
 a la ventana. Guarda con Ctrl+S y usa Ctrl+Mayús+S para elegir otro destino.
 Deshaz con Ctrl+Z y rehace con Ctrl+Mayús+Z. En macOS usa ⌘ en lugar de Ctrl.
 Ctrl+P busca archivos, Ctrl+Mayús+X abre Extensiones y Ctrl+K seguido de Ctrl+S muestra los atajos. Ctrl+G va a una línea (también con Control en macOS).
+
+**Precaución en egui sobre Linux.** Con texto seleccionado, abre
+Extensiones con F1, escribe `extensiones` y pulsa Enter. Al soltar
+Mayús antes de X, [Ctrl+Mayús+X puede cortar la selección](parity/phase76g/release-order/README.md).
+Si ocurre, deshaz el corte antes de guardar y revisa el portapapeles.
+
 Puedes abrir una carpeta y varios archivos desde la línea de comandos o por arrastre.
 Cada documento conserva un historial compartido por sus vistas. En Linux se necesita X11 o Wayland con OpenGL.
 

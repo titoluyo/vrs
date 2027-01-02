@@ -1,4 +1,4 @@
-"""P06 en Xvfb. Encolar la pulsación y las liberaciones antes de atender la ventana."""
+"""P06 en Xvfb o Sway anidado. Encolar la pulsación y las liberaciones antes de atender la ventana."""
 
 import json
 import os
@@ -24,9 +24,12 @@ def queued(pid, order):
 
 
 def exercise(code, window, pid, out):
+    measure(code, X11(window), pid, out)
+
+
+def measure(code, screen, pid, out):
     if code:
         raise ValueError("Ensayo exclusivo de VRS")
-    screen = X11(window)
     xd("mousemove", 94, 129, "click", 1)
     sleep(2)
     xd("mousemove", 510, 145, "click", 1)
@@ -73,10 +76,14 @@ def validate(rows):
             raise ValueError(f"El atajo alteró el estado al soltar {order}")
 
 
-def run(args):
+def run(args, *, wayland=False):
     if args.app == "code" or args.case != "P06":
         raise ValueError("Usar vrs o qt y --cases P06")
-    capture(args, measure=exercise)
+    if wayland:
+        from sway_flow import capture as sway_capture
+        sway_capture(args, measure=measure, close=True)
+    else:
+        capture(args, measure=exercise)
     validate(json.loads((args.output / "order.json").read_bytes()))
 
 

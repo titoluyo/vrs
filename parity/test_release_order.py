@@ -26,3 +26,23 @@ class ReleaseOrderTests(unittest.TestCase):
                      [qt[0] | {"selected": None}, *qt[1:]], [qt[0] | {"clipboard": "001"}, *qt[1:]]):
             with self.assertRaises(ValueError):
                 validate(rows)
+
+    def test_wayland_and_x11_reports_and_palette_control(self):
+        from hashlib import sha256
+
+        folder = Path(__file__).parent / "phase76g/release-order"
+        runs = json.loads((folder / "repeat.json").read_bytes())
+        by_case = {run["case"]: run for run in runs}
+        self.assertEqual(len(by_case), 8)
+        for run in runs:
+            data = (folder / run["report"]).read_bytes()
+            self.assertEqual(sha256(data).hexdigest(), run["sha256"])
+        for app in ("vrs", "qt"):
+            for field in ("binary", "report"):
+                self.assertEqual(by_case["order-" + app][field], by_case["wayland-" + app][field])
+        self.assertEqual(by_case["glow"]["binary"], by_case["wgpu"]["binary"])
+        for case in ("palette-no", "palette-yes"):
+            self.assertEqual(by_case[case]["binary"], by_case["wayland-vrs"]["binary"])
+            rows = json.loads((folder / by_case[case]["report"]).read_bytes())
+            self.assertEqual(rows, [dict(order=["F1", "extensiones", "Return"], title="a.txt — vrs",
+                                         clipboard="BASE", selected="001")] * 2)

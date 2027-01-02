@@ -5,6 +5,11 @@ esas pruebas y marca el resto como pendiente. El paso 5 comprueba a mano
 el último cambio de grupos. El 6 reúne pruebas adicionales. Al final hay
 una [plantilla de entrega](#7-qué-compartir) y un [prompt](#8-prompt-para-la-siguiente-llm).
 
+**Precaución en egui sobre Linux.** Con texto seleccionado, abre
+Extensiones con F1, escribe `extensiones` y pulsa Enter. Al soltar
+Mayús antes de X, [Ctrl+Mayús+X puede cortar la selección](parity/phase76g/release-order/README.md).
+Si ocurre, deshaz el corte antes de guardar y revisa el portapapeles.
+
 ## 1. Equipo y software
 
 Usa una terminal **Bash en Hyprland** como usuario normal de Omarchy

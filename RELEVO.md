@@ -12,10 +12,10 @@ mediante CXX. Las entregas E y F y los avances de G están en main.
 egui sigue siendo la interfaz predeterminada y la vía de recuperación.
 G está abierta. No retirar egui en H hasta validar los cinco destinos.
 
-**Precaución con egui en X11.** [Ctrl+Mayús+X puede cortar la selección](parity/phase76g/release-order/README.md)
+**Precaución con egui en X11 y Wayland.** [Ctrl+Mayús+X puede cortar la selección](parity/phase76g/release-order/README.md)
 si se suelta Mayús antes que X y se procesan todos los eventos juntos.
 Usar la paleta para abrir Extensiones. En Qt se verificó que la selección
-y el portapapeles permanecen intactos en los seis intentos.
+y el portapapeles permanecen intactos en los seis intentos de cada perfil anidado o virtual.
 
 ## Comprobaciones de enero de 2027
 

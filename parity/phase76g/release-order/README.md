@@ -1,4 +1,4 @@
-# P06 · Soltar Mayús antes que X en Xvfb
+# P06 · Soltar Mayús antes que X en Xvfb y Sway
 
 El 2 de enero de 2027, en una ejecución de egui en Xvfb, Ctrl+Mayús+X
 cortó el texto seleccionado `001`. Se vio el indicador de cambios y el
@@ -42,7 +42,7 @@ información no permite distinguir el atajo de un corte deliberado.
 Ignorar todos los cortes de ese lote rompería Ctrl+X. La prueba se
 conserva como regresión de Qt y como fallo conocido del respaldo egui.
 El [ensayo de Qt](../../../qt/input_test.cpp) comprueba además que se
-enfoque el filtro de Extensiones. Falta repetir la ráfaga fuera de Xvfb.
+enfoque el filtro de Extensiones. Se repitió la ráfaga con clientes Wayland en Sway anidado.
 
 ## Contraprueba con un solo ejecutable
 
@@ -68,3 +68,31 @@ ejercita el prototipo, que no se incluye en el paquete de recuperación.
 Si se necesita el respaldo, abrir Extensiones mediante la paleta en vez
 de usar Ctrl+Mayús+X con texto seleccionado. Verificar que el texto y el
 portapapeles no hayan cambiado antes de guardar.
+
+## Repetición con clientes Wayland
+
+En `e9d6e2c` se repitió el control X11 y se usaron los mismos binarios
+con [Sway 1.10.1 anidado](../sway/README.md), sin XWayland, sobre Xvfb.
+Las teclas se inyectan en la ventana anfitriona de Sway. El cliente usa
+Wayland y el portapapeles se mide con wl-copy y wl-paste. Se reanuda
+el proceso hijo incluso si la inyección falla. No se probó Hyprland físico.
+
+```sh
+python3 parity/release_wayland.py qt target/qt/vrs-qt target/orden-wl-qt --cases P06
+python3 parity/release_wayland.py vrs target/release/vrs-desktop target/orden-wl-egui --cases P06
+```
+
+El segundo comando debe detectar el fallo. Los [informes de cada ruta](repeat.json)
+coincidieron byte por byte con los de X11. El egui de distribución y la
+ruta Glow del prototipo cortaron en cuatro de seis intentos por perfil.
+Qt y la ruta wgpu del prototipo conservaron las seis selecciones.
+Los ensayos `glow` y `wgpu` de la repetición usan el mismo ejecutable
+de desarrollo, con las variables de la contraprueba anterior.
+
+Como [control de la alternativa](palette.json) se sustituyó la ráfaga
+por F1, espera de 400 ms, escritura de `extensiones` con 55 ms de
+intervalo, espera de 350 ms y Enter. Se repitió dos veces en egui de
+distribución sobre Xvfb (`palette-no`) y dos sobre Sway (`palette-yes`).
+Se conservaron la marca BASE, la selección 001 tras Ctrl+1 y los archivos.
+Este ensayo verifica la integridad del texto, sin comprobar visualmente
+el panel. La incidencia de egui continúa abierta.
