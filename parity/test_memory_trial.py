@@ -32,7 +32,7 @@ class MemoryTests(unittest.TestCase):
 
     def test_memory_notices_match_the_recovered_pair(self):
         paths = sorted(ROOT.glob("macos-*.json"))
-        self.assertTrue(paths)
+        self.assertEqual({p.stem for p in paths}, {"macos-15", "macos-15-intel"})
         for path in paths:
             data = json.loads(path.read_bytes())
             job = {key: data[key] for key in FIELDS}

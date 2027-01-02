@@ -149,3 +149,32 @@ artefactos y la API de registros devolvió `Forbidden`. No se infieren
 medidas de ese trabajo. Desde la siguiente revisión los mensajes de
 inicio solo se escriben en el registro. Las anotaciones se reservan
 para los controles y el resultado.
+
+### Intel
+
+La [repetición de Intel](https://github.com/titoluyo/vrs/actions/runs/53291943122)
+de `90529ac` conservó las [160 lecturas](macos-15-intel.json) y completó
+el arranque, la recuperación y los cinco controles de entrada. No se
+observaron procesos hijos durante el muestreo. Se contabilizaron 15 minutos
+redondeados, 0 USD de cómputo estándar público sin almacenamiento.
+
+| Editor | Tamaño inicial | RSS inicial en MiB | A 960 × 640 | Intervalo a 960 × 640 |
+|---|---|---:|---:|---:|
+| egui | 1040 × 748 | 65,05 | 61,81 | 60,75–62,71 |
+| Qt | 1280 × 828 | 77,18 | 73,90 | 73,85–74,00 |
+
+```sh
+python3 -S parity/memory_report.py parity/phase76g/save-trial/memory/macos-15-intel.json
+python3 -S parity/save_receipt.py parity/phase76g/save-trial/memory/macos-15-intel.json
+```
+
+En cada Mac las cuatro medianas de Qt superaron a las cuatro de egui
+también tras reducir el marco. La diferencia entre medianas fue de
+12,09 MiB en Intel (+19,6 %) y 20,43 MiB en Apple Silicon (+22,8 %).
+El orden alternado, la ausencia de escritura y el marco final común
+no eliminan la diferencia. El resultado de Xvfb con renderizado por
+software va en sentido contrario. El RSS no identifica al responsable
+ni demuestra una fuga. Sigue abierta la investigación previa a H.
+Para separar el coste fijo del entorno gráfico de la memoria del texto,
+comparar arranques en blanco, con el archivo de control y con 10 MiB
+desde el mismo tamaño inicial, conservando el orden alternado.
